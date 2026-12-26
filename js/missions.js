@@ -25,8 +25,10 @@
 
     // ---------------------------------------------------------------- running
     async start(id, replay) {
-      const G = this.G, def = this.defs[id]; if (this.now) this.stop(); if (G.jobs.list.length || G.jobs.online) G.jobs.clear(); this.now = { id, def, replay, i: 0, t: 0 }; this.cp = null; G.maps.way = G.save.way = null; const intro = !def.auto || replay; if (intro) { G.ui.banner(`Mission ${def.number}`, def.title, def.sub); G.sound.play('goal'); } return this.play(0);
+      const G = this.G, def = this.defs[id]; if (this.now) this.stop(); if (G.jobs.list.length || G.jobs.online) G.jobs.clear(); this.now = { id, def, replay, i: 0, t: 0 }; this.cp = null; if (!def.auto) this.valet(def); G.maps.way = G.save.way = null; const intro = !def.auto || replay; if (intro) { G.ui.banner(`Mission ${def.number}`, def.title, def.sub); G.sound.play('goal'); } return this.play(0);
     }
+    /** whatever you came in gets parked properly, a little down the road, so it cannot block the mission or the street */
+    valet(def) { const G = this.G, p = this.pos(def.start); let i = 0; for (const k of ['car', 'bike']) { const v = G.rides[k]; if (!v || v.gone || v === G.player.car || Math.hypot(v.pos.x - p.x, v.pos.z - p.z) > 55) continue; const home = G.data.settings.rides[k].at; if (Math.hypot(v.pos.x - home[0], v.pos.z - home[1]) < 6) continue; const n = G.map.nearest(p.x, p.z, (e) => !e.high && !e.barrier && e.walk); if (!n) return; const far = 26 + 7 * i++, s = n.s + far < n.e.len - 14 ? n.s + far : n.s - far, q = G.map.at(n.e, clamp(s, 10, n.e.len - 10), n.side * (n.e.half - 1.05), {}); G.clearSpot(q.x, q.z, 4.5); v.place(q.x, q.z, Math.atan2(q.tx * n.side, q.tz * n.side)); } }
     /** carry on from a saved checkpoint */
     async resume(c) { const def = this.defs[c.id], s = def.steps[c.i]; if (!s || s.do !== 'check') return this.start(c.id); this.now = { id: c.id, def, i: c.i, t: 0 }; this.cp = { i: c.i, step: s }; const o = def.steps.slice(0, c.i).reverse().find((q) => q.do === 'outfit' || q.outfit); if (o) this.G.wear(o.outfit || o.id); this.restore(s, true); return this.play(c.i + 1); }
     async play(i) {
