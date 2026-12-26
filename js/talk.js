@@ -31,7 +31,7 @@
 
     // ---------------------------------------------------------------- bodies and cameras
     pose(L, D) {
-      const G = this.G, P = G.player, sp = L.who === 'pankaj' ? null : L.person || this.person(L.who); if (!D.lock) return; const A = { yell: 'wide', shock: 'hands', laugh: 'hipsy', smug: 'cross', cold: 'cross' }[L.mood] || 'talk'; D.used = D.used || new Set(); if (sp) { if (!D.o.phone) { P.lookAt = sp.pos; sp.face(P.pos.x, P.pos.z); } if (!sp.talkArms) sp.talkArms = sp.char.pose.arms || 'swing'; D.used.add(sp); if (!['lap', 'phone'].includes(sp.talkArms)) sp.char.pose.arms = A; this.other = sp; } else if (this.other && !this.other.gone && this.other.talkArms) this.other.char.pose.arms = this.other.talkArms;
+      const G = this.G, P = G.player, sp = L.who === 'pankaj' ? null : L.person || this.person(L.who); if (!D.lock) return; const A = { yell: 'wide', shock: 'hands', laugh: 'hipsy', smug: 'cross', cold: 'cross' }[L.mood] || 'talk'; D.used = D.used || new Set(); if (sp) { if (!D.o.phone) { P.lookAt = sp.pos; sp.face(P.pos.x, P.pos.z); } if (!sp.talkArms) sp.talkArms = sp.char.pose.arms || 'swing'; D.used.add(sp); if (!['lap', 'phone', 'cup'].includes(sp.talkArms)) sp.char.pose.arms = A; this.other = sp; } else if (this.other && !this.other.gone && this.other.talkArms) this.other.char.pose.arms = this.other.talkArms;
       if (D.o.phone) P.arms = 'call'; else if (!P.carry && L.who === 'pankaj') P.arms = A; else if (P.arms && !P.carry) P.arms = null;
     }
     /** is there a clear line from the camera to a face? */
