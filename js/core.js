@@ -172,9 +172,10 @@
   // leaves and thin things that would block the camera's view dissolve into dots
   const CLEAR = (v) => `float cd = length(${v}); if (cd < 5.2 && length(${v}.xy) < cd * .7 && fract(dot(floor(gl_FragCoord.xy), vec2(.7549, .5698))) > smoothstep(3.6, 5.2, cd)) discard;\n`;
 
+  ST.fill = { value: 0 }; // a soft light on people after dark, so faces stay readable
   ST.toon = (o = {}) => {
     const m = new T.MeshToonMaterial({ gradientMap: ramp, vertexColors: true, ...o });
-    m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', GRAIN); };
+    m.onBeforeCompile = (s) => { s.uniforms.uFill = ST.fill; s.fragmentShader = 'uniform float uFill;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * uFill * vec3(1.08, 1., .92);').replace('#include <dithering_fragment>', GRAIN); };
     m.customProgramCacheKey = () => 'st-toon';
     return m;
   };
