@@ -153,7 +153,7 @@
       });
     }
     /** g, y or r for a driver arriving along e */
-    state(n, e, t = ST.time.value) { const q = (t + n.offset) % 20, me = n.phase ? n.phase.get(e) : 0, k = me ? (q + 10) % 20 : q; return k < 7.4 ? 'g' : k < 9 ? 'y' : 'r'; }
+    state(n, e, t = ST.time.value) { if (n.quiet) return 'g'; const q = (t + n.offset) % 20, me = n.phase ? n.phase.get(e) : 0, k = me ? (q + 10) % 20 : q; return k < 7.4 ? 'g' : k < 9 ? 'y' : 'r'; }
     buildLights() {
       const im = (this.lightMesh = new T.InstancedMesh(new T.SphereGeometry(0.13, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff }), this.lights.length)), mx = new T.Matrix4(), c = new T.Color(0x302a20);
       this.lights.forEach((l, i) => { im.setMatrixAt(i, mx.makeTranslation(l.x, l.y, l.z)); im.setColorAt(i, c); }); im.frustumCulled = false; this.scene.add(im);

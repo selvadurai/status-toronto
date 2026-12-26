@@ -7,8 +7,8 @@
 
   class City {
     constructor(scene, world, map, shops, quality) {
-      this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = [];
-      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.closed(); this.street(); this.fields(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
+      this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = []; this.mansions = [];
+      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
     }
     // ---------------------------------------------------------------- loading by distance
     chunk(x, z) { const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; return this.chunks.get(k) || this.chunks.set(k, { x: (i + 0.5) * CH, z: (j + 0.5) * CH, base: [], detail: [], built: null }).get(k); }
@@ -69,12 +69,12 @@
 
     // ---------------------------------------------------------------- named places
     places() {
-      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre' };
+      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf' };
       for (const id in P) { const f = B[P[id].build]; if (f) this[f](P[id], id); }
     }
     eatery(p, id) {
       const s = this.shops.eateries[id], ry = (s.yaw * PI) / 180, W = 17, D = 12, wall = hex(s.wall), trim = hex(s.trim); this.take(p.x, p.z + (s.yaw ? -5 : 5), 26, 27); this.door(id, p.x, p.z, ry, D / 2 + 1.5, 6);
-      const lot = p.district === 'brampton'; if (lot) { this.padAt(p.x + Math.sin(ry) * 9, p.z + Math.cos(ry) * 10, ry, 26, 28, 0x6b6970, 0.7); for (const i of [-3, -2, 2, 3]) if (this.rnd() < 0.45) this.parking.push({ x: p.x + i * 3 * Math.cos(ry), z: p.z + Math.cos(ry) * 15.2, yaw: ry + PI }); }
+      const lot = p.district !== 'downtown'; if (lot) { this.padAt(p.x + Math.sin(ry) * 9, p.z + Math.cos(ry) * 10, ry, 26, 28, 0x6b6970, 0.7); for (const i of [-3, -2, 2, 3]) if (this.rnd() < 0.45) this.parking.push({ x: p.x + i * 3 * Math.cos(ry), z: p.z + Math.cos(ry) * 15.2, yaw: ry + PI }); }
       this.add(p.x, p.z, ry, (k) => { k.rbox(0, 0, 0, W, 4.6, D, 1.4, wall); k.rbox(0, 4.4, 0, W + 0.6, 0.55, D + 0.6, 1.6, trim); k.box(0, 4.9, D / 2 - 0.6, 11, 2, 0.5, trim); k.sign(s.sign, 0, 6.05, D / 2 - 0.33, 10.6, 1.5, { bg: s.bg, fg: s.fg, edge: s.fg }); this.solid(k, 0, 0, W, D, 4.95); }, (k) => {
         const z = D / 2; for (const x of [-1, 1]) k.box(x * 5, 0.8, z - 0.05, 5, 2.5, 0.25, 0xe9d9b4, { win: [5, 1.7, 2.5] }); k.box(0, 0, z + 0.05, 2.6, 3, 0.3, trim); for (const x of [-0.55, 0.55]) k.box(x, 0.15, z + 0.2, 0.98, 2.5, 0.1, 0xbfe0ea, { glow: 0.8, ol: 0.6 }); k.sign(s.sub, 0, 3.75, z + 0.14, 8, 0.7, { bg: s.fg, fg: s.bg, edge: s.bg }); k.box(0, 3.2, z + 0.9, 4, 0.18, 1.9, trim); k.sign(s.window, 5, 1.3, z + 0.12, 3, 0.95, { bg: '#fbf1d8', fg: '#2a170c' });
         k.box(-W / 2 - 0.6, 0, -2, 1, 1.5, 1.6, 0x3f5a48); this.solid(k, -W / 2 - 0.6, -2, 1, 1.6, 1.5); this.hide(k, -W / 2 - 0.6, -2, -1, 0); k.cyl(4, 4.9, -2, 0.5, 0.5, 1.1, 0x9aa4ad); k.box(-3, 4.9, -2, 2.4, 1.1, 1.6, 0x9aa4ad);
@@ -92,11 +92,11 @@
       this.add(p.x, p.z, ry, (k) => { k.rbox(0, 0, 0, W, H, D, 1.6, 0xe9e6dc, { win: [1, 2.8, 3.4] }); k.rbox(0, H - 0.2, 0, W + 0.5, 0.7, D + 0.5, 1.8, 0xc9302c); k.box(-W / 2 + 4, H, 2, 5, 5, 1, 0xf7f2e4); k.sign('H', -W / 2 + 4, H + 2.5, 2.53, 4.6, 4.6, { bg: '#c9302c', fg: '#ffffff', edge: '#ffffff', size: 0.95 }); this.solid(k, 0, 0, W, D, H); }, (k) => { const z = D / 2; k.box(0, 3.4, z + 2.2, 12, 0.6, 5, 0xc9302c); for (const x of [-1, 1]) { k.cyl(x * 5.4, 0, z + 4.2, 0.18, 0.18, 3.4, 0xf7f2e4); this.post(k, x * 5.4, z + 4.2, 0.2); } k.sign('EMERGENCY\nWait: yes', 0, 5.2, z + 0.05, 9, 2, { bg: '#c9302c', fg: '#ffffff', edge: '#c9302c' }); k.box(0, 0.05, z, 5, 3, 0.2, 0xbfe0ea, { win: [5, 1.25, 3] }); });
     }
     plaza(p, id) {
-      const ry = PI, W = 66, D = 15, n = this.shops.plaza.length, u = W / n; this.take(p.x + 2, p.z - 5, 74, 34); this.door(id, p.x - 5.5, p.z, ry, D / 2 + 2); this.padAt(p.x, p.z - 16, 0, 72, 24, 0x6b6970, 0.66);
-      this.add(p.x, p.z + 4, ry, (k) => { k.rbox(0, 0, 0, W, 5, D, 1, 0xd9c7a4); k.rbox(0, 4.9, 0, W + 0.8, 0.6, D + 0.8, 1.2, 0x7c4522); this.shops.plaza.forEach((s, i) => { if (s.up) { const x = -W / 2 + u * (i + 0.5); k.rbox(x, 5, -1, u - 0.6, 4.2, D - 3, 0.6, 0xe9dcc0, { win: [1, 2.2, 4] }); k.rbox(x, 9.1, -1, u, 0.5, D - 2.4, 0.7, 0x7c4522); k.sign(s.up, x, 8.35, D / 2 - 2.35, u - 1, 1.5, { bg: s.upbg, fg: s.upfg, edge: s.upfg }); } }); this.solid(k, 0, 0, W, D, 5.5); this.solid(k, -W / 2 + u * 2, -1, u * 2, D - 3, 9.6, 4.8); }, (k) => {
-        this.shops.plaza.forEach((s, i) => this.shop(k, -W / 2 + u * (i + 0.5), D / 2, u - 0.4, s, { h: 3.3, door: i % 2 ? 2.6 : -2.6 })); this.lot(k, -30, 30, D / 2 + 9, D / 2 + 14, 20);
-        k.cyl(30, 0, D / 2 + 20, 0.3, 0.3, 9, 0x4a4f57); this.post(k, 30, D / 2 + 20, 0.35, 9); this.shops.plaza.forEach((s, i) => { k.box(30, 3 + i * 1.02, D / 2 + 20, 4.6, 0.96, 0.4, 0x2a2a30, { ol: 0.6 }); for (const q of [0, 1]) k.sign(s.sign, 30, 3.48 + i * 1.02, D / 2 + 20 + (q ? -0.22 : 0.22), 4.4, 0.84, { bg: s.bg, fg: s.fg, edge: s.bg, ry: q ? PI : 0 }); });
-        k.sign('NOTICE: 6 PEOPLE, 1 WASHROOM', 11, 2.6, D / 2 + 0.3, 4, 0.5, { bg: '#fbf1d8', fg: '#8f2c3a' });
+      const ry = PI, W = 66, D = 15, L = (this.shops.plazas || {})[id] || this.shops.plaza, n = L.length, u = W / n; this.take(p.x + 2, p.z - 5, 74, 34); this.door(id, p.x + 5.5, p.z, ry, 5.4); this.padAt(p.x, p.z - 16, 0, 72, 24, 0x6b6970, 0.66);
+      this.add(p.x, p.z + 4, ry, (k) => { k.rbox(0, 0, 0, W, 5, D, 1, 0xd9c7a4); k.rbox(0, 4.9, 0, W + 0.8, 0.6, D + 0.8, 1.2, 0x7c4522); L.forEach((s, i) => { if (s.up) { const x = -W / 2 + u * (i + 0.5); k.rbox(x, 5, -1, u - 0.6, 4.2, D - 3, 0.6, 0xe9dcc0, { win: [1, 2.2, 4] }); k.rbox(x, 9.1, -1, u, 0.5, D - 2.4, 0.7, 0x7c4522); k.sign(s.up, x, 8.35, D / 2 - 2.35, u - 1, 1.5, { bg: s.upbg, fg: s.upfg, edge: s.upfg }); } }); this.solid(k, 0, 0, W, D, 5.5); this.solid(k, -W / 2 + u * 2, -1, u * 2, D - 3, 9.6, 4.8); }, (k) => {
+        L.forEach((s, i) => this.shop(k, -W / 2 + u * (i + 0.5), D / 2, u - 0.4, s, { h: 3.3, door: i % 2 ? 2.6 : -2.6 })); this.lot(k, -30, 30, D / 2 + 9, D / 2 + 14, 20);
+        k.cyl(30, 0, D / 2 + 20, 0.3, 0.3, 9, 0x4a4f57); this.post(k, 30, D / 2 + 20, 0.35, 9); L.forEach((s, i) => { k.box(30, 3 + i * 1.02, D / 2 + 20, 4.6, 0.96, 0.4, 0x2a2a30, { ol: 0.6 }); for (const q of [0, 1]) k.sign(s.sign, 30, 3.48 + i * 1.02, D / 2 + 20 + (q ? -0.22 : 0.22), 4.4, 0.84, { bg: s.bg, fg: s.fg, edge: s.bg, ry: q ? PI : 0 }); });
+        if (id === 'bobby') k.sign('NOTICE: 6 PEOPLE, 1 WASHROOM', 11, 2.6, D / 2 + 0.3, 4, 0.5, { bg: '#fbf1d8', fg: '#8f2c3a' });
       });
       for (let i = 0; i < 20; i++) if (this.rnd() < 0.34) this.parking.push({ x: p.x + 28.5 - i * 3, z: p.z - 15.2, yaw: this.rnd() < 0.5 ? 0 : PI });
     }

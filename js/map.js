@@ -16,7 +16,7 @@
       const [ox, oz] = data.origin;
       this.X = (mx) => (mx - ox) * this.k; this.Z = (my) => (my - oz) * this.k;
       this.MX = (x) => x / this.k + ox; this.MY = (z) => z / this.k + oz;
-      this.bounds = { x0: this.X(52), x1: this.X(560), z0: this.Z(44), z1: this.Z(330) };
+      this.bounds = { x0: this.X(52), x1: this.X(560), z0: this.Z(44), z1: this.Z(352) };
       this.lake = data.lake.map(([a, b]) => [this.X(a), this.Z(b)]);
       this.districts = data.districts.map((d) => ({ ...d, x0: this.X(d.rect[0]), z0: this.Z(d.rect[1]), x1: this.X(d.rect[0] + d.rect[2]), z1: this.Z(d.rect[1] + d.rect[3]) }));
       this.places = {};
@@ -143,7 +143,7 @@
         let n = null, d = 1e9; for (const [k, v] of dist) if (!done.has(k) && v < d) { d = v; n = k; }
         if (!n) break; done.add(n);
         if (done.has(B.e.a) && done.has(B.e.b)) break;
-        for (const e of n.edges) { const o = e.a === n ? e.b : e.a, v = d + cost(e, e.len); if (v < (dist.get(o) ?? 1e9)) { dist.set(o, v); prev.set(o, [n, e]); } }
+        for (const e of n.edges) { if (e.shut) continue; const o = e.a === n ? e.b : e.a, v = d + cost(e, e.len); if (v < (dist.get(o) ?? 1e9)) { dist.set(o, v); prev.set(o, [n, e]); } }
       }
       const da = (dist.get(B.e.a) ?? 1e9) + cost(B.e, B.s), db = (dist.get(B.e.b) ?? 1e9) + cost(B.e, B.e.len - B.s), end = da < db ? B.e.a : B.e.b;
       const chain = []; let n = end; while (prev.has(n)) { const [p, e] = prev.get(n); chain.unshift([p, e]); n = p; }

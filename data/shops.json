@@ -6,6 +6,7 @@
     "birdB": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 0, "window": "SPICY\nNO REFUNDS" },
     "rootbun": { "sign": "ROOT & BUN", "sub": "Burgers. Root beer. Regret.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#f1e4c8", "trim": "#7a3a24", "yaw": 180, "window": "NOW HIRING\nEVERYONE QUIT" },
     "roastD": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "OPEN 24 HOURS\nSTAFF OF ONE" },
+    "roastY": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "WASHROOM CODE:\nBUY SOMETHING" },
     "mithai": { "sign": "MITHAI MAHAL", "sub": "Sweets for every apology", "bg": "#a8326e", "fg": "#ffe9a8", "wall": "#f6d9e2", "trim": "#a8326e", "yaw": 180, "window": "LADOO BY THE KILO" },
     "birdD": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 180, "window": "SPICY\nNO REFUNDS" }
   },
@@ -17,6 +18,27 @@
     { "sign": "TAX + VISA + PASTA", "bg": "#b9242c", "fg": "#ffffff" },
     { "sign": "TRUCK INSURANCE", "bg": "#2a2a30", "fg": "#ffd24a" }
   ],
+  "plazas": {
+    "plazaY": [
+      { "sign": "WINGS 2 STAY", "bg": "#c0502a", "fg": "#ffffff" },
+      { "sign": "PAYDAY-ISH LOANS", "bg": "#f3b429", "fg": "#2a170c", "up": "KARATE + ACCOUNTING", "upbg": "#26262b", "upfg": "#ffffff" },
+      { "sign": "STYLE PLUS", "bg": "#a8326e", "fg": "#ffffff", "up": "MODERN DENTAL\nSINCE 1981", "upbg": "#2f7f8f", "upfg": "#ffffff" },
+      { "sign": "ROTI PALACE", "bg": "#2f7f4f", "fg": "#ffe9a8" },
+      { "sign": "PHONE UNLOCK, NO QUESTIONS", "bg": "#1f6fb0", "fg": "#ffffff" },
+      { "sign": "COIN LAUNDRY", "bg": "#5a7fa0", "fg": "#ffffff" }
+    ]
+  },
+  "_stores": "Shops you can walk into. sign to size: how the outside looks. gas: the price sign of a gas station. room: how the inside looks (js/rooms.js, counter). clerk: who works there. rob: cash range, cameras, odds the clerk fights, odds of an alarm, least stars. sells: ids from goods, armoury or clothing.",
+  "stores": {
+    "petroB": { "sign": "NORTHERN PETRO", "sub": "Fuel and feelings", "bg": "#b9242c", "fg": "#ffffff", "wall": "#e9e6dc", "trim": "#b9242c", "size": [15, 8], "gas": "REGULAR\n189.9 (sorry)", "window": "FREE AIR\n$2" },
+    "lcbB": { "sign": "LCB-NO", "sub": "Two pieces of ID. Three if you smile.", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "size": [28, 13], "high": 5.2, "window": "WE CARD UNDER 60" },
+    "farmB": { "sign": "PUNJAB FARM SUPPLY", "sub": "No farms for 40 km. We are not worried.", "bg": "#2f7f4f", "fg": "#ffe9a8", "wall": "#b0563c", "trim": "#2f7f4f", "size": [22, 11], "window": "LATHIS $40\nTRACTOR (FEELINGS)" },
+    "mackB": { "sign": "MACK'S MART", "sub": "Open. Always. Help.", "bg": "#c9302c", "fg": "#ffe9a8", "wall": "#e9dcc0", "trim": "#c9302c", "yaw": 180, "size": [17, 9], "lot": 12, "window": "SLUSH: 9 SIZES\nALL LARGE" },
+    "mart247D": { "sign": "24/7 MART", "sub": "Closed 4 to 4:05", "bg": "#1f6f4f", "fg": "#ffffff", "wall": "#e4e6e2", "trim": "#1f6f4f", "size": [17, 9], "lot": 7, "window": "MILK $8\nEGGS: FINANCING" },
+    "varietyD": { "sign": "CORNER VARIETY", "sub": "Same family since 1974", "bg": "#7c4522", "fg": "#ffe9a8", "wall": "#c98a5a", "trim": "#7c4522", "yaw": 180, "size": [13, 9], "lot": 5, "window": "KEYS CUT\nADVICE FREE" },
+    "estoY": { "sign": "ESTO GAS", "sub": "Pump first, cry later", "bg": "#24487c", "fg": "#ffffff", "wall": "#e3e6ea", "trim": "#24487c", "size": [14, 8], "gas": "REGULAR\n191.4 (rising)", "window": "CAR WASH\nFORGETS THINGS" },
+    "beerY": { "sign": "THE BEER DEPOT", "sub": "It is a warehouse. With beer.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#b8b4ac", "trim": "#e07a1f", "size": [26, 14], "high": 5.6, "barrels": 1, "window": "RETURN EMPTIES\nGET FEELINGS" }
+  },
   "fillers": ["TINY CONDO SHOWROOM", "$19 SALAD", "DENTIST?", "PET SPA", "SHOE ROOM", "CASH FOR GOLD", "VAPE + BAGELS", "OAT MILK BAR", "MATTRESS BARN", "PHO SURE", "TAX PLACE", "COLD YOGA", "EMPTY SINCE 2019", "PATIO (CLOSED)", "AXE THROWING", "RAMEN LINEUP", "BANK", "OTHER BANK", "THIRD BANK", "RENT-A-DESK"],
   "boards": [
     { "text": "SUNNY DHILLON SELLS\nYour house. Maybe his.", "bg": "#f3b429", "fg": "#2a170c" },

@@ -6,6 +6,7 @@
     "birdB": [{ "name": "Spicy sandwich, cajun fries", "price": 16, "health": 30, "keeps": 1 }, { "name": "Eight pieces and a biscuit", "price": 27, "health": 50, "keeps": 1.3 }],
     "rootbun": [{ "name": "Burger, fries, root beer", "price": 17, "health": 30, "keeps": 0.9 }, { "name": "Papa combo, onion rings", "price": 20, "health": 35, "keeps": 1 }],
     "roastD": [{ "name": "Steeped tea, bagel with everything", "price": 7, "health": 15, "keeps": 0.9 }, { "name": "Office box: twelve coffees", "price": 32, "health": 15, "keeps": 1.2 }],
+    "roastY": [{ "name": "Two double-doubles, ten donut bits", "price": 11, "health": 15, "keeps": 0.9 }],
     "mithai": [{ "name": "Samosa dozen", "price": 18, "health": 30, "keeps": 1.2 }, { "name": "Gulab jamun, one kilo", "price": 22, "health": 25, "keeps": 1.5 }],
     "birdD": [{ "name": "Spicy sandwich, cajun fries", "price": 18, "health": 30, "keeps": 1 }, { "name": "Party bucket", "price": 38, "health": 50, "keeps": 1.4 }]
   }

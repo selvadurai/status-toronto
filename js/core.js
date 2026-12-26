@@ -302,9 +302,9 @@
   };
   /** Every sign in the city shares one texture, so a block of shops costs one draw call instead of twenty. */
   ST.Atlas = class {
-    constructor(size = 2048) {
-      this.size = size; this.y = 0; this.rows = []; this.memo = new Map();
-      const c = (this.c = document.createElement('canvas')); c.width = c.height = size; this.g = c.getContext('2d');
+    constructor(size = 2048, tall = 4096) {
+      this.size = size; this.tall = tall; this.y = 0; this.rows = []; this.memo = new Map();
+      const c = (this.c = document.createElement('canvas')); c.width = size; c.height = tall; this.g = c.getContext('2d');
       this.tex = new T.CanvasTexture(c); this.tex.colorSpace = T.SRGBColorSpace; this.tex.anisotropy = 4;
       this.mat = new T.MeshToonMaterial({ map: this.tex, gradientMap: ramp, emissive: 0xffffff, emissiveMap: this.tex, emissiveIntensity: 0 });
     }
@@ -316,12 +316,12 @@
       let px = o.px || (h < 1.3 ? Math.max(96, 46 / h) : 40); while (w * px > 340 || h * px > 124) px *= 0.9;
       const W = Math.max(16, Math.round(w * px)), H = Math.max(12, Math.round(h * px));
       let row = this.rows.find((q) => q.h >= H && q.h < H * 1.35 + 6 && q.x + W + 4 <= this.size);
-      if (!row) { if (this.y + H + 4 > this.size) row = this.rows.find((q) => q.h >= H && q.x + W + 4 <= this.size); else { row = { x: 0, y: this.y, h: H + 2 }; this.y += H + 6; this.rows.push(row); } }
+      if (!row) { if (this.y + H + 4 > this.tall) row = this.rows.find((q) => q.h >= H && q.x + W + 4 <= this.size); else { row = { x: 0, y: this.y, h: H + 2 }; this.y += H + 6; this.rows.push(row); } }
       if (!row) { console.warn('Sign atlas is full:', text); return [0, 0, 0.01, 0.01]; }
       const g = this.g, x = row.x, y = row.y;
       g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, W, H); g.clip(); paintSign(g, text, W, H, o); g.restore();
       row.x += W + 4; this.tex.needsUpdate = true;
-      const s = this.size, uv = [(x + 0.5) / s, 1 - (y + H - 0.5) / s, (x + W - 0.5) / s, 1 - (y + 0.5) / s];
+      const s = this.size, t = this.tall, uv = [(x + 0.5) / s, 1 - (y + H - 0.5) / t, (x + W - 0.5) / s, 1 - (y + 0.5) / t];
       this.memo.set(key, uv);
       return uv;
     }
