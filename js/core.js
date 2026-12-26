@@ -312,7 +312,7 @@
       const a = w / h, shape = a > 3 ? Math.round(a) : Math.round(a * 4) / 4; // boards of nearly the same shape share a picture
       const key = [text, shape, o.bg, o.fg, o.edge, o.border].join('|');
       if (this.memo.has(key)) return this.memo.get(key);
-      let px = o.px || (h < 1.3 ? 96 : 40); while (w * px > 340 || h * px > 124) px *= 0.9;
+      let px = o.px || (h < 1.3 ? Math.max(96, 46 / h) : 40); while (w * px > 340 || h * px > 124) px *= 0.9;
       const W = Math.max(16, Math.round(w * px)), H = Math.max(12, Math.round(h * px));
       let row = this.rows.find((q) => q.h >= H && q.h < H * 1.35 + 6 && q.x + W + 4 <= this.size);
       if (!row) { if (this.y + H + 4 > this.size) row = this.rows.find((q) => q.h >= H && q.x + W + 4 <= this.size); else { row = { x: 0, y: this.y, h: H + 2 }; this.y += H + 6; this.rows.push(row); } }

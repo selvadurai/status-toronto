@@ -32,8 +32,10 @@
     // ---------------------------------------------------------------- coming and going
     spawn(near) {
       const G = this.G, P = G.focus, fast = G.player.car ? Math.abs(G.player.car.speed) : 0, r0 = near ? 30 : fast > 14 ? 110 : 75, r1 = fast > 14 ? 300 : 190;
-      for (let tries = 0; tries < 10; tries++) {
-        const e = this.map.edges[(Math.random() * this.map.edges.length) | 0]; if (Math.random() > (e.len * e.lanes) / 260) continue; const s = lerp(4, e.len - 4, Math.random()); this.map.at(e, s, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (d < r0 || d > r1) continue; const dir = Math.random() < 0.5 ? 1 : -1; if (dir > 0 ? e.closedB : e.closedA) continue;
+      // every 20 m of road, once per lane, so long highways get their fair share
+      const spots = this.spots || (this.spots = this.map.edges.flatMap((e) => { const L = []; for (let s = 10; s < e.len; s += 20) { this.map.at(e, s, 0, _p); for (let i = 0; i < e.lanes; i++) L.push({ e, s, x: _p.x, z: _p.z }); } return L; })), near2 = spots.filter((o) => { const d = Math.hypot(o.x - P.x, o.z - P.z); return d > r0 - 10 && d < r1 + 10; });
+      for (let tries = 0; tries < 10 && near2.length; tries++) {
+        const o = pick(near2), e = o.e, s = clamp(o.s + Math.random() * 20 - 10, 4, e.len - 4); this.map.at(e, s, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (d < r0 || d > r1) continue; const dir = Math.random() < 0.5 ? 1 : -1; if (dir > 0 ? e.closedB : e.closedA) continue;
         if (!near && d < 150 && G.sees(_p.x, _p.y + 1, _p.z)) continue; let id = pick(this.bag); const S = this.fleet.data.types[id]; if (S.highway && !e.barrier) id = 'sedan'; if (id === 'bus' && e.type !== 'avenue') id = 'suv'; if (G.world.weather === 'storm' && Math.random() < 0.08) id = 'plow';
         const n = dir > 0 ? e.b : e.a, end = dir > 0 ? e.len - n.gap.get(e) - (n.signal && e.walk ? 4 : 0.5) : n.gap.get(e) + (n.signal && e.walk ? 4 : 0.5); if (Math.abs(end - s) < 12 || (end - s) * dir < 0) continue; const i = (Math.random() * e.lanes) | 0, g = this.lane(e, dir, i, s, end), q = Traffic.along(g, 0, {}); if (this.fleet.list.some((v) => Math.hypot(v.pos.x - q.x, v.pos.z - q.z) < v.hl + 9)) continue;
         return this.put(id, g, e.speed * 0.8);
