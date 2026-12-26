@@ -17,6 +17,17 @@ Status: finished, waiting for feedback. Next up is Milestone 3 (Act 2 systems, M
 ### Extra keys
 Left click or F: hit, fire, throw. Right click or V: block, aim. Hold Tab: weapon wheel. Q: last weapon. R: reload. T: radio. Z: mask. X: achaar. On a phone there are buttons for each.
 
+### Milestone codes
+Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.
+
+| Code | Starts at |
+|---|---|
+| `milestone1` | A new game, from the airport |
+| `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
+| `milestone3` | Missions 1 to 6 done, $1,864 and a real licence. Mission 7 is not built yet, so roam or replay |
+
+The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
+
 ### Known limits
 - Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
 - Difficulty is a guess until people play it. The Mission 6 chase and the police are the parts to watch. Officers now need 2.6 seconds at a car door, and each retry of a mission makes them a little slower (`officer` in `data/police.json`, `mercy` in `js/police.js`).

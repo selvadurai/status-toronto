@@ -21,6 +21,8 @@
     label(s) { const h = Math.floor(s.playTime / 3600), m = Math.floor((s.playTime % 3600) / 60); return `Mission ${s.mission} · ${ST.money(s.cash)} · day ${s.day} · ${h ? h + ' h ' : ''}${m} min · ${s.difficulty}`; },
     pack(s) { const t = JSON.stringify(s), b = new TextEncoder().encode(t); let q = ''; for (const c of b) q += String.fromCharCode(c); return `STATUS${VERSION}.${sum(t)}.${btoa(q)}`; },
     unpack(code) { try { const m = /^STATUS(\d+)\.(\w+)\.([A-Za-z0-9+/=]+)$/.exec(code.replace(/\s+/g, '')); if (!m) return null; const b = Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0)), t = new TextDecoder().decode(b); return sum(t) === m[2] ? mend(JSON.parse(t)) : null; } catch (e) { return null; } },
+    /** a fresh game with these things laid over it, marked as not earned the long way */
+    jump(o) { return mend({ ...fresh(), ...JSON.parse(JSON.stringify(o)), usedCheats: true }); },
     options() { let o = null; try { o = JSON.parse(get(OPT)); } catch (e) {} return { subs: 1, auto: true, still: matchMedia('(prefers-reduced-motion: reduce)').matches, colour: false, north: false, runHold: false, autoaim: true, gfx: 'auto', fps: false, voices: 0.9, music: 0.55, effects: 0.8, sens: 1, flip: false, keys: {}, warned: false, ...o }; },
     keep(o) { put(OPT, JSON.stringify(o)); },
   };

@@ -66,6 +66,11 @@
       G.police.rim(c, R, q, rim); const r = el.clientWidth / 2 - 8; this.north.style.transform = `translate(${Math.sin(th) * r}px, ${-Math.cos(th) * r}px)`;
     }
     /** clear the clouds around you */
+    /** clear the clouds along the roads between these places, one after the other */
+    know(ids) {
+      const G = this.G, S = G.save, has = new Set(S.seen), L = ids.map((id) => G.map.places[id]).filter(Boolean), mark = (x, z) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) has.add(Math.round(x / CELL + a) + ',' + Math.round(z / CELL + b)); };
+      for (let i = 1; i < L.length; i++) G.map.route(L[i - 1].x, L[i - 1].z, L[i].x, L[i].z).forEach(([x, z], k, R) => { const [u, v] = k ? R[k - 1] : [x, z], n = Math.ceil(Math.hypot(x - u, z - v) / CELL); for (let q = 0; q < n; q++) mark(lerp(u, x, q / n), lerp(v, z, q / n)); mark(x, z); }); S.seen = [...has]; G.dirty();
+    }
     see() { const S = this.G.save, P = this.G.focus; if (this.G.indoors) return; let n = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const k = Math.round(P.x / CELL + i) + ',' + Math.round(P.z / CELL + j); if (!S.seen.includes(k)) { S.seen.push(k); n++; } } if (n) this.G.dirty(); }
 
     // ---------------------------------------------------------------- the big map

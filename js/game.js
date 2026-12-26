@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const T = THREE, ST = window.ST, { clamp, damp, pick } = ST, V3 = T.Vector3, PI = Math.PI, $ = (id) => document.getElementById(id), _v = new V3(), _w = new V3();
-  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio'];
+  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes'];
 
   class Game {
     constructor() {
@@ -38,6 +38,11 @@
       const go = async () => { this.ui.untitle(); this.case.visible = false; this.rig.release(true); this.rooms.leave(); for (const v of this.fleet.list.slice()) { if (v === this.player.car) this.player.leave(true); this.fleet.remove(v); } this.traffic.cars.length = 0; this.traffic.parked.clear(); this.strays.clear(); this.rides = {}; for (const id in this.people.actors) this.people.dismiss(id); this.player.arms = null; this.player.lookAt = null; this.player.faceT = 0; this.player.health = 100; this.player.hold(null); this.fight.clear(); this.police.clear(); this.stores.gone(); this.city.open(S.mission); this.wheel.close(); this.wheel.warm(); this.player.down = 0; this.phone.roll = []; this.phone.ping = {}; this.playing = true; this.locked = false; this.scene_ = false; this.wear(S.outfit); this.world.setHour(S.hour); this.world.setWeather(S.weather, true); this.maps.way = S.way; this.maps.tv = null; this.maps.nav = null; this.ui.lastCash = undefined; this.weatherT = 200; this.momT = 300; this.savedAt = S.playTime; if (fresh) return; const at = S.pos || { x: this.map.places.basement.door.x - 5, z: this.map.places.basement.door.z, yaw: -PI / 2 }; this.player.warp(at.x, at.z, at.yaw); this.rig.behind(true); this.ui.hud(true); };
       if (fresh) { this.store(true); await this.ui.wipe('', '', go, 1, false, true); await this.scenes.intro(); if (!this.playing) return; this.busy = false; this.missions.start('m01'); return; }
       await this.ui.wipe('', '', async () => { await go(); const c = S.check, m = this.missions.next; if (c && this.missions.defs[c.id]) this.missions.resume(c); else if (m && m.auto) this.missions.start(m.id); else this.settle(); }, 200); this.busy = false;
+    }
+    /** a milestone code: a fresh game, already part of the way through the story */
+    async jump(m, slot) {
+      if (this.playing) this.store(true); const d = this.playing ? this.save.difficulty : this.ui.diff || 'normal'; if (!m.save) return this.begin(slot, null, d);
+      const s = ST.Save.jump(m.save); s.difficulty = d; ST.Save.put(slot, s); await this.begin(slot, s); if (this.save !== s || !this.playing) return; this.maps.know(m.been || []); this.store(true); this.sound.play('passed'); this.ui.banner(`Code accepted · slot ${slot}`, m.title, m.text, 'done', 5);
     }
     quit() { this.ui.shut(); this.store(true); const s = this.save; this.busy = true; this.setPaused(false); this.ui.wipe('', '', () => { this.missions.stop(true); this.police.clear(); this.stores.gone(); this.jobs.clear(); this.phone.shut(); this.playing = false; if (this.player.car) this.player.leave(true); this.save = s; this.goal = null; this.maps.nav = null; this.rig.release(true); this.front(); }); }
     setPaused(b) { this.paused = b && this.playing; this.sound.pause(this.paused); if (b) this.controls && this.controls.clear(); }
