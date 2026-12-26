@@ -1,0 +1,61 @@
+{
+  "_about": "Four stations. The music is played by js/radio.js from the patterns here; the talking is text only. A pattern is 16 steps to the bar: x = hit, . = rest. Melody and bass use scale steps in base 36 (0 = the root, 7 = an octave up in a seven-note scale), . = rest, - = hold the last note. Lists of bars repeat until the song is over. kit and voice pick the instruments. loose = how badly they play.",
+  "gap": 26,
+  "stations": [
+    {
+      "id": "desi", "name": "Desi Beats 101.9", "dj": "DJ Jaggi", "color": "#f0792b",
+      "lines": ["Traffic on the 410 is a feeling, not a road.", "Big shout-out to everyone eating parantha at a red light.", "It is minus twenty-two. In Jalandhar it is plus twenty-two. Think about that.", "Text us your wedding date. All of you. It is the same date."],
+      "songs": [
+        { "name": "Tractor on the 401", "bpm": 96, "root": 50, "scale": [0, 1, 4, 5, 7, 8, 10], "swing": 0.16, "kit": "dhol", "low": "x..x..x.x..x..x.", "high": "..x.xx.x..x.xxxx", "hat": "x.x.x.x.x.x.x.x.", "voice": "tumbi", "lead": ["7.7.8.7.5.4.5...", "7.7.8.7.9.8.7...", "4.4.5.4.3.1.0...", "0.1.3.4.5.4.3.1."], "bass": ["0..0..0.0..0..0.", "0..0..0.3..3..4."], "bars": 32 },
+        { "name": "Snow in Brampton", "bpm": 92, "root": 48, "scale": [0, 2, 3, 5, 7, 8, 10], "swing": 0.14, "kit": "dhol", "low": "x.....x.x..x....", "high": "..x.x...x.x.x.x.", "hat": "..x...x...x...x.", "voice": "flute", "lead": ["7---9---8-7-5---", "4---5---7-------", "9---b---a-9-7---", "5-4-3---2---0---"], "bass": ["0.......0.....4.", "5.......5.....3.", "3.......3.....2.", "4.......4.....4."], "bars": 32 },
+        { "name": "Double-Double Dhol", "bpm": 102, "root": 52, "scale": [0, 1, 4, 5, 7, 9, 10], "swing": 0.12, "kit": "dhol", "low": "x..xx.x.x..xx.x.", "high": "xxx.xxx.xxx.xxxx", "hat": "x...x...x...x...", "voice": "tumbi", "lead": ["7.7.7.8.7.5.7...", "................", "9.9.9.8.7.8.9...", "................"], "bass": ["0...0...0.0.0...", "0...0...4.4.3..."], "bars": 32 }
+      ]
+    },
+    {
+      "id": "six", "name": "6ix FM", "dj": "Kay on the Night Shift", "color": "#5a3f9c",
+      "lines": ["If you are outside right now, why?", "That one goes out to whoever is stuck on the Gardiner. So, everyone.", "Rent went up during that song.", "Somebody in Etobicoke requested silence. No."],
+      "songs": [
+        { "name": "Gardiner at Night", "bpm": 142, "root": 37, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "trap", "low": "x.....x...x.....", "high": "........x.......", "hat": "x.x.x.xxx.x.x.x.", "roll": 3, "voice": "bell", "lead": ["e...g...i...g...", "e.......b.......", "c...e...g...e...", "b.......d......."], "bass": ["0-----0---3-----", "0-------5---4---", "5-----5---3-----", "4-------2-1-0---"], "slide": true, "bars": 32 },
+        { "name": "Kipling to Kennedy", "bpm": 138, "root": 35, "scale": [0, 1, 3, 5, 7, 8, 10], "kit": "trap", "low": "x..x......x..x..", "high": "........x.......", "hat": "x.xxx.x.x.x.xxx.", "roll": 5, "voice": "keys", "lead": ["7.....8...7.....", "5.....7.........", "4.....5...4.....", "3.....1.........."], "bass": ["0---..0-..5-----", "4---..4-..1-----"], "slide": true, "bars": 32 },
+        { "name": "Northside", "bpm": 146, "root": 38, "scale": [0, 1, 3, 5, 7, 8, 11], "kit": "trap", "low": "x.......x.x.....", "high": "........x......x", "hat": "x.x.xxx.x.x.x.xx", "roll": 1, "voice": "bell", "lead": ["7.8.7...4.......", "7.8.7...3.......", "9.8.7...4...3...", "1...0..........."], "bass": ["0-------0---1---", "0-------6---5---"], "slide": true, "bars": 32 }
+      ]
+    },
+    {
+      "id": "bars", "name": "Bars FM", "dj": "Your boy Harpreet. From the basement.", "color": "#2f7f4f",
+      "lines": ["Three hundred and twelve followers. THREE HUNDRED AND TWELVE.", "I recorded this one under a duct.", "Bunty snored on the track. We kept it.", "This station reaches as far as the driveway."],
+      "songs": [
+        { "name": "Bars (Bars)", "bpm": 88, "root": 48, "scale": [0, 2, 3, 5, 7, 8, 10], "loose": 1, "kit": "box", "low": "x.....x..x......", "high": "....x.......x...", "hat": "x.x.x.x.x.x.x.x.", "voice": "off", "lead": ["7.7...7.9.7.....", "7.7...7.5.4.....", "7.7...7.9.b.....", "4...3...2...0..."], "bass": ["0.....0.....0...", "5.....5.....4..."], "bars": 24 },
+        { "name": "Mom Thinks I Am an Accountant", "bpm": 84, "root": 45, "scale": [0, 2, 4, 5, 7, 9, 11], "loose": 1.3, "kit": "box", "low": "x..x....x.x.....", "high": "....x.......x..x", "hat": "x...x...x...x...", "voice": "off", "lead": ["4...4.5.4...2...", "0.......2.......", "4...4.5.7...5...", "4..............."], "bass": ["0.......0...4...", "5.......3...4..."], "bars": 24 },
+        { "name": "312 Followers", "bpm": 90, "root": 50, "scale": [0, 2, 3, 5, 7, 8, 11], "loose": 0.9, "kit": "box", "low": "x...x.....x.....", "high": "....x.......x...", "hat": "xxx.xxx.xxx.xxx.", "voice": "off", "lead": ["0.2.4...7.......", "6.7.6...4.......", "0.2.4...9...7...", "4.3.2...0......."], "bass": ["0...0.....0.....", "3...3.....4....."], "bars": 24 }
+      ]
+    },
+    {
+      "id": "latin", "name": "Latin Nights 98.6", "dj": "Valentina en la Noche", "color": "#c9302c",
+      "lines": ["Mi gente, put on a coat. Then dance.", "Somebody just salsa danced onto the 504 streetcar. Respect.", "It is not cold. It is a slow song.", "To the man crying on King Street: she knows."],
+      "songs": [
+        { "name": "Bachata en la Nieve", "bpm": 128, "root": 45, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "bachata", "low": "x...x...x...x.x.", "high": "............x...", "hat": "x.xxx.xxx.xxx.xx", "voice": "guitar", "lead": ["7.9.b.9.e.b.9.b.", "5.7.9.7.c.9.7.9.", "3.5.7.5.a.7.5.7.", "4.6.8.6.b.8.6.8."], "bass": ["0...0...0...4...", "5...5...5...2...", "3...3...3...7...", "4...4...4...1..."], "bars": 32 },
+        { "name": "Salsa on King", "bpm": 184, "root": 48, "scale": [0, 2, 3, 5, 7, 8, 11], "kit": "salsa", "low": "......x.......x.", "high": "x.....x.....x...", "hat": "x.xxx.xxx.xxx.xx", "voice": "piano", "lead": ["7.b.9b.e.b9.b.7.", "8.b.9b.d.b9.b.8.", "6.b.8b.d.b8.b.6.", "7.b.9b.e.b9.b.7."], "bass": ["0.....2.....4...", "0.....3.....5...", "4.....6.....8...", "0.....4.....0..."], "bars": 40 },
+        { "name": "Perreo en el Streetcar", "bpm": 96, "root": 41, "scale": [0, 1, 3, 5, 7, 8, 10], "kit": "dembow", "low": "x...x...x...x...", "high": "...x..x....x..x.", "hat": "x.x.x.x.x.x.x.x.", "voice": "keys", "lead": ["e..e..d.e.......", "c..c..b.c.......", "e..e..d.g.......", "b..b..a.b......."], "bass": ["0..0..0.0..0..0.", "5..5..5.5..5..5.", "3..3..3.3..3..3.", "4..4..4.4..4..4."], "bars": 32 }
+      ]
+    }
+  ],
+  "ads": [
+    "Uncle Bobby's Driving School. Hundred percent pass rate. You do not even need to show up.",
+    "Sunny Dhillon Realty: three hundred square feet, one point one million, no parking. It is a STEAL. (Of you.)",
+    "Lakeshore Global Institute of Excellence. Learn Excel. Then learn Advanced Excel. Eight thousand dollars. No refunds.",
+    "BetNorth. The house always wins. We ARE the house. Please gamble as if someone is watching. Someone is.",
+    "Northern Roast. New: a cup. Coming soon: something in it.",
+    "Mattress Barn. It is always closing. It has never closed."
+  ],
+  "news": {
+    "m01": "News: a man in a sweater vest was seen shivering at Pearson. Experts say he will be fine. Experts did not go outside.",
+    "m02": "News: a delivery rider brought butter chicken to the thirty-first floor and it was still warm. Scientists have been called.",
+    "m03": "News: international tuition is up again. The college says the money goes to 'the font'.",
+    "m04": "News: road test wait times have reached eight months. Unrelated: road test bribes have reached a plaza near you.",
+    "m05": "News: a foot chase in York ended politely. Both men apologised.",
+    "m06": "News: police want to speak to a man seen driving a luxury car in a straight line, very fast, screaming.",
+    "robbed": "News: a corner store was robbed today. The suspect was described as 'so polite'.",
+    "wasted": "News: hospitals remind residents that the lake is not a road.",
+    "busted": "News: a man was arrested and released today. His cousin was 'not even surprised'."
+  }
+}

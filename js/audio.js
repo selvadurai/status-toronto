@@ -109,6 +109,7 @@
         case 'whistle': T(2300, 0.5, { vol: 0.12, type: 'square' }); T(2380, 0.5, { vol: 0.1 }); break;
         case 'eat': for (let i = 0; i < 4; i++) H(0.07, { f: 900 + (i % 2) * 500, q: 1.6, vol: 0.16, delay: i * 0.13 }); T(330, 0.12, { type: 'triangle', to: 440, vol: 0.1, delay: 0.56 }); break;
         case 'alarm': for (let i = 0; i < 3; i++) { T(1250, 0.1, { type: 'square', vol: 0.05, delay: i * 0.26 }); T(930, 0.1, { type: 'square', vol: 0.05, delay: 0.13 + i * 0.26 }); } break;
+        case 'static': H(0.22, { f: 2600, q: 0.4, vol: 0.12 }); T(900, 0.12, { to: 1700, vol: 0.03, delay: 0.05 }); break;
         case 'cuffs': for (let i = 0; i < 6; i++) T(1500 + i * 60, 0.03, { vol: 0.1, type: 'square', delay: i * 0.035 }); H(0.05, { f: 2800, vol: 0.3, delay: 0.24 }); break;
         case 'busted': seq(['C3', 'G2', 'C2'], 0.26, 0.9, { type: 'sawtooth', vol: 0.12 }); T(65, 1.4, { to: 40, vol: 0.4 }); break;
         case 'wasted': T(220, 1.8, { to: 55, vol: 0.3, type: 'triangle' }); T(223, 1.8, { to: 52, vol: 0.18, type: 'sawtooth' }); H(1.2, { f: 300, to: 90, vol: 0.2 }); break;
@@ -123,7 +124,7 @@
     /** a small dhol: low side or high side */
     drum(t, low, v) { if (low) { this.tone(112, 0.2, { at: t, to: 52, vol: 0.4 * v, bus: this.mus }); this.hiss(0.03, { at: t, f: 900, vol: 0.12 * v, bus: this.mus }); } else { this.tone(330, 0.06, { at: t, to: 260, vol: 0.12 * v, type: 'triangle', bus: this.mus }); this.hiss(0.05, { at: t, f: 2600, vol: 0.13 * v, bus: this.mus }); } }
     tick() {
-      const c = this.ctx; if (!c || c.state !== 'running' || document.hidden) { if (c) this.next = c.currentTime + 0.1; return; } const S = TUNE, M = this.mood, st = M === 'rush' ? 0.158 : M === 'drive' ? 0.176 : 0.225; if (this.next < c.currentTime) this.next = c.currentTime + 0.05;
+      const c = this.ctx; if (!c || c.state !== 'running' || document.hidden) { if (c) this.next = c.currentTime + 0.1; return; } if (this.radio && this.radio.on) { this.next = c.currentTime + 0.1; this.radio.play(this); return; } const S = TUNE, M = this.mood, st = M === 'rush' ? 0.158 : M === 'drive' ? 0.176 : 0.225; if (this.next < c.currentTime) this.next = c.currentTime + 0.05;
       while (this.next < c.currentTime + 0.14) {
         const n = this.step++, i = n % 8, b = Math.floor(n / 8) % S.ch.length, pass = Math.floor(n / 8 / S.ch.length) % 4, t = this.next + (i % 2 ? st * 0.1 : 0), ch = S.ch[b], B = this.mus; this.next += st; if (M === 'off') continue; const slow = M === 'walk' || M === 'title' || M === 'room';
         if (i === 0) { if (slow) for (const f of ch) this.tone(f, st * 9, { at: t, type: 'triangle', vol: 0.05, a: 0.35, hold: 0.6, bus: B }); this.tone(S.root[b], slow ? 1 : 0.4, { at: t, type: 'triangle', vol: slow ? 0.22 : 0.32, bus: B }); } if (!slow && (i === 3 || i === 6)) this.tone(S.root[b] * (i === 6 ? 1.5 : 1), 0.24, { at: t, type: 'triangle', vol: 0.26, bus: B });

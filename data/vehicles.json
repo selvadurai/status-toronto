@@ -9,7 +9,7 @@
     "minivan": { "name": "Uncle Van", "size": [5, 1.94, 1.82], "mass": 1850, "top": 150, "accel": 5.6, "grip": 6.4, "traffic": 6, "body": "car", "hood": 0.85, "trunk": 0.08, "lift": 0.04 },
     "pickup": { "name": "Loonie 150", "size": [5.5, 2.02, 1.88], "mass": 2200, "top": 160, "accel": 6.6, "grip": 6.2, "traffic": 5, "body": "pickup", "hood": 1.35, "trunk": 1.9, "lift": 0.16 },
     "taxi": { "name": "Beige Taxi", "size": [4.7, 1.84, 1.48], "mass": 1400, "top": 155, "accel": 6.8, "grip": 7.2, "traffic": 3, "body": "car", "hood": 1.2, "trunk": 1, "paint": ["#e8a13a"], "extra": "taxi" },
-    "police": { "name": "Police cruiser", "size": [4.8, 1.88, 1.5], "mass": 1700, "top": 205, "accel": 9, "grip": 8.4, "traffic": 0, "body": "car", "hood": 1.25, "trunk": 1, "paint": ["#f3f1ea"], "extra": "police" },
+    "police": { "name": "Police cruiser", "size": [4.8, 1.88, 1.5], "mass": 1700, "top": 205, "accel": 9, "grip": 8.4, "traffic": 1, "body": "car", "hood": 1.25, "trunk": 1, "paint": ["#f3f1ea"], "extra": "police" },
     "van": { "name": "Cargo van", "size": [5.4, 2, 2.3], "mass": 2100, "top": 140, "accel": 5.2, "grip": 6, "traffic": 4, "body": "van", "paint": ["#f3f1ea", "#8d9299"] },
     "truck": { "name": "Transport truck", "size": [12.5, 2.5, 3.7], "mass": 9000, "top": 115, "accel": 3, "grip": 5.6, "traffic": 3, "body": "truck", "highway": 1 },
     "bus": { "name": "City bus", "size": [11, 2.5, 3], "mass": 9500, "top": 90, "accel": 3.2, "grip": 5.6, "traffic": 2, "body": "bus", "paint": ["#c9302c"] },
