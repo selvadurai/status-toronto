@@ -19,15 +19,18 @@ Run `python3 -m http.server 8000` in this folder, then open http://localhost:800
 - **Saves:** three slots, autosave, mission checkpoints, export and import codes, a version number in every save.
 - **Controls:** keyboard with changeable keys, mouse, touch, gamepad.
 - **Comfort:** subtitle size, colour-blind safe markers, less shaking, tap to run, three difficulty levels, three graphics levels.
-- **Voices:** every line has an ID. Until a clip exists it is spoken in cartoon babble.
+- **Talking:** silent on purpose, with subtitles, speech bubbles and moving mouths. Every line has an ID, so a real recording can be added later.
+
+### Decisions after feedback
+- **No cartoon babble.** It was built as section 6 of the brief describes, then removed because it sounded bad. Do not bring it back, including for radio DJs and new characters. A line without a recording stays silent.
 
 ### Adding a real voice clip
-Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/clips.json`. Line IDs are in `data/dialogue.json`.
+Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/clips.json`. Line IDs are in `data/dialogue.json`. The Voices slider comes back in Settings once there is at least one clip.
 
 ### Known limits
 - Speed has only been tested on a machine without a graphics card. The 60 and 30 fps targets still need a real laptop and phone.
 - The gamepad code has not been tried with a real gamepad.
-- All voices are babble. There are no clips yet.
+- There are no voice recordings, so nobody is heard speaking.
 - The basement camera is tight near walls.
 
 ### Left out on purpose, for later milestones

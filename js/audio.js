@@ -16,7 +16,7 @@
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return; let c; try { c = this.ctx = new A(); } catch (e) { return; }
       const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.connect(c.destination); this.master = c.createGain(); this.master.gain.value = 0.9; this.master.connect(comp);
-      const bus = (v) => { const g = c.createGain(); g.gain.value = v; g.connect(this.master); return g; }; this.sfx = bus(0); this.mus = bus(0); this.say = bus(0);
+      const bus = (v) => { const g = c.createGain(); g.gain.value = v; g.connect(this.master); return g; }; this.sfx = bus(0); this.mus = bus(0);
       const n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noiseBuf = n;
       const loop = (k, type, f, q) => { const s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = n; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b).connect(g).connect(this.sfx); s.start(0, Math.random()); this.amb[k] = { g, b }; };
       loop('wind', 'bandpass', 700, 0.5); loop('road', 'lowpass', 260, 0.8); loop('city', 'lowpass', 170, 0.6); loop('room', 'lowpass', 120, 1.4); loop('plane', 'lowpass', 420, 0.5);
@@ -24,8 +24,8 @@
       const g = c.createGain(), f = c.createBiquadFilter(), a = c.createOscillator(), b = c.createOscillator(), b2 = c.createGain(); a.type = 'sawtooth'; b.type = 'square'; b2.gain.value = 0.5; f.type = 'lowpass'; f.frequency.value = 300; f.Q.value = 1.5; g.gain.value = 0; a.connect(f); b.connect(b2).connect(f); f.connect(g).connect(this.sfx); a.start(); b.start(); this.eng = { g, f, a, b };
       this.setVol(); this.next = c.currentTime + 0.1; setInterval(() => this.tick(), 50); c.resume && c.resume().catch(() => {});
     }
-    setVol(v) { if (v) Object.assign(this.vol, v); if (!this.ctx) return; const t = this.ctx.currentTime; this.sfx.gain.setTargetAtTime(this.vol.effects * 0.9, t, 0.04); this.mus.gain.setTargetAtTime(this.vol.music * 0.42 * (this.duck ? 0.45 : 1), t, 0.12); this.say.gain.setTargetAtTime(this.vol.voices * 1.15, t, 0.04); }
-    /** quieter music while someone is talking */
+    setVol(v) { if (v) Object.assign(this.vol, v); if (!this.ctx) return; const t = this.ctx.currentTime; this.sfx.gain.setTargetAtTime(this.vol.effects * 0.9, t, 0.04); this.mus.gain.setTargetAtTime(this.vol.music * 0.42 * (this.duck ? 0.45 : 1), t, 0.12); }
+    /** quieter music while a recorded voice is playing */
     hush(on) { if (this.duck === on) return; this.duck = on; this.setVol(); }
     pause(on) { if (!this.ctx) return; this.master.gain.setTargetAtTime(on ? 0.0 : 0.9, this.ctx.currentTime, 0.05); }
     ambient(k, v, f) { const a = this.amb[k]; if (!a) return; const t = this.ctx.currentTime; if (Math.abs((a.v || 0) - v) > 0.002) { a.v = v; a.g.gain.setTargetAtTime(v, t, 0.2); } if (f) a.b.frequency.setTargetAtTime(f, t, 0.2); }
