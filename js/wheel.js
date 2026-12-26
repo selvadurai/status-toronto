@@ -34,7 +34,7 @@
     point(x, y) { let a = Math.atan2(x, -y); if (a < 0) a += 2 * PI; const n = Math.round(a / (PI / 5)) % 10; if (n !== this.sel) { this.sel = n; this.G.sound.play('ui', { v: 0.5 }); this.draw(); } }
     flick(d) { const s = this.slot, L = this.list(s); if (L.length < 2) return; this.at[s] = (this.at[s] + d + L.length) % L.length; if (this.arm) { const S = this.G.save, id = L[this.at[s]], old = S.equipped[s]; if (old) S.armoury.push(old); delete S.equipped[s]; if (id) { S.armoury = S.armoury.filter((q) => q !== id); S.equipped[s] = id; } } this.G.sound.play('ui', { v: 0.5 }); this.draw(); }
     turn(d) { this.sel = (this.sel + d + 10) % 10; this.G.sound.play('ui', { v: 0.5 }); this.draw(); }
-    size() { const D = Math.min(620, innerWidth - 16, innerHeight - (this.arm ? 70 : 16)), r = Math.min(2, devicePixelRatio || 1); this.D = D; this.cv.width = this.cv.height = D * r; this.cv.style.width = this.cv.style.height = D + 'px'; this.g.setTransform(r, 0, 0, r, 0, 0); }
+    size() { const side = innerHeight <= 520 && innerWidth > innerHeight, D = Math.min(620, innerWidth - 16, innerHeight - (side ? 12 : this.arm || document.body.classList.contains('istouch') ? 76 : 16)), r = Math.min(2, devicePixelRatio || 1); this.D = D; this.cv.width = this.cv.height = D * r; this.cv.style.width = this.cv.style.height = D + 'px'; this.g.setTransform(r, 0, 0, r, 0, 0); }
     /** make the drawings ahead of time, one at a time */
     warm() { const L = Object.values(LIKE); clearInterval(this.wt); this.wt = setInterval(() => { const id = L.pop(); if (!id) { clearInterval(this.wt); return; } ST.Arms.pic(id); }, 260); }
     draw() {
