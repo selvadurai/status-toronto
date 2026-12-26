@@ -279,7 +279,7 @@
     if (X.tie) { add('spine', G.box(0.045, 0.27, 0.014), X.tie, { p: [0, tH * 0.66, rChest * flat + 0.01], r: [0.03, 0, 0], ol: 0.4 }); }
     if (X.apron) add('spine', ST.surface((u, v) => { const y = lerp(0.8, -0.42, v) * tH, a = (u * 2 - 1) * lerp(0.5, 1.15, Math.min(1, v * 1.8)), r = (y < 0 ? rHem * 1.08 : prof(y)) + 0.014; return [Math.sin(a) * r, y, Math.cos(a) * r * flat]; }, 12, 8), X.apron, { ol: 0.5 });
     if (X.badge) add('spine', G.box(0.075, 0.035, 0.012), X.badge, { p: [0.08, tH * 0.72, rChest * flat + 0.004], r: [0, 0.35, 0], ol: 0.3 });
-    if (X.chain) add('spine', G.ring(rTop * 0.66, 0.014, 6, 24), 0xf5c518, { p: [0, tH - 0.055, 0.035], r: [PI / 2 + 0.6, 0, 0], ol: 0.6 });
+    if (X.chain === 2) { add('spine', G.ring(rTop * 0.92, 0.021, 6, 26), 0xf5c518, { p: [0, tH - 0.1, rChest * flat * 0.42], r: [PI / 2 + 0.72, 0, 0], ol: 0.7 }); add('spine', G.cyl(0.05, 0.05, 0.02, 14), 0xf5c518, { p: [0, tH * 0.6, rChest * flat + 0.03], r: [PI / 2, 0, 0], ol: 0.7 }); } else if (X.chain) add('spine', G.ring(rTop * 0.66, 0.014, 6, 24), 0xf5c518, { p: [0, tH - 0.055, 0.035], r: [PI / 2 + 0.6, 0, 0], ol: 0.6 });
     if (X.straps) { // backpack
       const c = X.straps; add('spine', G.ball(1, 14, 10), c, { p: [0, tH * 0.55, -rChest * flat - 0.075], s: [0.16, 0.24, 0.12] }); add('spine', G.ball(1, 12, 8), shade(c, 0.8), { p: [0, tH * 0.4, -rChest * flat - 0.16], s: [0.11, 0.1, 0.05] });
       for (const t of [-1, 1]) { add('spine', G.box(0.036, tH * 0.32, 0.02), c, { p: [t * rChest * 0.72, tH * 0.72, rChest * flat * 0.76], r: [-0.1, t * 0.55, t * -0.04], ol: 0.7 }); add('spine', G.ring(0.075, 0.018, 6, 12, PI), c, { p: [t * rChest * 0.68, tH * 0.87, 0], r: [0, PI / 2, 0], s: [1.45, 1.1, 1.2], ol: 0.6 }); }
@@ -464,6 +464,9 @@
   ST.Character = Character; ST.faceTexture = faceTexture;
 
   /** the suitcase everyone in Sonipat signed off on */
+  /** a coffee, and the donuts it came with */
+  ST.makeCoffee = () => { const k = new ST.Kit(); k.cyl(0, -0.06, 0.04, 0.045, 0.035, 0.13, 0xf7f2e4); k.cyl(0, -0.02, 0.04, 0.048, 0.043, 0.045, 0x8f2c3a, { ol: 0 }); k.cyl(0, 0.07, 0.04, 0.05, 0.05, 0.02, 0x6b4226); return k.build(); };
+  ST.makeDonuts = () => { const k = new ST.Kit(); k.box(0, -0.12, 0.05, 0.3, 0.09, 0.22, 0xf3b429); k.box(0, -0.03, 0.05, 0.31, 0.02, 0.23, 0x6b4226); return k.build(); };
   ST.makeSuitcase = () => {
     const c = 0x4b4d5b, P = [part(G.box(0.4, 0.62, 0.25), c, { p: [0, 0.4, 0] })];
     for (const y of [0.24, 0.4, 0.56]) P.push(part(G.box(0.415, 0.028, 0.265), 0x35363f, { p: [0, y, 0], ol: 0.4 }));

@@ -87,7 +87,7 @@
     }
     ride(dt, I) {
       const G = this.G, v = this.car, P = this.char.pose, stop = G.locked && !G.canDrive; let gas = stop ? 0 : clamp(I.gas - I.brake, -1, 1), turn = stop ? 0 : clamp(I.steer, -1, 1); const hand = stop ? Math.abs(v.speed) > 0.3 : I.hand;
-      if (v.hp <= 0) gas = 0; v.boost = 1; v.drive(dt, gas, turn, hand); G.fence(v.pos, v); this.pos.copy(v.pos); this.yaw = this.head = v.yaw; this.vel.copy(v.vel); if (v.sunk && !this.swim) { this.swim = true; G.splash(v); }
+      if (v.stuck) gas = I.brake > 0.3 ? (v.speed > 0.6 ? -0.7 : 0) : v.speed > 25 ? 0.2 : 0.85; if (v.hp <= 0) gas = 0; v.boost = 1; v.drive(dt, gas, turn, hand); G.fence(v.pos, v); this.pos.copy(v.pos); this.yaw = this.head = v.yaw; this.vel.copy(v.vel); if (v.sunk && !this.swim) { this.swim = true; G.splash(v); }
       if (v.bike) { P.pedal = (P.pedal || 0) + dt * clamp(v.speed, -4, 7.5) * 0.85 * (gas > 0 ? 1 : 0.0); P.steer = v.steer; P.headYaw = -v.steer * 0.3; P.speed = 0; if (v.hurt) v.hurt = 0; }
       // spray, skids, smoke
       const sp = Math.abs(v.speed), snow = G.world.S.snow; if (v.slip > 3.2 || (hand && sp > 6)) { if (!G.sound.limit('skid', 90)) G.sound.play('skid', { v: clamp(v.slip / 9, 0.2, 1) }); } if ((snow && !v.road && sp > 4) || v.slip > 4) for (const s of [-1, 1]) if (Math.random() < 0.55) { v.at(s * v.hw * 0.8, -v.hl * 0.7, _a); G.fx.puff(_a.x, _a.y + 0.1, _a.z, v.vel.x * 0.25 + (Math.random() - 0.5) * 1.5, 0.8 + Math.random() * 1.4, v.vel.z * 0.25 + (Math.random() - 0.5) * 1.5, 0.14 + Math.random() * 0.12, 0.6, 0xf3f6fb, 1.6, 4); }

@@ -59,7 +59,7 @@
       s.mapSize.setScalar(q.shadowSize); if (s.map) { s.map.dispose(); s.map = null; }
       this.setFog(); this.flakes.geometry.setDrawRange(0, q.flakes);
     }
-    setFog() { const k = lerp(1, this.weather === 'storm' ? 0.32 : 0.6, this.grey), f = this.scene.fog; f.near = this.q.fogNear * k; f.far = this.q.fogFar * k; if (this.fogU) { this.fogU.uNear.value = f.near; this.fogU.uFar.value = f.far; } }
+    setFog() { const st = this.weather === 'storm', q = this.q, f = this.scene.fog; f.near = lerp(q.fogNear, st ? 2 : q.fogNear * 0.6, this.grey); f.far = lerp(q.fogFar, st ? 175 : q.fogFar * 0.6, this.grey); if (this.fogU) { this.fogU.uNear.value = f.near; this.fogU.uFar.value = f.far; } }
 
     // ---------------------------------------------------------------- season and weather
     setSeason(name) {
@@ -68,7 +68,7 @@
       ST.snow.value = S.snow; this.grip = S.grip;
     }
     /** clear, flurries or storm */
-    setWeather(w, now) { this.weather = w; this.greyTo = { clear: 0, flurries: 0.55, storm: 1 }[w]; if (now) this.grey = this.greyTo; }
+    setWeather(w, now) { this.weather = w; this.greyTo = { clear: 0, flurries: 0.55, storm: 1 }[w]; if (now) this.grey = this.greyTo; this.setFog(); }
     get temperature() { const [day, night] = this.S.temperature; return Math.round(lerp(day, night, clamp(Math.abs(this.hour - 14) / 9, 0, 1))) - (this.weather === 'storm' ? 2 : 0); }
 
     // ---------------------------------------------------------------- land
@@ -227,19 +227,19 @@
 
     // ---------------------------------------------------------------- falling snow: round dots, like the drawing
     buildSnowfall() {
-      const N = 2600, L = 46, p = new Float32Array(N * 3), r = seeded(5); for (let i = 0; i < N * 3; i++) p[i] = r() * L;
+      const N = 6500, L = 46, p = new Float32Array(N * 3), r = seeded(5); for (let i = 0; i < N * 3; i++) p[i] = r() * L;
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-      this.snowU = { uT: ST.time, uCam: { value: new V3() }, uAmt: { value: 0 }, uH: { value: 800 }, uTint: { value: new T.Color(1, 1, 1) } };
+      this.snowU = { uT: ST.time, uCam: { value: new V3() }, uAmt: { value: 0 }, uH: { value: 800 }, uTint: { value: new T.Color(1, 1, 1) }, uWind: { value: 0 }, uBig: { value: 1 } };
       this.flakes = new T.Points(g, new T.ShaderMaterial({
         transparent: true, depthWrite: false, uniforms: this.snowU,
-        vertexShader: `uniform float uT, uAmt, uH; uniform vec3 uCam; varying float vA;
+        vertexShader: `uniform float uT, uAmt, uH, uWind, uBig; uniform vec3 uCam; varying float vA;
           void main() {
             float id = fract(position.x * 7.13 + position.z * 3.7);
-            vec3 q = position + vec3(uT * (.8 + 2.2 * uAmt) + sin(uT * .8 + position.y) * .7, -uT * (2.2 + id * 1.8), uT * .5 + cos(uT * .7 + position.x) * .5);
+            vec3 q = position + vec3(uWind + sin(uT * .8 + position.y) * .7, -uT * (2.2 + id * 1.8), uT * .5 + cos(uT * .7 + position.x) * .5);
             q = mod(q - uCam, ${L}.) - ${L / 2}. + uCam;
             vA = step(id, uAmt); vec4 mv = viewMatrix * vec4(q, 1.); gl_Position = projectionMatrix * mv;
             float d = -mv.z; vA *= smoothstep(1., 3., d) * smoothstep(${L / 2}., ${L / 2 - 6}., d);
-            gl_PointSize = clamp((.055 + .075 * fract(id * 9.)) * uH / max(d, .5), 1.5, uH * .02);
+            gl_PointSize = clamp((.055 + .075 * fract(id * 9.)) * uBig * uH / max(d, .5), 1.5, uH * .02);
           }`,
         fragmentShader: 'varying float vA; uniform vec3 uTint; void main() { if (vA < .02 || length(gl_PointCoord - .5) > .5) discard; gl_FragColor = vec4(uTint, vA * .95); }',
       }));
@@ -249,7 +249,7 @@
     update(dt, cam, focus, height) {
       ST.time.value += dt; this.sky.position.copy(cam);
       if (Math.abs(this.grey - this.greyTo) > 0.002) { this.grey = ST.damp(this.grey, this.greyTo, 0.35, dt); this.setFog(); }
-      const amt = { clear: 0.05, flurries: 0.4, storm: 1 }[this.weather], U = this.snowU; U.uAmt.value = ST.damp(U.uAmt.value, amt * this.S.snow, 0.5, dt); U.uCam.value.copy(cam); U.uH.value = height; U.uTint.value.setScalar(1 - 0.3 * ST.night.value);
+      const amt = { clear: 0.05, flurries: 0.4, storm: 1 }[this.weather], U = this.snowU; U.uAmt.value = ST.damp(U.uAmt.value, amt * this.S.snow, 0.5, dt); const gale = this.weather === 'storm' ? this.grey : 0; U.uWind.value = (U.uWind.value + dt * (0.8 + 2.2 * U.uAmt.value + 6 * gale)) % 4600; U.uBig.value = 1 + 0.75 * gale; this.flakes.geometry.setDrawRange(0, Math.round(this.q.flakes * (1 + (this.q.flakes < 1000 ? 3 : 1.6) * gale))); U.uCam.value.copy(cam); U.uH.value = height; U.uTint.value.setScalar(1 - 0.3 * ST.night.value);
       const r = this.q.shadowRange, st = (r * 2) / this.q.shadowSize * 6, x = Math.round(focus.x / st) * st, z = Math.round(focus.z / st) * st;
       this.sun.target.position.set(x, focus.y, z); this.sun.position.set(x, focus.y, z).addScaledVector(this.sunDir, 130);
       for (const c of this.clouds) { const d = c.userData; d.a += d.v * dt; c.position.set(cam.x + Math.cos(d.a) * d.r, d.y, cam.z + Math.sin(d.a) * d.r); c.rotation.y = -d.a + PI / 2; }

@@ -58,6 +58,7 @@
     "seconds": 9, "reach": 6.5, "cooldown": 3, "hp": 55, "power": 9, "gear": "hockey_stick",
     "locked": "They saw the lights. The door is locked.", "tape": "Police tape. Give it %d more days.", "empty": "With what? Your hands?", "blind": "No cameras left. Nobody saw a thing.", "alarm": "Silent alarm. It is quite loud.", "run": "The clerk left. Just left. The till is open.", "leave": "Take it and go", "priya": "Not here. Never here."
   },
+  "bobby": { "says": "Sit. Not that chair, that chair is evidence.", "pal": 2000, "pay": [90, 170], "boxes": ["One box. Warm.", "One box. Humming.", "One box. It has air holes.", "One very light box", "Gary's luggage"], "notes": ["Leave it upright. Speak to it nicely.", "If it stops humming, walk faster.", "My wife must not know. My wife ordered it.", "You are late. I do not know what time it is."] },
   "pal": {
     "course": 250, "need": 4, "range": { "seconds": 45, "targets": 8, "hits": 6, "rounds": 25 }, "flag": 0.2, "ban": 14,
     "flagged": "The computer says your licence belongs to a horse in Sudbury. She pressed the button.",
