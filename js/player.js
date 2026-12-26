@@ -112,7 +112,7 @@
       } else if (mode === 'walk') {
         const v = Math.hypot(P.vel.x, P.vel.z), I = G.I; if (this.free <= 0 && v > 0.8 && !G.locked) this.yaw = wrap(this.yaw - I.x * 1.15 * dt); if (this.free <= 0 && v > 2) this.pitch = damp(this.pitch, 0.17, 0.8, dt);
         const D = (this.dist + (P.stance ? -0.5 : 0)) * (tall ? 1.12 : 1) * (G.indoors ? 0.72 : 1), h = P.stance === 2 ? 0.62 : P.stance ? 1.05 : 1.5; this.h = damp(this.h || h, h, 8, dt); l.set(P.pos.x, P.pos.y + this.h, P.pos.z); this.back(l, D, dt);
-        const side = tall ? 0 : 0.32; p.x -= Math.cos(this.yaw) * side; p.z += Math.sin(this.yaw) * side; l.x -= Math.cos(this.yaw) * side; l.z += Math.sin(this.yaw) * side; if (G.indoors) { const R = G.indoors; p.x = clamp(p.x, R.x0 + 0.25, R.x1 - 0.25); p.z = clamp(p.z, R.z0 + 0.25, R.z1 - 0.25); p.y = clamp(p.y, R.y + 0.3, R.y + R.h - 0.2); }
+        const side = (tall ? 0 : 0.32) + (G.indoors ? clamp(1.9 - this.d, 0, 1) * (tall ? 0.25 : 0.45) : 0); p.x -= Math.cos(this.yaw) * side; p.z += Math.sin(this.yaw) * side; l.x -= Math.cos(this.yaw) * side; l.z += Math.sin(this.yaw) * side; if (G.indoors) { const R = G.indoors; p.x = clamp(p.x, R.x0 + 0.25, R.x1 - 0.25); p.z = clamp(p.z, R.z0 + 0.25, R.z1 - 0.25); p.y = clamp(p.y, R.y + 0.3, R.y + R.h - 0.2); }
       } else {
         const v = P.car, sp = v.speed, H = v.spec.size[2], D = (v.bike ? 4.4 : 3.6 + v.spec.size[0] * 0.62 + H * 0.5) * (tall ? 1.2 : 1) + clamp(Math.abs(sp) * 0.045, 0, 1.6); if (this.free <= 0) { const to = sp < -1.5 ? v.yaw + PI : v.yaw; if (Math.abs(sp) > 1.2 || this.blend < 1) this.yaw = dampAngle(this.yaw, to, sp < -1.5 ? 1.6 : 2.6 + Math.min(2.4, Math.abs(sp) * 0.08), dt); this.pitch = damp(this.pitch, 0.2 + (H > 2 ? 0.05 : 0), 1.6, dt); }
         l.set(v.pos.x, v.pos.y + H * 0.72 + (v.bike ? 0.85 : 0.5), v.pos.z); this.back(l, D, dt); fov += clamp((Math.abs(sp) - 12) * 0.42, 0, 11) * G.calm;
@@ -123,7 +123,11 @@
       c.lookAt(this.look); if (this.roll) c.rotateZ(this.roll); if (G.photoOn && this.lens) fov = this.fov = this.lens; this.fov = mode === 'shot' && this.blend >= 1 ? fov : damp(this.fov, fov, 5, dt); if (Math.abs(this.fov - c.fov) > 0.05) { c.fov = this.fov; c.updateProjectionMatrix(); }
     }
     /** pull the camera back from l until something is in the way */
-    back(l, D, dt) { const W = this.G.world, cp = Math.cos(this.pitch), dx = -Math.sin(this.yaw) * cp, dz = -Math.cos(this.yaw) * cp, dy = Math.sin(this.pitch); let d = 0.6; for (; d < D; d += 0.3) { const x = l.x + dx * d, y = l.y + dy * d, z = l.z + dz * d; if (y < W.floorAt(x, z, l.y) + 0.22 || W.blocked(x, y, z, 0.22)) break; } d = Math.min(d, D); this.d = this.d === undefined || d < this.d ? d : damp(this.d, d, 4, dt); d = Math.max(0.55, this.d - 0.12); this.p.set(l.x + dx * d, l.y + dy * d, l.z + dz * d); }
+    back(l, D, dt) {
+      const G = this.G, W = G.world; let dx, dy, dz; const reach = (pitch) => { const cp = Math.cos(pitch); dx = -Math.sin(this.yaw) * cp; dz = -Math.cos(this.yaw) * cp; dy = Math.sin(pitch); let d = 0.6; for (; d < D; d += 0.3) { const x = l.x + dx * d, y = l.y + dy * d, z = l.z + dz * d; if (y < W.floorAt(x, z, l.y) + 0.22 || W.blocked(x, y, z, 0.22)) break; } return Math.min(d, D); };
+      // low ceilings and ducts: if it is tight up here, look from lower down
+      let d = reach(this.pitch), dip = 0; if (G.indoors && d < 1.9) for (const q of [-0.2, -0.4]) if (reach(q) > d + 0.7) { dip = q - this.pitch; break; } this.dip = G.indoors ? (this.cut ? dip : damp(this.dip || 0, dip, 6, dt)) : 0; d = reach(this.pitch + this.dip);
+      this.d = this.d === undefined || d < this.d ? d : damp(this.d, d, 4, dt); d = Math.max(0.55, this.d - 0.12); this.p.set(l.x + dx * d, l.y + dy * d, l.z + dz * d); }
   }
   Object.assign(ST, { Player, Rig });
 })();

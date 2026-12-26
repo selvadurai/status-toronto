@@ -2,7 +2,7 @@
   "_about": "Rydr Eats rules. Pay in dollars. pay = base + perKm * distance, doubled in a storm. A tip is added for hot food. cool: heat lost per second out of 100. Side jobs always pay less than missions.",
   "eats": {
     "base": 5, "perKm": 6, "max": 34, "tip": 9, "stack": 3, "offerEvery": [7, 16], "offerFor": 18, "reach": 1500,
-    "cool": { "foot": 0.95, "bike": 0.72, "car": 0.42, "inside": 0.3, "storm": 1.45 }, "shake": 2.2,
+    "cool": { "foot": 0.6, "bike": 0.4, "car": 0.27, "inside": 0.2, "storm": 1.4 }, "shake": 2.2,
     "stars": [[72, 5], [50, 4], [30, 3], [12, 2], [0, 1]],
     "names": ["Tyler", "Mei-Ling", "Dave from 4B", "Amara", "Guillaume", "Priyanka", "Big Steve", "Fatima", "Owen", "Rosa", "Kwame", "Linh", "Jasper", "Noor", "Mrs. Kowalski", "The Hendersons"],
     "notes": ["Leave at door.", "Extra ketchup or 1 star.", "Do NOT ring the bell. The dog has opinions.", "Bell broken. Yell.", "Leave at door. But hand it to me.", "Side door. Not that side.", "I am watching you on the map.", "Please say happy birthday to my wife.", "No contact. No eye contact.", "If you see a raccoon, no you did not.", "Hurry, my show is starting.", "Avoid the icy step. You will find it."],

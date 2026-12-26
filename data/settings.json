@@ -11,5 +11,5 @@
   "momEvery": [420, 800],
   "loading": ["Shovelling the driveway", "Salting the road", "Raising the rent", "Closing a lane for no reason", "Hiding the raccoons", "Ironing the sweater vest"],
   "edge": ["Nothing out there but Winnipeg.", "That way lies Barrie. Turn back.", "Your student visa ends here. So does the map."],
-  "rides": { "bike": { "type": "ebike", "at": [-1092.6, -262.8, -1.5708], "name": "Your e-bike", "icon": "bag" }, "car": { "type": "cousin", "at": [-1088, -268.2, 1.5708], "name": "Your cousin's car", "icon": "car" } }
+  "rides": { "bike": { "type": "ebike", "at": [-1092.6, -262.8, -1.5708], "name": "Your e-bike", "icon": "bike" }, "car": { "type": "cousin", "at": [-1088, -268.2, 1.5708], "name": "Your cousin's car", "icon": "car" } }
 }

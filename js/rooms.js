@@ -15,7 +15,7 @@
   const SETS = {
     basement: {
       name: 'The basement', w: 11, d: 9.4, h: 2.35, light: [1.0, 0.86, 0.66],
-      spots: { door: [3.6, 3.7, PI], cousin: [2.2, 3.1, -2.7], bunty: [-1.9, 1.2, 0.9], gurnoor: [0.5, 0.6, 0.3], harpreet: [-4.3, 2.2, 1.7], bed: [3.2, -3.3, PI], exit: [3.6, 3.7], fridge: [-3.2, 3.6] },
+      spots: { door: [3.6, 2.5, PI], cousin: [2.2, 2.9, -2.7], bunty: [-1.9, 1.2, 0.9], gurnoor: [0.5, 0.6, 0.3], harpreet: [-4.3, 2.2, 1.7], bed: [3.2, -3.3, -HALF], exit: [3.6, 3.7], fridge: [-3.2, 3.6] },
       build(k, W) {
         shell(k, 11, 9.4, 2.35, 0xcdbb98, 0x8a7766, { ceil: 0xb9ab92, skirt: 0x8a6a4a }); // panelling, like every basement since 1974
         for (let x = -5.2; x < 5.4; x += 0.62) k.box(x, 0, -4.69, 0.03, 2.35, 0.03, 0xa9916a, { ol: 0 }); k.rbox(-1, 0.005, 1.3, 4.6, 0.025, 3.2, 0.5, 0x7a3a3f, { ol: 0.4 }); k.rbox(-1, 0.012, 1.3, 4, 0.025, 2.6, 0.4, 0xb9785a, { ol: 0 });

@@ -22,7 +22,7 @@
     rate(stars) { const r = this.G.save.rydr; r.rating = clamp(r.rating * 0.88 + stars * 0.12, 1, 5); }
     stars(h) { return this.R.stars.find(([q]) => h >= q)[1]; }
     /** where to go next: closest stop first */
-    next() { const P = this.G.focus; let b = null, bd = 1e9; for (const o of this.list) { if (!o.free) continue; const x = o.got ? o.x : o.px, z = o.got ? o.z : o.pz, d = Math.hypot(x - P.x, z - P.z); if (d < bd) { bd = d; b = { o, x, z, text: o.got ? `Bring ${o.who} the ${o.food.split(',')[0].toLowerCase()}` : `Pick up at ${o.place}` }; } } return b; }
+    next() { const P = this.G.focus; let b = null, bd = 1e9; for (const o of this.list) { if (!o.free) continue; const x = o.got ? o.x : o.px, z = o.got ? o.z : o.pz, d = Math.hypot(x - P.x, z - P.z); if (d < bd) { bd = d; b = { o, x, z, text: o.got ? `Deliver to ${o.who}` : `Pick up at ${o.place}` }; } } return b; }
     marks() { return this.list.filter((o) => o.free).map((o) => (o.got ? { x: o.x, z: o.z, icon: 'drop', name: 'Deliver to ' + o.who, about: o.note } : { x: o.px, z: o.pz, icon: 'bag', name: 'Pick up: ' + o.food, about: o.place })); }
     /** heat lost per second */
     cool(o) { const G = this.G, c = this.R.cool, car = G.player.car, k = G.indoors ? c.inside : car ? (car.bike ? c.bike : c.car) : c.foot; return ((o.cool || k) * (o.cool && car && !car.bike ? 0.75 : 1) * (this.storm ? c.storm : 1) * G.hard.cool) / (o.keeps || 1); }

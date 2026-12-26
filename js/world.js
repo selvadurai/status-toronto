@@ -145,7 +145,8 @@
     }
     /** does a straight line pass through a wall? used by the camera */
     blocked(x, y, z, pad = 0.25) {
-      for (const o of this.near(x, z)) { if (o.off || o.thin || (o.r !== undefined ? o.r < 0.8 : Math.min(o.hw, o.hd) < 0.4)) continue; if (y < o.top && y > o.base && World.inside(o, x, z, pad)) return true; }
+      const least = this.inside ? 0.2 : 0.4;
+      for (const o of this.near(x, z)) { if (o.off || o.thin || (o.r !== undefined ? o.r < 0.8 : Math.min(o.hw, o.hd) < least)) continue; if (y < o.top && y > o.base && World.inside(o, x, z, pad)) return true; }
       const d = this.map.deck(x, z); return d !== null && d > 2 && Math.abs(y - (d - 0.7)) < 1;
     }
 
