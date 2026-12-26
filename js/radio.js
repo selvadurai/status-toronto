@@ -24,9 +24,11 @@
     }
 
     // ---------------------------------------------------------------- the band
+    /** each station goes through its own volume, so none is louder than the rest */
+    level(A) { if (!this.node || this.node.into !== A.mus) { this.node = A.mus.context.createGain(); this.node.into = A.mus; this.node.connect(A.mus); } this.node.gain.value = (this.station && this.station.gain) || 1; }
     /** called by the sound clock: plays everything up to a moment from now */
     play(A) {
-      const c = A.ctx, s = this.song; if (!s) return; if (this.next < c.currentTime) this.next = c.currentTime + 0.05; const st = 60 / s.bpm / (s.bpm > 120 ? 4 : 4);
+      const c = A.ctx, s = this.song; if (!s) return; this.level(A); if (this.next < c.currentTime) this.next = c.currentTime + 0.05; const st = 60 / s.bpm / (s.bpm > 120 ? 4 : 4);
       while (this.next < c.currentTime + 0.16) {
         const i = this.n % 16, bar = Math.floor(this.n / 16), full = bar >= 4 && !(bar % 16 === 15), fill = bar % 8 === 7, late = s.loose ? (Math.random() - 0.3) * 0.05 * s.loose : 0, t = this.next + (i % 2 ? st * (s.swing || 0) : 0) + Math.max(0, late); this.next += st; this.n++; if (bar >= s.bars) { this.cue(); return; }
         const hit = (p) => p && p[i % p.length] === 'x', note = (d, o = 0) => { const L = s.scale.length; return hz(s.root + s.scale[d % L] + 12 * (Math.floor(d / L) + o)); }; const K = s.kit; if (bar >= 2) { if (hit(s.low)) this.drum(A, K, 'low', t, i); if (hit(s.high)) this.drum(A, K, 'high', t, i); } if (bar >= 1 && hit(s.hat)) this.drum(A, K, 'hat', t, i); if (fill && i >= 12) this.drum(A, K, 'high', t, i, 0.7);
@@ -34,18 +36,18 @@
         if (full || bar < 2) { const B = s.bass[bar % s.bass.length], b = num(B[i]); if (b >= 0) { let len = 1; while (B[i + len] === '-') len++; this.bass(A, s, note(b, s.root > 44 ? -1 : 0), len * st, t); } }
         const M = s.lead[bar % s.lead.length], m = num(M[i]); if (m >= 0 && !(bar >= 16 && bar < 18)) { let len = 1; while (M[i + len] === '-') len++; this.lead(A, s, note(m, s.root < 44 ? 1 : 0) * (s.loose ? 1 + (Math.random() - 0.5) * 0.035 * s.loose : 1), len * st, t, i); }
         // a soft chord under everything, once a bar
-        if (i === 0 && s.voice !== 'tumbi' && bar >= 2) { const r = Math.max(0, num(s.bass[bar % s.bass.length][0])); for (const q of [0, 2, 4]) A.tone(note(r + q, s.root < 44 ? 1 : 0), st * 15, { at: t, type: 'triangle', vol: 0.022, a: 0.12, hold: 0.7, bus: A.mus }); }
+        if (i === 0 && s.voice !== 'tumbi' && bar >= 2) { const r = Math.max(0, num(s.bass[bar % s.bass.length][0])); for (const q of [0, 2, 4]) A.tone(note(r + q, s.root < 44 ? 1 : 0), st * 15, { at: t, type: 'triangle', vol: 0.022, a: 0.12, hold: 0.7, bus: this.node }); }
       }
     }
     drum(A, kit, k, t, i, v = 1) {
-      const B = { bus: A.mus }, H = (d, o) => A.hiss(d, { at: t, ...B, ...o, vol: o.vol * v }), N = (f, d, o) => A.tone(f, d, { at: t, ...B, ...o, vol: o.vol * v }); if (k === 'hat') { if (kit === 'bachata' || kit === 'salsa') H(0.035, { f: 5200, q: 0.8, vol: i % 4 ? 0.05 : 0.08 }); else H(0.03, { f: 8200, vol: i % 4 ? 0.045 : 0.07 }); return; }
+      const B = { bus: this.node }, H = (d, o) => A.hiss(d, { at: t, ...B, ...o, vol: o.vol * v }), N = (f, d, o) => A.tone(f, d, { at: t, ...B, ...o, vol: o.vol * v }); if (k === 'hat') { if (kit === 'bachata' || kit === 'salsa') H(0.035, { f: 5200, q: 0.8, vol: i % 4 ? 0.05 : 0.08 }); else H(0.03, { f: 8200, vol: i % 4 ? 0.045 : 0.07 }); return; }
       if (kit === 'dhol') { if (k === 'low') { N(118, 0.22, { to: 62, vol: 0.5, bend: 0.6 }); H(0.03, { f: 420, vol: 0.12 }); } else { N(330, 0.06, { to: 260, type: 'triangle', vol: 0.15 }); H(0.045, { f: 2600, q: 1.4, vol: 0.16 }); } return; }
       if (kit === 'bachata' || kit === 'salsa') { if (k === 'low') { N(210, 0.12, { to: 180, vol: 0.18 }); H(0.02, { f: 1200, vol: 0.06 }); } else if (kit === 'salsa') N(1700, 0.07, { type: 'triangle', vol: 0.1 }); else { N(430, 0.1, { to: 390, vol: 0.13 }); } return; }
       if (k === 'low') { N(kit === 'trap' ? 120 : 140, 0.2, { to: 44, vol: 0.5, bend: 0.4 }); H(0.012, { f: 2200, vol: 0.08 }); } else { H(kit === 'dembow' ? 0.09 : 0.15, { f: kit === 'box' ? 1500 : 2100, q: 0.7, vol: 0.22 }); N(kit === 'dembow' ? 260 : 190, 0.07, { type: 'triangle', vol: 0.12 }); }
     }
-    bass(A, s, f, d, t) { const bus = A.mus; if (s.slide) { const from = this.hold || f; A.tone(from, Math.max(0.3, d * 1.15), { at: t, to: f, bend: 0.25, vol: 0.24, hold: 0.7, a: 0.01, bus }); A.tone(from * 2, Math.max(0.2, d), { at: t, to: f * 2, bend: 0.25, type: 'triangle', vol: 0.07, bus }); this.hold = f; return; } A.tone(f, Math.max(0.2, d * 1.4), { at: t, type: 'triangle', vol: 0.3, hold: 0.4, bus }); }
+    bass(A, s, f, d, t) { const bus = this.node; if (s.slide) { const from = this.hold || f; A.tone(from, Math.max(0.3, d * 1.15), { at: t, to: f, bend: 0.25, vol: 0.24, hold: 0.7, a: 0.01, bus }); A.tone(from * 2, Math.max(0.2, d), { at: t, to: f * 2, bend: 0.25, type: 'triangle', vol: 0.07, bus }); this.hold = f; return; } A.tone(f, Math.max(0.2, d * 1.4), { at: t, type: 'triangle', vol: 0.3, hold: 0.4, bus }); }
     lead(A, s, f, d, t, i) {
-      const bus = A.mus, N = (q, l, o) => A.tone(q, l, { at: t, bus, ...o }); switch (s.voice) {
+      const bus = this.node, N = (q, l, o) => A.tone(q, l, { at: t, bus, ...o }); switch (s.voice) {
         case 'tumbi': N(f * 2, 0.16, { type: 'sawtooth', vol: 0.05 }); N(f * 2.006, 0.22, { type: 'triangle', vol: 0.09 }); break;
         case 'flute': N(f * 2 * 0.985, d * 1.05, { to: f * 2, bend: 0.1, vol: 0.12, a: 0.05, hold: 0.7 }); A.hiss(Math.min(0.3, d), { at: t, f: f * 4, q: 4, vol: 0.015, bus }); break;
         case 'bell': N(f * 2, 0.8, { vol: 0.08 }); N(f * 5.4, 0.25, { vol: 0.018 }); break;
