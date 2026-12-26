@@ -291,7 +291,7 @@
         {"do": "brick", "car": "brick", "on": true},
         {"do": "chat", "lines": ["m06_pan_05"], "wait": true},
         {"do": "wanted", "stars": 2},
-        {"do": "goto", "at": "farmB.stop", "r": 13, "text": "Take it to the farm store on Queen Street. Hold the brake to slow down", "in": "brick", "clear": true, "crash": ["m06_pan_07"], "along": [{"t": 6, "lines": ["m06_str_04", "m06_pan_06", "m06_str_05"], "phone": "Stranger"}, {"t": 40, "lines": ["m06_pan_07"]}]},
+        {"do": "goto", "at": "farmB.stop", "r": 13, "text": "Take it to the farm store on Queen Street. Hold the brake to slow down", "in": "brick", "clear": true, "clearText": "Lose the police first. Turn off the main road, out of their sight", "crash": ["m06_pan_07"], "along": [{"t": 6, "lines": ["m06_str_04", "m06_pan_06", "m06_str_05"], "phone": "Stranger"}, {"t": 40, "lines": ["m06_pan_07"]}]},
         {"do": "kick", "car": "brick", "at": "farmB.stop", "r": 22, "text": "Hold the brake until you can kick the brick out"},
         {"do": "cutin", "cast": [["stranger", "stranger", "side"]], "car": "brick"},
         {"do": "exit", "text": "Get out of the car"},

@@ -18,7 +18,8 @@ Status: finished, waiting for feedback. Next up is Milestone 3 (Act 2 systems, M
 Left click or F: hit, fire, throw. Right click or V: block, aim. Hold Tab: weapon wheel. Q: last weapon. R: reload. T: radio. Z: mask. X: achaar. On a phone there are buttons for each.
 
 ### Known limits
-- Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that press the real controls. Not yet tested on a real phone, in Safari or with a real gamepad.
+- Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Difficulty is a guess until people play it. The Mission 6 chase and the police are the parts to watch. Officers now need 2.6 seconds at a car door, and each retry of a mission makes them a little slower (`officer` in `data/police.json`, `mercy` in `js/police.js`).
 - Computer drivers sometimes bunch up at busy lights.
 - Priya, Bobby and the crew speak in subtitles only, on purpose.
 
