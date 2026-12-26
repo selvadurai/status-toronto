@@ -1,0 +1,31 @@
+{
+  "_about": "Signs and storefronts. eateries: places that sell food. plaza: the Brampton strip plaza, left to right. fillers: shops under the downtown towers. boards: billboards. Prices and buying come in Milestone 2.",
+  "eateries": {
+    "dhaba": { "sign": "PUNJAB DA DHABA", "sub": "Open late. Very late.", "bg": "#c9302c", "fg": "#ffe9a8", "wall": "#e9b44c", "trim": "#8f2c3a", "yaw": 0, "window": "BUTTER CHICKEN $18\nPARKING LOT ADVICE FREE" },
+    "roastB": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "drive": true, "window": "ROLL UP THE RENT\nPLAY TO LOSE" },
+    "birdB": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 0, "window": "SPICY\nNO REFUNDS" },
+    "rootbun": { "sign": "ROOT & BUN", "sub": "Burgers. Root beer. Regret.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#f1e4c8", "trim": "#7a3a24", "yaw": 180, "window": "NOW HIRING\nEVERYONE QUIT" },
+    "roastD": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "OPEN 24 HOURS\nSTAFF OF ONE" },
+    "mithai": { "sign": "MITHAI MAHAL", "sub": "Sweets for every apology", "bg": "#a8326e", "fg": "#ffe9a8", "wall": "#f6d9e2", "trim": "#a8326e", "yaw": 180, "window": "LADOO BY THE KILO" },
+    "birdD": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 180, "window": "SPICY\nNO REFUNDS" }
+  },
+  "plaza": [
+    { "sign": "DESI GROCERS", "bg": "#2f7f4f", "fg": "#ffffff" },
+    { "sign": "VAPE KINGDOM", "bg": "#5a2f86", "fg": "#c8ffd0", "up": "LAKESHORE GLOBAL INSTITUTE\nOF EXCELLENCE", "upbg": "#24587c", "upfg": "#ffffff" },
+    { "sign": "PHONE FIX", "bg": "#1f6fb0", "fg": "#ffffff", "up": "UNCLE BOBBY'S DRIVING SCHOOL\n100% PASS RATE", "upbg": "#f3b429", "upfg": "#2a170c" },
+    { "sign": "SEND MONEY HOME", "bg": "#f3b429", "fg": "#2a170c" },
+    { "sign": "TAX + VISA + PASTA", "bg": "#b9242c", "fg": "#ffffff" },
+    { "sign": "TRUCK INSURANCE", "bg": "#2a2a30", "fg": "#ffd24a" }
+  ],
+  "fillers": ["TINY CONDO SHOWROOM", "$19 SALAD", "DENTIST?", "PET SPA", "SHOE ROOM", "CASH FOR GOLD", "VAPE + BAGELS", "OAT MILK BAR", "MATTRESS BARN", "PHO SURE", "TAX PLACE", "COLD YOGA", "EMPTY SINCE 2019", "PATIO (CLOSED)", "AXE THROWING", "RAMEN LINEUP", "BANK", "OTHER BANK", "THIRD BANK", "RENT-A-DESK"],
+  "boards": [
+    { "text": "SUNNY DHILLON SELLS\nYour house. Maybe his.", "bg": "#f3b429", "fg": "#2a170c" },
+    { "text": "FEELING STUCK?\nSo is the 401", "bg": "#24587c", "fg": "#ffffff" },
+    { "text": "INSTITUTE OF EXCELLENCE\nAdvanced Excel $8,000", "bg": "#8f2c3a", "fg": "#ffffff" },
+    { "text": "LOONIE AIR\nSame seat. With a curtain.", "bg": "#2f7f8f", "fg": "#ffffff" },
+    { "text": "LUXURY MICRO CONDOS\nFrom 190 sq ft", "bg": "#2a2a30", "fg": "#ffd24a" },
+    { "text": "RYDR EATS\nBe your own boss's employee", "bg": "#f0792b", "fg": "#ffffff" }
+  ],
+  "windows": ["ROOM FOR RENT\n$900 / 7 GUYS MAX", "BASEMENT\nNO WINDOWS", "NO PARKING\nEVER", "BEWARE\nOF LANDLORD"],
+  "houses": { "brick": ["#b0563c", "#9c5a44", "#b8876a", "#8a5a4a", "#a8745c"], "siding": ["#e9dfc8", "#d9cdb2", "#c9d2d4", "#e4d2b8", "#b9c4b4", "#d8c2b0"], "roof": ["#5b5f68", "#4f4a50", "#6b5a50", "#51606b"], "door": ["#8f2c3a", "#1f3a5f", "#2f7f4f", "#5a3722", "#f3b429"] }
+}

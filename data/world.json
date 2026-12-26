@@ -1,0 +1,127 @@
+{
+  "_about": "Layout in map units, the same coordinates as docs/maps/world.svg. North is up. 1 unit = 5 metres. A third number on a road point is its height in metres.",
+  "metresPerUnit": 5,
+  "origin": [300, 180],
+  "size": [680, 640],
+
+  "lake": [[185, 310], [200, 303], [240, 301], [300, 301], [350, 302], [378, 304], [400, 304.5], [440, 304.5], [478, 304], [492, 300], [520, 294], [560, 283], [600, 274], [640, 267], [700, 262], [700, 470], [600, 476], [520, 472], [430, 475], [330, 476], [270, 462], [230, 440], [212, 415], [203, 380], [198, 340]],
+  "island": { "at": [425, 316], "size": [46, 9] },
+
+  "districts": [
+    { "id": "pearson", "name": "Pearson", "sub": "airport", "rect": [188, 163, 74, 47], "build": true, "act": 0 },
+    { "id": "brampton", "name": "Brampton", "sub": "home", "rect": [70, 74, 132, 71], "build": true, "act": 1 },
+    { "id": "downtown", "name": "Downtown", "sub": "the goal", "rect": [378, 224, 106, 80], "build": true, "act": 1 },
+    { "id": "york", "name": "York", "sub": "first jobs", "rect": [270, 165, 95, 75], "act": 1, "opens": "Mission 5" },
+    { "id": "northyork", "name": "North York", "sub": "Northside Crew", "rect": [360, 55, 120, 85], "act": 2, "opens": "Mission 10" },
+    { "id": "scarborough", "name": "Scarborough", "sub": "rival turf", "rect": [500, 95, 150, 150], "act": 2, "opens": "Mission 20" },
+    { "id": "vaughan", "name": "Vaughan", "sub": "Wonderland North", "rect": [225, 75, 122, 48], "act": 0, "opens": "Act 2" },
+    { "id": "mississauga", "name": "Mississauga", "sub": "chop shops", "rect": [96, 215, 88, 52], "act": 3, "opens": "Mission 8" },
+    { "id": "caledon", "name": "Caledon", "sub": "Prince Raja", "rect": [70, 6, 110, 38], "act": 0, "opens": "Mission 14" },
+    { "id": "northwood", "name": "CFB Northwood", "sub": "military base", "rect": [225, 6, 122, 38], "act": 0, "opens": "Mission 30" },
+    { "id": "oakville", "name": "Oakville", "sub": "luxury cars", "rect": [66, 300, 96, 44], "act": 3, "opens": "Mission 6" },
+    { "id": "burlington", "name": "Burlington", "sub": "truck stop", "rect": [48, 370, 100, 44], "act": 3, "opens": "Mission 22" },
+    { "id": "hamilton", "name": "Hamilton", "sub": "steel docks", "rect": [48, 420, 100, 44], "act": 3, "opens": "Mission 23" },
+    { "id": "stcatharines", "name": "St. Catharines", "sub": "wine country", "rect": [92, 518, 128, 46], "act": 3, "opens": "Mission 24" },
+    { "id": "niagara", "name": "Niagara Falls", "sub": "casino, border", "rect": [270, 495, 125, 95], "act": 4, "opens": "Mission 26" },
+    { "id": "buffalo", "name": "Buffalo", "sub": "US side", "rect": [470, 525, 140, 65], "act": 4, "opens": "Mission 27" }
+  ],
+
+  "roadTypes": {
+    "highway": { "lanes": 3, "lane": 3.7, "median": 2.4, "shoulder": 2.2, "walk": 0, "speed": 29, "barrier": true },
+    "parkway": { "lanes": 2, "lane": 3.7, "median": 1.6, "shoulder": 1.6, "walk": 0, "speed": 25, "barrier": true },
+    "avenue": { "lanes": 2, "lane": 3.4, "median": 0, "shoulder": 0.6, "walk": 3.6, "speed": 14 },
+    "street": { "lanes": 1, "lane": 3.6, "median": 0, "shoulder": 1.7, "walk": 3, "speed": 10.5 }
+  },
+
+  "roads": [
+    { "name": "Highway 401", "type": "highway", "closed": [1, 1], "pts": [[152, 152], [180, 152], [210, 152], [236, 152], [300, 152], [360, 152], [420, 152], [489, 152], [538, 152]] },
+    { "name": "Highway 410", "type": "parkway", "closed": [0, 1], "pts": [[210, 152], [210, 121], [210, 95], [210, 68]] },
+    { "name": "DVP", "type": "parkway", "smooth": true, "pts": [[489, 152], [490, 176], [490, 205], [489.5, 235], [488.5, 260], [487.6, 273], [484.2, 285], [476, 292.6, 4], [464, 294.6, 8], [442, 295.2, 8]] },
+    { "name": "Gardiner Expressway", "type": "parkway", "smooth": true, "closed": [0, 1], "pts": [[442, 295.2, 8], [422, 295.4, 8], [402, 295.5, 8], [388, 295.6, 8], [374, 295.6, 4], [361, 295.5, 0], [343, 295.2, 0]] },
+    { "name": "Airport Road", "type": "avenue", "pts": [[236, 152], [236, 160], [236, 168]] },
+    { "name": "Arrivals", "type": "street", "smooth": true, "loop": true, "pts": [[236, 168], [246, 168.6], [250.5, 174], [247, 180.2], [236, 180.8], [224, 180.8], [213, 180.2], [209.5, 174], [214, 168.6], [225, 168], [236, 168]] },
+
+    { "name": "Queen Street", "type": "avenue", "pts": [[210, 121], [197, 121], [172, 121], [148, 121], [123, 121], [98, 121], [78, 121]] },
+    { "name": "Main Street", "type": "avenue", "pts": [[123, 80], [123, 100], [123, 121], [123, 141]] },
+    { "name": "Snowplow Way", "type": "street", "pts": [[78, 80], [78, 100], [78, 121], [78, 141]] },
+    { "name": "Two Car Crescent", "type": "street", "pts": [[98, 100], [98, 121], [98, 141]] },
+    { "name": "Mortgage Drive", "type": "street", "pts": [[148, 80], [148, 100], [148, 121], [148, 141]] },
+    { "name": "Double Double Drive", "type": "street", "pts": [[172, 100], [172, 121], [172, 141]] },
+    { "name": "Kennedy Road", "type": "street", "pts": [[197, 80], [197, 100], [197, 121], [197, 141]] },
+    { "name": "Basement Avenue", "type": "street", "pts": [[78, 80], [123, 80], [148, 80], [197, 80]] },
+    { "name": "Maple Lane", "type": "street", "pts": [[78, 100], [98, 100], [123, 100], [148, 100], [172, 100], [197, 100]] },
+    { "name": "Steeles Avenue", "type": "street", "pts": [[78, 141], [98, 141], [123, 141], [148, 141], [172, 141], [197, 141]] },
+
+    { "name": "King Street", "type": "avenue", "tracks": true, "pts": [[383, 260], [402, 260], [422, 260], [442, 260], [461, 260], [476, 260]] },
+    { "name": "King Street", "type": "avenue", "pts": [[476, 260], [488.5, 260]] },
+    { "name": "Front Street", "type": "avenue", "pts": [[383, 281], [402, 281], [422, 281], [442, 281], [461, 281], [476, 281]] },
+    { "name": "Queen Street West", "type": "street", "pts": [[383, 243], [402, 243], [422, 243], [442, 243], [461, 243], [476, 243]] },
+    { "name": "Dundas Street", "type": "street", "pts": [[383, 228], [402, 228], [422, 228], [442, 228], [461, 228], [476, 228]] },
+    { "name": "Spadina Avenue", "type": "avenue", "pts": [[383, 228], [383, 243], [383, 260], [383, 281]] },
+    { "name": "Spadina Avenue", "type": "street", "smooth": true, "pts": [[383, 281], [378, 286], [368, 289], [361, 295.5]] },
+    { "name": "University Avenue", "type": "avenue", "pts": [[402, 228], [402, 243], [402, 260], [402, 281]] },
+    { "name": "Bay Street", "type": "street", "pts": [[422, 228], [422, 243], [422, 260], [422, 281]] },
+    { "name": "Yonge Street", "type": "street", "pts": [[442, 228], [442, 243], [442, 260], [442, 281]] },
+    { "name": "Church Street", "type": "street", "pts": [[461, 228], [461, 243], [461, 260], [461, 281]] },
+    { "name": "Jarvis Street", "type": "avenue", "pts": [[476, 228], [476, 243], [476, 260], [476, 281]] },
+    { "name": "Harbour Street", "type": "street", "pts": [[402, 281], [402, 299.3]] },
+    { "name": "Harbour Street", "type": "street", "pts": [[442, 281], [442, 299.3]] },
+    { "name": "Queens Quay", "type": "street", "pts": [[402, 299.3], [422, 299.3], [442, 299.3]] }
+  ],
+
+  "farRoads": [
+    { "name": "QEW", "pts": [[200, 293], [170, 318], [158, 352], [159, 395], [170, 440], [188, 482], [225, 515], [270, 535]] },
+    { "name": "Gardiner", "pts": [[200, 293], [250, 294.5], [300, 295], [343, 295.2]] },
+    { "name": "I-190", "pts": [[420, 525], [450, 540], [470, 556]] },
+    { "name": "Hwy 401", "pts": [[40, 152], [152, 152]] },
+    { "name": "Hwy 401", "pts": [[538, 152], [660, 152]] },
+    { "name": "410", "pts": [[210, 68], [210, 24]] },
+    { "name": "DVP", "pts": [[489, 152], [490, 40]] },
+    { "name": "", "pts": [[70, 100], [30, 100], [30, 24], [70, 24]] }
+  ],
+
+  "highwaySigns": [
+    { "road": "Highway 401", "at": 232, "dir": -1, "text": "410 NORTH\nBrampton" },
+    { "road": "Highway 401", "at": 330, "dir": 1, "text": "401 EAST\nDowntown  via DVP" },
+    { "road": "Highway 401", "at": 450, "dir": 1, "text": "DVP SOUTH\nDowntown" },
+    { "road": "Highway 401", "at": 262, "dir": -1, "text": "PEARSON\nAirport" },
+    { "road": "Highway 401", "at": 400, "dir": -1, "text": "YORK\nClosed. Still closed." },
+    { "road": "Highway 410", "at": 138, "dir": 1, "text": "QUEEN STREET\nBrampton" },
+    { "road": "Highway 410", "at": 134, "dir": -1, "text": "401\nToronto  Pearson" },
+    { "road": "DVP", "at": 200, "dir": 1, "text": "DOWNTOWN\nExpect delays" },
+    { "road": "DVP", "at": 245, "dir": 1, "text": "KING STREET\nNext exit" }
+  ],
+
+  "places": [
+    { "id": "arrivals", "name": "Pearson Arrivals", "icon": "plane", "at": [229, 181.8], "district": "pearson" },
+    { "id": "airport", "name": "Pearson Airport", "icon": "plane", "at": [229, 187], "district": "pearson", "build": "terminal" },
+
+    { "id": "basement", "name": "The basement", "icon": "house", "at": [85, 127], "district": "brampton", "build": "basement", "about": "Your bed, wardrobe and save point" },
+    { "id": "bobby", "name": "Uncle Bobby's Driving School", "icon": "shop", "at": [135, 128], "district": "brampton", "build": "plaza", "opens": "Mission 4" },
+    { "id": "rocky", "name": "Rocky's garage studio", "icon": "shop", "at": [109, 127], "district": "brampton", "build": "rocky", "opens": "Mission 9" },
+    { "id": "outfitters", "name": "Northern Outfitters", "icon": "shop", "at": [160, 128.5], "district": "brampton", "build": "outfitters", "opens": "Milestone 2" },
+    { "id": "flowermall", "name": "Flower City Centre", "icon": "shirt", "at": [185, 129], "district": "brampton", "build": "mall", "opens": "Milestone 7" },
+    { "id": "policeB", "name": "Brampton police", "icon": "police", "at": [89, 113], "district": "brampton", "build": "police" },
+    { "id": "hospitalB", "name": "Brampton hospital", "icon": "hospital", "at": [111, 108], "district": "brampton", "build": "hospital" },
+    { "id": "dhaba", "name": "Punjab Da Dhaba", "icon": "food", "at": [141, 114], "district": "brampton", "build": "eatery", "hours": [10, 26] },
+    { "id": "roastB", "name": "Northern Roast", "icon": "food", "at": [165, 114], "district": "brampton", "build": "eatery", "hours": [0, 24] },
+    { "id": "birdB", "name": "Bayou Bird", "icon": "food", "at": [180, 114], "district": "brampton", "build": "eatery", "hours": [11, 24] },
+    { "id": "park", "name": "Cricket ground", "icon": "park", "at": [160, 90], "district": "brampton", "build": "park" },
+
+    { "id": "tower6", "name": "The 6 Tower", "icon": "tower", "at": [390, 273], "district": "downtown", "build": "tower6", "opens": "Milestone 7" },
+    { "id": "aquarium", "name": "Ripplez Aquarium", "icon": "park", "at": [397, 268], "district": "downtown", "build": "aquarium", "opens": "Milestone 7" },
+    { "id": "union", "name": "Union Station", "icon": "train", "at": [412, 275], "district": "downtown", "build": "union", "opens": "Milestone 7" },
+    { "id": "arena", "name": "Bank Arena", "icon": "park", "at": [412, 288], "district": "downtown", "build": "arena", "opens": "Milestone 7" },
+    { "id": "vault", "name": "The Vault", "icon": "note", "at": [432, 266], "district": "downtown", "build": "vault", "hours": [22, 27], "opens": "Milestone 7" },
+    { "id": "ministry", "name": "Ministry of Status", "icon": "shop", "at": [451.5, 274], "district": "downtown", "build": "ministry", "opens": "Mission 21" },
+    { "id": "condo", "name": "Harbourfront condo", "icon": "house", "at": [469, 273], "district": "downtown", "build": "condo" },
+    { "id": "policeD", "name": "Downtown police", "icon": "police", "at": [469, 254], "district": "downtown", "build": "police" },
+    { "id": "hospitalD", "name": "Downtown hospital", "icon": "hospital", "at": [469, 236], "district": "downtown", "build": "hospital" },
+    { "id": "rootbun", "name": "Root & Bun", "icon": "food", "at": [396, 249], "district": "downtown", "build": "eatery", "hours": [10, 26] },
+    { "id": "roastD", "name": "Northern Roast", "icon": "food", "at": [428, 254], "district": "downtown", "build": "eatery", "hours": [0, 24] },
+    { "id": "mithai", "name": "Mithai Mahal", "icon": "food", "at": [448, 249], "district": "downtown", "build": "eatery", "hours": [9, 23] },
+    { "id": "birdD", "name": "Bayou Bird", "icon": "food", "at": [408, 233.5], "district": "downtown", "build": "eatery", "hours": [11, 26] },
+    { "id": "rydrhub", "name": "Rydr bike rack", "icon": "bag", "at": [417, 253.5], "district": "downtown", "build": "rydrhub", "about": "Your e-bike waits here when you are downtown" },
+    { "id": "queencentre", "name": "Queen Centre", "icon": "shirt", "at": [432, 236], "district": "downtown", "build": "queencentre", "opens": "Milestone 7" }
+  ]
+}

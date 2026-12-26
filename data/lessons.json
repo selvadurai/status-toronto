@@ -1,0 +1,14 @@
+{
+  "_about": "One control at a time. key: keyboard text, with {action} replaced by the key you have set. touch: for thumbs. pad: for a gamepad. done: what finishes the lesson (or it ends with the step).",
+  "move": { "key": "Walk with [{up}] [{left}] [{down}] [{right}]. Drag the mouse to look around.", "touch": "Slide your left thumb to walk. Slide your right thumb to look around.", "pad": "Left stick walks. Right stick looks around." },
+  "run": { "key": "Hold [{run}] to run", "touch": "Push the stick all the way out to run", "pad": "Hold [LB] to run", "done": "run" },
+  "enter": { "key": "Stand by the door and press [{act}]", "touch": "Stand by the door and tap the yellow button", "pad": "Stand by the door and press [X]" },
+  "gas": { "key": "Hold [{up}] to go", "touch": "Hold [Gas] to go", "pad": "Pull [RT] to go", "done": "gas" },
+  "steer": { "key": "[{left}] [{right}] to steer. [{down}] to brake.", "touch": "Left thumb steers. [Brake] brakes.", "pad": "Left stick steers. [LT] brakes.", "done": "brake" },
+  "horn": { "key": "Press [{horn}] for the horn", "touch": "Tap [Horn]", "pad": "Press [B] for the horn", "done": "horn" },
+  "exit": { "key": "Press [{act}] to get out", "touch": "Tap [Out]", "pad": "Press [X] to get out" },
+  "crouch": { "key": "Press [{duck}] to crouch under the pipe. Press it again to crawl, and once more to stand.", "touch": "Tap [Duck] to crouch under the pipe. Again to crawl, once more to stand.", "pad": "Press [B] to crouch under the pipe", "done": "duck" },
+  "phone": { "key": "Press [{phone}] for your phone", "touch": "Tap the phone, top right", "pad": "Press up on the D-pad for your phone" },
+  "heat": { "key": "Food cools down as you go. Crashing cools it faster.", "touch": "Food cools down as you go. Crashing cools it faster.", "pad": "Food cools down as you go. Crashing cools it faster.", "sec": 5 },
+  "timer": { "key": "Beat the clock. Hold [{hand}] in a turn to slide.", "touch": "Beat the clock. Hold [Drift] in a turn to slide.", "pad": "Beat the clock. Hold [A] in a turn to slide.", "sec": 5 }
+}

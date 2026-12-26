@@ -1,0 +1,4 @@
+# The earlier game is private and only read while building. Kept on disk, never pushed.
+reference/
+node_modules/
+.DS_Store

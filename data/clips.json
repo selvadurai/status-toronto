@@ -1,0 +1,6 @@
+{
+  "_about": "Recorded voice clips. Save a clip as voices/<line id>.mp3 (for example voices/m01_cousin_01.mp3) and add its id to this list. Any line without a clip is spoken in cartoon babble.",
+  "folder": "voices",
+  "type": "mp3",
+  "clips": []
+}

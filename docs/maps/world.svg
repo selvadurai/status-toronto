@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 900">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#2c2c2a;font-size:12px}.h{font-size:14px;font-weight:700}.w{fill:#fff;font-weight:700;font-size:11px;text-anchor:middle}.b{fill:#0c447c}.m{fill:#5f5e5a}</style>
+<rect width="680" height="900" fill="#fff"/><rect width="680" height="640" fill="#e3ead2"/>
+<path d="M412 476L680 470L680 596C560 606 480 602 420 616Z" fill="#dde2cc"/>
+<path d="M200 300C230 285 300 300 380 302C450 304 520 290 600 270C640 262 680 262 680 262L680 470C600 480 520 470 430 475C360 478 280 470 230 440C205 425 195 330 200 300Z" fill="#8cbfdd"/>
+<path d="M420 640L420 616C480 602 560 606 680 596L680 640Z" fill="#8cbfdd"/><path d="M410 616C414 580 404 540 410 472" stroke="#8cbfdd" stroke-width="10" fill="none"/>
+<path d="M424 480L424 612" stroke="#c8332b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="70" y="50" width="130" height="95" rx="7" fill="#9fe1cb" stroke="#1d9e75"/>
+<rect x="270" y="165" width="95" height="75" rx="7" fill="#9fe1cb" stroke="#1d9e75"/>
+<rect x="380" y="225" width="100" height="65" rx="7" fill="#9fe1cb" stroke="#1d9e75"/>
+<rect x="360" y="55" width="120" height="85" rx="7" fill="#fac775" stroke="#ba7517"/>
+<rect x="500" y="95" width="150" height="150" rx="7" fill="#fac775" stroke="#ba7517"/>
+<rect x="270" y="495" width="125" height="95" rx="7" fill="#f5c4b3" stroke="#d85a30"/>
+<rect x="470" y="525" width="140" height="65" rx="7" fill="#f5c4b3" stroke="#d85a30"/>
+<rect x="96" y="215" width="104" height="52" rx="7" fill="#eeedfe" stroke="#7f77dd"/>
+<rect x="66" y="300" width="96" height="44" rx="7" fill="#eeedfe" stroke="#7f77dd"/>
+<rect x="48" y="370" width="100" height="44" rx="7" fill="#eeedfe" stroke="#7f77dd"/>
+<rect x="48" y="420" width="100" height="44" rx="7" fill="#eeedfe" stroke="#7f77dd"/>
+<rect x="92" y="518" width="128" height="46" rx="7" fill="#eeedfe" stroke="#7f77dd"/>
+<rect x="190" y="165" width="70" height="45" rx="7" fill="#d3d1c7" stroke="#888780"/>
+<rect x="225" y="75" width="122" height="48" rx="7" fill="#d3d1c7" stroke="#888780"/>
+<rect x="70" y="6" width="110" height="38" rx="7" fill="#d3d1c7" stroke="#888780"/>
+<rect x="225" y="6" width="122" height="38" rx="7" fill="#d3d1c7" stroke="#888780"/>
+<path d="M40 152L660 152" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M40 152L660 152" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M200 293C300 296 400 296 480 292" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M200 293C300 296 400 296 480 292" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M472 292C492 240 488 200 490 150L490 40" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M472 292C492 240 488 200 490 150L490 40" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M200 293C160 320 150 380 170 440C190 490 230 520 270 535" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M200 293C160 320 150 380 170 440C190 490 230 520 270 535" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M420 525C450 540 460 552 470 556" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M420 525C450 540 460 552 470 556" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M210 152L210 24" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M210 152L210 24" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M70 100L30 100L30 24L70 24" fill="none" stroke="#b9a24a" stroke-width="8"/><path d="M70 100L30 100L30 24L70 24" fill="none" stroke="#e8d36a" stroke-width="5"/>
+<path d="M395 525L420 525" stroke="#7a7a75" stroke-width="6"/>
+<text x="79" y="67" class="h">Brampton</text>
+<text x="79" y="82" class="m">start, Flower City crew</text>
+<text x="279" y="182" class="h">York</text>
+<text x="279" y="197" class="m">first jobs</text>
+<text x="389" y="242" class="h">Downtown</text>
+<text x="389" y="257" class="m">kingpin goal</text>
+<text x="369" y="72" class="h">North York</text>
+<text x="369" y="87" class="m">Northside Crew</text>
+<text x="509" y="112" class="h">Scarborough</text>
+<text x="509" y="127" class="m">rival gang turf</text>
+<text x="279" y="512" class="h">Niagara Falls</text>
+<text x="279" y="527" class="m">casino, border</text>
+<text x="479" y="542" class="h">Buffalo</text>
+<text x="479" y="557" class="m">US side</text>
+<text x="105" y="232" class="h">Mississauga</text>
+<text x="105" y="247" class="m">chop shops</text>
+<text x="75" y="317" class="h">Oakville</text>
+<text x="75" y="332" class="m">luxury cars</text>
+<text x="57" y="387" class="h">Burlington</text>
+<text x="57" y="402" class="m">truck stop</text>
+<text x="57" y="437" class="h">Hamilton</text>
+<text x="57" y="452" class="m">steel docks</text>
+<text x="101" y="535" class="h">St. Catharines</text>
+<text x="101" y="550" class="m">wine country</text>
+<text x="199" y="182" class="h">Pearson</text>
+<text x="199" y="197" class="m">airport</text>
+<text x="234" y="92" class="h">Vaughan</text>
+<text x="234" y="107" class="m">Wonderland North</text>
+<text x="79" y="23" class="h">Caledon</text>
+<text x="79" y="38" class="m">Prince Raja</text>
+<text x="234" y="23" class="h">CFB Northwood</text>
+<text x="234" y="38" class="m">military base</text>
+<text x="560" y="146" class="m">Hwy 401</text>
+<text x="214" y="68" class="m">410</text>
+<text x="240" y="287" class="m">Gardiner</text>
+<text x="496" y="60" class="m">DVP</text>
+<text x="178" y="372" class="m">QEW</text>
+<text x="430" y="580" class="m">I-190</text>
+<text x="430" y="515" class="">Rainbow Bridge</text>
+<text x="440" y="392" class="h b">Lake Ontario</text>
+<text x="560" y="630" class="b">Lake Erie</text>
+<text x="30" y="612" class="h">Canada</text>
+<text x="600" y="500" class="h">USA</text>
+<text x="655" y="24" class="h">N</text>
+<path d="M660 28L667 48L660 44L653 48Z"/>
+<circle cx="85" cy="128" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="85" y="132" class="w">1</text>
+<circle cx="20" cy="668" r="8" fill="#2f4f8f"/><text x="20" y="672" class="w">1</text><text x="34" y="672" class="">Basement, later the Brampton house</text>
+<circle cx="110" cy="128" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="110" y="132" class="w">2</text>
+<circle cx="20" cy="686" r="8" fill="#2f4f8f"/><text x="20" y="690" class="w">2</text><text x="34" y="690" class="">Rocky's garage studio</text>
+<circle cx="135" cy="128" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="135" y="132" class="w">3</text>
+<circle cx="20" cy="704" r="8" fill="#2f4f8f"/><text x="20" y="708" class="w">3</text><text x="34" y="708" class="">Uncle Bobby's Driving School</text>
+<circle cx="160" cy="128" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="160" y="132" class="w">4</text>
+<circle cx="20" cy="722" r="8" fill="#2f4f8f"/><text x="20" y="726" class="w">4</text><text x="34" y="726" class="">Northern Outfitters (guns)</text>
+<circle cx="185" cy="128" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="185" y="132" class="w">5</text>
+<circle cx="20" cy="740" r="8" fill="#2f4f8f"/><text x="20" y="744" class="w">5</text><text x="34" y="744" class="">Flower City Centre mall</text>
+<circle cx="280" cy="226" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="280" y="230" class="w">6</text>
+<circle cx="20" cy="758" r="8" fill="#2f4f8f"/><text x="20" y="762" class="w">6</text><text x="34" y="762" class="">Priya's Northern Roast</text>
+<circle cx="305" cy="226" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="305" y="230" class="w">7</text>
+<circle cx="20" cy="776" r="8" fill="#2f4f8f"/><text x="20" y="780" class="w">7</text><text x="34" y="780" class="">Recovery clinic</text>
+<circle cx="392" cy="274" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="392" y="278" class="w">8</text>
+<circle cx="20" cy="794" r="8" fill="#2f4f8f"/><text x="20" y="798" class="w">8</text><text x="34" y="798" class="">The 6 Tower and Ripplez Aquarium</text>
+<circle cx="412" cy="274" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="412" y="278" class="w">9</text>
+<circle cx="20" cy="812" r="8" fill="#2f4f8f"/><text x="20" y="816" class="w">9</text><text x="34" y="816" class="">Union Station and Bank Arena</text>
+<circle cx="432" cy="274" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="432" y="278" class="w">10</text>
+<circle cx="20" cy="830" r="8" fill="#2f4f8f"/><text x="20" y="834" class="w">10</text><text x="34" y="834" class="">The Vault club and King Street loft</text>
+<circle cx="452" cy="274" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="452" y="278" class="w">11</text>
+<circle cx="242" cy="668" r="8" fill="#2f4f8f"/><text x="242" y="672" class="w">11</text><text x="256" y="672" class="">Ministry of Status</text>
+<circle cx="470" cy="274" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="470" y="278" class="w">12</text>
+<circle cx="242" cy="686" r="8" fill="#2f4f8f"/><text x="242" y="690" class="w">12</text><text x="256" y="690" class="">Harbourfront condo, boat slip</text>
+<circle cx="425" cy="316" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="425" y="320" class="w">13</text>
+<circle cx="242" cy="704" r="8" fill="#2f4f8f"/><text x="242" y="708" class="w">13</text><text x="256" y="708" class="">Island airport and flight school</text>
+<circle cx="375" cy="124" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="375" y="128" class="w">14</text>
+<circle cx="242" cy="722" r="8" fill="#2f4f8f"/><text x="242" y="726" class="w">14</text><text x="256" y="726" class="">Northside plaza</text>
+<circle cx="400" cy="124" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="400" y="128" class="w">15</text>
+<circle cx="242" cy="740" r="8" fill="#2f4f8f"/><text x="242" y="744" class="w">15</text><text x="256" y="744" class="">Yorkgate mall</text>
+<circle cx="425" cy="124" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="425" y="128" class="w">16</text>
+<circle cx="242" cy="758" r="8" fill="#2f4f8f"/><text x="242" y="762" class="w">16</text><text x="256" y="762" class="">The Trunk Guy (night dealer)</text>
+<circle cx="515" cy="226" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="515" y="230" class="w">17</text>
+<circle cx="242" cy="776" r="8" fill="#2f4f8f"/><text x="242" y="780" class="w">17</text><text x="256" y="780" class="">Scarborough safehouse</text>
+<circle cx="540" cy="226" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="540" y="230" class="w">18</text>
+<circle cx="242" cy="794" r="8" fill="#2f4f8f"/><text x="242" y="798" class="w">18</text><text x="256" y="798" class="">Eastgate Centre mall</text>
+<circle cx="565" cy="226" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="565" y="230" class="w">19</text>
+<circle cx="242" cy="812" r="8" fill="#2f4f8f"/><text x="242" y="816" class="w">19</text><text x="256" y="816" class="">Van Man (moves around)</text>
+<circle cx="186" cy="258" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="186" y="262" class="w">20</text>
+<circle cx="242" cy="830" r="8" fill="#2f4f8f"/><text x="242" y="834" class="w">20</text><text x="256" y="834" class="">Chop shop, Plaza One mall</text>
+<circle cx="152" cy="336" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="152" y="340" class="w">21</text>
+<circle cx="464" cy="668" r="8" fill="#2f4f8f"/><text x="464" y="672" class="w">21</text><text x="478" y="672" class="">Car theft: driveways and golf course</text>
+<circle cx="138" cy="406" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="138" y="410" class="w">22</text>
+<circle cx="464" cy="686" r="8" fill="#2f4f8f"/><text x="464" y="690" class="w">22</text><text x="478" y="690" class="">Truck stop</text>
+<circle cx="138" cy="456" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="138" y="460" class="w">23</text>
+<circle cx="464" cy="704" r="8" fill="#2f4f8f"/><text x="464" y="708" class="w">23</text><text x="478" y="708" class="">Docks: gun dealer</text>
+<circle cx="210" cy="556" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="210" y="560" class="w">24</text>
+<circle cx="464" cy="722" r="8" fill="#2f4f8f"/><text x="464" y="726" class="w">24</text><text x="478" y="726" class="">Wine barns</text>
+<circle cx="280" cy="578" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="280" y="582" class="w">25</text>
+<circle cx="464" cy="740" r="8" fill="#2f4f8f"/><text x="464" y="744" class="w">25</text><text x="478" y="744" class="">Lucky Rapids casino</text>
+<circle cx="302" cy="578" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="302" y="582" class="w">26</text>
+<circle cx="464" cy="758" r="8" fill="#2f4f8f"/><text x="464" y="762" class="w">26</text><text x="478" y="762" class="">Motel, Lundy’s Lane</text>
+<circle cx="324" cy="578" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="324" y="582" class="w">27</text>
+<circle cx="464" cy="776" r="8" fill="#2f4f8f"/><text x="464" y="780" class="w">27</text><text x="478" y="780" class="">Falls After Dark club</text>
+<circle cx="346" cy="578" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="346" y="582" class="w">28</text>
+<circle cx="464" cy="794" r="8" fill="#2f4f8f"/><text x="464" y="798" class="w">28</text><text x="478" y="798" class="">Boat dock</text>
+<circle cx="482" cy="580" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="482" y="584" class="w">29</text>
+<circle cx="464" cy="812" r="8" fill="#2f4f8f"/><text x="464" y="816" class="w">29</text><text x="478" y="816" class="">Buffalo gun supplier</text>
+<circle cx="585" cy="580" r="8.5" fill="#2f4f8f" stroke="#fff"/><text x="585" y="584" class="w">30</text>
+<circle cx="464" cy="830" r="8" fill="#2f4f8f"/><text x="464" y="834" class="w">30</text><text x="478" y="834" class="">Buffalo airfield</text>
+<rect x="20" y="862" width="14" height="14" rx="3" fill="#9fe1cb" stroke="#1d9e75"/><text x="40" y="874" class="">Act 1</text>
+<rect x="130" y="862" width="14" height="14" rx="3" fill="#fac775" stroke="#ba7517"/><text x="150" y="874" class="">Act 2</text>
+<rect x="240" y="862" width="14" height="14" rx="3" fill="#f5c4b3" stroke="#d85a30"/><text x="260" y="874" class="">Act 3</text>
+<rect x="350" y="862" width="14" height="14" rx="3" fill="#eeedfe" stroke="#7f77dd"/><text x="370" y="874" class="">QEW town</text>
+<rect x="460" y="862" width="14" height="14" rx="3" fill="#d3d1c7" stroke="#888780"/><text x="480" y="874" class="">Other area</text>
+<rect x="82" y="94" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="90" y="106" class="w">P</text>
+<rect x="104" y="94" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="112" y="106" class="w">H</text>
+<rect x="322" y="218" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="330" y="230" class="w">P</text>
+<rect x="462" y="228" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="470" y="240" class="w">H</text>
+<rect x="462" y="247" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="470" y="259" class="w">P</text>
+<rect x="442" y="116" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="450" y="128" class="w">H</text>
+<rect x="582" y="218" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="590" y="230" class="w">H</text>
+<rect x="607" y="218" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="615" y="230" class="w">P</text>
+<rect x="364" y="570" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="372" y="582" class="w">H</text>
+<rect x="364" y="548" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="372" y="560" class="w">P</text>
+<rect x="502" y="572" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="510" y="584" class="w">P</text>
+<rect x="527" y="572" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="535" y="584" class="w">H</text>
+<rect x="20" y="881" width="16" height="16" rx="3" fill="#c8332b" stroke="#fff"/><text x="28" y="893" class="w">H</text>
+<rect x="130" y="881" width="16" height="16" rx="3" fill="#111" stroke="#fff"/><text x="138" y="893" class="w">P</text>
+<text x="40" y="893" class="">Hospital</text>
+<text x="150" y="893" class="">Police station</text>
+</svg>

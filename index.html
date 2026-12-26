@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STATUS: A Toronto Story</title>
+<meta name="claude:search" content="Open-world browser game set in a cartoon Toronto winter: arrive at Pearson, drive the 401, deliver food, survive the basement.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b9242c'/%3E%3Cpath d='M22 9c-3-3-12-3-12 2 0 6 12 3 12 9 0 5-9 5-13 2' fill='none' stroke='%23fbf1d8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Game view"></canvas>
+<div id="bars" aria-hidden="true"></div>
+<div id="hurt" aria-hidden="true"></div>
+<div id="bubbles" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <button id="minibox" aria-label="Open the map"><canvas id="mini"></canvas><b id="north">N</b><i id="lift"></i></button>
+  <div id="where"><b id="place"></b><span id="clock"></span></div>
+  <div id="tr">
+    <div class="row"><span id="cash">$0</span><button class="ic" id="b-phone" aria-label="Phone"><kbd></kbd></button><button class="ic" id="b-pause" aria-label="Pause"><kbd></kbd></button></div>
+    <div id="goal" hidden><b></b><span></span><em></em></div>
+    <div id="orders"></div>
+  </div>
+  <div id="offer" hidden></div>
+  <div id="speed" hidden><b>0</b><small>km/h</small><i><u></u></i></div>
+  <div id="teach" hidden></div>
+  <button id="prompt" hidden><kbd></kbd><span></span></button>
+  <div id="pads">
+    <div class="foot"><button id="t-jump" class="pad big2">Jump</button><button id="t-duck" class="pad">Duck</button><button id="t-run" class="pad">Run</button></div>
+    <div class="wheel"><button id="t-gas" class="pad big2 go">Gas</button><button id="t-brake" class="pad stop">Brake</button><button id="t-hand" class="pad">Drift</button><button id="t-horn" class="pad">Horn</button><button id="t-out" class="pad">Out</button></div>
+  </div>
+</div>
+<div id="stick" hidden><i></i></div>
+<div id="sub" hidden><canvas width="128" height="128"></canvas><div><b></b><p></p></div><span id="next">▾</span></div>
+<div id="toasts" role="status"></div>
+<div id="banner" hidden></div>
+<button id="skip" hidden>Skip</button>
+<div id="fps" hidden></div>
+
+<section id="phone" hidden aria-label="Phone"></section>
+<section id="photo" hidden><i></i><i></i><i></i><i></i><div class="bar"><button class="small" id="ph-exit">Done</button><button id="ph-snap" aria-label="Take the picture"></button><label>Zoom <input id="ph-zoom" type="range" min="18" max="75" value="50"></label></div></section>
+<section id="panel" class="screen" hidden></section>
+<section id="map" class="screen" hidden></section>
+<section id="title" class="screen" hidden></section>
+<section id="loading" class="screen"><div class="logo"><h1>STATUS</h1><p>A Toronto Story</p><div id="load"><i></i></div><span id="loadsay">Shovelling the driveway…</span></div></section>
+<div id="wipe" aria-hidden="true"><div><b></b><span></span></div></div>
+<div id="flash" aria-hidden="true"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/map.js"></script>
+<script src="js/world.js"></script>
+<script src="js/roads.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/districts.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/traffic.js"></script>
+<script src="js/people.js"></script>
+<script src="js/player.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/mapui.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/save.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

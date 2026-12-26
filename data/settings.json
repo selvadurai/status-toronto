@@ -1,0 +1,15 @@
+{
+  "_about": "quality: what each graphics setting draws (cars, people and parked are how many at once, ratio is the sharpest pixel density). difficulty: hurt = damage taken, time = mission timers, cool = how fast food goes cold. clock: real seconds in one game hour.",
+  "quality": {
+    "low": { "shadows": false, "shadowRange": 40, "shadowSize": 512, "fogNear": 130, "fogFar": 760, "flakes": 800, "detail": 0.55, "trees": 0.5, "cars": 8, "parked": 9, "people": 6, "ratio": 1 },
+    "medium": { "shadows": true, "shadowRange": 42, "shadowSize": 1024, "fogNear": 200, "fogFar": 1250, "flakes": 1500, "detail": 0.8, "trees": 0.8, "cars": 14, "parked": 16, "people": 11, "ratio": 1.5 },
+    "high": { "shadows": true, "shadowRange": 60, "shadowSize": 2048, "fogNear": 260, "fogFar": 1700, "flakes": 2600, "detail": 1, "trees": 1, "cars": 22, "parked": 26, "people": 17, "ratio": 2 }
+  },
+  "difficulty": { "easy": { "hurt": 0.55, "time": 1.5, "cool": 0.65 }, "normal": { "hurt": 1, "time": 1, "cool": 1 }, "hard": { "hurt": 1.6, "time": 0.82, "cool": 1.3 } },
+  "clock": 62,
+  "weather": { "every": [230, 480], "odds": { "clear": 0.42, "flurries": 0.38, "storm": 0.2 } },
+  "momEvery": [420, 800],
+  "loading": ["Shovelling the driveway", "Salting the road", "Raising the rent", "Closing a lane for no reason", "Hiding the raccoons", "Ironing the sweater vest"],
+  "edge": ["Nothing out there but Winnipeg.", "That way lies Barrie. Turn back.", "Your student visa ends here. So does the map."],
+  "rides": { "bike": { "type": "ebike", "at": [-1092.6, -262.8, -1.5708], "name": "Your e-bike", "icon": "bag" }, "car": { "type": "cousin", "at": [-1088, -268.2, 1.5708], "name": "Your cousin's car", "icon": "car" } }
+}

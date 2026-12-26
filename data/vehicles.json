@@ -1,0 +1,20 @@
+{
+  "_about": "size: length, width, height in metres. top: km/h. accel: metres per second squared. grip: how firmly it holds the road. traffic: how often it turns up (0 = never by itself). unlock: when Pankaj can own one.",
+  "paint": ["#f3f1ea", "#26262b", "#8d9299", "#b9242c", "#2b5a80", "#3f5a48", "#c9b58a", "#7f8fa0", "#5a3f5c"],
+  "types": {
+    "sedan": { "name": "Civil Sedan", "size": [4.6, 1.82, 1.46], "mass": 1300, "top": 165, "accel": 7.2, "grip": 7.5, "traffic": 10, "body": "car", "hood": 1.25, "trunk": 0.95 },
+    "cousin": { "name": "Cousin's red sedan", "size": [4.6, 1.8, 1.44], "mass": 1250, "top": 150, "accel": 6.8, "grip": 7.2, "traffic": 0, "body": "car", "hood": 1.25, "trunk": 1.0, "paint": ["#b9242c"], "old": 1, "about": "2009. One hubcap. Heater has opinions." },
+    "compact": { "name": "Micro Hatch", "size": [3.7, 1.72, 1.52], "mass": 1000, "top": 145, "accel": 6.6, "grip": 7.6, "traffic": 6, "body": "car", "hood": 0.9, "trunk": 0.12 },
+    "suv": { "name": "Maple Leaf SUV", "size": [4.8, 1.96, 1.78], "mass": 1950, "top": 160, "accel": 6.6, "grip": 6.8, "traffic": 8, "body": "car", "hood": 1.15, "trunk": 0.1, "lift": 0.12 },
+    "minivan": { "name": "Uncle Van", "size": [5, 1.94, 1.82], "mass": 1850, "top": 150, "accel": 5.6, "grip": 6.4, "traffic": 6, "body": "car", "hood": 0.85, "trunk": 0.08, "lift": 0.04 },
+    "pickup": { "name": "Loonie 150", "size": [5.5, 2.02, 1.88], "mass": 2200, "top": 160, "accel": 6.6, "grip": 6.2, "traffic": 5, "body": "pickup", "hood": 1.35, "trunk": 1.9, "lift": 0.16 },
+    "taxi": { "name": "Beige Taxi", "size": [4.7, 1.84, 1.48], "mass": 1400, "top": 155, "accel": 6.8, "grip": 7.2, "traffic": 3, "body": "car", "hood": 1.2, "trunk": 1, "paint": ["#e8a13a"], "extra": "taxi" },
+    "police": { "name": "Police cruiser", "size": [4.8, 1.88, 1.5], "mass": 1700, "top": 205, "accel": 9, "grip": 8.4, "traffic": 0, "body": "car", "hood": 1.25, "trunk": 1, "paint": ["#f3f1ea"], "extra": "police" },
+    "van": { "name": "Cargo van", "size": [5.4, 2, 2.3], "mass": 2100, "top": 140, "accel": 5.2, "grip": 6, "traffic": 4, "body": "van", "paint": ["#f3f1ea", "#8d9299"] },
+    "truck": { "name": "Transport truck", "size": [12.5, 2.5, 3.7], "mass": 9000, "top": 115, "accel": 3, "grip": 5.6, "traffic": 3, "body": "truck", "highway": 1 },
+    "bus": { "name": "City bus", "size": [11, 2.5, 3], "mass": 9500, "top": 90, "accel": 3.2, "grip": 5.6, "traffic": 2, "body": "bus", "paint": ["#c9302c"] },
+    "streetcar": { "name": "King streetcar", "size": [14.5, 2.5, 3.3], "mass": 22000, "top": 60, "accel": 1.8, "grip": 9, "traffic": 0, "body": "tram", "paint": ["#c9302c"] },
+    "plow": { "name": "Snow plow", "size": [7.4, 2.5, 3], "mass": 11000, "top": 75, "accel": 3, "grip": 8.5, "traffic": 1, "body": "plow", "paint": ["#f0792b"] },
+    "ebike": { "name": "Delivery e-bike", "size": [1.8, 0.62, 1.05], "mass": 110, "top": 42, "accel": 4.4, "grip": 8.5, "traffic": 0, "body": "bike", "bike": 1, "unlock": "Mission 2", "about": "Slow. No highways. Hates snow." }
+  }
+}

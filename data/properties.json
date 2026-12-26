@@ -1,0 +1,4 @@
+{
+  "_about": "Places you can live. The basement comes free, at nine hundred a month. More to buy from Milestone 4.",
+  "basement": { "name": "The basement", "place": "basement", "rent": 900, "room": "basement", "sleep": true, "wardrobe": true, "about": "Seven guys, nineteen pairs of shoes, one window that opens on a wall." }
+}

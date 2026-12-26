@@ -1,0 +1,49 @@
+{
+  "_slots": ["melee", "pistol", "smg", "shotgun", "rifle", "assault", "sniper", "heavy", "throwable", "gadget"],
+
+  "stick":            { "slot": "melee", "damage": 12, "speed": 0.5, "unlock": "parks_and_ravines", "price": 0, "special": "breaks_after_15_hits" },
+  "cricket_bat":      { "slot": "melee", "damage": 30, "speed": 0.8, "unlock": "act1_brampton_park", "special": "six_hit" },
+  "switchblade":      { "slot": "melee", "damage": 20, "speed": 0.3, "unlock": "act1_found", "silent": true },
+  "hockey_stick":     { "slot": "melee", "damage": 22, "speed": 0.6, "unlock": "winter_outdoor_rinks" },
+  "lathi":            { "slot": "melee", "damage": 26, "speed": 0.7, "unlock": "brampton_farm_supply", "price": 40, "special": "hits_two" },
+  "belan":            { "slot": "melee", "damage": 10, "speed": 0.5, "unlock": "mom_care_package", "special": "mom_scold_sfx" },
+  "snow_shovel":      { "slot": "melee", "damage": 28, "speed": 0.9, "unlock": "winter_houses", "seasonal": "winter" },
+  "golf_club":        { "slot": "melee", "damage": 27, "speed": 0.7, "unlock": "oakville_golf_course" },
+  "crowbar":          { "slot": "melee", "damage": 25, "speed": 0.6, "unlock": "mississauga_chop_shop", "special": "fast_car_entry" },
+
+  "pistol_9mm":       { "slot": "pistol", "damage": 25, "fireRate": 0.3, "range": 40, "clip": 15, "price": 500, "unlock": "act2_first_gang_job" },
+  "taser":            { "slot": "pistol", "damage": 0, "fireRate": 1.5, "range": 8, "clip": 1, "price": 900, "unlock": "act2", "special": "stun_4s", "nonLethal": true },
+
+  "micro_smg":        { "slot": "smg", "damage": 12, "fireRate": 0.07, "range": 25, "clip": 32, "price": 1500, "unlock": "act2", "driveBy": true },
+
+  "pump_shotgun":     { "slot": "shotgun", "damage": 15, "pellets": 8, "fireRate": 0.9, "range": 15, "clip": 6, "price": 2500, "unlock": "act2_late" },
+
+  "hunting_rifle":    { "slot": "rifle", "damage": 70, "fireRate": 1.2, "range": 120, "clip": 5, "price": 1800, "unlock": "outdoor_store", "requiresLicence": true },
+  "crossbow":         { "slot": "rifle", "damage": 90, "fireRate": 1.6, "range": 90, "clip": 1, "price": 3000, "unlock": "act3", "silent": true },
+
+  "ak_rifle":         { "slot": "assault", "damage": 30, "fireRate": 0.1, "range": 60, "clip": 30, "price": 4000, "unlock": "act3" },
+  "service_rifle":    { "slot": "assault", "damage": 28, "fireRate": 0.09, "range": 75, "clip": 30, "price": null, "unlock": "hamilton_docks_shipment" },
+
+  "sniper_rifle":     { "slot": "sniper", "damage": 150, "fireRate": 1.8, "range": 250, "clip": 1, "unlock": "act3_mission_reward", "scope": true },
+
+  "rocket_launcher":  { "slot": "heavy", "damage": 500, "fireRate": 2.5, "range": 150, "clip": 1, "price": 25000, "unlock": "act3_late", "wantedOnUse": 4 },
+  "flamethrower":     { "slot": "heavy", "damage": 8, "fireRate": 0.05, "range": 10, "clip": 200, "price": 18000, "unlock": "act3", "special": "ignite" },
+  "minigun":          { "slot": "heavy", "damage": 20, "fireRate": 0.03, "range": 70, "clip": 500, "price": null, "unlock": "final_mission_reward", "wantedOnUse": 3 },
+  "puck_launcher":    { "slot": "heavy", "damage": 35, "fireRate": 0.4, "range": 50, "clip": 20, "price": null, "unlock": "secret_closed_arena" },
+  "dhol":             { "slot": "heavy", "damage": 0, "fireRate": 2.0, "range": 20, "clip": null, "price": null, "unlock": "rocky_release_party", "special": "npcs_dance_10s", "nonLethal": true },
+  "rubber_chicken":   { "slot": "melee", "damage": 1, "speed": 0.4, "price": null, "unlock": "all_50_student_ids", "special": "cops_laugh_no_arrest" },
+
+  "chappal":          { "slot": "throwable", "damage": 2, "range": 15, "clip": 2, "price": 0, "unlock": "act1_start", "special": "stun_1s", "reusable": true },
+  "diwali_rockets":   { "slot": "throwable", "damage": 15, "range": 30, "clip": 10, "price": 50, "unlock": "act3_brampton_diwali_stalls", "special": "distract_ai_8s", "seasonal": "fall" },
+  "snowball":         { "slot": "throwable", "damage": 1, "range": 20, "clip": 10, "price": 0, "unlock": "winter_anywhere", "special": "stun_0.5s", "seasonal": "winter" },
+  "molotov":          { "slot": "throwable", "damage": 40, "range": 25, "clip": 5, "price": 300, "unlock": "act2", "special": "fire_area" },
+  "grenade":          { "slot": "throwable", "damage": 120, "range": 30, "clip": 5, "price": 800, "unlock": "act3" },
+  "smoke_bomb":       { "slot": "throwable", "damage": 0, "range": 25, "clip": 3, "price": 200, "unlock": "act2", "special": "block_line_of_sight_10s" },
+  "remote_car_bomb":  { "slot": "throwable", "damage": 400, "range": 2, "clip": 1, "price": 5000, "unlock": "act3", "special": "plant_and_detonate" },
+
+  "spray_can":        { "slot": "gadget", "unlock": "act2", "special": "tag_turf" },
+  "camera":           { "slot": "gadget", "unlock": "act2", "special": "mission_photos_scouting" },
+  "drone":            { "slot": "gadget", "unlock": "act2_ministry_mission", "price": 2500, "special": "scout_guards" },
+  "parachute":        { "slot": "gadget", "unlock": "act3_helicopters", "price": 500, "special": "skydive" },
+  "night_vision":     { "slot": "gadget", "unlock": "act3", "price": 1500, "special": "see_in_dark" }
+}

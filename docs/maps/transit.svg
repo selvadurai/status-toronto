@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#2c2c2a;font-size:12px}.h{font-size:14px;font-weight:700}.w{fill:#fff;font-weight:700;font-size:11px;text-anchor:middle}.b{fill:#0c447c}.m{fill:#5f5e5a}</style>
+<rect width="680" height="460" fill="#fff"/><rect x="118" y="336" width="542" height="28" fill="#cfe4f2"/>
+<text x="520" y="355" class="b">Lake Ontario</text>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M380 300H100V390H290M380 300L300 270L200 170L170 110" stroke="#1d9e75" stroke-width="5"/><path d="M360 120V285Q360 300 380 300Q400 300 400 285V100" stroke="#ef9f27" stroke-width="5"/><path d="M300 220H600" stroke="#7f77dd" stroke-width="5"/><path d="M345 268H450" stroke="#e24b4a" stroke-width="3" stroke-dasharray="6 4"/></g>
+<circle cx="380" cy="300" r="9" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="170" cy="110" r="7" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="290" cy="390" r="7" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="360" cy="120" r="5" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="400" cy="150" r="5" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="400" cy="100" r="5" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="360" cy="220" r="7" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="400" cy="220" r="7" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="300" cy="220" r="5" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<circle cx="600" cy="220" r="5" fill="#fff" stroke="#2c2c2a" stroke-width="1.8"/>
+<text x="380" y="326" class="h" text-anchor='middle'>Union</text>
+<text x="158" y="114" class="h" text-anchor='end'>Brampton</text>
+<text x="290" y="414" class="h" text-anchor='middle'>Niagara Falls</text>
+<text x="350" y="124" class="" text-anchor='end'>York U</text>
+<text x="410" y="154" class="">North York</text>
+<text x="410" y="104" class="">Finch</text>
+<text x="352" y="208" class="" text-anchor='end'>St George</text>
+<text x="410" y="208" class="">Bloor-Yonge</text>
+<text x="300" y="242" class="" text-anchor='middle'>Kipling</text>
+<text x="600" y="206" class="" text-anchor='middle'>Scarborough</text>
+<text x="458" y="272" class="">King streetcar</text>
+<path d="M50 442h26" stroke="#1d9e75" stroke-width="5"/><text x="82" y="446" class="">Commuter train</text>
+<path d="M205 442h26" stroke="#ef9f27" stroke-width="5"/><text x="237" y="446" class="">Subway Line 1</text>
+<path d="M360 442h26" stroke="#7f77dd" stroke-width="5"/><text x="392" y="446" class="">Subway Line 2</text>
+<path d="M515 442h26" stroke="#e24b4a" stroke-width="3"/><text x="547" y="446" class="">Streetcar</text>
+</svg>
