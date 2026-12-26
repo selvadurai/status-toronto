@@ -22,8 +22,8 @@
           const K = this.kinds[name], L = c[name], im = new T.InstancedMesh(K.geo, K.mat, L.length);
           L.forEach(([x, y, z, s, r], n) => im.setMatrixAt(n, m.compose(v.set(x, y, z), q.setFromAxisAngle(up, r), typeof s === 'number' ? sc.setScalar(s) : sc.fromArray(s))));
           im.castShadow = K.shadow; im.receiveShadow = false; im.computeBoundingSphere(); this.scene.add(im); L.mesh = im;
-          const e = { mesh: im, far: K.far }; cell.list.push(e);
-          if (K.ink) { const l = new T.InstancedMesh(K.geo, K.ink, L.length); l.instanceMatrix = im.instanceMatrix; l.boundingSphere = im.boundingSphere; this.scene.add(l); cell.list.push({ mesh: l, far: K.inkFar }); }
+          const e = { mesh: im, far: K.far, kind: name }; cell.list.push(e);
+          if (K.ink) { const l = new T.InstancedMesh(K.geo, K.ink, L.length); l.instanceMatrix = im.instanceMatrix; l.boundingSphere = im.boundingSphere; this.scene.add(l); cell.list.push({ mesh: l, far: K.inkFar, kind: name }); }
         }
         this.built.push(cell);
       }
@@ -31,6 +31,8 @@
     /** move one instance, e.g. a lamp post that has just been hit */
     set(ref, matrix) { const im = ref.cell[ref.kind].mesh; if (!im) return; im.setMatrixAt(ref.i, matrix); im.instanceMatrix.needsUpdate = true; }
     get(ref, matrix) { ref.cell[ref.kind].mesh.getMatrixAt(ref.i, matrix); return matrix; }
+    /** the same trees in different clothes: kinds with a shape of that name swap to it */
+    dress(name) { for (const c of this.built) for (const e of c.list) { const K = this.kinds[e.kind], g = K && K.wear && (K.wear[name] || K.geo); if (g && e.mesh.geometry !== g) { e.mesh.geometry = g; e.mesh.computeBoundingSphere(); } } }
     update(cam, k) {
       const h = this.size / 2;
       for (const c of this.built) {
@@ -65,10 +67,10 @@
     setSeason(name) {
       this.season = name; const S = (this.S = this.seasons[name]);
       this.keys = S.hours.map((k) => ({ ...k, top: new T.Color(k.top), low: new T.Color(k.low), sun: new T.Color(k.sun), hs: new T.Color(k.hs), hg: new T.Color(k.hg) }));
-      ST.snow.value = S.snow; this.grip = S.grip;
+      ST.snow.value = S.snow; this.grip = S.grip; this.scatter.dress(name); for (const f of this.onSeason || []) f(name, S); if (this.skyU) this.setHour(this.hour);
     }
     /** clear, flurries or storm */
-    setWeather(w, now) { this.weather = w; this.greyTo = { clear: 0, flurries: 0.55, storm: 1 }[w]; if (now) this.grey = this.greyTo; this.setFog(); }
+    setWeather(w, now) { this.weather = w; this.greyTo = { clear: 0, flurries: 0.55, storm: 1 }[w]; if (now) { this.grey = this.greyTo; this.wetNow = true; } this.setFog(); }
     get temperature() { const [day, night] = this.S.temperature; return Math.round(lerp(day, night, clamp(Math.abs(this.hour - 14) / 9, 0, 1))) - (this.weather === 'storm' ? 2 : 0); }
 
     // ---------------------------------------------------------------- land
@@ -167,7 +169,7 @@
             col = mix(col, shal * 1.35, smoothstep(.62, .66, s) * .45 * (.35 + .65 * near));
             col = mix(col, vec3(.86, .97, 1.), smoothstep(.83, .86, s) * .7 * near);
             float ice = gn(p * .045 + vec2(uT * .004, 0.)) * .75 + gn(p * .19) * .25;
-            col = mix(col, mix(vec3(.72, .85, .93), vec3(.93, .96, 1.), step(.6, gn(p * .5))), uSnow * smoothstep(.62, .635, ice));
+            col = mix(col, mix(vec3(.72, .85, .93), vec3(.93, .96, 1.), step(.6, gn(p * .5))), smoothstep(.5, 1., uSnow) * smoothstep(.62, .635, ice));
             col *= uTint; col = mix(col, uFog, smoothstep(uNear, uFar, dist));
             gl_FragColor = vec4(col, 1.);
             #include <colorspace_fragment>
@@ -229,19 +231,19 @@
     buildSnowfall() {
       const N = 6500, L = 46, p = new Float32Array(N * 3), r = seeded(5); for (let i = 0; i < N * 3; i++) p[i] = r() * L;
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-      this.snowU = { uT: ST.time, uCam: { value: new V3() }, uAmt: { value: 0 }, uH: { value: 800 }, uTint: { value: new T.Color(1, 1, 1) }, uWind: { value: 0 }, uBig: { value: 1 } };
+      this.snowU = { uT: ST.time, uCam: { value: new V3() }, uAmt: { value: 0 }, uH: { value: 800 }, uRain: { value: 0 }, uTint: { value: new T.Color(1, 1, 1) }, uWind: { value: 0 }, uBig: { value: 1 } };
       this.flakes = new T.Points(g, new T.ShaderMaterial({
         transparent: true, depthWrite: false, uniforms: this.snowU,
-        vertexShader: `uniform float uT, uAmt, uH, uWind, uBig; uniform vec3 uCam; varying float vA;
+        vertexShader: `uniform float uT, uAmt, uH, uWind, uBig, uRain; uniform vec3 uCam; varying float vA;
           void main() {
             float id = fract(position.x * 7.13 + position.z * 3.7);
-            vec3 q = position + vec3(uWind + sin(uT * .8 + position.y) * .7, -uT * (2.2 + id * 1.8), uT * .5 + cos(uT * .7 + position.x) * .5);
+            vec3 q = position + vec3(uWind + sin(uT * .8 + position.y) * .7, -uT * mix(2.2 + id * 1.8, 17. + id * 5., uRain), uT * .5 + cos(uT * .7 + position.x) * .5);
             q = mod(q - uCam, ${L}.) - ${L / 2}. + uCam;
             vA = step(id, uAmt); vec4 mv = viewMatrix * vec4(q, 1.); gl_Position = projectionMatrix * mv;
             float d = -mv.z; vA *= smoothstep(1., 3., d) * smoothstep(${L / 2}., ${L / 2 - 6}., d);
-            gl_PointSize = clamp((.055 + .075 * fract(id * 9.)) * uBig * uH / max(d, .5), 1.5, uH * .02);
+            gl_PointSize = uRain > .5 ? clamp(.62 * uH / max(d, .5), 6., uH * .2) : clamp((.055 + .075 * fract(id * 9.)) * uBig * uH / max(d, .5), 1.5, uH * .02);
           }`,
-        fragmentShader: 'varying float vA; uniform vec3 uTint; void main() { if (vA < .02 || length(gl_PointCoord - .5) > .5) discard; gl_FragColor = vec4(uTint, vA * .95); }',
+        fragmentShader: 'varying float vA; uniform vec3 uTint; uniform float uRain; void main() { if (vA < .02) discard; if (uRain > .5) { vec2 q = gl_PointCoord - .5; if (abs(q.x + q.y * .1) > .016 + .012 * q.y) discard; gl_FragColor = vec4(uTint * vec3(.84, .93, 1.), vA * .62); return; } if (length(gl_PointCoord - .5) > .5) discard; gl_FragColor = vec4(uTint, vA * .95); }',
       }));
       this.flakes.frustumCulled = false; this.flakes.renderOrder = 5; this.scene.add(this.flakes);
     }
@@ -249,7 +251,9 @@
     update(dt, cam, focus, height) {
       ST.time.value += dt; this.sky.position.copy(cam);
       if (Math.abs(this.grey - this.greyTo) > 0.002) { this.grey = ST.damp(this.grey, this.greyTo, 0.35, dt); this.setFog(); }
-      const amt = { clear: 0.05, flurries: 0.4, storm: 1 }[this.weather], U = this.snowU; U.uAmt.value = ST.damp(U.uAmt.value, amt * this.S.snow, 0.5, dt); const gale = this.weather === 'storm' ? this.grey : 0; U.uWind.value = (U.uWind.value + dt * (0.8 + 2.2 * U.uAmt.value + 6 * gale)) % 4600; U.uBig.value = 1 + 0.75 * gale; this.flakes.geometry.setDrawRange(0, Math.round(this.q.flakes * (1 + (this.q.flakes < 1000 ? 3 : 1.6) * gale))); U.uCam.value.copy(cam); U.uH.value = height; U.uTint.value.setScalar(1 - 0.3 * ST.night.value);
+      const wetS = this.S.rain, A = wetS ? { clear: 0, flurries: 0.3, storm: 1 } : { clear: 0.05, flurries: 0.4, storm: 1 }, amt = A[this.weather], U = this.snowU; U.uRain.value = wetS ? 1 : 0;
+      { const to = wetS ? { clear: this.S.damp || 0.2, flurries: 0.62, storm: 1 }[this.weather] : 0; ST.wet.value = this.wetNow ? to : ST.damp(ST.wet.value, to, to > ST.wet.value ? 0.12 : 0.03, dt); this.wetNow = false; ST.rain.value = wetS && !this.inside ? U.uAmt.value : 0; ST.skyC.value.copy(this.fogC).lerp(this.skyU.top.value, 0.25); }
+      U.uAmt.value = ST.damp(U.uAmt.value, wetS ? amt : amt * this.S.snow, 0.5, dt); const gale = this.weather === 'storm' ? this.grey : 0; U.uWind.value = (U.uWind.value + dt * (0.8 + 2.2 * U.uAmt.value + 6 * gale)) % 4600; U.uBig.value = 1 + 0.75 * gale; this.flakes.geometry.setDrawRange(0, Math.round(this.q.flakes * (1 + (this.q.flakes < 1000 ? 3 : 1.6) * gale))); U.uCam.value.copy(cam); U.uH.value = height; U.uTint.value.setScalar(1 - 0.3 * ST.night.value);
       const r = this.q.shadowRange, st = (r * 2) / this.q.shadowSize * 6, x = Math.round(focus.x / st) * st, z = Math.round(focus.z / st) * st;
       this.sun.target.position.set(x, focus.y, z); this.sun.position.set(x, focus.y, z).addScaledVector(this.sunDir, 130);
       for (const c of this.clouds) { const d = c.userData; d.a += d.v * dt; c.position.set(cam.x + Math.cos(d.a) * d.r, d.y, cam.z + Math.sin(d.a) * d.r); c.rotation.y = -d.a + PI / 2; }

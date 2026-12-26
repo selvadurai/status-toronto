@@ -9,6 +9,7 @@
     "plaid": { "name": "Lumber plaid", "look": "pankaj_plaid", "warm": 0.6, "price": 90, "about": "You have never touched a tree." },
     "track": { "name": "Grey tracksuit", "look": "pankaj_track", "warm": 0.4, "price": 70, "about": "For not running." },
     "trackblack": { "name": "Black tracksuit", "look": "pankaj_night", "warm": 0.4, "price": 85, "about": "For running." },
-    "bluepuffer": { "name": "Blue puffer vest", "look": "pankaj_vest", "warm": 0.62, "price": 120, "about": "Your arms are on their own." }
+    "bluepuffer": { "name": "Blue puffer vest", "look": "pankaj_vest", "warm": 0.62, "price": 120, "about": "Your arms are on their own." },
+    "street": { "name": "Black puffer and toque", "look": "pankaj_street", "warm": 0.85, "about": "Nobody asks what you are studying any more." }
   }
 }

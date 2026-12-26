@@ -39,7 +39,10 @@
       "menu": [ { "name": "Box of sweets", "price": 25, "health": 100, "about": "Nine colours. One flavour. Sugar." } ]
     }
   },
-  "eats": { "roastB": "roast", "roastD": "roast", "roastY": "roast", "rootbun": "root", "birdB": "bird", "birdD": "bird", "dhaba": "dhaba", "mithai": "mithai" },
+  "eats": { "roastB": "roast", "roastD": "roast", "roastY": "roast", "rootbun": "root", "birdB": "bird", "birdD": "bird", "dhaba": "dhaba", "mithai": "mithai",
+    "roastN": "roast",
+    "dhabaM": "dhaba"
+  },
   "counters": {
     "outfitters": { "says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true },
     "styleY": { "says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"] }
@@ -52,7 +55,11 @@
     "varietyD": { "clerk": "clerk4", "sells": ["chips", "milk", "samosa", "coffee", "ticket"], "rob": { "cash": [150, 400], "cams": 0, "fight": 0.15, "alarm": 0.1, "stars": 2 } },
     "lcbB": { "clerk": "clerk2", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [1500, 3000], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3 } },
     "beerY": { "clerk": "clerk3", "goods": "cases", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [700, 1300], "cams": 2, "fight": 0.25, "alarm": 0.25, "stars": 2 } },
-    "farmB": { "clerk": "clerk4", "goods": "sacks", "sells": ["weapon:lathi", "seeds", "jug", "samosa"], "norob": "The owner is your cousin's landlord's uncle. You put it down." }
+    "farmB": { "clerk": "clerk4", "goods": "sacks", "sells": ["weapon:lathi", "seeds", "jug", "samosa"], "norob": "The owner is your cousin's landlord's uncle. You put it down." },
+    "lcbN": {"clerk": "clerk4", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": {"cash": [1800, 3200], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3}},
+    "lcbM": {"clerk": "clerk2", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": {"cash": [1600, 3000], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3}},
+    "petroN": {"clerk": "clerk3", "sells": ["chips", "jerky", "coffee", "energy", "mask", "ticket"], "rob": {"cash": [800, 1500], "cams": 3, "fight": 0.2, "alarm": 0.3, "stars": 2}},
+    "estoM": {"clerk": "clerk1", "sells": ["chips", "samosa", "jerky", "coffee", "energy", "mask"], "rob": {"cash": [700, 1300], "cams": 2, "fight": 0.1, "alarm": 0.3, "stars": 2}}
   },
   "robbery": {
     "seconds": 9, "reach": 6.5, "cooldown": 3, "hp": 55, "power": 9, "gear": "hockey_stick",

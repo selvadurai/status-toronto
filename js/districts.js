@@ -8,7 +8,7 @@
   class City {
     constructor(scene, world, map, shops, quality) {
       this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = []; this.mansions = [];
-      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
+      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.outskirts(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
     }
     // ---------------------------------------------------------------- loading by distance
     chunk(x, z) { const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; return this.chunks.get(k) || this.chunks.set(k, { x: (i + 0.5) * CH, z: (j + 0.5) * CH, base: [], detail: [], built: null }).get(k); }
@@ -49,10 +49,12 @@
       S.kind('pine', merge([part(G.cyl(0.16, 0.22, 1.4, 6), bark, { p: [0, 0.7, 0] }), cone(1, 1.9, 2.6), cone(2.6, 1.5, 2.3), cone(4.1, 1.05, 2.1)]), { mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 620, inkFar: 130 });
       const P = [part(G.cyl(0.1, 0.2, 2.8, 6), bark, { p: [0, 1.4, 0] })], r = seeded(4), limb = (x, y, z, dx, dy, dz, w, n) => { const L = Math.hypot(dx, dy, dz), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(dx / L, dy / L, dz / L)); P.push(part(G.cyl(0.5, 1, 1, 5), bark, { m: new T.Matrix4().compose(new T.Vector3(x + dx / 2, y + dy / 2, z + dz / 2), q, new T.Vector3(w, L, w)), ol: 0.6 })); if (n) for (let i = 0; i < 3; i++) limb(x + dx * (0.6 + i * 0.2), y + dy * (0.6 + i * 0.2), z + dz * (0.6 + i * 0.2), dx * 0.4 + (r() - 0.5) * 1.1, 0.7 + r() * 0.7, dz * 0.4 + (r() - 0.5) * 1.1, w * 0.55, n - 1); };
       for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(); limb(0, 1.7 + i * 0.24, 0, Math.cos(a) * 1.1, 1.3 + r() * 0.6, Math.sin(a) * 1.1, 0.075, 1); }
-      S.kind('bare', merge(P), { mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60 });
+      const bud = (lo, hi) => { const L = P.slice(), q = seeded(9); for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 0.5 + q() * 1.05, s = 0.5 + q() * 0.34; L.push(part(G.blob(1, 1), lo, { p: [Math.cos(a) * d, 3 + q() * 1.7, Math.sin(a) * d], s: [s, s * 0.8, s], top: hi, ol: 0.7 })); } return merge(L); }, W = merge(P);
+      S.kind('cherry', W, { mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60, wear: { spring: bud(0xe58aa5, 0xf8c9d6) } });
+      S.kind('bare', W, { wear: { spring: bud(0x7fa83e, 0xb6d15c) }, mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60 });
       S.kind('bush', merge([part(G.blob(1, 1), 0x4d6b4c, { p: [0, 0.42, 0], s: [0.8, 0.55, 0.7], top: 0x6d8a62 })]), { far: 170, inkFar: 60 });
     }
-    tree(kind, x, z, s, solid = true) { this.w.scatter.add(kind, x, 0, z, s, this.rnd() * 6.3); if (solid && kind !== 'bush') { const o = this.w.circ(x, z, 0.2 * s, 5); o.thin = true; } }
+    tree(kind, x, z, s, solid = true) { if (kind === 'bare' && ST.hash2(Math.round(x), Math.round(z)) < 0.14) kind = 'cherry'; this.w.scatter.add(kind, x, 0, z, s, this.rnd() * 6.3); if (solid && kind !== 'bush') { const o = this.w.circ(x, z, 0.2 * s, 5); o.thin = true; } }
 
     // ---------------------------------------------------------------- shared pieces
     /** glass shopfront with a sign, on the face at z, w wide */
@@ -69,7 +71,7 @@
 
     // ---------------------------------------------------------------- named places
     places() {
-      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf' };
+      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace' };
       for (const id in P) { const f = B[P[id].build]; if (f) this[f](P[id], id); }
     }
     eatery(p, id) {
@@ -268,7 +270,7 @@
         if (d.build) continue; const [lo, hi, n] = H[d.id], cols = [0xb7a78c, 0x9fb4bc, 0xa8745c, 0xc4c0b4, 0x8fa9b4];
         for (let i = 0; i < n; i++) { const w = 16 + r() * 22, q = 16 + r() * 18, x = lerp(d.x0 + 30, d.x1 - 30, r()), z = lerp(d.z0 + 26, d.z1 - 26, r()), h = lerp(lo, hi, Math.pow(r(), 1.8)), c = cols[(r() * 5) | 0], st = h > 24 ? [5, 3, 3.2] : [1, 3, 3.2]; if (this.free(x, z, w, q, 0, 6)) { this.take(x, z, w, q); this.add(x, z, 0, (k) => { k.rbox(0, 0, 0, w, h, q, 2, c, { win: st }); if (h < 14) k.roof(0, h, 0, w + 1, 3, q + 1, 0x6b5a50); }); } }
         if (d.id === 'vaughan') this.coaster(d); if (d.id === 'hamilton') for (let i = 0; i < 5; i++) this.add(d.x0 + 90 + i * 60, d.z1 - 40, 0, (k) => { k.cyl(0, 0, 0, 3, 4.4, 60, 0x9c5a44); k.ball(0, 62, 0, 3, 0xffa03a, { glow: 1.4 }); });
-        const F = (a, b, c, e) => this.fence(a, b, c, e, 0x3f6fa8, 2.5, `${d.name.toUpperCase()}\nOpens: ${d.opens}`); if (['york', 'northyork', 'scarborough', 'vaughan', 'mississauga'].includes(d.id)) { F(d.x0, d.z0, d.x1, d.z0); F(d.x0, d.z1, d.x1, d.z1); F(d.x0, d.z0, d.x0, d.z1); F(d.x1, d.z0, d.x1, d.z1); }
+        const F = (a, b, c, e) => this.fence(a, b, c, e, 0x3f6fa8, 2.5, `${d.name.toUpperCase()}\nOpens: ${d.opens}`); if (['york', 'northyork', 'scarborough', 'vaughan', 'mississauga', 'northwood'].includes(d.id)) { F(d.x0, d.z0, d.x1, d.z0); F(d.x0, d.z1, d.x1, d.z1); F(d.x0, d.z0, d.x0, d.z1); F(d.x1, d.z0, d.x1, d.z1); }
       }
     }
     coaster(d) {
@@ -295,7 +297,7 @@
     }
     fields() {
       const m = this.map, B = m.bounds, r = seeded(17);
-      for (let i = 0; i < 6500 * Math.min(1, this.q.trees); i++) {
+      for (let i = 0; i < 7400 * Math.min(1, this.q.trees); i++) {
         const x = lerp(B.x0 - 160, B.x1 + 160, r()), z = lerp(B.z0 - 160, 610, r()), n = noise2(x * 0.011 + 40, z * 0.011), s = 0.8 + r() * 0.9; if (n < 0.55 + r() * 0.12) continue;
         const d = m.districtAt(x, z, 4); if ((d && (d.build || r() < 0.93)) || m.inLake(x, z + 8) || m.onRoad(x, z, 7) || !this.free(x, z, 3, 3)) continue; this.tree(r() < 0.72 ? 'pine' : 'bare', x, z, s);
       }

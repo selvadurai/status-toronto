@@ -455,12 +455,16 @@
     // passers-by, mixed from lists
     const C = D.crowd, n = C.count; for (let i = 0; i < n; i++) {
       const f = i % 2 === 1, at = (l, m, a = 0) => l[(i * m + a) % l.length];
-      make('walk' + i, { build: f ? at(['woman', 'woman2'], 1) : at(['man', 'big', 'slim'], 1), skin: at(C.skins, 3, 1), hair: { style: at(f ? C.hairF : C.hairM, 1), color: at(C.hairs, 7, 2) }, top: at(C.tops, 5, 1), bottom: at(C.bottoms, 3), feet: at(C.feet, 1), extras: at(C.extras, 3, 2), ...(!f && i % 4 === 0 ? { beard: { color: at(C.hairs, 7, 2) } } : {}), mood: i % 3 ? 'calm' : 'tired', crowd: true });
+      for (const [name, X] of [['winter', C], ...Object.entries(C.seasons || {}).map(([k, v]) => [k, { ...C, ...v }])]) make(name + i, { build: f ? at(['woman', 'woman2'], 1) : at(['man', 'big', 'slim'], 1), skin: at(C.skins, 3, 1), hair: { style: at(f ? C.hairF : C.hairM, 1), color: at(C.hairs, 7, 2) }, top: at(X.tops, 5, 1), bottom: at(X.bottoms, 3), feet: at(X.feet, 1), extras: at(X.extras, 3, 2), ...(!f && i % 4 === 0 ? { beard: { color: at(C.hairs, 7, 2) } } : {}), mood: i % 3 ? 'calm' : 'tired', crowd: true }); cast['walk' + i] = cast['winter' + i];
     }
+    /** passers-by dress for the weather */
+    ST.crowdSeason = (name) => { for (let i = 0; i < n; i++) cast['walk' + i] = cast[name + i] || cast['winter' + i]; };
     ST.CAST = cast; ST.voices = D.voices; return cast;
   };
   /** the same person with a ski mask on */
   ST.masked = (look, color = 0x26262b) => { const k = look + '_mask'; if (ST.CAST[k]) return ST.CAST[k]; const c = ST.CAST[look], { toque, cap, visor, headset, headphones, turban, scarf, ...rest } = c.extras || {}; return (ST.CAST[k] = { ...c, key: k, hair: { style: 'bald', color: 0x1d1512 }, beard: null, stache: null, extras: { ...rest, mask: color } }); };
+  /** Pankaj without the glasses. The kada stays. */
+  ST.grown = (look) => { const k = look + '_2'; if (!ST.CAST[k]) { const c = ST.CAST[look], { glasses, thick, lanyard, straps, ...rest } = c.extras || {}; ST.CAST[k] = { ...c, key: k, extras: rest }; } return k; };
   ST.Character = Character; ST.faceTexture = faceTexture;
 
   /** the suitcase everyone in Sonipat signed off on */

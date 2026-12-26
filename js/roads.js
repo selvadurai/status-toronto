@@ -52,7 +52,9 @@
       S.kind('lamp', merge([part(G.cyl(0.07, 0.12, 7, 7), pole, { p: [0, 3.5, 0] }), part(G.cyl(0.045, 0.045, 1.9, 5), pole, { p: [0, 7, 0.85], r: [PI / 2 - 0.12, 0, 0] }), part(G.pill(0.15, 0.5, 3, 8), pole, { p: [0, 7.1, 1.9], r: [PI / 2, 0, 0] }), part(G.pill(0.11, 0.42, 3, 8), glow, { p: [0, 7.03, 1.9], r: [PI / 2, 0, 0], glow: 1.5, ol: 0 })]), { far: 330, inkFar: 90 });
       S.kind('mast', merge([part(G.cyl(0.12, 0.2, 12, 7), pole, { p: [0, 6, 0] }), ...[-1, 1].flatMap((s) => [part(G.cyl(0.06, 0.06, 3, 5), pole, { p: [s * 1.4, 12, 0], r: [0, 0, PI / 2 + s * 0.12] }), part(G.pill(0.2, 0.7, 3, 8), glow, { p: [s * 2.9, 12.15, 0], r: [0, 0, PI / 2], glow: 1.5 })])]), { far: 520, inkFar: 120 });
       const bank = (a) => merge([part(G.blob(1, 1), 0xeef3fb, { p: [0, 0, 0], s: [1.5, 0.5, 0.75] }), part(G.blob(1, 1), 0xeef3fb, { p: [a * 1.1, 0, 0.12], s: [0.95, 0.36, 0.6] })]);
-      S.kind('bank', bank(1), { far: 150, inkFar: 60, shadow: false }); S.kind('bank2', bank(-1), { far: 150, inkFar: 60, shadow: false });
+      // by spring they are small, grey, and full of last winter
+      const slump = (a) => merge([part(G.blob(1, 1), 0x8f8b88, { p: [0, 0, 0], s: [0.62, 0.17, 0.34], top: 0xc9c9cb }), part(G.blob(1, 1), 0x7d7875, { p: [a * 0.62, 0, 0.1], s: [0.32, 0.1, 0.24], top: 0xb4b2b3, ol: 0.6 })]);
+      S.kind('bank', bank(1), { far: 150, inkFar: 60, shadow: false, wear: { spring: slump(1) } }); S.kind('bank2', bank(-1), { far: 150, inkFar: 60, shadow: false, wear: { spring: slump(-1) } });
     }
     lamp(kind, x, y, z, ry) {
       const ref = this.w.scatter.add(kind, x, y, z, 1, ry);

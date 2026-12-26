@@ -8,7 +8,9 @@
     "roastD": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "OPEN 24 HOURS\nSTAFF OF ONE" },
     "roastY": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "WASHROOM CODE:\nBUY SOMETHING" },
     "mithai": { "sign": "MITHAI MAHAL", "sub": "Sweets for every apology", "bg": "#a8326e", "fg": "#ffe9a8", "wall": "#f6d9e2", "trim": "#a8326e", "yaw": 180, "window": "LADOO BY THE KILO" },
-    "birdD": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 180, "window": "SPICY\nNO REFUNDS" }
+    "birdD": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 180, "window": "SPICY\nNO REFUNDS" },
+    "roastN": {"sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "NO LOITERING\nPAST 14 HOURS"},
+    "dhabaM": {"sign": "DHABA EXPRESS", "sub": "Express is a feeling", "bg": "#c9302c", "fg": "#ffe9a8", "wall": "#e9b44c", "trim": "#8f2c3a", "yaw": 0, "window": "TRUCKERS EAT FREE*\n*THEY DO NOT"}
   },
   "plaza": [
     { "sign": "DESI GROCERS", "bg": "#2f7f4f", "fg": "#ffffff" },
@@ -26,7 +28,14 @@
       { "sign": "ROTI PALACE", "bg": "#2f7f4f", "fg": "#ffe9a8" },
       { "sign": "PHONE UNLOCK, NO QUESTIONS", "bg": "#1f6fb0", "fg": "#ffffff" },
       { "sign": "COIN LAUNDRY", "bg": "#5a7fa0", "fg": "#ffffff" }
-    ]
+    ],
+    "northside": [{"sign": "COIN LAUNDRY", "bg": "#5a7fa0", "fg": "#ffffff"}, {"sign": "JERK + SHAWARMA", "bg": "#2f7f4f", "fg": "#ffd24a"}, {"sign": "BARBER. JUST BARBER.", "bg": "#26262b", "fg": "#ffffff", "up": "NORTHSIDE TAX\nAND NOTHING ELSE", "upbg": "#6b4a86", "upfg": "#ffffff"}, {"sign": "BEAUTY SUPPLY", "bg": "#a8326e", "fg": "#ffffff", "up": "CHURCH (UPSTAIRS)\nALSO KICKBOXING", "upbg": "#f3b429", "upfg": "#2a170c"}, {"sign": "PHONES, MAYBE YOURS", "bg": "#1f6fb0", "fg": "#ffffff"}, {"sign": "VACANT (NOT VACANT)", "bg": "#8d8a84", "fg": "#26262b"}],
+    "plazaF": [{"sign": "PATTY WORLD", "bg": "#f3b429", "fg": "#2a170c"}, {"sign": "ACCOUNTANT / DJ", "bg": "#26262b", "fg": "#6fe08a"}, {"sign": "FABRIC KINGDOM", "bg": "#a8326e", "fg": "#ffffff", "up": "DRIVING SCHOOL\n(NOT BOBBY'S)", "upbg": "#2f7f8f", "upfg": "#ffffff"}, {"sign": "HALAL PIZZA + SUSHI", "bg": "#b9242c", "fg": "#ffffff", "up": "DR. WHO KNOWS\nWALK-IN CLINIC", "upbg": "#f3f1ea", "upfg": "#b9242c"}, {"sign": "TRAVEL AGENT", "bg": "#2f7f4f", "fg": "#ffffff"}, {"sign": "DOLLAR AND TWENTY-FIVE", "bg": "#f0792b", "fg": "#ffffff"}]
+  },
+  "_malls": "Shopping centres, outside only for now. yaw 0 faces south.",
+  "malls": {
+    "yorkgate": { "sign": "YORKGATE", "bg": "#e4d8bd", "fg": "#24587c", "wall": "#d9cfc0", "trim": "#24587c", "dome": "#8fc2cf", "size": [88, 36], "lot": 26, "tenant": "DEPARTMENT STORE\n(liquidating since 2009)", "tbg": "#8f2c3a", "note": "OPENING HOURS\nWait for Milestone 7" },
+    "plazaone": { "sign": "PLAZA ONE", "bg": "#e9e6dc", "fg": "#b9242c", "wall": "#e9e6dc", "trim": "#b9242c", "dome": "#cfe0d8", "size": [80, 38], "lot": 28, "tenant": "HYPER STORE\n(there is no Plaza Two)", "tbg": "#2f7f4f", "note": "OPENING HOURS\nWait for Milestone 7" }
   },
   "_stores": "Shops you can walk into. sign to size: how the outside looks. gas: the price sign of a gas station. room: how the inside looks (js/rooms.js, counter). clerk: who works there. rob: cash range, cameras, odds the clerk fights, odds of an alarm, least stars. sells: ids from goods, armoury or clothing.",
   "stores": {
@@ -37,7 +46,11 @@
     "mart247D": { "sign": "24/7 MART", "sub": "Closed 4 to 4:05", "bg": "#1f6f4f", "fg": "#ffffff", "wall": "#e4e6e2", "trim": "#1f6f4f", "size": [17, 9], "lot": 7, "window": "MILK $8\nEGGS: FINANCING" },
     "varietyD": { "sign": "CORNER VARIETY", "sub": "Same family since 1974", "bg": "#7c4522", "fg": "#ffe9a8", "wall": "#c98a5a", "trim": "#7c4522", "yaw": 180, "size": [13, 9], "lot": 5, "window": "KEYS CUT\nADVICE FREE" },
     "estoY": { "sign": "ESTO GAS", "sub": "Pump first, cry later", "bg": "#24487c", "fg": "#ffffff", "wall": "#e3e6ea", "trim": "#24487c", "size": [14, 8], "gas": "REGULAR\n191.4 (rising)", "window": "CAR WASH\nFORGETS THINGS" },
-    "beerY": { "sign": "THE BEER DEPOT", "sub": "It is a warehouse. With beer.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#b8b4ac", "trim": "#e07a1f", "size": [26, 14], "high": 5.6, "barrels": 1, "window": "RETURN EMPTIES\nGET FEELINGS" }
+    "beerY": { "sign": "THE BEER DEPOT", "sub": "It is a warehouse. With beer.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#b8b4ac", "trim": "#e07a1f", "size": [26, 14], "high": 5.6, "barrels": 1, "window": "RETURN EMPTIES\nGET FEELINGS" },
+    "lcbN": {"sign": "LCB-NO", "sub": "Your ID is expired. So is the cooler.", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "size": [26, 13], "high": 5.2, "window": "ALL SALES FINAL\nSO ARE YOU"},
+    "lcbM": {"sign": "LCB-NO", "sub": "Now with a parking lot", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "yaw": 180, "size": [26, 13], "high": 5.2, "window": "TASTING BAR\nCLOSED FOR GOOD"},
+    "petroN": {"sign": "NORTHERN PETRO", "sub": "Fuel and feelings", "bg": "#b9242c", "fg": "#ffffff", "wall": "#e9e6dc", "trim": "#b9242c", "size": [15, 8], "gas": "REGULAR\n193.9 (sorry)", "window": "WASHROOM KEY:\nLOST"},
+    "estoM": {"sign": "ESTO GAS", "sub": "Pump first, cry later", "bg": "#24487c", "fg": "#ffffff", "wall": "#e3e6ea", "trim": "#24487c", "size": [14, 8], "gas": "REGULAR\n192.6 (why)", "window": "SAMOSAS\nWARM-ISH"}
   },
   "fillers": ["TINY CONDO SHOWROOM", "$19 SALAD", "DENTIST?", "PET SPA", "SHOE ROOM", "CASH FOR GOLD", "VAPE + BAGELS", "OAT MILK BAR", "MATTRESS BARN", "PHO SURE", "TAX PLACE", "COLD YOGA", "EMPTY SINCE 2019", "PATIO (CLOSED)", "AXE THROWING", "RAMEN LINEUP", "BANK", "OTHER BANK", "THIRD BANK", "RENT-A-DESK"],
   "boards": [

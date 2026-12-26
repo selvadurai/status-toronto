@@ -158,6 +158,10 @@
   ST.time = { value: 0 };
   ST.night = { value: 0 };
   ST.snow = { value: 1 };
+  // how wet the ground is, whether it is raining on it, and the sky it reflects
+  ST.wet = { value: 0 };
+  ST.rain = { value: 0 };
+  ST.skyC = { value: new T.Color(0.7, 0.8, 0.9) };
 
   // a touch of paper grain
   const GRAIN = `#include <dithering_fragment>
@@ -168,6 +172,15 @@
     float gh(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
     float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }`;
   ST.NOISE = NOISE;
+  // puddles: a flat patch of sky with a dark rim, and rings where the rain lands. a, b: two noises of the same spot.
+  const WET = `uniform float uWet, uRain, uT; uniform vec3 uSky;
+    vec3 puddle(vec3 c, vec2 p, float a, float d) {
+      float n = gn(p * .21 + 31.) * .78 + a * .22, th = mix(.9, .56, uWet), in1 = step(th, n) * step(.03, uWet); c *= 1. - .24 * uWet;
+      vec3 sk = uSky * vec3(1.02, 1.04, 1.2) + .06 * step(.55, gn(p * vec2(.9, .25) + uT * .12));
+      if (uRain > .02 && d < 34.) { vec2 q = p * 1.35, id = floor(q); float h = gh(id), t = fract(uT * 1.25 + h), r = length(fract(q) - .5 + (h - .5) * .35); sk += .3 * uRain * (1. - t) * step(abs(r - t * .42), .035); }
+      c = mix(c, c * .72, step(th - .025, n) * step(.03, uWet)); return mix(c, sk, in1 * .8);
+    }`;
+  const wetU = (s) => { s.uniforms.uWet = ST.wet; s.uniforms.uRain = ST.rain; s.uniforms.uT = ST.time; s.uniforms.uSky = ST.skyC; };
 
   // leaves and thin things that would block the camera's view dissolve into dots
   const CLEAR = (v) => `float cd = length(${v}); if (cd < 5.2 && length(${v}.xy) < cd * .7 && fract(dot(floor(gl_FragCoord.xy), vec2(.7549, .5698))) > smoothstep(3.6, 5.2, cd)) discard;\n`;
@@ -185,13 +198,16 @@
     const { bare = 0, ...rest } = o;
     const m = new T.MeshToonMaterial({ gradientMap: ramp, ...rest });
     m.onBeforeCompile = (s) => {
-      s.uniforms.uSnow = ST.snow;
+      s.uniforms.uSnow = ST.snow; wetU(s);
       s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz;');
-      s.fragmentShader = `varying vec3 vW; uniform float uSnow; ${NOISE}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      s.fragmentShader = `varying vec3 vW; uniform float uSnow; ${NOISE} ${WET}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         float ga = gn(vW.xz * .5) * .6 + gn(vW.xz * 1.7) * .4, gb = gn(vW.xz * .045 + 7.);
         diffuseColor.rgb *= .94 + .11 * step(.52, ga) - .05 * step(ga, .3);
         vec3 snowC = mix(vec3(.80, .86, .97), vec3(.90, .93, .98), step(.42, gb * .7 + ga * .3)) - .05 * step(ga, .28);
-        diffuseColor.rgb = mix(diffuseColor.rgb, snowC, uSnow * smoothstep(${(bare - 0.12).toFixed(2)}, ${(bare + 0.04).toFixed(2)}, ga * .7 + gb * .3));`)
+        float melt = 1. - uSnow, md = gn(vW.xz * .09 + 21.) * .7 + ga * .3;
+        ${bare > 0.3 ? 'diffuseColor.rgb = puddle(diffuseColor.rgb, vW.xz, ga, length(vViewPosition));' : 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.27, .2, .13), .62 * step(.03, uWet) * step(mix(.8, .6, uWet), md));'}
+        snowC = mix(snowC, vec3(.68, .67, .66), melt * .45);
+        diffuseColor.rgb = mix(diffuseColor.rgb, snowC, min(1., uSnow * 4.) * smoothstep(${(bare - 0.12).toFixed(2)} + melt * .74, ${(bare + 0.04).toFixed(2)} + melt * .64, ga * .7 + gb * .3));`)
         .replace('#include <dithering_fragment>', GRAIN);
     };
     m.customProgramCacheKey = () => 'st-ground' + bare;
@@ -202,14 +218,15 @@
   ST.roadMat = (o = {}) => {
     const m = new T.MeshToonMaterial({ gradientMap: ramp, vertexColors: true, side: T.DoubleSide, ...o });
     m.onBeforeCompile = (s) => {
-      s.uniforms.uSnow = ST.snow; s.uniforms.uNight = ST.night;
+      s.uniforms.uSnow = ST.snow; s.uniforms.uNight = ST.night; wetU(s);
       s.vertexShader = 'attribute float side; varying float vS; varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = side; vW = (modelMatrix * vec4(position, 1.)).xyz;');
-      s.fragmentShader = `varying float vS; varying vec3 vW; uniform float uSnow, uNight; ${NOISE}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      s.fragmentShader = `varying float vS; varying vec3 vW; uniform float uSnow, uNight; ${NOISE} ${WET}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         float ra = gn(vW.xz * .8), rb = gn(vW.xz * .11 + 3.);
         diffuseColor.rgb *= .95 + .09 * step(.55, ra) - .05 * step(rb, .3);
+        diffuseColor.rgb = puddle(diffuseColor.rgb, vW.xz, ra, length(vViewPosition));
         if (vS >= 0.) {
           float sl = smoothstep(.83, .9, vS + (ra - .5) * .2) * step(vS, 1.5);
-          diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.55, .56, .6), vec3(.86, .89, .95), step(.93, vS + (ra - .5) * .14)), sl * uSnow);
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.55, .56, .6), vec3(.86, .89, .95), step(.93, vS + (ra - .5) * .14)), sl * smoothstep(.1, 1., uSnow));
         }`).replace('#include <dithering_fragment>', GRAIN);
     };
     m.customProgramCacheKey = () => 'st-road';
@@ -247,7 +264,7 @@
             diffuseColor.rgb = mix(diffuseColor.rgb, g, mm * .94);
             yhG = mix(vec3(1., .66, .25), vec3(.75, .9, 1.), step(.86, fract(r * 9.1))) * mm * step(.52, r) * uNight * .85;
           } else if (vFac.x < -.01) yhG = diffuseColor.rgb * -vFac.x * (.2 + .8 * uNight);
-          ${snow ? 'else if (vFac.x < .1) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.88, .92, .98), uSnow * smoothstep(.5, .72, vUp));' : ''}`)
+          ${snow ? 'else if (vFac.x < .1) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.88, .92, .98), smoothstep(.5, 1., uSnow) * smoothstep(.5, .72, vUp));' : ''}`)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += yhG;')
         .replace('#include <dithering_fragment>', GRAIN);
       if (near) s.fragmentShader = s.fragmentShader.replace('void main() {', 'void main() {\n' + CLEAR('vViewPosition'));
@@ -345,6 +362,7 @@
   const G = (ST.g = {
     box: (w, h, d) => memo(`b${w},${h},${d}`, () => new T.BoxGeometry(w, h, d)),
     ball: (r = 1, a = 16, b = 12) => memo(`s${r},${a},${b}`, () => new T.SphereGeometry(r, a, b)),
+    torus: (r = 0.3, t = 0.1, a = 8, b = 16) => memo(`t${r},${t},${a},${b}`, () => new T.TorusGeometry(r, t, a, b)),
     dome: (a = 24, b = 8) => memo(`d${a},${b}`, () => new T.SphereGeometry(1, a, b, 0, Math.PI * 2, 0, Math.PI / 2)),
     cyl: (a, b, h, n = 14, open = false) => memo(`c${a},${b},${h},${n},${open}`, () => new T.CylinderGeometry(a, b, h, n, 1, open)),
     cone: (r, h, n = 10) => memo(`k${r},${h},${n}`, () => new T.ConeGeometry(r, h, n)),

@@ -14,7 +14,7 @@
     // ---------------------------------------------------------------- lanes
     /** one stretch of lane, as points to follow */
     lane(e, dir, i, s0, s1) {
-      const off = dir * (e.median / 2 + e.lane * (i + 0.5)), S = [s0, ...(dir > 0 ? e.cum.filter((c) => c > s0 + 0.5 && c < s1 - 0.5) : e.cum.filter((c) => c < s0 - 0.5 && c > s1 + 0.5).reverse()), s1], pts = S.map((s) => { this.map.at(e, s, off, _p); return [_p.x, _p.z, _p.y]; });
+      const base = e.median / 2 + e.lane * (i + 0.5), work = e.works && e.works.some((w) => w.of.on && w.dir === dir && w.lane === i), off = dir * base; if (work) { const n = Math.max(1, Math.ceil(Math.abs(s1 - s0) / 5)), P = []; for (let k = 0; k <= n; k++) { const s = lerp(s0, s1, k / n); this.map.at(e, s, dir * (base - e.lane * ST.Works.shift(e, dir, i, s)), _p); P.push([_p.x, _p.z, _p.y]); } return this.seg(P, { e, dir, i, node: dir > 0 ? e.b : e.a }); } const S = [s0, ...(dir > 0 ? e.cum.filter((c) => c > s0 + 0.5 && c < s1 - 0.5) : e.cum.filter((c) => c < s0 - 0.5 && c > s1 + 0.5).reverse()), s1], pts = S.map((s) => { this.map.at(e, s, off, _p); return [_p.x, _p.z, _p.y]; });
       return this.seg(pts, { e, dir, i, node: dir > 0 ? e.b : e.a });
     }
     seg(pts, o) { const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, cum, len: cum[cum.length - 1], ...o }; }

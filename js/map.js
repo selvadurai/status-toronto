@@ -16,7 +16,7 @@
       const [ox, oz] = data.origin;
       this.X = (mx) => (mx - ox) * this.k; this.Z = (my) => (my - oz) * this.k;
       this.MX = (x) => x / this.k + ox; this.MY = (z) => z / this.k + oz;
-      this.bounds = { x0: this.X(52), x1: this.X(560), z0: this.Z(44), z1: this.Z(352) };
+      this.bounds = { x0: this.X(52), x1: this.X(560), z0: this.Z(8), z1: this.Z(352) };
       this.lake = data.lake.map(([a, b]) => [this.X(a), this.Z(b)]);
       this.districts = data.districts.map((d) => ({ ...d, x0: this.X(d.rect[0]), z0: this.Z(d.rect[1]), x1: this.X(d.rect[0] + d.rect[2]), z1: this.Z(d.rect[1] + d.rect[3]) }));
       this.places = {};

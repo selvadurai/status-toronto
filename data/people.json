@@ -25,6 +25,8 @@
     "pankaj_track": { "like": "pankaj", "top": { "color": "#8d9299", "sleeves": "#8d9299", "cuff": "#5d6269", "zip": "#f3f1ea", "collar": "#8d9299" }, "bottom": { "color": "#8d9299" }, "feet": { "color": "#f3f1ea", "sock": "#fbf5e6" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1 } },
     "pankaj_night": { "like": "pankaj", "top": { "color": "#26262b", "sleeves": "#26262b", "cuff": "#f3b429", "zip": "#f3b429", "collar": "#26262b" }, "bottom": { "color": "#26262b" }, "feet": { "color": "#f3f1ea", "sock": "#fbf5e6" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1 } },
     "pankaj_vest": { "like": "pankaj_hoodie", "top": { "color": "#24487c", "sleeves": "#e9e6dc", "puffer": 1, "zip": "#f3b429", "cuff": "#cfcabd" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1, "toque": "#26262b" } },
+    "pankaj_street": { "like": "pankaj", "top": { "color": "#26262b", "puffer": 1, "zip": "#8d9299", "cuff": "#17171b" }, "bottom": { "color": "#2f3440", "wide": 1.06 }, "feet": { "color": "#f3f1ea", "sock": "#26262b" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1, "toque": "#26262b" }, "mood": "calm" },
+    "pankaj_wedding": { "like": "pankaj", "top": { "color": "#26262b", "sleeves": "#f3f1ea", "collar": "#f3f1ea", "vneck": "#f3f1ea", "cuff": "#f3f1ea", "trim": "#c49a3a" }, "bottom": { "color": "#26262b" }, "feet": { "color": "#1f1c1b", "sole": "#1f1c1b" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1, "tie": "#8f2c3a" }, "mood": "calm" },
     "priya": { "build": "woman", "skin": "#a8653a", "hair": { "style": "braid", "color": "#1d1512" }, "top": { "color": "#6b4226", "collar": "#6b4226", "sleeves": "#6b4226", "short": 1 }, "bottom": { "color": "#2f3440" }, "feet": { "color": "#26262b", "sock": "#fbf5e6" }, "extras": { "apron": "#e8a13a", "visor": "#6b4226", "headset": 1, "badge": "#fff6dc" }, "carry": 1, "mood": "tired" },
     "registrar": { "build": "slim", "skin": "#e8c0a0", "hair": { "style": "slick", "color": "#8a7a6a" }, "top": { "color": "#24487c", "collar": "#ffffff", "sleeves": "#24487c", "vneck": "#ffffff", "trim": "#f3b429" }, "bottom": { "color": "#4a4338" }, "feet": { "color": "#3a2418" }, "extras": { "glasses": "#26262b", "lanyard": "#f3b429" }, "mood": "calm" },
     "plowman": { "build": "big", "skin": "#d99a78", "hair": { "style": "short", "color": "#6b5a50" }, "beard": { "color": "#6b5a50", "full": 1 }, "top": { "color": "#f0792b", "hivis": 1 }, "bottom": { "color": "#2f3440" }, "feet": { "kind": "boots", "color": "#7a4a26", "sole": "#3a2418" }, "extras": { "toque": "#24487c", "gloves": "#26262b" }, "mood": "tired" },
@@ -105,7 +107,17 @@
     ],
     "bottoms": [{ "color": "#3a4a5c" }, { "color": "#4b4744" }, { "color": "#2f3b52" }, { "color": "#6b5a45" }],
     "feet": [{ "kind": "boots", "color": "#5a3f2c", "sole": "#3a2a20" }, { "kind": "boots", "color": "#2b2b30", "sole": "#1f1c1b" }, { "color": "#f3f1ea" }],
-    "extras": [{ "toque": "#b9242c" }, { "scarf": "#f3b429" }, { "toque": "#2b5a80", "pom": 0, "scarf": "#d9d3c4" }, { "furhood": "#cbb08a" }, { "toque": "#3b3a3d", "pom": 0 }, { "headphones": "#f7f2e4" }, { "scarf": "#8f2c3a", "glasses": "#3a2c22" }, { "toque": "#f3b429" }]
+    "extras": [{ "toque": "#b9242c" }, { "scarf": "#f3b429" }, { "toque": "#2b5a80", "pom": 0, "scarf": "#d9d3c4" }, { "furhood": "#cbb08a" }, { "toque": "#3b3a3d", "pom": 0 }, { "headphones": "#f7f2e4" }, { "scarf": "#8f2c3a", "glasses": "#3a2c22" }, { "toque": "#f3b429" }],
+    "seasons": {
+      "spring": {
+        "tops": [
+          { "color": "#f3b429", "coat": 0.3, "zip": "#c98a1f" }, { "color": "#5fa0c4", "zip": "#3b6f8f" }, { "color": "#8f2c3a", "sleeves": "#8f2c3a" }, { "color": "#c9b58a", "coat": 0.36, "zip": "#7a5a34" },
+          { "color": "#4d7a55", "zip": "#2f4d36" }, { "color": "#e9e4d6" }, { "color": "#6b4a86", "zip": "#4a3260" }, { "color": "#e58aa5" }, { "color": "#3f6fa8", "coat": 0.3, "zip": "#fbf1d8" }
+        ],
+        "feet": [{ "color": "#f3f1ea" }, { "color": "#b9242c" }, { "kind": "boots", "color": "#f3b429", "sole": "#c98a1f" }, { "color": "#26262b" }],
+        "extras": [{}, { "headphones": "#f7f2e4" }, { "cap": "#24487c" }, { "scarf": "#e7b7c8" }, { "glasses": "#3a2c22" }, { "hood": 1 }, { "toque": "#8d9299", "pom": 0 }]
+      }
+    }
   },
   "voices": {
     "pankaj": { "name": "Pankaj", "rate": 6.2 },
