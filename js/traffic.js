@@ -94,7 +94,7 @@
       if (ai.lost > 6 && !this.G.sees(v.pos.x, 1, v.pos.z)) { ai.s = s; ai.mode = 'rail'; ai.speed = 0; ai.lost = 0; return; } const a = Traffic.along(g, Math.min(g.len, s + 7), _p), to = Math.atan2(a.x - v.pos.x, a.z - v.pos.z), turn = wrap(to - v.yaw); if (Math.abs(turn) > 1.9) v.drive(dt, -0.7, clamp(turn, -1, 1), false); else v.drive(dt, v.speed < 6 ? 0.7 : 0, clamp(-turn * 1.8, -1, 1), false);
     }
     /** pull the driver out: they are left standing on the road, with opinions */
-    evict(v) { const G = this.G, had = v.ai; this.leave(v); if (v.parked !== undefined) { this.parked.delete(v.parked); this.taken.set(v.parked, this.t + 240); v.parked = undefined; } if (had && v.voice) { const p = v.at(v.hw + 0.9, 0.2); G.people.angry(p.x, p.z, v); } v.driver = null; }
+    evict(v) { const G = this.G, had = v.ai; this.leave(v); if (v.parked !== undefined) { this.parked.delete(v.parked); this.taken.set(v.parked, this.t + 240); v.parked = undefined; } if (had && v.voice) { const p = v.at(v.hw + 0.9, 0.2); G.people.angry(p.x, p.z, v); } if (!v.mine && !v.mission) { if (v.id === 'police') G.police.report(G.police.R.crimes.cop, v.pos.x, v.pos.z); else G.police.crime(had ? 'jack' : 'steal', v.pos.x, v.pos.z); } v.driver = null; }
   }
   ST.Traffic = Traffic;
 })();

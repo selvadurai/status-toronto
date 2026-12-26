@@ -40,7 +40,7 @@
     /** keep: leave the checkpoint in the save, for quitting to the title */
     stop(keep) { this.halt(); this.clean(); this.now = null; if (!keep) this.G.save.check = null; }
     async fail(why) { if (!this.now || this.now.dead) return; const G = this.G; this.halt(); G.sound.play('failed'); G.ui.banner('Mission failed', why, 'Try again from the last checkpoint', 'fail', 2.8); G.busy = true; await G.sleep(2300); G.busy = false; if (this.now) this.retry(); }
-    async retry() { const G = this.G; if (!this.now) return; if (!this.now.dead) this.halt(); const c = this.cp || { i: 0 }; G.busy = true; await G.ui.wipe('Again', G.save.difficulty === 'hard' ? 'You chose this' : 'Nobody saw that', () => { this.clean(); if (this.cp) this.restore(c.step, true); }); G.busy = false; this.play(this.cp ? c.i + 1 : 0); }
+    async retry(arms) { const G = this.G; G.police.clear(); if (!this.now) return; if (!this.now.dead) this.halt(); const c = this.cp || { i: 0 }; G.busy = true; await G.ui.wipe('Again', G.save.difficulty === 'hard' ? 'You chose this' : 'Nobody saw that', () => { this.clean(); G.fight.clear(); if (this.cp && this.cp.kit) G.fight.back(this.cp.kit); if (this.cp) this.restore(c.step, true); }); G.busy = false; this.play(this.cp ? c.i + 1 : 0); }
     done() {
       const G = this.G, { def, replay } = this.now, s = G.save, pay = replay ? Math.round(def.reward / 4) : def.reward; this.halt(); this.now = null; s.check = null; for (const id in G.people.actors) if (!G.indoors) G.people.dismiss(id); for (const k in this.cars) { this.cars[k].keep = false; } this.cars = {}; G.jobs.clear(); if (!s.missions.includes(def.id)) { s.missions.push(def.id); s.mission = Math.max(s.mission, def.number + 1); s.relations.cousin++; } G.pay(pay); G.sound.play('passed'); G.ui.banner(`Mission ${def.number} passed`, def.title, `+${ST.money(pay)}`, 'done', 4.2); G.afterMission(def); G.store(true);
     }
@@ -66,7 +66,7 @@
     // ---------------------------------------------------------------- the verbs
     async do_world(s) { const G = this.G; if (s.hour && (!s.from || G.world.hour < s.from || G.world.hour > s.to)) G.world.setHour(s.hour); if (s.weather) G.world.setWeather(s.weather, false); }
     async do_outfit(s) { this.G.wear(s.id); }
-    async do_check(s, i) { const first = !this.cp; this.cp = { i, step: s }; this.restore(s, first); if (!this.now.replay) { this.G.save.check = { id: this.now.id, i }; this.G.saveSoon(); } }
+    async do_check(s, i) { const first = !this.cp; this.cp = { i, step: s, kit: this.G.fight.keep() }; this.restore(s, first); if (!this.now.replay) { this.G.save.check = { id: this.now.id, i }; this.G.saveSoon(); } }
     async do_talk(s) { const L = s.lines.map((l) => { if (typeof l === 'string') return l; const o = this.G.jobs.list.find((q) => !q.free); return o && o.heat >= l.heat ? l.hot : l.cold; }); await this.G.talk(L, { cam: s.cam, shoes: s.shoes }); if (this.now.dead) throw STOP; }
     async do_chat(s) { const p = this.G.chat(s.lines); if (s.wait) { let over = false; p.then(() => (over = true)); await this.until(() => over); } }
     async do_send(s) { const p = this.G.people.actors[s.id]; if (p) p.go(s.to[0], s.to[1], { speed: s.speed, then: (q) => s.face && q.face(s.face[0], s.face[1]) }); }

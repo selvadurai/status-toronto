@@ -60,6 +60,12 @@
     "officer": {
       "build": "woman", "skin": "#e3a062", "hair": { "style": "bun", "color": "#2a1c18" }, "top": { "color": "#1f3a5f", "collar": "#1f3a5f", "hivis": 1 }, "bottom": { "color": "#24262e" }, "feet": { "kind": "boots", "color": "#2b2b30", "sole": "#1f1c1b" }, "extras": { "cap": "#1f3a5f", "badge": "#f5c518" }, "mood": "tired"
     },
+    "cop1": {
+      "build": "big", "skin": "#e3b08a", "hair": { "style": "fade", "color": "#7a4a26" }, "stache": "#7a4a26", "top": { "color": "#1f2c45", "collar": "#1f2c45", "zip": "#0f1826" }, "bottom": { "color": "#1b2233" }, "feet": { "kind": "boots", "color": "#26262b", "sole": "#1f1c1b" }, "extras": { "cap": "#1f2c45", "badge": "#f5c518", "gloves": "#26262b" }, "mood": "tired"
+    },
+    "cop2": {
+      "build": "woman", "skin": "#8a5230", "hair": { "style": "bun", "color": "#1b1310" }, "top": { "color": "#1f2c45", "collar": "#1f2c45", "zip": "#0f1826" }, "bottom": { "color": "#1b2233" }, "feet": { "kind": "boots", "color": "#26262b", "sole": "#1f1c1b" }, "extras": { "cap": "#1f2c45", "badge": "#f5c518", "gloves": "#26262b" }, "mood": "calm"
+    },
     "customer1": { "build": "man", "skin": "#8a5230", "hair": { "style": "fade", "color": "#1b1310" }, "top": { "color": "#3b7fd0", "short": 1 }, "bottom": { "color": "#4b4744" }, "feet": { "color": "#f3f1ea" }, "extras": {}, "mood": "calm" },
     "customer2": { "build": "woman", "skin": "#f2bd88", "hair": { "style": "long", "color": "#241a16" }, "top": { "color": "#e58aa5" }, "bottom": { "color": "#3a4a5c" }, "feet": { "color": "#f7f2e4" }, "extras": { "glasses": "#b0303a" }, "mood": "calm" },
     "customer3": { "build": "big", "skin": "#efc096", "hair": { "style": "bald", "color": "#b9b2a8" }, "beard": { "color": "#b9b2a8", "full": 1 }, "top": { "color": "#5c7a4a", "trim": "#f3b429" }, "bottom": { "color": "#4b5a6b" }, "feet": { "color": "#8a4a2a" }, "extras": {}, "mood": "calm" },
@@ -91,6 +97,7 @@
     "concierge": { "name": "Concierge", "rate": 4.6 },
     "bro": { "name": "Condo bro", "rate": 5.4 },
     "officer": { "name": "Curb officer", "rate": 6.4 },
+    "cop": { "name": "Police officer", "rate": 5.6 }, "cop1": { "name": "Police officer", "rate": 5.4 }, "cop2": { "name": "Police officer", "rate": 6 },
     "app": { "name": "Rydr app", "rate": 9 },
     "pa": { "name": "Airport speaker", "rate": 5.2 },
     "customer1": { "name": "Customer", "rate": 5.8 },

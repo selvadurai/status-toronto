@@ -2,7 +2,7 @@
   "_about": "Missions as lists of steps, played in order by js/missions.js. Places can be [x, z] in metres, a place id with a part (basement.stop), or { house: [x, z] } for the nearest front door. check: a checkpoint; if you fail you restart there. along: things said on the way.",
   "missions": [
     {
-      "id": "m01", "number": 1, "title": "Welcome to Canada", "sub": "Get home. Try not to be a statistic.", "act": 1, "reward": 200, "start": "arrivals.door", "auto": true, "next": "m02",
+      "id": "m01", "number": 1, "title": "Welcome to Canada", "sub": "Get home. Try not to be a statistic.", "act": 1, "reward": 200, "police": false, "start": "arrivals.door", "auto": true, "next": "m02",
       "steps": [
         { "do": "world", "hour": 17.6, "weather": "flurries" },
         { "do": "outfit", "id": "student" },
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "m02", "number": 2, "title": "Five Stars Only", "sub": "Everyone is watching you on the map.", "act": 1, "reward": 260, "start": [-1088.5, -262.4], "giver": "cousin", "stand": [-1088.5, -262.4, -0.9],
+      "id": "m02", "number": 2, "title": "Five Stars Only", "sub": "Everyone is watching you on the map.", "act": 1, "reward": 260, "police": false, "start": [-1088.5, -262.4], "giver": "cousin", "stand": [-1088.5, -262.4, -0.9],
       "steps": [
         { "do": "world", "weather": "flurries", "from": 8.5, "to": 15.5, "hour": 9.2 },
         { "do": "check", "player": [-1090.6, -261, 2.2], "cast": [["cousin", "cousin", -1088.5, -262.4, -0.9]], "cars": [["cousin", "cousin", -1088, -268.2, 1.5708]] },

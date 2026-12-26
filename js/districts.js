@@ -7,7 +7,7 @@
 
   class City {
     constructor(scene, world, map, shops, quality) {
-      this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = [];
+      this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = [];
       this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.closed(); this.street(); this.fields(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
     }
     // ---------------------------------------------------------------- loading by distance
@@ -16,6 +16,8 @@
     add(x, z, ry, base, detail) { const c = this.chunk(x, z); if (base) c.base.push([x, z, ry, base]); if (detail) c.detail.push([x, z, ry, detail]); }
     /** solid box in the kit's own space, only recorded once */
     solid(k, x, z, w, d, top = 99, base = -1, thin) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.box(p.x, p.z, w, d, k.yaw, top, base); if (thin) o.thin = true; }
+    /** somewhere to wait for the police to lose interest: a dumpster, with the way out along dx, dz */
+    hide(k, x, z, dx, dz) { if (!k.dry) return; const p = k.pt(x, 0, z), a = p.x, b = p.z, q = k.pt(x + dx, 0, z + dz); this.hides.push({ x: a, z: b, yaw: Math.atan2(q.x - a, q.z - b) }); }
     post(k, x, z, r, top = 99) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.circ(p.x, p.z, r, top); o.thin = true; }
     take(x, z, w, d, ry = 0) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; this.occ.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); }
     free(x, z, w, d, ry = 0, pad = 1) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; const a = x - w / 2 - pad, b = x + w / 2 + pad, c = z - d / 2 - pad, e = z + d / 2 + pad; return !this.occ.some((o) => a < o[1] && b > o[0] && c < o[3] && e > o[2]); }
@@ -75,7 +77,7 @@
       const lot = p.district === 'brampton'; if (lot) { this.padAt(p.x + Math.sin(ry) * 9, p.z + Math.cos(ry) * 10, ry, 26, 28, 0x6b6970, 0.7); for (const i of [-3, -2, 2, 3]) if (this.rnd() < 0.45) this.parking.push({ x: p.x + i * 3 * Math.cos(ry), z: p.z + Math.cos(ry) * 15.2, yaw: ry + PI }); }
       this.add(p.x, p.z, ry, (k) => { k.rbox(0, 0, 0, W, 4.6, D, 1.4, wall); k.rbox(0, 4.4, 0, W + 0.6, 0.55, D + 0.6, 1.6, trim); k.box(0, 4.9, D / 2 - 0.6, 11, 2, 0.5, trim); k.sign(s.sign, 0, 6.05, D / 2 - 0.33, 10.6, 1.5, { bg: s.bg, fg: s.fg, edge: s.fg }); this.solid(k, 0, 0, W, D, 4.95); }, (k) => {
         const z = D / 2; for (const x of [-1, 1]) k.box(x * 5, 0.8, z - 0.05, 5, 2.5, 0.25, 0xe9d9b4, { win: [5, 1.7, 2.5] }); k.box(0, 0, z + 0.05, 2.6, 3, 0.3, trim); for (const x of [-0.55, 0.55]) k.box(x, 0.15, z + 0.2, 0.98, 2.5, 0.1, 0xbfe0ea, { glow: 0.8, ol: 0.6 }); k.sign(s.sub, 0, 3.75, z + 0.14, 8, 0.7, { bg: s.fg, fg: s.bg, edge: s.bg }); k.box(0, 3.2, z + 0.9, 4, 0.18, 1.9, trim); k.sign(s.window, 5, 1.3, z + 0.12, 3, 0.95, { bg: '#fbf1d8', fg: '#2a170c' });
-        k.box(-W / 2 - 0.6, 0, -2, 1, 1.5, 1.6, 0x3f5a48); this.solid(k, -W / 2 - 0.6, -2, 1, 1.6, 1.5); k.cyl(4, 4.9, -2, 0.5, 0.5, 1.1, 0x9aa4ad); k.box(-3, 4.9, -2, 2.4, 1.1, 1.6, 0x9aa4ad);
+        k.box(-W / 2 - 0.6, 0, -2, 1, 1.5, 1.6, 0x3f5a48); this.solid(k, -W / 2 - 0.6, -2, 1, 1.6, 1.5); this.hide(k, -W / 2 - 0.6, -2, -1, 0); k.cyl(4, 4.9, -2, 0.5, 0.5, 1.1, 0x9aa4ad); k.box(-3, 4.9, -2, 2.4, 1.1, 1.6, 0x9aa4ad);
         if (lot) { this.lot(k, -10.5, 10.5, z + 6.5, z + 11.5, 7); k.cyl(11.5, 0, z + 13, 0.16, 0.16, 6, 0x4a4f57); k.rbox(11.5, 5.2, z + 13, 4, 2.4, 0.5, 0.2, trim); for (const q of [0, 1]) k.sign(s.sign.replace(' DA ', '\nDA ').replace(/^(\w+) (\w+)$/, '$1\n$2'), 11.5, 6.4, z + 13 + (q ? -0.27 : 0.27), 3.7, 2.1, { bg: s.bg, fg: s.fg, edge: s.fg, ry: q ? PI : 0 }); this.post(k, 11.5, z + 13, 0.2, 6); }
         if (s.drive) { k.box(W / 2 + 0.2, 1, 0, 0.5, 1.5, 1.8, 0x2f3338); k.sign('DRIVE-THRU\n14 CARS AHEAD', W / 2 + 0.35, 3.3, 0, 3.6, 1, { bg: s.bg, fg: s.fg, ry: HALF }); k.rbox(W / 2 + 4.5, 0, 6, 0.5, 2.3, 1.6, 0.1, 0x2f3338); k.sign('MENU\n(same)', W / 2 + 4.77, 1.5, 6, 1.3, 1.2, { bg: '#fbf1d8', fg: '#7a3a24', ry: HALF }); }
       });
