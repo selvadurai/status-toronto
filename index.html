@@ -19,7 +19,8 @@
   <button id="minibox" aria-label="Open the map"><canvas id="mini"></canvas><b id="north">N</b><i id="lift"></i></button>
   <div id="where"><b id="place"></b><span id="clock"></span></div>
   <div id="tr">
-    <div class="row"><span id="cash">$0</span><button class="ic" id="b-phone" aria-label="Phone"><kbd></kbd></button><button class="ic" id="b-pause" aria-label="Pause"><kbd></kbd></button></div>
+    <div class="row"><span id="stars" hidden aria-label="Wanted level"></span><span id="cash">$0</span><button class="ic" id="b-phone" aria-label="Phone"><kbd></kbd></button><button class="ic" id="b-pause" aria-label="Pause"><kbd></kbd></button></div>
+    <button id="gun" aria-label="Weapon. Hold for the wheel."><canvas width="200" height="108"></canvas><b></b><small></small></button>
     <div id="goal" hidden><b></b><span></span><em></em></div>
     <div id="orders"></div>
   </div>
@@ -28,10 +29,11 @@
   <div id="teach" hidden></div>
   <button id="prompt" hidden><kbd></kbd><span></span></button>
   <div id="pads">
-    <div class="foot"><button id="t-jump" class="pad big2">Jump</button><button id="t-duck" class="pad">Duck</button><button id="t-run" class="pad">Run</button></div>
+    <div class="foot"><button id="t-hit" class="pad stop">Hit</button><button id="t-aim" class="pad">Block</button><button id="t-jump" class="pad big2">Jump</button><button id="t-duck" class="pad">Duck</button><button id="t-run" class="pad">Run</button></div>
     <div class="wheel"><button id="t-gas" class="pad big2 go">Gas</button><button id="t-brake" class="pad stop">Brake</button><button id="t-hand" class="pad">Drift</button><button id="t-horn" class="pad">Horn</button><button id="t-out" class="pad">Out</button></div>
   </div>
 </div>
+<div id="cross" hidden aria-hidden="true"><i></i></div>
 <div id="stick" hidden><i></i></div>
 <div id="sub" hidden><canvas width="128" height="128"></canvas><div><b></b><p></p></div><span id="next">▾</span></div>
 <div id="toasts" role="status"></div>
@@ -41,6 +43,7 @@
 
 <section id="phone" hidden aria-label="Phone"></section>
 <section id="photo" hidden><i></i><i></i><i></i><i></i><div class="bar"><button class="small" id="ph-exit">Done</button><button id="ph-snap" aria-label="Take the picture"></button><label>Zoom <input id="ph-zoom" type="range" min="18" max="75" value="50"></label></div></section>
+<section id="wheel" hidden aria-label="Weapon wheel"><div class="ring"><canvas></canvas><div class="mid"></div></div><div class="acts"><button class="small" data-less>▲ Change</button><button class="small" data-more>▼ Change</button><button class="small on" data-done>Done</button></div></section>
 <section id="panel" class="screen" hidden></section>
 <section id="map" class="screen" hidden></section>
 <section id="title" class="screen" hidden></section>
@@ -59,6 +62,9 @@
 <script src="js/fx.js"></script>
 <script src="js/traffic.js"></script>
 <script src="js/people.js"></script>
+<script src="js/arms.js"></script>
+<script src="js/fight.js"></script>
+<script src="js/wheel.js"></script>
 <script src="js/player.js"></script>
 <script src="js/rooms.js"></script>
 <script src="js/audio.js"></script>

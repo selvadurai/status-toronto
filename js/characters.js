@@ -250,6 +250,11 @@
       }
       ph(G.pill(r * 0.9, 0.05, 3, 6), X.glasses, { p: [0, 0.03, H.rz + 0.05], r: [0, 0, PI / 2], ol: 0.4 });
     }
+    if (X.mask) { // a ski mask: wool everywhere but a slot for the eyes
+      const m = X.mask, up = (v) => lerp(PI / 2, 0.25, v), dn = (v) => lerp(-0.17, -PI / 2 + 0.15, v); ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, up(v), 0.05), 30, 8), m, {}); ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, dn(v), 0.05), 30, 9), m, {});
+      ph(ST.surface((u, v) => headPoint(H, 0.86 + u * (2 * PI - 1.72), lerp(0.27, -0.19, v), 0.05), 26, 4), m, {}); if (X.maskHoles) for (const s of [0]) ph(G.ring(0.075, 0.018, 6, 16), X.maskHoles, { p: headPoint(H, s, -0.42, 0.05), s: [1, 0.55, 1], ol: 0.3 });
+    }
+    if (X.facemask) { const c = X.facemask; ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * 1.15, lerp(-0.1, -0.95, v) - Math.pow(Math.abs(u * 2 - 1), 3) * 0.02, 0.045 + 0.035 * (1 - Math.abs(u * 2 - 1))), 18, 8), c, {}); for (const s of [-1, 1]) ph(ST.surface((u, v) => headPoint(H, s * lerp(1.1, 1.75, u), lerp(-0.12, -0.2, v), 0.035), 6, 2), c, { ol: 0.3 }); }
     if (X.toque) {
       const c = X.toque === 1 ? 0xb9242c : X.toque;
       ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, lerp(PI / 2, 0.42, v), 0.1 + 0.07 * (1 - v)), 30, 7), c, {});
@@ -402,10 +407,31 @@
         case 'wave': R.set(-sh - 0.2 + Math.sin(t * 8) * 0.07, tH + 0.26, 0.09); this.poleR.set(-1, -0.35, 0); break;
         case 'fist': R.set(-0.2, tH + 0.04 + Math.sin(t * 14) * 0.06, 0.34); this.poleR.set(-1, -0.7, 0); break;
         case 'facepalm': R.set(-0.05, tH + 0.18, 0.2); this.poleR.set(-0.8, -0.8, 0.4); break;
+        // fighting
+        case 'guard': L.set(0.12, tH * 0.98 + Math.sin(t * 7) * 0.012, 0.29); R.set(-0.15, tH * 0.92 - Math.sin(t * 7) * 0.012, 0.23); this.poleL.set(0.6, -1, -0.1); this.poleR.set(-0.6, -1, -0.1); rate = 22; break;
+        case 'cock': L.set(0.12, tH * 0.98, 0.27); R.set(-0.27, tH * 0.86, -0.02); this.poleR.set(-0.7, -0.4, -1); rate = 26; break;
+        case 'jabR': R.set(-0.03, tH * 0.98, reach * 0.94); L.set(0.13, tH * 0.98, 0.2); rate = 46; break;
+        case 'jabL': L.set(0.03, tH * 0.98, reach * 0.94); R.set(-0.13, tH * 0.94, 0.2); rate = 46; break;
+        case 'ready': R.set(-0.24, tH * 0.52 + Math.sin(t * 3) * 0.01, 0.26); this.poleR.set(-0.7, -0.8, -0.5); break;
+        case 'wind': R.set(-0.33, tH + 0.2, -0.1); this.poleR.set(-1, 0.1, -0.3); rate = 28; break;
+        case 'hit': R.set(0.16, tH * 0.42, 0.4); this.poleR.set(-0.8, -0.2, -0.2); rate = 38; break;
+        case 'ready2': R.set(-0.14, tH * 0.44, 0.26); L.set(-0.04, tH * 0.54, 0.34); this.poleL.set(1, -0.6, 0); this.poleR.set(-1, -0.6, -0.2); break;
+        case 'wind2': R.set(-0.3, tH * 1.1, -0.02); L.set(-0.18, tH * 1.16, 0.12); this.poleL.set(0.7, -0.4, 0.8); this.poleR.set(-1, 0, -0.3); rate = 26; break;
+        case 'hit2': R.set(0.2, tH * 0.44, 0.36); L.set(0.3, tH * 0.5, 0.28); this.poleR.set(-0.8, -0.2, 0); rate = 36; break;
+        case 'block': R.set(-0.05, tH * 1.04, 0.32); L.set(0.09, tH * 0.86, 0.3); this.poleL.set(1, -0.5, 0); this.poleR.set(-1, -0.5, 0); rate = 26; break;
+        case 'aim1': R.set(-0.05, tH * 0.93 + (P.aimY || 0) * 0.4, reach * 0.97); L.set(0.01, tH * 0.89 + (P.aimY || 0) * 0.4, reach * 0.88); this.poleR.set(-0.5, -1, 0); this.poleL.set(0.6, -1, 0); rate = 30; break;
+        case 'aim2': R.set(-0.11, tH * 0.78, 0.17); L.set(-0.02, tH * 0.84 + (P.aimY || 0) * 0.3, 0.44); this.poleR.set(-1, -0.5, -0.4); this.poleL.set(0.8, -1, 0.1); rate = 26; break;
+        case 'low2': R.set(-0.19, tH * 0.36, 0.17); L.set(0.13, tH * 0.56, 0.3); this.poleR.set(-1, -0.2, -0.5); this.poleL.set(1, -0.8, 0); break;
+        case 'throw0': R.set(-0.26, tH + 0.17, -0.2); L.set(0.2, tH * 0.9, 0.36); this.poleR.set(-1, -0.1, -0.4); rate = 22; break;
+        case 'throw1': R.set(-0.02, tH * 0.8, reach * 0.93); L.set(sh + 0.05, tH * 0.4, -0.08); rate = 40; break;
+        case 'cuffed': R.set(-0.05, tH * 0.2, -0.24); L.set(0.05, tH * 0.2, -0.24); this.poleL.set(1, 0, -0.6); this.poleR.set(-1, 0, -0.6); break;
+        case 'up': L.set(sh + 0.1, tH + 0.2, 0.06); R.set(-sh - 0.1, tH + 0.2, 0.06); this.poleL.set(1, -0.3, 0); this.poleR.set(-1, -0.3, 0); break;
+        case 'dance': L.set(sh + 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.sin(t * 9)) * 0.14, 0.1); R.set(-sh - 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.cos(t * 9)) * 0.14, 0.1); this.poleL.set(1, 0, 0.1); this.poleR.set(-1, 0, 0.1); rate = 26; break;
       }
       if (P.air > 0.5 && P.arms === 'swing') { L.set(sh + 0.24, tH * 0.72, 0.06); R.set(-sh - 0.24, tH * 0.72, 0.06); }
       const f = 1 - Math.exp(-rate * dt); this.handL.lerp(L, f); this.handR.lerp(R, f);
       ik(b.armL, b.foreL, this.handL, S.armU, S.armF, this.poleL); ik(b.armR, b.foreR, this.handR, S.armU, S.armF, this.poleR);
+      const gun = this.held.B; if (gun && gun.userData.gun) { const a = P.arms === 'aim2' ? 1 : 0; this.gunUp = damp(this.gunUp === undefined ? a : this.gunUp, a, 18, dt); const u = this.gunUp; gun.position.set(lerp(-0.13, -0.11, u), lerp(tH * 0.44, tH * 0.83, u), lerp(0.2, 0.2, u)); gun.rotation.set(lerp(-0.45, -(P.aimY || 0), u), lerp(1.05, 0, u), 0); gun.visible = this.down < 0.5; }
 
       // mouth moves while speaking; blink on relaxed faces
       if (this.talking > 0) { this.talking -= dt; const open = Math.sin(this.t * 17) + Math.sin(this.t * 11.3) > 0.1; this.setFace(open ? this.talkFace[0] : this.talkFace[1]); if (this.talking <= 0) this.setFace(this.mood || S.mood || 'calm'); return; }
@@ -433,6 +459,8 @@
     }
     ST.CAST = cast; ST.voices = D.voices; return cast;
   };
+  /** the same person with a ski mask on */
+  ST.masked = (look, color = 0x26262b) => { const k = look + '_mask'; if (ST.CAST[k]) return ST.CAST[k]; const c = ST.CAST[look], { toque, cap, visor, headset, headphones, turban, scarf, ...rest } = c.extras || {}; return (ST.CAST[k] = { ...c, key: k, hair: { style: 'bald', color: 0x1d1512 }, beard: null, stache: null, extras: { ...rest, mask: color } }); };
   ST.Character = Character; ST.faceTexture = faceTexture;
 
   /** the suitcase everyone in Sonipat signed off on */

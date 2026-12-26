@@ -11,14 +11,15 @@
     get tall() { return [STAND, DUCK, CRAWL][this.stance]; }
     warp(x, z, yaw = 0, y) { if (this.car) this.leave(true); this.pos.set(x, y === undefined ? this.G.world.ground(x, z, 0) : y, z); this.vel.set(0, 0, 0); this.vy = 0; this.air = false; this.busy = null; this.down = 0; this.char.pose.down = 0; this.head = this.yaw = yaw; this.root.rotation.set(0, yaw, 0); this.root.position.copy(this.pos); this.stance = 0; }
     look(face, sec = 2) { this.char.setFace(face); this.faceT = sec; }
-    hurt(n) { this.health = Math.max(8, this.health - n * this.G.hard.hurt); this.calm = 6; this.G.ui.hurt(); }
+    /** lose some health. Armour goes first. In a scene, never all of it. */
+    hurt(n) { const G = this.G, S = G.save; n *= G.hard.hurt * (this.tough > 0 ? 0.55 : 1); if (S.armour > 0) { const a = Math.min(S.armour, n * 0.75); S.armour -= a; n -= a; } this.health = Math.max(G.locked || G.busy || G.scene_ || !G.police ? 8 : 0, this.health - n); this.calm = 6; G.ui.hurt(); if (this.health <= 0) G.police.wasted(); }
 
     /** carry something in one hand. arms: 'bagR' for heavy things. */
-    hold(mesh, arms = null) { this.char.hold(mesh, 'R'); this.carry = mesh ? arms : null; }
+    hold(mesh, arms = null) { this.char.hold(mesh, 'R'); this.load = !!mesh; this.carry = mesh ? arms : null; if (mesh && this.char.held.B && this.char.held.B.userData.gun) this.char.hold(null, 'B'); if (this.G.fight) this.G.fight.shown = undefined; }
 
     // ---------------------------------------------------------------- on foot
     update(dt, I) {
-      const G = this.G, P = this.char.pose; this.faceT -= dt; this.calm = Math.max(0, (this.calm || 0) - dt); if (this.calm <= 0 && this.health < 100) this.health = Math.min(100, this.health + dt * 4);
+      const G = this.G, P = this.char.pose; this.faceT -= dt; this.calm = Math.max(0, (this.calm || 0) - dt); this.tough = Math.max(0, (this.tough || 0) - dt); this.fuel = Math.max(0, (this.fuel || 0) - dt); { const top = G.data.settings.heal[G.save.difficulty] || 60; if (this.calm <= 0 && this.health < top) this.health = Math.min(top, this.health + dt * 4); }
       if (this.faceT <= 0 && !(this.char.talking > 0)) this.char.setFace(this.health < 30 ? 'worry' : G.cold() ? 'cold' : 'calm');
       if (this.car) this.ride(dt, I); else if (this.busy) this.act(dt); else if (this.down > 0) this.tumble(dt); else this.walk(dt, I);
       P.shiver = !this.car && !this.busy && this.down <= 0 && G.cold() && Math.hypot(this.vel.x, this.vel.z) < 0.4 && Math.sin(G.time * 0.9) > 0.1 ? 1 : 0; this.char.update(dt);
@@ -26,8 +27,8 @@
     walk(dt, I) {
       const G = this.G, W = G.world, P = this.char.pose, S = G.sound, cy = G.rig.yaw, l = Math.hypot(I.x, I.y), k = l > 1 ? 1 / l : 1, frozen = G.locked; let wx = (Math.sin(cy) * I.y - Math.cos(cy) * I.x) * k, wz = (Math.cos(cy) * I.y + Math.sin(cy) * I.x) * k; if (frozen) wx = wz = 0; const D = frozen && this.drift;
       if (I.duck && !frozen) this.duck(); I.duck = false;
-      const top = this.stance === 2 ? 1.15 : this.stance === 1 ? 2.1 : I.run ? 7 : 4.2, slip = W.S.snow && !W.map.onRoad(this.pos.x, this.pos.z) && !G.indoors ? 0.9 : 1, acc = this.air ? 2.5 : 11; this.vel.x = damp(this.vel.x, wx * top * slip, acc, dt); this.vel.z = damp(this.vel.z, wz * top * slip, acc, dt); if (D) { this.vel.x = D.x; this.vel.z = D.z; }
-      const v = Math.hypot(this.vel.x, this.vel.z); if (l > 0.1 && !frozen) this.head = Math.atan2(wx, wz); else if (D) this.head = Math.atan2(D.x, D.z); else if (this.lookAt) this.head = Math.atan2(this.lookAt.x - this.pos.x, this.lookAt.z - this.pos.z); this.yaw = dampAngle(this.yaw, this.head, this.stance === 2 ? 5 : 12, dt);
+      const F = this.strafe !== null && this.strafe !== undefined && !frozen, fed = this.full2 > 80 ? 0.86 : 1, top = this.stance === 2 ? 1.15 : this.stance === 1 ? 2.1 : F ? 3.1 : (I.run ? (this.fuel > 0 ? 7.9 : 7) : 4.2) * fed, slip = W.S.snow && !W.map.onRoad(this.pos.x, this.pos.z) && !G.indoors ? 0.9 : 1, acc = this.air ? 2.5 : 11; this.vel.x = damp(this.vel.x, wx * top * slip, acc, dt); this.vel.z = damp(this.vel.z, wz * top * slip, acc, dt); if (D) { this.vel.x = D.x; this.vel.z = D.z; }
+      const v = Math.hypot(this.vel.x, this.vel.z); if (this.push) { const q = this.push; q.t -= dt; this.pos.x += q.x * dt; this.pos.z += q.z * dt; if (q.t <= 0) this.push = null; } if (F) this.head = this.strafe; else if (l > 0.1 && !frozen) this.head = Math.atan2(wx, wz); else if (D) this.head = Math.atan2(D.x, D.z); else if (this.lookAt) this.head = Math.atan2(this.lookAt.x - this.pos.x, this.lookAt.z - this.pos.z); this.yaw = dampAngle(this.yaw, this.head, this.stance === 2 ? 5 : F ? 24 : 12, dt);
       if (I.jump && !frozen) { this.want = 0.14; I.jump = false; } this.want -= dt; this.airT = this.air ? this.airT + dt : 0;
       if (this.want > 0 && (!this.air || this.airT < 0.12)) { this.want = 0; if (this.stance && !this.rise()) { /* said so */ } else if (!this.over()) { this.vy = 6.1; this.air = true; this.airT = 1; this.char.squash = -1; S.play('jump'); } }
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt; const x = this.pos.x, z = this.pos.z; W.resolve(this.pos, 0.3, this.pos.y, this.tall); // slide along whatever it is
@@ -35,7 +36,7 @@
       this.cars(dt); G.fence(this.pos); const g = W.ground(this.pos.x, this.pos.z, this.pos.y);
       if (this.air || this.pos.y > g + 0.5) { if (!this.air) { this.air = true; this.airT = 0; } this.vy -= 17 * dt; this.pos.y += this.vy * dt; if (this.pos.y <= g && this.vy <= 0) { this.pos.y = g; this.air = false; if (this.vy < -13) { this.hurt(-this.vy * 1.6); this.fall(this.vel.x, this.vel.z, 1.3); G.sound.play('thud'); } else if (this.vy < -4) { this.char.squash = 1; S.play('land'); G.fx.burst(this.pos.x, g + 0.05, this.pos.z, 7, { size: 0.09, speed: 1.6, up: 0.6 }); } this.vy = 0; } } else this.pos.y = damp(this.pos.y, g, 20, dt);
       if (this.pos.y < -1.2 && !this.swim) { this.swim = true; G.splash(); }
-      P.air = this.air ? 1 : 0; P.sit = 0; P.legYaw = 0; P.climb = 0; P.crouch = this.stance === 1 ? 1 : 0; P.crawl = this.stance === 2 ? 1 : 0; P.speed = v; P.lean = 0; P.tilt = 0; if (!this.arms) P.arms = this.carry || 'swing'; else P.arms = this.arms; this.root.position.copy(this.pos); this.root.rotation.set(0, this.yaw, 0);
+      P.air = this.air ? 1 : 0; P.sit = 0; P.legYaw = 0; P.climb = 0; P.crouch = this.stance === 1 ? 1 : 0; P.crawl = this.stance === 2 ? 1 : 0; P.speed = v; P.lean = 0; P.tilt = 0; P.arms = this.arms || this.carry || this.fight || 'swing'; if (F && l > 0.1) { const m = Math.cos(ST.wrap(Math.atan2(wx, wz) - this.yaw)); P.back = m < -0.3 ? -1 : 1; const a = ST.wrap(Math.atan2(wx, wz) - this.yaw); P.legYaw = clamp(P.back < 0 ? ST.wrap(a + PI) : a, -1.2, 1.2); } else P.back = 1; this.root.position.copy(this.pos); this.root.rotation.set(0, this.yaw, 0);
       if (!this.air && v > 0.8) { this.stepT += v * dt; if (this.stepT > (v > 5 ? 2.1 : this.stance === 2 ? 0.8 : 1.35)) { this.stepT = 0; S.play('step', { snow: !G.indoors && W.S.snow && !W.map.onRoad(this.pos.x, this.pos.z), v: this.stance ? 0.4 : 1 }); if (v > 5.5 && !G.indoors) G.fx.burst(this.pos.x, this.pos.y + 0.05, this.pos.z, 2, { size: 0.07, speed: 0.8, up: 0.8 }); } }
     }
     /** crouch, then crawl, then stand if there is room */
@@ -111,8 +112,8 @@
         if (tall && !s.exact) { _a.copy(p).sub(l); p.copy(l).addScaledVector(_a, 1.12); }
       } else if (mode === 'walk') {
         const v = Math.hypot(P.vel.x, P.vel.z), I = G.I; if (this.free <= 0 && v > 0.8 && !G.locked) this.yaw = wrap(this.yaw - I.x * 1.15 * dt); if (this.free <= 0 && v > 2) this.pitch = damp(this.pitch, 0.17, 0.8, dt);
-        const D = (this.dist + (P.stance ? -0.5 : 0)) * (tall ? 1.12 : 1) * (G.indoors ? 0.72 : 1), h = P.stance === 2 ? 0.62 : P.stance ? 1.05 : 1.5; this.h = damp(this.h || h, h, 8, dt); l.set(P.pos.x, P.pos.y + this.h, P.pos.z); this.back(l, D, dt);
-        const side = (tall ? 0 : 0.32) + (G.indoors ? clamp(1.9 - this.d, 0, 1) * (tall ? 0.25 : 0.45) : 0); p.x -= Math.cos(this.yaw) * side; p.z += Math.sin(this.yaw) * side; l.x -= Math.cos(this.yaw) * side; l.z += Math.sin(this.yaw) * side; if (G.indoors) { const R = G.indoors; p.x = clamp(p.x, R.x0 + 0.25, R.x1 - 0.25); p.z = clamp(p.z, R.z0 + 0.25, R.z1 - 0.25); p.y = clamp(p.y, R.y + 0.3, R.y + R.h - 0.2); }
+        this.near = damp(this.near || 0, G.fight && (G.fight.aim || G.fight.show > 0) && ST.Arms.isGun(G.fight.now) ? 1 : 0, 9, dt); fov -= this.near * (G.fight && G.fight.now.scope && G.fight.aim ? 38 : 9); const D = (this.dist * (1 - 0.36 * this.near) + (P.stance ? -0.5 : 0)) * (tall ? 1.12 : 1) * (G.indoors ? 0.72 : 1), h = P.stance === 2 ? 0.62 : P.stance ? 1.05 : 1.5; this.h = damp(this.h || h, h, 8, dt); l.set(P.pos.x, P.pos.y + this.h, P.pos.z); this.back(l, D, dt);
+        const side = (tall ? 0.1 * this.near : 0.32 + 0.3 * this.near) + (G.indoors ? clamp(1.9 - this.d, 0, 1) * (tall ? 0.25 : 0.45) : 0); p.x -= Math.cos(this.yaw) * side; p.z += Math.sin(this.yaw) * side; l.x -= Math.cos(this.yaw) * side; l.z += Math.sin(this.yaw) * side; if (G.indoors) { const R = G.indoors; p.x = clamp(p.x, R.x0 + 0.25, R.x1 - 0.25); p.z = clamp(p.z, R.z0 + 0.25, R.z1 - 0.25); p.y = clamp(p.y, R.y + 0.3, R.y + R.h - 0.2); }
       } else {
         const v = P.car, sp = v.speed, H = v.spec.size[2], D = (v.bike ? 4.4 : 3.6 + v.spec.size[0] * 0.62 + H * 0.5) * (tall ? 1.2 : 1) + clamp(Math.abs(sp) * 0.045, 0, 1.6); if (this.free <= 0) { const to = sp < -1.5 ? v.yaw + PI : v.yaw; if (Math.abs(sp) > 1.2 || this.blend < 1) this.yaw = dampAngle(this.yaw, to, sp < -1.5 ? 1.6 : 2.6 + Math.min(2.4, Math.abs(sp) * 0.08), dt); this.pitch = damp(this.pitch, 0.2 + (H > 2 ? 0.05 : 0), 1.6, dt); }
         l.set(v.pos.x, v.pos.y + H * 0.72 + (v.bike ? 0.85 : 0.5), v.pos.z); this.back(l, D, dt); fov += clamp((Math.abs(sp) - 12) * 0.42, 0, 11) * G.calm;

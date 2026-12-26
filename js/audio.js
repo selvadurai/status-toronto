@@ -85,6 +85,34 @@
         case 'splash': H(0.7, { f: 1500, to: 380, q: 0.6, vol: 0.4 }); T(180, 0.25, { to: 70, vol: 0.2 }); break;
         case 'shutter': H(0.04, { f: 3000, vol: 0.3 }); H(0.06, { f: 1800, vol: 0.24, delay: 0.08 }); break;
         case 'chime': seq(['G5', 'E5', 'C5'], 0.26, 0.7, { type: 'sine', vol: 0.15 }); break;
+        case 'swing': H(0.16, { f: 500, to: 1500, q: 1.1, vol: 0.12, a: 0.04 }); break;
+        case 'punch': T(170, 0.12, { to: 60, vol: 0.42 }); H(0.07, { f: 900, vol: 0.34 }); H(0.04, { f: 2600, vol: 0.12 }); break;
+        case 'whack': T(240, 0.13, { to: 90, vol: 0.36, type: 'triangle' }); H(0.05, { f: 1900, vol: 0.4 }); T(620, 0.05, { to: 300, vol: 0.14, type: 'square' }); break;
+        case 'slap': H(0.05, { f: 2300, q: 0.8, vol: 0.5 }); H(0.12, { f: 1100, vol: 0.18, delay: 0.02 }); break;
+        case 'splat': H(0.1, { f: 1500, to: 700, vol: 0.3 }); break;
+        case 'block': T(420, 0.08, { to: 260, vol: 0.2, type: 'square' }); H(0.05, { f: 1500, vol: 0.28 }); break;
+        case 'snap': H(0.04, { f: 3000, vol: 0.4 }); T(500, 0.09, { to: 180, vol: 0.2, type: 'triangle' }); break;
+        case 'shot': { const p = o.power || 1; H(0.05, { f: 3200, vol: 0.5 }); H(0.24 + p * 0.1, { f: 1100, to: 260, q: 0.6, vol: 0.45 * Math.min(1.3, p) }); T(190, 0.14, { to: 50, vol: 0.4 }); break; }
+        case 'shotgun': H(0.06, { f: 2600, vol: 0.6 }); H(0.42, { f: 800, to: 180, q: 0.6, vol: 0.62 }); T(130, 0.24, { to: 40, vol: 0.5 }); H(0.05, { f: 1700, vol: 0.18, delay: 0.42 }); H(0.05, { f: 1300, vol: 0.2, delay: 0.55 }); break;
+        case 'bolt': T(300, 0.09, { to: 90, vol: 0.2, type: 'triangle' }); H(0.2, { f: 1800, to: 700, vol: 0.12 }); break;
+        case 'zap': for (let i = 0; i < 6; i++) T(1200 + (i % 2) * 700, 0.05, { type: 'sawtooth', vol: 0.09, delay: i * 0.05 }); break;
+        case 'flame': if (!this.limit('flame', 120)) H(0.3, { f: 700, to: 420, q: 0.5, vol: 0.2, a: 0.05 }); break;
+        case 'rocket': H(0.7, { f: 500, to: 2200, q: 0.6, vol: 0.5, a: 0.04 }); T(120, 0.3, { to: 50, vol: 0.4 }); break;
+        case 'boom': H(1.1, { f: 420, to: 70, q: 0.4, vol: 0.95 }); T(90, 0.7, { to: 26, vol: 0.7 }); H(0.12, { f: 2400, vol: 0.4 }); break;
+        case 'reload': H(0.04, { f: 1900, vol: 0.24 }); T(700, 0.04, { vol: 0.06, type: 'square' }); H(0.04, { f: 1500, vol: 0.24, delay: 0.5 }); H(0.05, { f: 2300, vol: 0.28, delay: 0.95 }); break;
+        case 'click': H(0.03, { f: 2600, vol: 0.2 }); break;
+        case 'ping': T(1900 + Math.random() * 700, 0.12, { to: 1200, vol: 0.09, type: 'triangle' }); break;
+        case 'glass': for (let i = 0; i < 7; i++) T(2200 + Math.random() * 2600, 0.16, { vol: 0.07, type: 'triangle', delay: i * 0.03 }); H(0.2, { f: 5200, vol: 0.24 }); break;
+        case 'hiss': H(1.6, { f: 3600, to: 1600, q: 0.6, vol: 0.18, a: 0.1 }); break;
+        case 'dhol': for (const [i, l] of [[0, 1], [2, 0], [3, 0], [4, 1], [6, 0], [7, 1], [8, 1], [10, 0], [11, 0], [12, 1], [14, 0]]) this.drum(this.ctx.currentTime + i * 0.115, !!l, 1.4); break;
+        case 'alarm': for (let i = 0; i < 14; i++) T(i % 2 ? 880 : 660, 0.16, { type: 'square', vol: 0.07, delay: i * 0.17 }); break;
+        case 'whistle': T(2300, 0.5, { vol: 0.12, type: 'square' }); T(2380, 0.5, { vol: 0.1 }); break;
+        case 'cuffs': for (let i = 0; i < 6; i++) T(1500 + i * 60, 0.03, { vol: 0.1, type: 'square', delay: i * 0.035 }); H(0.05, { f: 2800, vol: 0.3, delay: 0.24 }); break;
+        case 'busted': seq(['C3', 'G2', 'C2'], 0.26, 0.9, { type: 'sawtooth', vol: 0.12 }); T(65, 1.4, { to: 40, vol: 0.4 }); break;
+        case 'wasted': T(220, 1.8, { to: 55, vol: 0.3, type: 'triangle' }); T(223, 1.8, { to: 52, vol: 0.18, type: 'sawtooth' }); H(1.2, { f: 300, to: 90, vol: 0.2 }); break;
+        case 'star': T(988, 0.1, { type: 'square', vol: 0.08 }); T(1319, 0.2, { type: 'square', vol: 0.08, delay: 0.09 }); break;
+        case 'eat': for (let i = 0; i < 3; i++) H(0.09, { f: 1300 - i * 200, q: 1.4, vol: 0.22, delay: i * 0.2 }); break;
+        case 'till': T(1568, 0.08, { type: 'square', vol: 0.07 }); T(2093, 0.3, { type: 'triangle', vol: 0.15, delay: 0.07 }); H(0.12, { f: 3200, vol: 0.12, delay: 0.05 }); break;
         case 'pour': H(0.5, { f: 1800, to: 2600, q: 5, vol: 0.1, a: 0.08 }); break;
       }
     }
