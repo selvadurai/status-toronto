@@ -95,7 +95,7 @@
         const P = this.pads[k], pos = [], idx = []; let n = 0;
         for (const g of P.g) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) pos.push(p.getX(i), 0, p.getZ(i)); for (const i of g.index.array) idx.push(i + n); n += p.count; }
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(idx);
-        const m = new T.Mesh(g, ST.groundMat({ color: P.color, bare: P.bare, polygonOffset: true, polygonOffsetFactor: -P.layer, polygonOffsetUnits: -P.layer * 2 }));
+        const m = new T.Mesh(g, ST.groundMat({ color: P.color, bare: P.bare, depthTest: false, polygonOffset: true, polygonOffsetFactor: -P.layer, polygonOffsetUnits: -P.layer * 2 }));
         m.position.y = -0.035 + P.layer * 0.009;
         m.receiveShadow = true; m.renderOrder = -5 + P.layer * 0.1; this.scene.add(m);
       }

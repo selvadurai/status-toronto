@@ -28,7 +28,8 @@
         const l = this.L[n], g = new T.BufferGeometry(), N = +n;
         for (const [k, a, sz] of [['position', l.pos, 3], ['normal', l.nor, 3], ['color', l.col, 3], ['side', l.side, 1]]) g.setAttribute(k, new T.Float32BufferAttribute(a, sz));
         g.setIndex(l.idx);
-        const m = new T.Mesh(g, ST.roadMat({ polygonOffset: true, polygonOffsetFactor: -2 - N, polygonOffsetUnits: -4 - N * 3, depthWrite: N >= 10 }));
+        // flat layers are painted over the ground in order, before anything stands on it. Testing their depth made long pieces vanish near the camera.
+        const m = new T.Mesh(g, ST.roadMat({ polygonOffset: true, polygonOffsetFactor: -2 - N, polygonOffsetUnits: -4 - N * 3, depthWrite: N >= 10, depthTest: N >= 10 }));
         m.receiveShadow = true; m.renderOrder = -4 + N * 0.1; m.frustumCulled = false; scene.add(m);
       }
     }

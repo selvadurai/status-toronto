@@ -97,7 +97,7 @@
     draw(cam) {
       let n = 0, k = 0, b = 0, r = 0; const m = this._m || (this._m = new T.Matrix4()), q = this._q || (this._q = new T.Matrix4()), night = ST.night.value;
       for (const v of this.list) {
-        const d = Math.hypot(v.pos.x - cam.x, v.pos.z - cam.z); v.mesh.visible = d < 420; v.line.visible = d < 120; if (d > 260) continue; v.root.updateMatrixWorld();
+        const d = Math.hypot(v.pos.x - cam.x, v.pos.z - cam.z); const inIt = d < 9 && cam.y < v.pos.y + v.spec.size[2] + 0.2 && v.gap(cam.x, cam.z) < 0.25; /* a bus drove through the camera */ v.mesh.visible = d < 420 && !inIt; v.line.visible = d < 120 && !inIt; if (d > 260) continue; v.root.updateMatrixWorld();
         const M = v.bike ? this.thin : this.tyres, max = v.bike ? 24 : MAX * 5; for (const [x, z, R, st] of v.wheels) { const i = v.bike ? k : n; if (i >= max) break; m.makeRotationX(v.spin / R); if (st) m.premultiply(q.makeRotationY(-v.steer * 0.5)); m.scale(_p.set(v.bike ? R : R * (R > 0.4 ? 0.62 : 0.58), R, R)); m.setPosition(x, R, z); m.premultiply(v.chassis.matrixWorld); M.setMatrixAt(i, m); if (v.bike) k++; else n++; }
         const lit = (night > 0.2 || this.w.grey > 0.6) && (v.driver || v.on); if (lit && d < 140) { const L = v.spec.size[0] / 2, f = v.bike ? 6 : 11; m.makeScale(v.bike ? 2.6 : v.spec.size[1] * 2.6, 1, f); m.setPosition(0, 0.1, L + f / 2 - 0.1); m.premultiply(v.root.matrixWorld); this.beam.setMatrixAt(b++, m); }
         if (v.braking && !v.bike && d < 160) { const [L, W, H] = v.spec.size, big = H > 2.6; for (const s of [-1, 1]) { m.makeScale(0.17, 0.11, 0.05); m.setPosition(s * W * 0.38, big ? 0.95 : 0.26 + (v.spec.lift || 0) + 0.42, -L / 2 - 0.03); m.premultiply(v.chassis.matrixWorld); this.brake.setMatrixAt(r++, m); } }
