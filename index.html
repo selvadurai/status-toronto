@@ -26,6 +26,7 @@
   </div>
   <div id="offer" hidden></div>
   <div id="speed" hidden><b>0</b><small>km/h</small><i><u></u></i></div>
+  <div id="till" hidden><b></b><i><u id="tillbar"></u></i></div>
   <div id="teach" hidden></div>
   <button id="prompt" hidden><kbd></kbd><span></span></button>
   <div id="pads">
@@ -43,7 +44,7 @@
 
 <section id="phone" hidden aria-label="Phone"></section>
 <section id="photo" hidden><i></i><i></i><i></i><i></i><div class="bar"><button class="small" id="ph-exit">Done</button><button id="ph-snap" aria-label="Take the picture"></button><label>Zoom <input id="ph-zoom" type="range" min="18" max="75" value="50"></label></div></section>
-<section id="wheel" hidden aria-label="Weapon wheel"><div class="ring"><canvas></canvas><div class="mid"></div></div><div class="acts"><button class="small" data-less>▲ Change</button><button class="small" data-more>▼ Change</button><button class="small on" data-done>Done</button></div></section>
+<section id="wheel" hidden aria-label="Weapon wheel"><div class="ring"><canvas></canvas><div class="mid"></div></div><div class="bag"><button class="small" data-mask></button><button class="small" data-jar></button></div><div class="acts"><button class="small" data-less>▲ Change</button><button class="small" data-more>▼ Change</button><button class="small on" data-done>Done</button></div></section>
 <section id="panel" class="screen" hidden></section>
 <section id="map" class="screen" hidden></section>
 <section id="title" class="screen" hidden></section>
@@ -68,6 +69,7 @@
 <script src="js/fight.js"></script>
 <script src="js/wheel.js"></script>
 <script src="js/police.js"></script>
+<script src="js/stores.js"></script>
 <script src="js/player.js"></script>
 <script src="js/rooms.js"></script>
 <script src="js/audio.js"></script>

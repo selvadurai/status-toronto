@@ -1,0 +1,72 @@
+{
+  "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
+  "goods": {
+    "chips": { "name": "Ketchup chips", "price": 3, "health": 10, "about": "The national vegetable." },
+    "jerky": { "name": "Gas station jerky", "price": 6, "health": 15, "about": "Best before: yes." },
+    "samosa": { "name": "Counter samosa", "price": 2, "health": 12, "about": "It has seen things." },
+    "milk": { "name": "Bag of milk", "price": 8, "health": 20, "about": "In a bag. Do not ask." },
+    "coffee": { "name": "Store coffee", "price": 2, "health": 5, "fuel": 60, "about": "Brewed on Tuesday." },
+    "energy": { "name": "Raccoon Energy", "price": 4, "health": 5, "fuel": 130, "about": "Tastes like a garbage night." },
+    "mask": { "name": "Ski mask", "price": 15, "keep": "mask", "about": "For skiing. Obviously." },
+    "ticket": { "name": "Scratch ticket", "price": 5, "luck": [[0.6, 0], [0.27, 5], [0.11, 20], [0.018, 150], [0.002, 5000]], "about": "A tax on hope." },
+    "seeds": { "name": "Mustard seeds, 20 kg", "price": 30, "health": 5, "about": "For your balcony. You do not have a balcony." },
+    "jug": { "name": "Fresh sugarcane juice", "price": 7, "health": 25, "about": "In January. A miracle or a lie." },
+    "ice": { "name": "Bag of ice", "price": 4, "health": 1, "about": "It is minus twenty-two outside. This is four dollars." },
+    "nobeer": { "name": "Zero percent beer", "price": 5, "health": 5, "about": "All of the shame, none of the fun." }
+  },
+  "eat": {
+    "roast": {
+      "title": "Northern Roast", "says": ["Next.", "Double-double? Next.", "We are out of everything except honesty. Next.", "The oven has been warming up since 2011."], "save": true, "lines": [2, 5],
+      "menu": [
+        { "name": "Double-double and a donut", "price": 4, "health": 15, "fuel": 90, "about": "Two cream, two sugar, one hope." },
+        { "name": "Breakfast sandwich", "price": 6, "health": 25, "about": "Served all day. Made once." }
+      ]
+    },
+    "root": {
+      "title": "Root & Bun", "says": ["Papa, Mama or Teen? It is a size, not a question.", "Root beer in a frosty mug. In winter. Yes."],
+      "menu": [ { "name": "Burger and root beer", "price": 11, "health": 35, "about": "The mug stays. You do not." } ]
+    },
+    "bird": {
+      "title": "Bayou Bird", "says": ["Spicy or regret?", "Mild is for people with mortgages."], "lines": [3, 9],
+      "menu": [ { "name": "Bayou combo, spicy", "price": 12, "health": 45, "tough": 90, "about": "Hurts now, so nothing else can." } ]
+    },
+    "dhaba": {
+      "title": "Highway 7 Dhaba", "says": ["Eat. You look like a phone charger.", "More naan. This was not a question."],
+      "menu": [ { "name": "Butter chicken, naan and lassi", "price": 18, "health": 60, "about": "Almost like Mom's. Do not tell Mom." } ]
+    },
+    "mithai": {
+      "title": "Mithai Mahal", "says": ["One kilo? Two kilos. Good.", "Wedding, apology or Tuesday?"],
+      "menu": [ { "name": "Box of sweets", "price": 25, "health": 100, "about": "Nine colours. One flavour. Sugar." } ]
+    }
+  },
+  "eats": { "roastB": "roast", "roastD": "roast", "roastY": "roast", "rootbun": "root", "birdB": "bird", "birdD": "bird", "dhaba": "dhaba", "mithai": "mithai" },
+  "counters": {
+    "outfitters": { "says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true },
+    "styleY": { "says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"] }
+  },
+  "inside": {
+    "petroB": { "clerk": "clerk1", "sells": ["chips", "jerky", "coffee", "energy", "mask", "ticket"], "rob": { "cash": [800, 1500], "cams": 3, "fight": 0.1, "alarm": 0.3, "stars": 2 } },
+    "estoY": { "clerk": "clerk2", "sells": ["chips", "jerky", "coffee", "energy", "ice", "ticket"], "rob": { "cash": [600, 1200], "cams": 1, "fight": 0.2, "alarm": 0.2, "stars": 2 } },
+    "mart247D": { "clerk": "clerk3", "sells": ["chips", "milk", "samosa", "coffee", "energy", "mask"], "rob": { "cash": [400, 900], "cams": 2, "fight": 0.1, "alarm": 0.4, "stars": 2 } },
+    "mackB": { "clerk": "clerk1", "sells": ["chips", "milk", "coffee", "energy", "mask", "ticket"], "rob": { "cash": [500, 1000], "cams": 2, "fight": 0.3, "alarm": 0.2, "stars": 2 } },
+    "varietyD": { "clerk": "clerk4", "sells": ["chips", "milk", "samosa", "coffee", "ticket"], "rob": { "cash": [150, 400], "cams": 0, "fight": 0.15, "alarm": 0.1, "stars": 2 } },
+    "lcbB": { "clerk": "clerk2", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [1500, 3000], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3 } },
+    "beerY": { "clerk": "clerk3", "goods": "cases", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [700, 1300], "cams": 2, "fight": 0.25, "alarm": 0.25, "stars": 2 } },
+    "farmB": { "clerk": "clerk4", "goods": "sacks", "sells": ["weapon:lathi", "seeds", "jug", "samosa"], "norob": "The owner is your cousin's landlord's uncle. You put it down." }
+  },
+  "robbery": {
+    "seconds": 9, "reach": 6.5, "cooldown": 3, "hp": 55, "power": 9, "gear": "hockey_stick",
+    "locked": "They saw the lights. The door is locked.", "tape": "Police tape. Give it %d more days.", "empty": "With what? Your hands?", "blind": "No cameras left. Nobody saw a thing.", "alarm": "Silent alarm. It is quite loud.", "run": "The clerk left. Just left. The till is open.", "leave": "Take it and go", "priya": "Not here. Never here."
+  },
+  "pal": {
+    "course": 250, "need": 4, "range": { "seconds": 45, "targets": 8, "hits": 6, "rounds": 25 }, "flag": 0.2, "ban": 14,
+    "flagged": "The computer says your licence belongs to a horse in Sudbury. She pressed the button.",
+    "quiz": [
+      { "q": "Where do you point it?", "a": ["Downrange. Always.", "At whoever is talking.", "At the ceiling, for flair."] },
+      { "q": "It is not loaded. You are sure. So you…", "a": ["Treat it as loaded.", "Look down the barrel.", "Juggle."] },
+      { "q": "Where does it live at home?", "a": ["Locked up, bullets locked up somewhere else.", "Under one of seven mattresses.", "Behind the achaar."] },
+      { "q": "A moose is standing in front of a highway. You…", "a": ["Do nothing. There is a highway behind it.", "Shoot. It is a big moose.", "Honk."] },
+      { "q": "Your finger is…", "a": ["Off the trigger until you mean it.", "On the trigger. It is cold out.", "Frozen. Send help."] }
+    ]
+  }
+}

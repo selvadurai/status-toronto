@@ -153,6 +153,15 @@
     "stop_real_01": ["cop", "Clean licence. Here's your ticket anyway.", "happy"]
   },
   "street": {
+    "clerk": ["Hi. Points card?", "Welcome in. Close the door, you are heating Queen Street.", "Everything is nine dollars. Do not ask me why.", "If it is in a bag, it is milk.", "Washroom is for customers and it is broken."],
+    "uncle": ["Beta. Put that down. Have a samosa.", "I know your cousin. I know your landlord. I know your mother's number."],
+    "robbed": ["Whoa! Okay! Okay. Points card?", "Is that... for me?", "Oh no. Not during inventory.", "Sir, this is a corner store."],
+    "robid": ["I need two pieces of ID for this.", "Would you like to join our loyalty program?", "Cash or... no. Cash. Obviously cash.", "Do you want a receipt?", "Bag? The bag is ten cents.", "Round up for charity?"],
+    "robwait": ["Are we still doing this?", "I can put my arms down, right?", "My shift ends in nine minutes."],
+    "robfight": ["You know what? NO.", "I played junior B!", "Not today. Not on minimum wage!"],
+    "robdone": ["That is everything. Have a nice day. Sorry. Habit.", "Tell your friends. Wait, do not.", "Come again. No. Do not."],
+    "alarm": ["Oops. My foot slipped. Onto the button.", "They will be here in four to six business minutes."],
+    "guard": ["SIR. SIR. SIR.", "I have trained for this. On Tuesday. Online.", "You did not even get a basket!"],
     "hello": ["Cold enough for you?", "Nice day, eh?", "Morning. Or whatever this is.", "Sorry! Oh. You did not do anything. Sorry.", "Mind the ice there.", "You dropped your... no, that is slush.", "Go Talons!", "Is this the line for something?"],
     "cold": ["My eyelashes are frozen.", "It is a dry cold.", "They said flurries. FLURRIES.", "I own four coats and I am wearing all of them.", "February is worse.", "My phone died of cold.", "I can see my rent in my breath."],
     "bump": ["Sorry!", "Whoa, sorry!", "Excuse YOU. Sorry.", "Watch it, bud!", "I had a coffee! HAD!", "Hey! Sidewalk's two metres wide!", "Ope, sorry about that."],

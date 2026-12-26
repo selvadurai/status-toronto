@@ -9,13 +9,14 @@
     k.box(0, -0.2, 0, w, 0.2, d, floor, { ol: 0 }); k.box(0, h, 0, w, 0.2, d, o.ceil || 0xcfc4b0, { ol: 0 }); const t = 0.3; for (const s of [-1, 1]) { if (!(o.open && o.open.includes(s < 0 ? 'w' : 'e'))) k.box(s * (w / 2 + t / 2), 0, 0, t, h, d + t * 2, wall, { ol: 0.4 }); if (!(o.open && o.open.includes(s < 0 ? 'n' : 's'))) k.box(0, 0, s * (d / 2 + t / 2), w, h, t, wall, { ol: 0.4 }); }
     const b = o.skirt || 0xf3ede0; for (const s of [-1, 1]) { k.box(s * (w / 2 - 0.02), 0, 0, 0.05, 0.14, d, b, { ol: 0.3 }); k.box(0, 0, s * (d / 2 - 0.02), w, 0.14, 0.05, b, { ol: 0.3 }); }
   };
+  ST.shell = shell;
   const mattress = (k, x, z, ry, sheet, o = {}) => k.at(x, 0, z, ry, (q) => { q.rbox(0, 0.02, 0, 0.95, 0.22, 1.95, 0.12, 0xe9e2d0); q.rbox(0, 0.2, 0.25, 0.99, 0.1, 1.45, 0.14, sheet, { ol: 0.7 }); q.put(G.ball(1, 14, 8), 0xfbf6ea, { p: [0, 0.3, -0.72], s: [0.36, 0.1, 0.2], ol: 0.7 }); if (o.lump) q.put(G.ball(1, 16, 10), sheet, { p: [0.05, 0.32, 0.2], s: [0.36, 0.24, 0.72] }); });
   const shoe = (k, x, y, z, ry, c) => k.at(x, y, z, ry, (q) => { q.put(G.ball(1, 10, 7), c, { p: [0, 0.03, 0], s: [0.06, 0.06, 0.14], ol: 0.6 }); q.put(G.ball(1, 10, 6), 0xfffaf0, { p: [0, -0.012, 0.004], s: [0.064, 0.025, 0.15], ol: 0.6 }); });
 
   const SETS = {
     basement: {
       name: 'The basement', w: 11, d: 9.4, h: 2.35, light: [1.0, 0.86, 0.66],
-      spots: { door: [3.6, 2.5, PI], cousin: [2.2, 2.9, -2.7], bunty: [-1.9, 1.2, 0.9], gurnoor: [0.5, 0.6, 0.3], harpreet: [-4.3, 2.2, 1.7], bed: [3.2, -3.3, -HALF], exit: [3.6, 3.7], fridge: [-3.2, 3.6] },
+      spots: { door: [3.6, 2.5, PI], cousin: [2.2, 2.9, -2.7], bunty: [-1.9, 1.2, 0.9], gurnoor: [0.5, 0.6, 0.3], harpreet: [-4.3, 2.2, 1.7], chest: [1.35, -3.3, PI], bed: [3.2, -3.3, -HALF], exit: [3.6, 3.7], fridge: [-3.2, 3.6] },
       build(k, W) {
         shell(k, 11, 9.4, 2.35, 0xcdbb98, 0x8a7766, { ceil: 0xb9ab92, skirt: 0x8a6a4a }); // panelling, like every basement since 1974
         for (let x = -5.2; x < 5.4; x += 0.62) k.box(x, 0, -4.69, 0.03, 2.35, 0.03, 0xa9916a, { ol: 0 }); k.rbox(-1, 0.005, 1.3, 4.6, 0.025, 3.2, 0.5, 0x7a3a3f, { ol: 0.4 }); k.rbox(-1, 0.012, 1.3, 4, 0.025, 2.6, 0.4, 0xb9785a, { ol: 0 });
@@ -23,6 +24,7 @@
         k.box(3.6, 0, 4.66, 1.2, 2.1, 0.1, 0xf7f2e4, { ol: 0.5 }); k.box(3.6, 0.03, 4.62, 1, 2, 0.1, 0x8f2c3a); k.ball(3.2, 1, 4.54, 0.05, 0xf5c518, { lo: 1 }); k.rbox(3.6, 0.005, 3.9, 1.3, 0.03, 0.7, 0.1, 0x3b5a48); const C = [0xf3f1ea, 0xb9242c, 0x2b2b30, 0x3f6fa8, 0xf0792b, 0x2f7f4f]; for (let i = 0; i < 9; i++) shoe(k, 4.55 + (i % 3) * 0.24, 0.05, 4.4 - Math.floor(i / 3) * 0.34, PI + (i % 2) * 0.3, C[i % 6]);
         // seven mattresses. Yours is the one behind the duct.
         mattress(k, -4.7, -3.4, 0, 0x3f6fa8, { lump: 1 }); mattress(k, -3.3, -3.4, 0, 0x2f7f4f); mattress(k, -1.9, -3.4, 0, 0xb9242c, { lump: 1 }); mattress(k, -0.5, -3.4, 0, 0x6b4a86); mattress(k, 4.6, -3.5, 0, 0xf3b429); mattress(k, 3.2, -3.5, 0, 0x8fc2dc); mattress(k, -4.9, 0.4, 0, 0x5b6a78); for (const x of [-4.7, -3.3, -1.9, -0.5, 3.2, 4.6]) W.box(x, -3.5, 0.9, 1.7, 0, 0.3); W.box(-4.9, 0.4, 0.9, 1.8, 0, 0.3);
+        k.rbox(1.35, 0, -4.2, 1.05, 0.42, 0.6, 0.06, 0x7a4a26); k.rbox(1.35, 0.4, -4.2, 1.1, 0.16, 0.66, 0.08, 0x8f5a30); k.box(1.35, 0.3, -3.88, 0.14, 0.18, 0.04, 0xf5c518, { ol: 0.5 }); k.sign('NOT YOURS', 1.35, 0.14, -3.88, 0.5, 0.13, { bg: '#fbf1d8', fg: '#b9242c' }); W.box(1.35, -4.2, 1.1, 0.66, 0, 0.56);
         // the duct everybody meets once
         k.box(0, 1.33, -1.75, 11, 0.42, 0.62, 0xb9c0c4); for (let x = -5; x < 5.5; x += 1.4) k.box(x, 1.31, -1.75, 0.08, 0.46, 0.66, 0x8d959b, { ol: 0.4 }); for (let i = 0; i < 7; i++) k.box(0.6 + i * 0.26, 1.36, -1.435, 0.13, 0.36, 0.012, i % 2 ? 0x26232c : 0xf3b429, { ol: 0 }); k.sign('MIND YOUR HEAD', 2.7, 1.54, -1.43, 1.3, 0.3, { bg: '#f3b429', fg: '#2a170c' }); W.box(0, -1.75, 11, 0.62, 0, 99, 1.33);
         // laundry, always damp
@@ -81,7 +83,7 @@
     constructor(G) { this.G = G; this.made = {}; this.now = null; }
     /** put us in a room. The city goes away until we leave. */
     enter(id, at = 'door') {
-      const G = this.G, W = G.world, def = SETS[id]; if (!this.made[id]) { const i = Object.keys(this.made).length, ox = OX + i * 260, k = new Kit(), g = new T.Group(), R = { box: (x, z, w, d, yaw = 0, top, base) => W.box(ox + x, z, w, d, yaw, top, base), circ: (x, z, r, top) => W.circ(ox + x, z, r, top) }; def.build(k, R, g); g.add(k.build()); g.position.x = ox; g.userData.keep = true; G.scene.add(g); for (const s of [-1, 1]) { R.box(s * (def.w / 2 + 0.5), 0, 1, def.d + 2); R.box(0, s * (def.d / 2 + 0.5), def.w + 2, 1); } this.made[id] = { id, def, g, ox, name: def.name, x0: ox - def.w / 2, x1: ox + def.w / 2, z0: -def.d / 2, z1: def.d / 2, y: 0, h: def.h }; }
+      const G = this.G, W = G.world, def = SETS[id] || (SETS[id] = G.stores.room(id)); if (!this.made[id]) { const i = Object.keys(this.made).length, ox = OX + i * 260, k = new Kit(), g = new T.Group(), R = { box: (x, z, w, d, yaw = 0, top, base) => W.box(ox + x, z, w, d, yaw, top, base), circ: (x, z, r, top) => W.circ(ox + x, z, r, top) }; def.build(k, R, g); g.add(k.build()); g.position.x = ox; g.userData.keep = true; G.scene.add(g); for (const s of [-1, 1]) { R.box(s * (def.w / 2 + 0.5), 0, 1, def.d + 2); R.box(0, s * (def.d / 2 + 0.5), def.w + 2, 1); } this.made[id] = { id, def, g, ox, name: def.name, x0: ox - def.w / 2, x1: ox + def.w / 2, z0: -def.d / 2, z1: def.d / 2, y: 0, h: def.h }; }
       if (!this.now) { G.outAt = { x: G.focus.x, z: G.focus.z }; this.hidden = G.scene.children.filter((c) => c.visible && !c.userData.keep && !c.isLight); for (const c of this.hidden) c.visible = false; G.people.clear(); G.traffic.clear(); } for (const r in this.made) this.made[r].g.visible = r === id; const R = (this.now = this.made[id]); G.indoors = R; ST.snow.value = 0; W.inside = def.light; W.setHour(W.hour); G.scene.background = new T.Color(0x1a1512); if (at) { const p = this.spot(at); G.player.warp(p.x, p.z, p.yaw, 0); G.rig.behind(true); G.rig.pitch = 0.2; } G.maps.tv = null; return R;
     }
     spot(n) { const s = Array.isArray(n) ? n : this.now.def.spots[n], R = this.now; return { x: R.ox + s[0], z: s[1], y: 0, yaw: s[2] || 0 }; }

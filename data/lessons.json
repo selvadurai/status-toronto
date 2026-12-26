@@ -10,6 +10,7 @@
   "crouch": { "key": "Press [{duck}] to crouch under the pipe. Press it again to crawl, and once more to stand.", "touch": "Tap [Duck] to crouch under the pipe. Again to crawl, once more to stand.", "pad": "Press [B] to crouch under the pipe", "done": "duck" },
   "phone": { "key": "Press [{phone}] for your phone", "touch": "Tap the phone, top right", "pad": "Press up on the D-pad for your phone" },
   "heat": { "key": "Food cools down as you go. Crashing cools it faster.", "touch": "Food cools down as you go. Crashing cools it faster.", "pad": "Food cools down as you go. Crashing cools it faster.", "sec": 5 },
+  "shoot": { "key": "Hold the right button or [{aim}] to aim. Click or press [{hit}] to fire. [{reload}] reloads.", "touch": "Hold [Aim] and tap [Hit] to fire.", "pad": "Hold [LT] to aim, [RT] fires, [RB] reloads.", "sec": 7 },
   "hit": { "key": "Click or press [{hit}] to hit. Hold the right button or [{aim}] to block or aim. Hold [{wheel}] for the weapon wheel.", "touch": "Tap [Hit] to hit. Hold the picture, top right, for the weapon wheel.", "pad": "[RT] hits, [LT] blocks or aims. Hold [LB] for the weapon wheel.", "sec": 7 },
   "timer": { "key": "Beat the clock. Hold [{hand}] in a turn to slide.", "touch": "Beat the clock. Hold [Drift] in a turn to slide.", "pad": "Beat the clock. Hold [A] in a turn to slide.", "sec": 5 }
 }

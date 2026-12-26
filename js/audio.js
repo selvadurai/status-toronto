@@ -107,6 +107,8 @@
         case 'dhol': for (const [i, l] of [[0, 1], [2, 0], [3, 0], [4, 1], [6, 0], [7, 1], [8, 1], [10, 0], [11, 0], [12, 1], [14, 0]]) this.drum(this.ctx.currentTime + i * 0.115, !!l, 1.4); break;
         case 'alarm': for (let i = 0; i < 14; i++) T(i % 2 ? 880 : 660, 0.16, { type: 'square', vol: 0.07, delay: i * 0.17 }); break;
         case 'whistle': T(2300, 0.5, { vol: 0.12, type: 'square' }); T(2380, 0.5, { vol: 0.1 }); break;
+        case 'eat': for (let i = 0; i < 4; i++) H(0.07, { f: 900 + (i % 2) * 500, q: 1.6, vol: 0.16, delay: i * 0.13 }); T(330, 0.12, { type: 'triangle', to: 440, vol: 0.1, delay: 0.56 }); break;
+        case 'alarm': for (let i = 0; i < 3; i++) { T(1250, 0.1, { type: 'square', vol: 0.05, delay: i * 0.26 }); T(930, 0.1, { type: 'square', vol: 0.05, delay: 0.13 + i * 0.26 }); } break;
         case 'cuffs': for (let i = 0; i < 6; i++) T(1500 + i * 60, 0.03, { vol: 0.1, type: 'square', delay: i * 0.035 }); H(0.05, { f: 2800, vol: 0.3, delay: 0.24 }); break;
         case 'busted': seq(['C3', 'G2', 'C2'], 0.26, 0.9, { type: 'sawtooth', vol: 0.12 }); T(65, 1.4, { to: 40, vol: 0.4 }); break;
         case 'wasted': T(220, 1.8, { to: 55, vol: 0.3, type: 'triangle' }); T(223, 1.8, { to: 52, vol: 0.18, type: 'sawtooth' }); H(1.2, { f: 300, to: 90, vol: 0.2 }); break;

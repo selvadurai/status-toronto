@@ -38,6 +38,8 @@
   },
   "pickups": [
     { "id": "stick", "at": [160.6, 92.4], "again": 1 }, { "id": "stick", "at": [152, 86], "again": 1 }, { "id": "stick", "at": [336, 176], "again": 1 },
-    { "id": "cricket_bat", "at": [163.5, 88], "again": 3 }, { "id": "switchblade", "at": [147.2, 131.6], "again": 4 }, { "id": "hockey_stick", "at": [166.4, 94], "again": 2 }
+    { "id": "cricket_bat", "at": [163.5, 88], "again": 3 }, { "id": "switchblade", "at": [147.2, 131.6], "again": 4 }, { "id": "hockey_stick", "at": [166.4, 94], "again": 2 },
+    { "id": "snow_shovel", "at": [150, 108], "again": 1, "house": 1 }, { "id": "snow_shovel", "at": [118, 134], "again": 1, "house": 1 }, { "id": "snow_shovel", "at": [172, 138], "again": 1, "house": 1 }, { "id": "snow_shovel", "at": [302, 180], "again": 1, "house": 1 },
+    { "id": "golf_club", "at": [121, 331.5], "again": 2 }
   ]
 }

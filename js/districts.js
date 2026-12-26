@@ -73,7 +73,7 @@
       for (const id in P) { const f = B[P[id].build]; if (f) this[f](P[id], id); }
     }
     eatery(p, id) {
-      const s = this.shops.eateries[id], ry = (s.yaw * PI) / 180, W = 17, D = 12, wall = hex(s.wall), trim = hex(s.trim); this.take(p.x, p.z + (s.yaw ? -5 : 5), 26, 27); this.door(id, p.x, p.z, ry, D / 2 + 1.5, 6);
+      const s = this.shops.eateries[id], ry = (s.yaw * PI) / 180, W = 17, D = 12, wall = hex(s.wall), trim = hex(s.trim); this.take(p.x, p.z + (s.yaw ? -5 : 5), 26, 27); this.door(id, p.x, p.z, ry, D / 2 + 1.5, 6); if (s.drive) p.drive = { x: p.x + Math.cos(ry) * (W / 2 + 2.6), z: p.z - Math.sin(ry) * (W / 2 + 2.6) };
       const lot = p.district !== 'downtown'; if (lot) { this.padAt(p.x + Math.sin(ry) * 9, p.z + Math.cos(ry) * 10, ry, 26, 28, 0x6b6970, 0.7); for (const i of [-3, -2, 2, 3]) if (this.rnd() < 0.45) this.parking.push({ x: p.x + i * 3 * Math.cos(ry), z: p.z + Math.cos(ry) * 15.2, yaw: ry + PI }); }
       this.add(p.x, p.z, ry, (k) => { k.rbox(0, 0, 0, W, 4.6, D, 1.4, wall); k.rbox(0, 4.4, 0, W + 0.6, 0.55, D + 0.6, 1.6, trim); k.box(0, 4.9, D / 2 - 0.6, 11, 2, 0.5, trim); k.sign(s.sign, 0, 6.05, D / 2 - 0.33, 10.6, 1.5, { bg: s.bg, fg: s.fg, edge: s.fg }); this.solid(k, 0, 0, W, D, 4.95); }, (k) => {
         const z = D / 2; for (const x of [-1, 1]) k.box(x * 5, 0.8, z - 0.05, 5, 2.5, 0.25, 0xe9d9b4, { win: [5, 1.7, 2.5] }); k.box(0, 0, z + 0.05, 2.6, 3, 0.3, trim); for (const x of [-0.55, 0.55]) k.box(x, 0.15, z + 0.2, 0.98, 2.5, 0.1, 0xbfe0ea, { glow: 0.8, ol: 0.6 }); k.sign(s.sub, 0, 3.75, z + 0.14, 8, 0.7, { bg: s.fg, fg: s.bg, edge: s.bg }); k.box(0, 3.2, z + 0.9, 4, 0.18, 1.9, trim); k.sign(s.window, 5, 1.3, z + 0.12, 3, 0.95, { bg: '#fbf1d8', fg: '#2a170c' });
