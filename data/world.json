@@ -199,7 +199,7 @@
   "_works": "Lanes the road crews close when a season has works: k = how far along the road, dir = which side, len in metres.",
   "works": [
     {"road": "Queen Street", "k": 0.35, "dir": 1, "len": 64, "sign": "CONSTRUCTION\nSince 2014"},
-    {"road": "Queen Street", "k": 0.75, "dir": -1, "len": 58, "sign": "LANE CLOSED\nNobody knows why"},
+    {"road": "Queen Street", "k": 0.924, "dir": -1, "len": 31, "sign": "LANE CLOSED\nNobody knows why"},
     {"road": "Highway 401", "k": 0.62, "dir": 1, "len": 190, "sign": "ROAD WORK\nNext 40 years"},
     {"road": "Highway 401", "k": 0.3, "dir": -1, "len": 170, "sign": "MERGE\nor think about it"},
     {"road": "DVP", "k": 0.35, "dir": 1, "len": 130, "sign": "EXPECT DELAYS\nExpect nothing else"},

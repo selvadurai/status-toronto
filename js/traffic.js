@@ -9,7 +9,9 @@
       this.G = G; this.map = G.map; this.fleet = G.fleet; this.cars = []; this.parked = new Map(); this.taken = new Map(); this.off = false; this.t = 0; this.scan = 0;
       const ty = G.data.vehicles.types; this.bag = Object.keys(ty).flatMap((k) => Array(ty[k].traffic).fill(k)); this.tram = 0;
     }
-    get want() { const h = this.G.world.hour, q = this.G.q.cars; const e = this.G.player.car && this.G.map.nearest(this.G.focus.x, this.G.focus.z); return this.off || this.G.indoors ? 0 : Math.round(q * (e && e.e.barrier && e.d < 20 ? 1.5 : 1) * (h < 5 ? 0.4 : h < 7 || h > 22 ? 0.65 : 1)); }
+    get want() { const h = this.G.world.hour, q = this.G.q.cars; const e = this.G.player.car && this.G.map.nearest(this.G.focus.x, this.G.focus.z); return this.off || this.G.indoors ? 0 : Math.round(q * (e && e.e.barrier && e.d < 20 ? 1.5 : 1) * (h < 5 ? 0.4 : h < 7 || h > 22 ? 0.65 : 1) * Math.max(1, Math.min(this.rush || 1, 30 / q))); }
+    /** the highway you are on, if everybody else is on it too */
+    get jam() { const P = this.G.focus, n = this.rush > 1 && this.G.player.car && this.G.map.nearest(P.x, P.z, (e) => e.barrier); return n && n.d < 24 ? n : null; }
 
     // ---------------------------------------------------------------- lanes
     /** one stretch of lane, as points to follow */
@@ -31,12 +33,12 @@
 
     // ---------------------------------------------------------------- coming and going
     spawn(near) {
-      const G = this.G, P = G.focus, fast = G.player.car ? Math.abs(G.player.car.speed) : 0, r0 = near ? 30 : fast > 14 ? 110 : 75, r1 = fast > 14 ? 300 : 190;
+      const G = this.G, P = G.focus, fast = G.player.car ? Math.abs(G.player.car.speed) : 0, jam = this.jam, r0 = near ? 30 : jam ? 60 : fast > 14 ? 110 : 75, r1 = jam ? 230 : fast > 14 ? 300 : 190, way = jam && G.player.car ? Math.sign(Math.sin(G.player.car.yaw) * this.map.at(jam.e, jam.s, 0, _p).tx + Math.cos(G.player.car.yaw) * _p.tz) || 1 : 0;
       // every 20 m of road, once per lane, so long highways get their fair share
-      const spots = this.spots || (this.spots = this.map.edges.flatMap((e) => { const L = []; for (let s = 10; s < e.len; s += 20) { this.map.at(e, s, 0, _p); for (let i = 0; i < e.lanes; i++) L.push({ e, s, x: _p.x, z: _p.z }); } return L; })), near2 = spots.filter((o) => { const d = Math.hypot(o.x - P.x, o.z - P.z); return d > r0 - 10 && d < r1 + 10; });
+      const spots = this.spots || (this.spots = this.map.edges.flatMap((e) => { const L = []; for (let s = 10; s < e.len; s += 20) { this.map.at(e, s, 0, _p); for (let i = 0; i < e.lanes; i++) L.push({ e, s, x: _p.x, z: _p.z }); } return L; })), near2 = spots.filter((o) => { const d = Math.hypot(o.x - P.x, o.z - P.z); return d > r0 - 10 && d < r1 + 10 && (!jam || o.e.barrier); });
       for (let tries = 0; tries < 10 && near2.length; tries++) {
-        const o = pick(near2), e = o.e, s = clamp(o.s + Math.random() * 20 - 10, 4, e.len - 4); this.map.at(e, s, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (e.shut || d < r0 || d > r1) continue; const dir = Math.random() < 0.5 ? 1 : -1; if (dir > 0 ? e.closedB : e.closedA) continue;
-        if (!near && d < 150 && G.sees(_p.x, _p.y + 1, _p.z)) continue; let id = pick(this.bag); const S = this.fleet.data.types[id]; if (S.highway && !e.barrier) id = 'sedan'; if (id === 'bus' && e.type !== 'avenue') id = 'suv'; if (G.world.weather === 'storm' && Math.random() < 0.08) id = 'plow';
+        const o = pick(near2), e = o.e, s = clamp(o.s + Math.random() * 20 - 10, 4, e.len - 4); this.map.at(e, s, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (e.shut || d < r0 || d > r1) continue; const dir = jam && e.name === jam.e.name && Math.random() < 0.8 ? way : Math.random() < 0.5 ? 1 : -1; if (dir > 0 ? e.closedB : e.closedA) continue;
+        if (!near && d < (jam ? 105 : 150) && G.sees(_p.x, _p.y + 1, _p.z)) continue; let id = pick(this.bag); const S = this.fleet.data.types[id]; if (S.highway && !e.barrier) id = 'sedan'; if (id === 'bus' && e.type !== 'avenue') id = 'suv'; if (G.world.weather === 'storm' && G.world.S.snow > 0.5 && Math.random() < 0.08) id = 'plow';
         const n = dir > 0 ? e.b : e.a, end = dir > 0 ? e.len - n.gap.get(e) - (n.signal && e.walk ? 4 : 0.5) : n.gap.get(e) + (n.signal && e.walk ? 4 : 0.5); if (Math.abs(end - s) < 12 || (end - s) * dir < 0) continue; const i = (Math.random() * e.lanes) | 0, g = this.lane(e, dir, i, s, end), q = Traffic.along(g, 0, {}); if (this.fleet.list.some((v) => Math.hypot(v.pos.x - q.x, v.pos.z - q.z) < v.hl + 9)) continue;
         return this.put(id, g, e.speed * 0.8);
       }
@@ -70,7 +72,7 @@
     /** following a lane */
     rail(v, dt) {
       const G = this.G, ai = v.ai; let g = ai.segs[0]; if (ai.segs.length < 3) this.next(ai); const left = g.len - ai.s, nx = ai.segs[1], S = v.spec;
-      let want = Math.min(g.e.speed * ai.pace, v.top * 0.92) * (G.world.weather === 'storm' ? 0.72 : 1); if (g.cross) want = Math.min(want, Math.abs(g.turn) > 0.6 ? 6 : 40); const slowFor = (d, to) => { want = Math.min(want, Math.sqrt(to * to + 2 * 4.2 * Math.max(0, d))); };
+      let want = Math.min(g.e.speed * ai.pace, v.top * 0.92) * (G.world.weather === 'storm' ? 0.72 : 1) * (this.rush > 1 && g.e.barrier ? 0.36 : 1); if (g.cross) want = Math.min(want, Math.abs(g.turn) > 0.6 ? 6 : 40); const slowFor = (d, to) => { want = Math.min(want, Math.sqrt(to * to + 2 * 4.2 * Math.max(0, d))); };
       if (!g.cross && nx && nx.cross && Math.abs(nx.turn) > 0.6) slowFor(left, 5.5);
       if (!g.cross && g.node.signal) { const st = G.roads.state(g.node, g.e), stop = (v.vel.x * v.vel.x + v.vel.z * v.vel.z) / 11; if (st === 'r' || (st === 'y' && left > stop)) { if (left < 60) slowFor(left - v.hl - 0.6, 0); if (left - v.hl < 0.8) want = 0; } }
       // anything in the way?

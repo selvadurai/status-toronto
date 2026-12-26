@@ -90,5 +90,5 @@
     leave() { if (!this.now) return; const G = this.G; for (const r in this.made) this.made[r].g.visible = false; for (const c of this.hidden) if (c.parent) c.visible = true; this.hidden = []; this.now = null; G.indoors = null; ST.snow.value = G.world.S.snow; G.world.inside = null; G.world.setHour(G.world.hour); G.scene.background = null; }
     update(dt) { if (this.now && this.now.def.tick) this.now.def.tick.call(this.now, dt); }
   }
-  ST.Rooms = Rooms;
+  ST.Rooms = Rooms; ST.SETS = SETS;
 })();

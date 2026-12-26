@@ -5,6 +5,7 @@
     "sedan": { "name": "Civil Sedan", "size": [4.6, 1.82, 1.46], "mass": 1300, "top": 165, "accel": 7.2, "grip": 7.5, "traffic": 10, "body": "car", "hood": 1.25, "trunk": 0.95 },
     "cousin": { "name": "Cousin's red sedan", "size": [4.6, 1.8, 1.44], "mass": 1250, "top": 150, "accel": 6.8, "grip": 7.2, "traffic": 0, "body": "car", "hood": 1.25, "trunk": 1.0, "paint": ["#b9242c"], "old": 1, "about": "2009. One hubcap. Heater has opinions." },
     "compact": { "name": "Micro Hatch", "size": [3.7, 1.72, 1.52], "mass": 1000, "top": 145, "accel": 6.6, "grip": 7.6, "traffic": 6, "body": "car", "hood": 0.9, "trunk": 0.12 },
+    "rockycar": { "name": "Tour Bus", "size": [3.8, 1.72, 1.5], "mass": 1050, "top": 150, "accel": 7, "grip": 7.6, "traffic": 0, "body": "car", "hood": 0.9, "trunk": 0.2, "paint": ["#c49a3a"], "extra": "spoiler", "about": "2009. The spoiler is held on with aero tape." },
     "suv": { "name": "Maple Leaf SUV", "size": [4.8, 1.96, 1.78], "mass": 1950, "top": 160, "accel": 6.6, "grip": 6.8, "traffic": 8, "body": "car", "hood": 1.15, "trunk": 0.1, "lift": 0.12 },
     "minivan": { "name": "Uncle Van", "size": [5, 1.94, 1.82], "mass": 1850, "top": 150, "accel": 5.6, "grip": 6.4, "traffic": 6, "body": "car", "hood": 0.85, "trunk": 0.08, "lift": 0.04 },
     "pickup": { "name": "Loonie 150", "size": [5.5, 2.02, 1.88], "mass": 2200, "top": 160, "accel": 6.6, "grip": 6.2, "traffic": 5, "body": "pickup", "hood": 1.35, "trunk": 1.9, "lift": 0.16 },

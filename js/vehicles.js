@@ -67,6 +67,7 @@
     for (const s of [-1, 1]) { for (const z of [l * 0.62, -l * 0.6]) P.push(part(G.cyl(0.41 + (S.lift || 0) * 0.4, 0.41 + (S.lift || 0) * 0.4, 0.03, 18), 0x17151b, { p: [s * (w - 0.002), 0.34 + (S.lift || 0) * 0.4, z], r: [0, 0, HALF], ol: 0 })); P.push(box(s * (w + 0.09), belt + 0.06, zf - 0.22, 0.17, 0.12, 0.1, c, { ol: 0.7 })); P.push(box(s * (w + 0.004), belt - 0.17, (zf + zr) / 2 - 0.12, 0.02, 0.035, 0.18, TRIM, { ol: 0 }), box(s * (w + 0.002), (belt + y) / 2 + 0.02, (zf + zr) / 2 + 0.02, 0.012, (belt - y) * 0.74, 0.025, shade(c, 0.6), { ol: 0 })); }
     trim(P, S, l, w, y); P.push(box(0, y + 0.36, l - 0.0, w * 0.86, 0.13, 0.05, TRIM, { ol: 0.3 }));
     if (S.extra === 'taxi') P.push(part(G.rbox(0.62, 0.2, 0.24, 0.08), 0xfff2cc, { p: [0, H + 0.1, (rf + rr) / 2 + 0.2], glow: 1.6 }));
+    if (S.extra === 'spoiler') { P.push(box(0, H + 0.02, -L / 2 + 0.5, w * 1.9, 0.07, 0.42, 0x2b2b30)); for (const s of [-1, 1]) P.push(box(s * w * 0.6, H - 0.22, -L / 2 + 0.5, 0.07, 0.26, 0.2, 0x2b2b30), box(s * w * 0.6, H + 0.05, -L / 2 + 0.5, 0.16, 0.06, 0.44, 0x8d9299, { ol: 0 })); }
     if (S.extra === 'police') { P.push(part(G.rbox(1.1, 0.13, 0.26, 0.08), TRIM, { p: [0, H + 0.07, (rf + rr) / 2 + 0.1] }), box(-0.3, H + 0.13, (rf + rr) / 2 + 0.1, 0.42, 0.1, 0.22, 0xff3b2f, { glow: 1.6 }), box(0.3, H + 0.13, (rf + rr) / 2 + 0.1, 0.42, 0.1, 0.22, 0x3b7fff, { glow: 1.6 })); for (const s of [-1, 1]) P.push(box(s * (w + 0.003), y + 0.3, 0, 0.012, 0.16, L * 0.62, 0x1f3a5f, { ol: 0 })); }
     if (S.old) { P.push(box(w * 0.5, belt - 0.035, l - 0.8, 0.5, 0.012, 0.4, 0x8f6a50, { ol: 0 }), box(-w - 0.003, y + 0.34, -l * 0.25, 0.012, 0.2, 0.5, 0x8a5b4a, { ol: 0 }), part(G.ball(1, 10, 6), 0xf0792b, { p: [0, belt + 0.02, zr + 0.42], s: [0.12, 0.05, 0.06], ol: 0.4 })); }
     return P;
@@ -152,7 +153,7 @@
       this.sync();
     }
     /** something hit us, or we hit it. v: metres per second. */
-    bump(v, what, other) { const n = performance.now(); if (n - (this.last || 0) < 120) return; this.last = n; if (v > 5) this.hp = Math.max(0, this.hp - (v - 4) * (this.bike ? 0.6 : 1.3)); this.hurt = Math.max(this.hurt, v); this.onBump && this.onBump(v, what, other); this.fleet.onBump && this.fleet.onBump(this, v, what, other); }
+    bump(v, what, other) { const n = performance.now(); if (n - (this.last || 0) < 120) return; this.last = n; if (v > 5) this.hp = Math.max(0, this.hp - (v - 4) * (this.bike ? 0.6 : 1.3) * (this.tough || 1)); this.hurt = Math.max(this.hurt, v); this.onBump && this.onBump(v, what, other); this.fleet.onBump && this.fleet.onBump(this, v, what, other); }
     /** push the bodywork in around a point */
     dent(x, z, deep) {
       if (this.bike) return; if (!this.own) { this.own = this.geo.clone(); this.mesh.geometry = this.line.geometry = this.own; } const s = Math.sin(this.yaw), c = Math.cos(this.yaw), dx = x - this.pos.x, dz = z - this.pos.z, lx = dx * c - dz * s, lz = dx * s + dz * c, P = this.own.attributes.position, a = P.array, R = 0.95;

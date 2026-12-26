@@ -1,0 +1,56 @@
+{
+  "_about": "Crews and the people who sell things from car trunks. rep runs from -100 to 100. since: the mission after which they stand about. turf: at is in map units, r in metres, spots are [across, out, turn] from the front of a place. mad: at or below this they start on you. warm: at or above this they are friends. sellers: mul is the markup, hours may run past 24. chop.pay: what a stolen car is worth. imports: twenty cars somebody abroad is waiting for; near is where each one is parked.",
+  "crews": {
+    "northside": {
+      "name": "Northside Crew", "color": "#5a3f9c", "since": "m05", "mad": -12, "warm": 8, "members": ["north1", "north2", "north3", "north4"], "clubs": [null, "stick", null, "cricket_bat"],
+      "turf": [
+        { "place": "northside", "r": 95, "spots": [[-14, 9, 0.4], [-12.4, 9.8, -1.2], [-15.2, 10.6, 1.8]] },
+        { "place": "plazaF", "r": 85, "spots": [[15, 9, -0.4], [16.6, 10, -1.6]] },
+        { "place": "garageN", "r": 70, "spots": [[21, 21, -0.6], [22.6, 20, -1.4]] }
+      ],
+      "say": { "calm": "north", "mad": "northmad", "warm": "northwarm" }
+    },
+    "flower_city": {
+      "name": "Flower City Crew", "color": "#d8577a", "since": "m13", "mad": -10, "warm": 20, "members": ["flower1", "flower2", "flower3"], "clubs": ["hockey_stick", null, "stick"],
+      "turf": [{ "place": "flowermall", "r": 90, "spots": [[-9, 25, 0.5], [-7.4, 26, -1.2], [-10.4, 26.6, 1.8]] }],
+      "say": { "calm": "flower", "mad": "flowermad", "warm": "flower" }
+    }
+  },
+  "rep": { "hit": -2, "ko": -3, "package": 2, "least": -40 },
+  "tells": { "mad": "%s would like a word with you. Several, actually.", "warm": "%s nods at you now. It is a whole relationship." },
+  "package": { "pay": [140, 260], "to": ["plazaF", "roastN", "petroN", "yorkgate", "hospitalN", "roastY", "plazaY"], "boxes": ["A sealed box. It is warm.", "A sealed box. It hums.", "An envelope with a face drawn on it", "A sealed box marked NOT DRUGS"], "notes": ["Do not shake it.", "Knock twice. Then leave.", "If the police ask, it is soup.", "Smile. You look guilty when you do not smile."], "names": ["A friend", "The barber", "Somebody's grandmother", "Aunty Marcia"] },
+  "sellers": {
+    "trunk": { "place": "garageN", "at": "trunk", "who": "trunkguy", "name": "The Trunk Guy", "from": "m13", "hours": [22, 28], "mul": 1.4, "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:micro_smg", "ammo:micro_smg", "weapon:taser", "ammo:taser"], "says": ["Everything fell off a truck. The truck is fine.", "No receipts. No returns. No names.", "I also have socks."], "closed": "Nobody here but a pay machine. Try between 10 pm and 4 am." },
+    "back": { "place": "chop", "at": "back", "who": "dolly", "name": "The back room", "from": "m08", "hours": [0, 24], "mul": 1.3, "sells": ["weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:molotov", "ammo:molotov", "weapon:smoke_bomb", "ammo:smoke_bomb", "weapon:grenade", "ammo:grenade"], "says": ["This is a mop closet. These are mops.", "Point it at something you do not love.", "If anybody asks, you bought a muffler."], "closed": "Closed. There is a raid on. Come back tomorrow." }
+  },
+  "raidEvery": 5, "trust": { "each": 0.02, "most": 0.16 },
+  "chop": {
+    "from": "m08", "reach": 5,
+    "pay": { "sedan": 160, "compact": 120, "suv": 220, "minivan": 170, "pickup": 240, "taxi": 130, "van": 200, "sports": 620, "luxury": 520 },
+    "no": { "cousin": "Dolly looks at your cousin's car for a long time. “No.”", "ebike": "“That is a bicycle, honey.”", "police": "“That is a POLICE CAR. Take it away. I never saw it. I never saw YOU.”", "bus": "“I do cars. That is a route.”", "truck": "“Where would I even put that?”", "plow": "“It is spring. Come back in October. So, next week.”", "streetcar": "“How.”" },
+    "tired": 0.75, "news": { "own": "Sold. By Thursday it will be six other cars.", "list": "That one was on the list. %d of 20.", "all": "TWENTY OUT OF TWENTY. Somebody in another country is crying with joy." }, "bonus": 5000
+  },
+  "imports": [
+    { "id": "i01", "name": "The Orthodontist's Convertible", "type": "sports", "color": "#f0792b", "near": [-890, 600], "pay": 900, "hint": "Oakville. Outside a house with columns on its columns." },
+    { "id": "i02", "name": "The Second Mortgage", "type": "luxury", "color": "#e9e4d6", "near": [-1000, 660], "pay": 850, "hint": "Oakville, a quiet crescent. It has a bow on it." },
+    { "id": "i03", "name": "The Golf Dad", "type": "suv", "color": "#2f5a3f", "near": [-880, 772], "pay": 500, "hint": "Oakville, by the golf club. Clubs included." },
+    { "id": "i04", "name": "The Banana", "type": "compact", "color": "#f3d23b", "near": [-820, 245], "pay": 380, "hint": "Mississauga, near the twisted condos. Impossible to miss. People have tried." },
+    { "id": "i05", "name": "The Wedding Car", "type": "luxury", "color": "#c49a3a", "near": [-760, 385], "pay": 900, "hint": "Mississauga, near the banquet hall. There is always a wedding." },
+    { "id": "i06", "name": "The Condo Board President", "type": "sedan", "color": "#6b4a86", "near": [-935, 330], "pay": 420, "hint": "Mississauga. Parked across two spots, with a letter on the window." },
+    { "id": "i07", "name": "The Contractor", "type": "pickup", "color": "#f3f1ea", "near": [-965, -190], "pay": 480, "hint": "Brampton, west side. It says ON MY WAY on the door." },
+    { "id": "i08", "name": "The Uncle Special", "type": "minivan", "color": "#c9b58a", "near": [-700, -320], "pay": 400, "hint": "Brampton, Queen Street. Tissue box on the back shelf. Obviously." },
+    { "id": "i09", "name": "The First Paycheque", "type": "sports", "color": "#2b5a80", "near": [-610, -170], "pay": 780, "hint": "Brampton, a side street. Bought last week. Insurance pending." },
+    { "id": "i10", "name": "The Layover", "type": "taxi", "color": "#e8a13a", "near": [-355, 30], "pay": 350, "hint": "Pearson. The meter is still running." },
+    { "id": "i11", "name": "The Laundromat Van", "type": "van", "color": "#a9cfe0", "near": [70, 60], "pay": 420, "hint": "York. Smells of lavender and secrets." },
+    { "id": "i12", "name": "The Night Shift", "type": "sedan", "color": "#26262b", "near": [130, 140], "pay": 400, "hint": "York, a back street. Always warm. Never the same driver." },
+    { "id": "i13", "name": "The Landlord's Third Car", "type": "luxury", "color": "#8f2c3a", "near": [395, -290], "pay": 850, "hint": "North York, near the big mall. It has never been driven. It has been photographed." },
+    { "id": "i14", "name": "The Tall Order", "type": "suv", "color": "#f0792b", "near": [620, -440], "pay": 520, "hint": "North York, between the towers. You will need a stool." },
+    { "id": "i15", "name": "The Crypto Winter", "type": "sports", "color": "#8a4fc4", "near": [820, 320], "pay": 950, "hint": "Downtown, near the towers. It used to be two cars." },
+    { "id": "i16", "name": "The Expense Account", "type": "luxury", "color": "#1f3a5f", "near": [640, 380], "pay": 880, "hint": "Downtown, King Street end. It is a business car. The business is lunch." },
+    { "id": "i17", "name": "The Bluffs Cruiser", "type": "sedan", "color": "#5fa88a", "near": [1200, 0], "pay": 450, "hint": "Scarborough. That part of town is not open yet." },
+    { "id": "i18", "name": "The Roti Run", "type": "van", "color": "#f3b429", "near": [1300, 60], "pay": 480, "hint": "Scarborough. That part of town is not open yet." },
+    { "id": "i19", "name": "The Zoo Volunteer", "type": "pickup", "color": "#7a5a34", "near": [1400, -60], "pay": 560, "hint": "Scarborough. That part of town is not open yet." },
+    { "id": "i20", "name": "The Last Subway", "type": "sports", "color": "#f3f1ea", "near": [1500, 100], "pay": 1100, "hint": "Scarborough. That part of town is not open yet." }
+  ],
+  "account": { "start": 4.88, "low": 4.5, "fine": 4.7, "from": "Cousin", "texts": ["WHO GAVE ME ONE STAR. That is MY face on the app. MY FACE.", "4.4?? I had 4.9 for SIX YEARS. I delivered soup in a HURRICANE.", "Bro. The app sent me an email about 'attitude'. What did you SAY to them?"] }
+}

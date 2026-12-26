@@ -19,7 +19,7 @@
       const bus = (v) => { const g = c.createGain(); g.gain.value = v; g.connect(this.master); return g; }; this.sfx = bus(0); this.mus = bus(0);
       const n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noiseBuf = n;
       const loop = (k, type, f, q) => { const s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = n; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b).connect(g).connect(this.sfx); s.start(0, Math.random()); this.amb[k] = { g, b }; };
-      loop('wind', 'bandpass', 700, 0.5); loop('road', 'lowpass', 260, 0.8); loop('city', 'lowpass', 170, 0.6); loop('room', 'lowpass', 120, 1.4); loop('plane', 'lowpass', 420, 0.5);
+      loop('wind', 'bandpass', 700, 0.5); loop('road', 'lowpass', 260, 0.8); loop('city', 'lowpass', 170, 0.6); loop('room', 'lowpass', 120, 1.4); loop('rain', 'highpass', 1500, 0.4); loop('plane', 'lowpass', 420, 0.5);
       // your engine: two rough waves through a filter
       const g = c.createGain(), f = c.createBiquadFilter(), a = c.createOscillator(), b = c.createOscillator(), b2 = c.createGain(); a.type = 'sawtooth'; b.type = 'square'; b2.gain.value = 0.5; f.type = 'lowpass'; f.frequency.value = 300; f.Q.value = 1.5; g.gain.value = 0; a.connect(f); b.connect(b2).connect(f); f.connect(g).connect(this.sfx); a.start(); b.start(); this.eng = { g, f, a, b };
       this.setVol(); this.next = c.currentTime + 0.1; setInterval(() => this.tick(), 50); c.resume && c.resume().catch(() => {});
