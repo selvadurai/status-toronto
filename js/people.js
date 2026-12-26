@@ -66,7 +66,7 @@
       if (this.scan <= 0) { this.scan = 0.4; for (const p of this.crowd.slice()) { const d = Math.hypot(p.pos.x - P.x, p.pos.z - P.z); if (d > 96 || (d > 40 && this.crowd.length > this.want && !G.sees(p.pos.x, 1, p.pos.z))) this.remove(p); } if (this.crowd.length < this.want) this.spawn(); }
       const cars = G.fleet.list, foot = !pl.car && !G.indoors; this.i = (this.i || 0) + 1;
       for (let i = 0; i < this.list.length; i++) {
-        const p = this.list[i], d = Math.hypot(p.pos.x - G.cam.position.x, p.pos.z - G.cam.position.z), far = d > 34; p.char.root.visible = d < 110; const skip = far && (i + this.i) % 2; p.acc = (p.acc || 0) + dt; if (skip) continue; const h = Math.min(0.1, p.acc); p.acc = 0; p.step(h); p.char.detail(d < 40); if (d < 90) p.char.update(h);
+        const p = this.list[i], d = Math.hypot(p.pos.x - G.cam.position.x, p.pos.z - G.cam.position.z), far = d > 34; p.char.root.visible = d < 110 && (d > 1.5 || !!G.dlg); const skip = far && (i + this.i) % 2; p.acc = (p.acc || 0) + dt; if (skip) continue; const h = Math.min(0.1, p.acc); p.acc = 0; p.step(h); p.char.detail(d < 40); if (d < 90) p.char.update(h);
         if (p.solidGuy || p.state === 'down' || p.state === 'rise') continue;
         // the player walks into them
         if (foot) { const dx = p.pos.x - pl.pos.x, dz = p.pos.z - pl.pos.z, q = Math.hypot(dx, dz); if (q < 0.62 && Math.abs(p.pos.y - pl.pos.y) < 1.4) { const v = Math.hypot(pl.vel.x, pl.vel.z), k = (0.62 - q) / (q || 1); p.pos.x += dx * k; p.pos.z += dz * k; if (v > 6) { p.fall(pl.vel.x * 0.5, pl.vel.z * 0.5, 2.2); G.sound.play('thud'); this.bark(p, 'bump', true); } else if (v > 1.5) this.bark(p, 'bump'); } else if (q < 2.4 && Math.random() < 0.0012) this.bark(p, Math.random() < 0.5 ? 'hello' : 'cold'); }
