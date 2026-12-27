@@ -14,6 +14,7 @@
     "wedding": { "name": "Wedding suit", "look": "pankaj_wedding", "warm": 0.4, "about": "Rocky guessed your size. He guessed his own." },
     "varsity": { "name": "Varsity jacket", "look": "pankaj_varsity", "warm": 0.55, "price": 140, "about": "For a school you have paid but not attended." },
     "denim": { "name": "Canadian tuxedo", "look": "pankaj_denim", "warm": 0.45, "price": 110, "about": "Denim on denim. A formal occasion somewhere." },
+    "lucky": { "name": "Lucky hoodie", "look": "pankaj_lucky", "warm": 0.35, "about": "Free, from the casino. It cost you $250,000 in bets." },
     "street": { "name": "Black puffer and toque", "look": "pankaj_street", "warm": 0.85, "about": "Nobody asks what you are studying any more." }
   }
 }

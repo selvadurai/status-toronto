@@ -319,6 +319,7 @@
     {"id": "lcbG", "name": "LCB-No", "icon": "shop", "at": [361, 539.6], "district": "niagara", "build": "mart", "hours": [10, 21]},
     {"id": "policeG", "name": "Niagara police", "icon": "police", "at": [340, 540.6], "district": "niagara", "build": "police"},
     {"id": "hospitalG", "name": "Niagara hospital", "icon": "hospital", "at": [384, 556.6], "district": "niagara", "build": "hospital"},
+    {"id": "luckyrapids", "name": "Lucky Rapids", "icon": "star", "at": [362, 519.6], "district": "niagara", "build": "casino", "about": "Slots, tables, poker and no clocks"},
     {"id": "strip", "name": "Honeymoon Hill", "icon": "park", "at": [384, 540], "district": "niagara", "build": "strip", "about": "Wax people, fun houses, regret"}
   ],
 
