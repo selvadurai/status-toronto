@@ -124,6 +124,8 @@
         case 'pour': H(0.5, { f: 1800, to: 2600, q: 5, vol: 0.1, a: 0.08 }); break;
       }
     }
+    /** one bow stroke, a little shaky, like the player */
+    fiddle(f, len, v) { if (!this.ctx) return; const t = this.ctx.currentTime; this.tone(f * 0.99, len * 1.1, { at: t, to: f, bend: 0.08, type: 'sawtooth', vol: v * 0.34, a: 0.05, hold: 0.6, bus: this.mus }); this.tone(f * 1.004, len, { at: t, type: 'triangle', vol: v, a: 0.06, hold: 0.6, bus: this.mus }); }
     /** a small dhol: low side or high side */
     drum(t, low, v) { if (low) { this.tone(112, 0.2, { at: t, to: 52, vol: 0.4 * v, bus: this.mus }); this.hiss(0.03, { at: t, f: 900, vol: 0.12 * v, bus: this.mus }); } else { this.tone(330, 0.06, { at: t, to: 260, vol: 0.12 * v, type: 'triangle', bus: this.mus }); this.hiss(0.05, { at: t, f: 2600, vol: 0.13 * v, bus: this.mus }); } }
     tick() {

@@ -420,6 +420,7 @@
         case 'paddle': L.set(sh + 0.08, tH * (0.86 + 0.14 * Math.sin(t * 5)), 0.36 + Math.cos(t * 5) * 0.2); R.set(-sh - 0.08, tH * (0.86 - 0.14 * Math.sin(t * 5)), 0.36 - Math.cos(t * 5) * 0.2); break;
         case 'flail': L.set(sh + 0.24, tH * 0.95 + Math.sin(t * 24) * 0.16, 0.16); R.set(-sh - 0.24, tH * 0.95 + Math.cos(t * 24) * 0.16, 0.16); rate = 30; break;
         case 'hands': L.set(0.2, tH * 1.1, 0.26); R.set(-0.2, tH * 1.1, 0.26); this.poleL.set(1, -0.5, 0); this.poleR.set(-1, -0.5, 0); break;
+        case 'fiddle': L.set(0.3, tH * 0.98, 0.42); this.poleL.set(0.6, -1, 0); R.set(0.02 + Math.sin(t * 5) * 0.16, tH * 0.98, 0.34 - Math.sin(t * 5) * 0.05); this.poleR.set(-1, -0.4, 0); break;
         case 'wave': R.set(-sh - 0.2 + Math.sin(t * 8) * 0.07, tH + 0.26, 0.09); this.poleR.set(-1, -0.35, 0); break;
         case 'fist': R.set(-0.2, tH + 0.04 + Math.sin(t * 14) * 0.06, 0.34); this.poleR.set(-1, -0.7, 0); break;
         case 'facepalm': R.set(-0.05, tH + 0.18, 0.2); this.poleR.set(-0.8, -0.8, 0.4); break;

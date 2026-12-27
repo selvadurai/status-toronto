@@ -6,7 +6,7 @@
   class Tram {
     constructor(G) { this.G = G; this.on = null; this.wave = 0; this.stay = 0; addEventListener('keydown', (e) => { if (!this.on || G.paused) return; if (e.code === 'KeyE') this.stop(); else if (e.code === 'KeyV' || e.code === 'KeyC') this.view(); }); }
     get R() { return this.G.data.transit.tram; }
-    get car() { return this.G.traffic.cars.find((v) => v.id === 'streetcar' && !v.mission && !v.gone && v.ai && v.ai.mode === 'rail'); }
+    get car() { const f = this.G.focus; let best = null, d = 1e9; for (const v of this.G.traffic.cars) if (v.id === 'streetcar' && !v.mission && !v.gone && v.ai && v.ai.mode === 'rail') { const q = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (q < d) { d = q; best = v; } } return best; }
     /** where somebody stands, seen from the streetcar: metres to its left and metres in front of its nose */
     seen(v, p) { const s = Math.sin(v.yaw), c = Math.cos(v.yaw), dx = p.x - v.pos.x, dz = p.z - v.pos.z; return { side: dx * c - dz * s, ahead: dx * s + dz * c - v.hl }; }
     door(p) {

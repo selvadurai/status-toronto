@@ -1,0 +1,83 @@
+{
+ "_about": "Yonge and Dundas. ads: the big screens (curve = the round one, wide = the square one, tall = the narrow ones, band = the thin ones). bg: colours from top to bottom, art: a picture in js/dundas.js. signs: on the building; round = around the corner, a = angle. square: where things stand, x and z in metres. blocks: filler buildings on the new streets to the north: x0, x1, z0, z1, how tall.",
+ "ads": {
+  "curve": [
+   {"bg": ["#4a1a7a", "#c0407a", "#f0792b"], "art": "chips", "scale": 1, "big": "AWAKEN\nYOUR\nHEARTBURN", "small": "BLAZIES. New flavour: Regret", "fg": "#ffd24a", "ink": "#3d1260", "fg2": "#ffffff", "rays": 1},
+   {"bg": ["#1f6f5f", "#7ad0b4"], "art": "album", "big": "RAKE\n“FINE”", "small": "The album. He is not.", "fg": "#ffffff", "ink": "#17483f"},
+   {"bg": ["#f5c518", "#f0a02b"], "art": "man", "big": "SUNNY DHILLON\nSOLD THIS SIGN", "small": "You are next.", "fg": "#2a170c"}
+  ],
+  "wide": [
+   {"bg": ["#1f5fd0", "#4aa0f0"], "art": "phone", "big": "NIMBUS\nN26 ULTRA", "small": "Five cameras.\nNo signal.", "fg": "#ffffff"},
+   {"bg": ["#26262b", "#4a4a55"], "art": "car", "big": "RYDR", "small": "Your driver is one minute away.\nStill.", "fg": "#f5c518", "fg2": "#ffffff", "size": 2.6},
+   {"bg": ["#7ad07a", "#2f9a5a"], "art": "goose", "big": "GOOSE\nSEASON", "small": "It is always goose season.\nCity of Toronto", "fg": "#ffffff", "ink": "#1f5a34"}
+  ],
+  "tall": [
+   {"bg": ["#0f1a3a", "#3a5fd0"], "art": "phone", "big": "NIMBUS", "small": "Bends.\nOnce."},
+   {"bg": ["#f7c8dc", "#e07ab0"], "art": "bottle", "big": "RENT", "small": "The new\nperfume.\n$2,900", "fg": "#a8326e"},
+   {"bg": ["#8fd0f0", "#f7f2e4"], "art": "condo", "big": "FROM\n$899K", "small": "(the\nparking spot)", "fg": "#24304a"},
+   {"bg": ["#17151b", "#3a1a4a"], "big": "TONIGHT\n8 PM\n\nFREE\nMUSIC\n\nPAID\nWASHROOM", "fg": "#ffd24a", "size": 1.7},
+   {"bg": ["#c9302c", "#7a1420"], "art": "burger", "big": "TWO\nHANDS", "small": "One\nburger.\n$31", "fg": "#ffe9a8"},
+   {"bg": ["#1f3a5f", "#2f8fb0"], "big": "FREE\nWI-FI\n\nPassword:\nask the\ngoose", "fg": "#ffffff", "size": 1.7},
+   {"bg": ["#f0792b", "#c0407a", "#3a2a8a"], "art": "screen", "big": "SWIPE", "small": "BoloMatch.\nYour mother\nis on it."},
+   {"bg": ["#2f7f4f", "#f5c518"], "big": "BET\nNORTH\n\nYou were\ndue.\nYou are\nstill due.", "fg": "#ffffff", "ink": "#17452a", "size": 1.6},
+   {"bg": ["#f5c518", "#f0a02b"], "art": "man", "big": "SUNNY", "small": "I can see\nyour rent\nfrom here.", "fg": "#2a170c"}
+  ],
+  "band": [
+   {"bg": ["#17151b", "#17151b"], "big": "BREAKING: man finds apartment. Police say it is a storage locker.", "fg": "#ff5a4a", "size": 5},
+   {"bg": ["#17151b", "#17151b"], "big": "NOW: 31 degrees. FEELS LIKE: the subway.", "fg": "#ffd24a", "size": 5},
+   {"bg": ["#17151b", "#17151b"], "big": "TRAFFIC: yes. All of it. Both ways.", "fg": "#7ad0ff", "size": 5},
+   {"bg": ["#17151b", "#17151b"], "big": "STOCKS: up. RENT: up. YOU: same.", "fg": "#9af07a", "size": 5}
+  ]
+ },
+ "signs": {
+  "wall": [
+   {"t": "THE BOWLROOM", "x": 8.4, "y": 15.9, "w": 13, "h": 1.7, "bg": "#1f1f24", "fg": "#ffd24a"},
+   {"t": "DOLLAR-ISH", "x": 0.6, "y": 6.9, "w": 10.5, "h": 2.3, "bg": "#2f7f4f", "fg": "#f5e642"},
+   {"t": "SOMETIMES SUSHI", "x": 12, "y": 6.9, "w": 10.4, "h": 2, "bg": "#f7f2e4", "fg": "#b9242c"},
+   {"t": "PIVOT\nA start-up. For now.", "x": 14, "y": 12.1, "w": 4.2, "h": 2.4, "bg": "#3a2a8a", "fg": "#ffffff"},
+   {"t": "THE GRUDGE BAR & GRILL", "x": 25.4, "y": 14.9, "w": 17.6, "h": 2.2, "bg": "#c9302c", "fg": "#ffffff"},
+   {"t": "SECOND PLACE", "x": 25.6, "y": 7, "w": 15, "h": 2.2, "bg": "#1f3a5f", "fg": "#ffffff"}
+  ],
+  "round": [
+   {"t": "PARTY THIS WAY →", "a": -0.3, "y": 16.8, "w": 9.4, "h": 1.9, "bg": "#c9302c", "fg": "#ffffff", "edge": "#ffd24a"},
+   {"t": "SOFT ROCK CAFE", "a": -1.15, "y": 16.4, "w": 8, "h": 2.4, "bg": "#8a4a24", "fg": "#ffe9a8"},
+   {"t": "CINEMAYBE\n10 screens. 9 work.", "a": -0.62, "y": 11.9, "w": 6.6, "h": 2.6, "bg": "#17151b", "fg": "#f5c518", "ring": 1},
+   {"t": "ZACK’S\nPARTY STORE", "a": 0.2, "y": 11.9, "w": 6.2, "h": 2.3, "bg": "#f0792b", "fg": "#ffffff"},
+   {"t": "SECOND PLACE", "a": -1.25, "y": 11.8, "w": 7.4, "h": 1.6, "bg": "#1f3a5f", "fg": "#ffffff"},
+   {"t": "TINY CANADA\nBig prices", "a": 0.12, "y": 7, "w": 6.6, "h": 2.1, "bg": "#c9302c", "fg": "#ffffff"},
+   {"t": "MILKSHAKE BASEMENT\nUpstairs", "a": -1.2, "y": 7, "w": 7, "h": 2.1, "bg": "#f07ab0", "fg": "#ffffff"}
+  ],
+  "yonge": [
+   {"t": "KEBAB ENOUGH", "x": -10, "y": 7.4, "w": 11, "h": 1.9, "bg": "#2f7f4f", "fg": "#ffffff"},
+   {"t": "PASSPORT PHOTOS\nNo smiling. No refunds", "x": -10, "y": 12.2, "w": 10, "h": 2.2, "bg": "#fbf1d8", "fg": "#1f3a5f"}
+  ],
+  "shops": [
+   {"sign": "DOLLAR-ISH", "bg": "#2f7f4f", "fg": "#f5e642"},
+   {"sign": "SOMETIMES SUSHI", "bg": "#f7f2e4", "fg": "#b9242c"},
+   {"sign": "PHONE CASES", "bg": "#17151b", "fg": "#7ad0ff"},
+   {"sign": "MORE PHONE CASES", "bg": "#7a2fb0", "fg": "#ffffff"},
+   {"sign": "THE GRUDGE", "bg": "#c9302c", "fg": "#ffffff"},
+   {"sign": "SECOND PLACE", "bg": "#1f3a5f", "fg": "#ffffff"},
+   {"sign": "BUBBLE TEARS", "bg": "#e58aa5", "fg": "#2a170c"}
+  ],
+  "metro": "TTS SUBWAY  ↓",
+  "corner": {"sign": "TINY CANADA", "bg": "#c9302c", "fg": "#ffffff"},
+  "west": {"sign": "MILKSHAKE BASEMENT", "bg": "#f07ab0", "fg": "#ffffff"}
+ },
+ "square": {
+  "name": "YONGE & DUNDAS",
+  "roof": "NO LOITERING  •  NO SITTING  •  ENJOY THE SQUARE",
+  "stage": "STAGE\nReserved for a bank",
+  "banner": "Y\nO\nN\nG\nE",
+  "planters": [[733.4, 251.6, 1.15], [738.4, 250.6, 0.9], [757.8, 250.4, 1.15], [762.6, 250.4, 0.9], [720.8, 284.6, 1.05], [727.4, 285.2, 0.85], [735.4, 285.4, 1.1], [760.4, 285.2, 1.05], [719.9, 265.4, 0.8]],
+  "tables": [[744.6, 284.2], [749.4, 284.6], [754.2, 284], [731.6, 284.2]],
+  "benches": [[723.4, 263.6, 90], [723.4, 275, 90], [741.6, 250.2, 180], [753.8, 250.2, 180]],
+  "water": [748.6, 266.4],
+  "trees": [[719.6, 260.2], [719.6, 270], [719.6, 280], [729.6, 248.6], [765.4, 248.6]],
+  "poles": [[718.9, 256.4, 0], [718.9, 267.6, 0], [718.9, 278.8, 0], [701.3, 256.4, 180], [701.3, 270, 180], [701.3, 284, 180], [734, 231.9, 0], [749, 231.9, 0], [764, 231.9, 0], [779, 231.9, 0], [718.9, 214, 0], [718.9, 200, 0]],
+  "boards": [
+   {"t": "RULES OF THE SQUARE\n1. No fun after 11\n2. No sitting on\n    the sitting things\n3. Geese go first", "at": [729.6, 277.6], "face": -90, "w": 2.6, "h": 1.7, "y": 2.3, "bg": "#26303a", "fg": "#ffffff"}
+  ]
+ },
+ "blocks": [[427, 520, 139, 176, 0.32], [520, 602, 139, 176, 0.32], [618, 701, 139, 176, 0.36], [427, 520, 182, 214, 0.28], [520, 701, 182, 212, 0.3], [719, 789, 139, 188, 0.4], [505, 604, 96, 121, 0.26], [614, 700, 96, 121, 0.3]]
+}

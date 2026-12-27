@@ -10,7 +10,7 @@
   "districts": [
     { "id": "pearson", "name": "Pearson", "sub": "airport", "rect": [188, 163, 74, 47], "build": true, "act": 0 },
     { "id": "brampton", "name": "Brampton", "sub": "home", "rect": [70, 74, 132, 71], "build": true, "act": 1 },
-    { "id": "downtown", "name": "Downtown", "sub": "the goal", "rect": [378, 224, 106, 80], "build": true, "act": 1 },
+    { "id": "downtown", "name": "Downtown", "sub": "the goal", "rect": [378, 184, 106, 120], "build": true, "act": 1 },
     { "id": "york", "name": "York", "sub": "first jobs", "rect": [270, 165, 95, 75], "act": 1, "opens": "Mission 5", "needs": 5, "build": true, "roads": ["Black Creek Drive"], "gate": [[318, 163.4, 0, 22]], "fence": [[270, 165, 315.8, 165], [320.2, 165, 365, 165], [270, 240, 365, 240], [270, 165, 270, 240], [365, 165, 365, 240]] },
     { "id": "northyork", "name": "North York", "sub": "Northside Crew", "rect": [347, 55, 133, 85], "act": 2, "opens": "Mission 10", "needs": 10, "build": true, "roads": ["Keele Street", "Bathurst Street"], "gate": [[388, 143.4, 0, 22], [438, 143.4, 0, 22]], "fence": [[347, 140, 385.8, 140], [390.2, 140, 435.8, 140], [440.2, 140, 480, 140], [347, 55, 480, 55], [347, 55, 347, 140], [480, 55, 480, 140]] },
     { "id": "scarborough", "name": "Scarborough", "sub": "rival turf", "rect": [497, 158, 143, 88], "act": 2, "opens": "Mission 20", "needs": 20, "build": true, "roads": ["McCowan Road", "Markham Road"], "gate": [[527, 162, 0, 22], [578, 162, 0, 22]], "fence": [[497, 158, 524.8, 158], [529.2, 158, 575.8, 158], [580.2, 158, 640, 158], [497, 158, 497, 246], [640, 158, 640, 246]] },
@@ -91,7 +91,7 @@
     { "name": "King Street", "type": "avenue", "pts": [[476, 260], [488.5, 260]] },
     { "name": "Front Street", "type": "avenue", "pts": [[383, 281], [402, 281], [422, 281], [442, 281], [461, 281], [476, 281]] },
     { "name": "Queen Street West", "type": "street", "pts": [[383, 243], [402, 243], [422, 243], [442, 243], [461, 243], [476, 243]] },
-    { "name": "Dundas Street", "type": "street", "pts": [[383, 228], [402, 228], [422, 228], [442, 228], [461, 228], [476, 228]] },
+    { "name": "Dundas Street", "type": "street", "tracks": true, "pts": [[383, 228], [402, 228], [422, 228], [442, 228], [461, 228], [476, 228]] },
     { "name": "Spadina Avenue", "type": "avenue", "pts": [[383, 228], [383, 243], [383, 260], [383, 281]] },
     { "name": "Spadina Avenue", "type": "street", "smooth": true, "pts": [[383, 281], [378, 286], [368, 289], [361, 295.5]] },
     { "name": "University Avenue", "type": "avenue", "pts": [[402, 228], [402, 243], [402, 260], [402, 281]] },
@@ -162,7 +162,10 @@
     { "name": "Hot Sauce Street", "type": "avenue", "pts": [[490, 550], [516, 550], [548, 550], [580, 550]] },
     { "name": "Ranch Road", "type": "avenue", "pts": [[490, 566], [516, 566], [548, 566], [580, 566]] },
     { "name": "Steel Street", "type": "street", "pts": [[490, 582], [516, 582], [548, 582], [580, 582]] },
-    { "name": "Runway Road", "type": "avenue", "pts": [[580, 534], [580, 520], [566, 520], [552, 520]] }
+    { "name": "Runway Road", "type": "avenue", "pts": [[580, 534], [580, 520], [566, 520], [552, 520]] },
+    { "name": "Yonge Street", "type": "street", "pts": [[442, 206], [442, 228]] },
+    { "name": "Bloor Street", "type": "street", "pts": [[383, 206], [442, 206]] },
+    { "name": "Spadina Road", "type": "street", "pts": [[383, 206], [383, 228]] }
   ],
 
   "farRoads": [
@@ -235,7 +238,8 @@
     {"id": "beach", "name": "Eastside Beach", "icon": "park", "at": [470.0, 301.2], "yaw": 0, "district": "downtown", "build": "beach", "about": "Sand, sun, volleyball, a nine dollar scoop. In summer"},
     {"id": "festival", "name": "Taste of Everything", "icon": "food", "at": [385.0, 300.6], "yaw": 0, "district": "downtown", "build": "festival", "about": "Eight stalls, one band, a samosa contest. In summer"},
     {"id": "patioH", "name": "The Late Gull patio", "icon": "food", "at": [440.0, 302.2], "yaw": 180, "district": "downtown", "build": "patio", "about": "Harbour view, until a yacht parks. In summer"},
-    {"id": "patioY", "name": "The Parking Spot patio", "icon": "food", "at": [445.8, 233.8], "yaw": -90, "district": "downtown", "build": "patio", "about": "Used to be a parking spot. In summer"},
+    {"id": "square", "name": "Yonge and Dundas", "icon": "star", "at": [447.2, 230.2], "district": "downtown", "build": "yongedundas", "about": "Giant screens, performers, and people who know the truth"},
+    {"id": "patioY", "name": "The Parking Spot patio", "icon": "food", "at": [445.8, 239.7], "yaw": -90, "district": "downtown", "build": "patio", "about": "Used to be a parking spot. In summer"},
     {"id": "patioP", "name": "Port Nap patio", "icon": "food", "at": [174.4, 325.4], "yaw": 0, "district": "mississauga", "build": "patio", "about": "Lake view if you stand on the chair. In summer"},
     {"id": "afterdark", "name": "Falls After Dark", "icon": "note", "at": [362.8, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "hours": [22, 27], "about": "Nightclub: EDM only"},
     { "id": "arrivals", "name": "Pearson Arrivals", "icon": "plane", "at": [229, 181.8], "district": "pearson" },

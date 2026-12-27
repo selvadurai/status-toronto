@@ -44,8 +44,8 @@
       }
     }
     put(id, g, speed, o = {}) { const q = Traffic.along(g, 0, {}), v = this.fleet.spawn(id, { x: q.x, z: q.z, yaw: q.yaw, y: q.y, ...o }); v.roads = this.G.roads; v.driver = v.on = true; v.voice = Math.random() < 0.5 ? 'man' : 'woman'; v.look = 'walk' + ((Math.random() * this.G.data.people.crowd.count) | 0); const ai = { v, segs: [g], s: 0, speed, mode: 'rail', pace: 0.82 + Math.random() * 0.26, wait: 0, honk: 2 }; v.ai = ai; this.cars.push(v); return v; }
-    /** the streetcar: always one somewhere on King */
-    streetcar() { if (this.off || this.cars.some((v) => v.id === 'streetcar')) return; const P = this.G.focus, E = this.map.edges.filter((e) => e.tracks), e = pick(E); this.map.at(e, e.len / 2, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (d > 420 || d < 60) return; this.put('streetcar', this.lane(e, 1, 0, e.a.gap.get(e), e.len - e.b.gap.get(e) - 4), 6); }
+    /** the streetcars: always one somewhere on King, and one on Dundas */
+    streetcar() { if (this.off) return; const P = this.G.focus, E = this.map.edges.filter((e) => e.tracks && !this.cars.some((v) => v.id === 'streetcar' && v.rails === e.name)); if (!E.length) return; const e = pick(E); this.map.at(e, e.len / 2, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (d > 420 || d < 60) return; this.put('streetcar', this.lane(e, 1, 0, e.a.gap.get(e), e.len - e.b.gap.get(e) - 4), 6).rails = e.name; }
     leave(v) { const i = this.cars.indexOf(v); if (i >= 0) this.cars.splice(i, 1); v.ai = null; }
     drop(v) { this.leave(v); this.fleet.remove(v); }
     /** cars you got out of: the newest three wait for you, the rest are towed once you are far away */
