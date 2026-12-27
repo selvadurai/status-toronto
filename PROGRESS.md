@@ -22,7 +22,7 @@ Status: finished, waiting for feedback. New things are spread over the whole gam
 
 ### New systems
 - **Gunshots and police** (`js/heard.js`, `shots` in `data/police.json`): if nobody hears it, nothing happens. If people hear it, some of them phone, and how many depends on the area. One call sends one car to look around. They only chase you if they see you. Three calls in 75 seconds, shooting in front of police, or hitting somebody still means a chase.
-- **Planes at Pearson:** a prop plane, a stunt plane and a cargo plane, and a real runway. With your wings you can rent or steal. Without them you can only steal (2 or 3 stars). You can fly over places the story has not opened, but not land there.
+- **Planes at Pearson:** a prop plane, a stunt plane and a cargo plane, and a real runway. With your wings you can rent or steal. Without them you can only steal. Stealing any plane or helicopter gives no stars. You can fly over places the story has not opened, but not land there.
 - **Parachutes** (`js/chute.js`, `data/chute.json`): every plane and helicopter carries one. Get out above 22 metres and you fall. Steer the fall, dive, open it, turn, and slow down just before the ground. It opens by itself if you forget. Seven painted targets pay $200 to $1,500, once a day each. Steve sells jumps for $150, or $350 above a target. The third jump gives you your own parachute.
 - **Jetpack** (`js/jetpack.js`): type `jetpack`. Hold Jump to rise, Duck to come down, Run for speed. Guns work in the air. Type it again to take it off.
 - **Gun dealers** have their own icon and filter on the map. Nine new ones, each with a cover story.

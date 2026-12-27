@@ -1,21 +1,21 @@
 {
- "_about": "Everything that flies. needs: the mission that opens it. spots: where aircraft are parked, at is [across, out, turn] from the place, or apron for a numbered stand at an airport; rent is dollars, steal is stars, own means only if you bought it. jobs: the six flying lessons, made of the same steps as missions; places in them are metres. radar: how low you must fly over there without papers, and for how long they squint. air: Loonie Air.",
+ "_about": "Everything that flies. needs: the mission that opens it. spots: where aircraft are parked, at is [across, out, turn] from the place, or apron for a numbered stand at an airport; rent is dollars, steal 1 means it can be taken (nobody calls the police), own means only if you bought it. jobs: the six flying lessons, made of the same steps as missions; places in them are metres. radar: how low you must fly over there without papers, and for how long they squint. air: Loonie Air.",
  "needs": 26,
  "lesson": 400,
  "chute": 500,
  "spots": [
-    {"place": "airport", "apron": 0, "type": "prop", "rent": 400, "steal": 2, "free": 1, "needs": 1},
-    {"place": "airport", "apron": 1, "type": "stunt", "rent": 700, "steal": 3, "free": 1, "needs": 1},
-    {"place": "airport", "apron": 2, "type": "cargo", "rent": 900, "steal": 3, "free": 1, "needs": 1},
+    {"place": "airport", "apron": 0, "type": "prop", "rent": 400, "steal": 1, "free": 1, "needs": 1},
+    {"place": "airport", "apron": 1, "type": "stunt", "rent": 700, "steal": 1, "free": 1, "needs": 1},
+    {"place": "airport", "apron": 2, "type": "cargo", "rent": 900, "steal": 1, "free": 1, "needs": 1},
   {"place": "islandair", "apron": 0, "type": "prop", "rent": 400},
   {"place": "islandair", "apron": 1, "type": "stunt", "rent": 700},
   {"place": "islandair", "apron": 2, "type": "heli", "own": 1},
   {"place": "airfieldBF", "apron": 0, "type": "cargo", "rent": 900},
   {"place": "airfieldBF", "apron": 2, "type": "prop", "rent": 400},
   {"place": "airfieldBF", "apron": 1, "type": "heli", "own": 1},
-  {"place": "padnews", "at": [0, 0, 0], "type": "newsheli", "steal": 2},
-  {"place": "padpolice", "at": [0, 0, 0], "type": "copheli", "steal": 3},
-  {"place": "padcasino", "at": [0, 0, 0], "type": "heli", "rent": 1500}, {"place": "northwood", "pad": 1, "type": "milheli", "steal": 4, "needs": 30}, {"place": "oldbarn", "pad": 1, "type": "milheli", "own": 1, "needs": 30}, {"place": "dhillon", "pad": 1, "type": "goldheli", "own": 1, "needs": 33}
+  {"place": "padnews", "at": [0, 0, 0], "type": "newsheli", "steal": 1},
+  {"place": "padpolice", "at": [0, 0, 0], "type": "copheli", "steal": 1},
+  {"place": "padcasino", "at": [0, 0, 0], "type": "heli", "rent": 1500}, {"place": "northwood", "pad": 1, "type": "milheli", "steal": 1, "needs": 30}, {"place": "oldbarn", "pad": 1, "type": "milheli", "own": 1, "needs": 30}, {"place": "dhillon", "pad": 1, "type": "goldheli", "own": 1, "needs": 33}
  ],
  "buy": [
   {"type": "prop", "price": 95000, "about": "Yours forever. It waits at the island and in Buffalo.", "say": "You own a plane. The plane has questions."},
@@ -52,7 +52,7 @@
   "nowings": "There are four hundred buttons in here. Take the lessons at the Island Airport first.",
   "poor": "That is %s. The plane can smell your bank balance.",
   "rent": ["Bring it back with both wings. They count.", "The fuel gauge is broken. It says “maybe”.", "Seat belts are optional. Gravity is not."],
-  "free": ["Rent it, or take it?", "It is %p for the day. Or nothing, and %s. The man in the hangar is asleep."], "notnow": "One crime at a time. Finish what you are doing first.", "shut": "%d is not open yet. Fly over it if you like. It opens with %o.", "escort": ["Wrong place, wrong time", "%d opens with %o. Somebody in a yellow vest puts you on a bus back to Pearson."], "steal": {"free": "You do not have a licence. You do have the keys. Pearson has a new favourite problem.", "news": "The pilot was getting coffee. He is now live, on the ground.", "cop": "You just took the police’s helicopter. They would like it back.", "mil": "The army has noticed.", "any": "Somebody will miss that."},
+  "free": ["Rent it, or take it?", "It is %p for the day. Or nothing. The man in the hangar is asleep, and nobody is calling anybody."], "notnow": "One crime at a time. Finish what you are doing first.", "shut": "%d is not open yet. Fly over it if you like. It opens with %o.", "escort": ["Wrong place, wrong time", "%d opens with %o. Somebody in a yellow vest puts you on a bus back to Pearson."], "steal": {"free": "You do not have a licence. You do have the keys. The man in the hangar turns over in his sleep.", "news": "The pilot was getting coffee. He is now live, on the ground.", "cop": "You just took the police’s helicopter. They are too embarrassed to report it.", "mil": "The army has noticed. The army has decided it was never there.", "any": "Somebody will miss that. Eventually."},
   "lowjump": "Too low to jump, too high to step.",
   "gotchute": "A parachute. It opens by itself if you forget. Steve thinks of everything.",
   "dead": "The engine has retired. There is a parachute under your seat. Get out now.",
