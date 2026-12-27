@@ -14,7 +14,7 @@
     return (dt) => { if (wait > 0 && wait < 5) { wait -= dt; if (wait <= 0) { show.classList.remove('bad'); draw(); } } };
   });
 
-  wrapM('do_give', async function (old, s) { const S = this.G.save, a = s.weapon && s.rounds === 0; await old.call(this, a ? { ...s, banner: null } : s); if (s.armour) S.armour = Math.max(S.armour || 0, s.armour); if (a) { const q = this.G.fight.ammo(s.weapon); if (q) q[0] = q[1] = 0; if (s.banner) await old.call(this, { banner: s.banner }); } });
+  wrapM('do_give', async function (old, s) { const S = this.G.save, a = s.weapon && s.rounds === 0; await old.call(this, a ? { ...s, banner: null } : s); if (s.armour) S.armour = Math.max(S.armour || 0, s.armour); if (s.own) { S.hangar = [...new Set([...(S.hangar || []), ...s.own])]; S.flags.wings = S.flags.wings || 1; } if (a) { const q = this.G.fight.ammo(s.weapon); if (q) q[0] = q[1] = 0; if (s.banner) await old.call(this, { banner: s.banner }); } });
 
   Object.assign(M, {
     /** things to photograph from where you are allowed to stand. The drone's camera counts too. */

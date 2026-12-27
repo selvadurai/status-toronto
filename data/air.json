@@ -12,7 +12,7 @@
   {"place": "airfieldBF", "apron": 1, "type": "heli", "own": 1},
   {"place": "padnews", "at": [0, 0, 0], "type": "newsheli", "steal": 2},
   {"place": "padpolice", "at": [0, 0, 0], "type": "copheli", "steal": 3},
-  {"place": "padcasino", "at": [0, 0, 0], "type": "heli", "rent": 1500}, {"place": "northwood", "pad": 1, "type": "milheli", "steal": 4, "needs": 30}, {"place": "oldbarn", "pad": 1, "type": "milheli", "own": 1, "needs": 30}
+  {"place": "padcasino", "at": [0, 0, 0], "type": "heli", "rent": 1500}, {"place": "northwood", "pad": 1, "type": "milheli", "steal": 4, "needs": 30}, {"place": "oldbarn", "pad": 1, "type": "milheli", "own": 1, "needs": 30}, {"place": "dhillon", "pad": 1, "type": "goldheli", "own": 1, "needs": 33}
  ],
  "buy": [
   {"type": "prop", "price": 95000, "about": "Yours forever. It waits at the island and in Buffalo.", "say": "You own a plane. The plane has questions."},

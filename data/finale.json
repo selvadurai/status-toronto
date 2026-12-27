@@ -1,0 +1,561 @@
+{
+ "_about": "The endings of the story, the credits, and the roof of Dhillon Tower afterwards. lines are ids in data/dialogue.json. In the credits %n deliveries, %r rating, %h hours, %km, %cars, %falls, %crash, %jump, %cold, %cash, %cards and %m are filled in from the save.",
+ "roof": {
+  "name": "Dhillon Tower, the roof",
+  "up": "Ride up to your roof",
+  "going": "Up",
+  "down": "Down",
+  "floors": [
+   "Floor 22 waves at you now",
+   "Floor 41 still does not exist",
+   "Nobody on this elevator is selling anything"
+  ],
+  "stars": "Not with the police behind you. They would want a drink.",
+  "first": [
+   "YOUR ROOF",
+   "A pool, a bar, a bench and a helicopter."
+  ],
+  "leave": "Go down to King Street",
+  "sit": "Sit on the bench",
+  "stand": "Get up",
+  "seat": [
+   "It is not comfortable. It was never about comfortable.",
+   "From here you can see every place you ever delivered to.",
+   "KING OF KING WEST. The paint is still a little wet."
+  ],
+  "drink": "Tap water · $14",
+  "water": "You own the bar. You still paid. Somebody has to.",
+  "guests": [
+   [
+    "dolly",
+    [
+     10.8,
+     -7.6,
+     3.1
+    ],
+    "cup",
+    "I fixed the helicopter. It had a parking ticket in the rotor."
+   ],
+   [
+    "rockydad",
+    [
+     14.2,
+     -7.6,
+     3.1
+    ],
+    "cup",
+    "My son has a song on the radio. I bought the radio."
+   ],
+   [
+    "dot",
+    [
+     -8.6,
+     -2.6,
+     0.4
+    ],
+    "swing",
+    "The juice is excellent this year. It is all twenties."
+   ],
+   [
+    "bunty",
+    [
+     -13.2,
+     3.4,
+     1.5
+    ],
+    "phone",
+    "I have a bedroom now. With a DOOR. I close it for fun."
+   ],
+   [
+    "gurnoor",
+    [
+     4.8,
+     1,
+     -1.2
+    ],
+    "dance",
+    "I am dancing because the shower is free. It is ALWAYS free!"
+   ],
+   [
+    "harpreet",
+    [
+     7,
+     -5.4,
+     0.2
+    ],
+    "dance",
+    "I passed my road test! On the ninth try! The examiner cried!"
+   ],
+   [
+    "earl",
+    [
+     1,
+     11.4,
+     0.3
+    ],
+    "wide",
+    "Nice view. Buffalo is that way. You can almost smell it."
+   ]
+  ]
+ },
+ "throne": {
+  "title": "King of King West",
+  "wake": "dhillon",
+  "hour": 19,
+  "wipe": [
+   "Three weeks later",
+   "King Street West"
+  ],
+  "after": [
+   "Monday",
+   "The bench is yours. The city is still open"
+  ],
+  "last": "Status: here.",
+  "text": [
+   "Mom",
+   "I saw you on the news on a roof. Wear a hat."
+  ],
+  "cast": [
+   [
+    "ree",
+    "ree",
+    0.2,
+    -8,
+    0.4,
+    "cross"
+   ],
+   [
+    "cousin",
+    "cousin",
+    5.9,
+    -8.4,
+    -0.5,
+    "cheer"
+   ],
+   [
+    "rocky",
+    "rocky",
+    -1.6,
+    -4.2,
+    2.6,
+    "dance"
+   ],
+   [
+    "dolly",
+    "dolly",
+    6.6,
+    -4,
+    -2.6,
+    "cheer"
+   ],
+   [
+    "dot",
+    "dot",
+    1.4,
+    -3,
+    3.1,
+    "cheer"
+   ],
+   [
+    "earl",
+    "earl",
+    4.6,
+    -2.4,
+    3.2,
+    "wide"
+   ],
+   [
+    "bunty",
+    "bunty",
+    -3.4,
+    -5.8,
+    2.2,
+    "dance"
+   ],
+   [
+    "gurnoor",
+    "gurnoor",
+    8.4,
+    -2.2,
+    -2.4,
+    "dance"
+   ],
+   [
+    "harpreet",
+    "harpreet",
+    -0.6,
+    -1.4,
+    2.9,
+    "dance"
+   ],
+   [
+    "priya",
+    "priya",
+    3.2,
+    -0.6,
+    3.1,
+    "cheer"
+   ]
+  ],
+  "lines": {
+   "toast": [
+    "end_toast_01",
+    "end_toast_02",
+    "end_toast_03"
+   ],
+   "bench": [
+    "end_bench_01",
+    "end_bench_02",
+    "end_bench_03",
+    "end_bench_04",
+    "end_bench_05",
+    "end_bench_06"
+   ],
+   "newin": [
+    "end_newin_01",
+    "end_newin_02",
+    "end_newin_03"
+   ],
+   "newout": [
+    "end_newout_01",
+    "end_newout_02",
+    "end_newout_03"
+   ],
+   "mom": [
+    "end_mom_01",
+    "end_mom_02",
+    "end_mom_03",
+    "end_mom_04",
+    "end_mom_05",
+    "end_mom_06"
+   ],
+   "status_no": [
+    "end_statusno_01",
+    "end_statusno_02",
+    "end_statusno_03"
+   ],
+   "status_yes": [
+    "end_statusyes_01",
+    "end_statusyes_02",
+    "end_statusyes_03"
+   ]
+  }
+ },
+ "home": {
+  "title": "Gone home",
+  "wake": "arrivals",
+  "hour": 14,
+  "wipe": [
+   "The next evening",
+   "Terminal 1. The same doors"
+  ],
+  "after": [
+   "Nine weeks later",
+   "Mom said he was in the way"
+  ],
+  "last": "Status: home.",
+  "text": [
+   "Cousin",
+   "BRO. you are BACK?? I rented out your side of the bed. I will un-rent it"
+  ],
+  "cast": [
+   [
+    "cousin",
+    "cousin",
+    -351.4,
+    9.6,
+    -0.6,
+    "facepalm"
+   ],
+   [
+    "ree",
+    "ree",
+    -353.9,
+    8.8,
+    0.1,
+    "cross"
+   ],
+   [
+    "rocky",
+    "rocky",
+    -349.6,
+    10.6,
+    -1.2,
+    "swing"
+   ],
+   [
+    "bunty",
+    "bunty",
+    -350,
+    12.4,
+    -1.6,
+    "phone"
+   ]
+  ],
+  "lines": {
+   "gate": [
+    "end_gate_01",
+    "end_gate_02",
+    "end_gate_03",
+    "end_gate_04"
+   ],
+   "barrels": [
+    "end_barrels_01",
+    "end_barrels_02",
+    "end_barrels_03",
+    "end_barrels_04"
+   ],
+   "pr": [
+    "end_pr_01",
+    "end_pr_02"
+   ],
+   "nopr": [
+    "end_nopr_01",
+    "end_nopr_02"
+   ],
+   "bye": [
+    "end_bye_01",
+    "end_bye_02",
+    "end_bye_03",
+    "end_bye_04"
+   ],
+   "plane": [
+    "end_plane_01",
+    "end_plane_02",
+    "end_plane_03",
+    "end_plane_04",
+    "end_plane_05"
+   ]
+  }
+ },
+ "graduated": {
+  "title": "Graduated",
+  "wake": "institute",
+  "hour": 15.6,
+  "wipe": [
+   "Institute of Excellence",
+   "Fifty cards. One gown. No accreditation"
+  ],
+  "after": [
+   "Bachelor of Excellence",
+   "It is not a real degree. You are"
+  ],
+  "last": "Status: graduated.",
+  "prize": 50,
+  "won": [
+   "Secret ending",
+   "GRADUATED",
+   "Plus a $50 scholarship. The gown is in your closet."
+  ],
+  "text": [
+   "Mom",
+   "I put the certificate next to the gods. The gods moved over."
+  ],
+  "crowd": [
+   "cousin",
+   "bunty",
+   "gurnoor",
+   "harpreet",
+   "priya",
+   "student",
+   "ree",
+   "newguy",
+   "dolly",
+   "rocky"
+  ],
+  "lines": {
+   "dean": [
+    "end_dean_01",
+    "end_dean_02"
+   ],
+   "speech": [
+    "end_speech_01",
+    "end_speech_02",
+    "end_speech_03",
+    "end_speech_04"
+   ],
+   "paper": [
+    "end_paper_01",
+    "end_paper_02",
+    "end_paper_03"
+   ],
+   "toss": [
+    "end_toss_01"
+   ],
+   "end": [
+    "end_endg_01",
+    "end_endg_02"
+   ]
+  }
+ },
+ "roll": [
+  [
+   "Starring",
+   [
+    [
+     "Pankaj",
+     "Pankaj"
+    ],
+    [
+     "Cousin",
+     "Told nobody"
+    ],
+    [
+     "Ree",
+     "Nodded"
+    ],
+    [
+     "Rocky Bars",
+     "Himself, loudly"
+    ],
+    [
+     "Mom",
+     "On the phone"
+    ],
+    [
+     "The heart tub",
+     "The heart tub"
+    ]
+   ]
+  ],
+  [
+   "Also starring",
+   [
+    [
+     "Sunny Dhillon",
+     "411 parking tickets"
+    ],
+    [
+     "The Closer",
+     "Never opened a window"
+    ],
+    [
+     "The Other Closer",
+     "Got the house"
+    ],
+    [
+     "Doug",
+     "Next, please"
+    ],
+    [
+     "Condo bro",
+     "One star"
+    ],
+    [
+     "A goose",
+     "A goose"
+    ]
+   ]
+  ],
+  [
+   "Your numbers",
+   [
+    [
+     "Hours in Canada",
+     "%h"
+    ],
+    [
+     "Missions",
+     "%m of 33"
+    ],
+    [
+     "Deliveries",
+     "%n"
+    ],
+    [
+     "Rydr rating",
+     "%r ★"
+    ],
+    [
+     "Kilometres",
+     "%km"
+    ],
+    [
+     "Cars borrowed",
+     "%cars"
+    ],
+    [
+     "Crashes",
+     "%crash"
+    ],
+    [
+     "Falls",
+     "%falls"
+    ],
+    [
+     "People who jumped",
+     "%jump"
+    ],
+    [
+     "Coldest day",
+     "%cold°"
+    ],
+    [
+     "Student cards",
+     "%cards of 50"
+    ],
+    [
+     "In your pocket",
+     "%cash"
+    ]
+   ]
+  ],
+  [
+   "Driving",
+   [
+    "Nobody signalled.",
+    "The 401 appears as itself."
+   ]
+  ],
+  [
+   "Catering",
+   [
+    "Punjab Da Dhaba",
+    "Northern Roast",
+    "Forty-one minutes of cold soup"
+   ]
+  ],
+  [
+   "Housing",
+   [
+    "Seven mattresses, one shower",
+    "The pipe did its own stunts"
+   ]
+  ],
+  [
+   "Winter",
+   [
+    "Winter"
+   ]
+  ],
+  [
+   "Animals",
+   [
+    "No geese were harmed. Several people were harmed by geese.",
+    "No raccoons were inconvenienced."
+   ]
+  ],
+  [
+   "Made with",
+   [
+    "three.js, for the 3D (MIT licence)",
+    "Grandstander by Tyler Finck, for the lettering (SIL Open Font Licence)",
+    "The engine and drawing style of The Adventures of Yhellio, by the same maker"
+   ]
+  ],
+  [
+   "The small print",
+   [
+    "All people, crews, brands, colleges and politicians are fictional.",
+    "The rent is real."
+   ]
+  ],
+  [
+   "For",
+   [
+    "Everybody who ever slept behind a pipe",
+    "and called home and said it was fine."
+   ]
+  ]
+ ]
+}

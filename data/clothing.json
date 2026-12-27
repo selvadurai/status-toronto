@@ -3,6 +3,7 @@
   "outfits": {
     "army": {"name": "Borrowed uniform", "look": "pankaj_army", "warm": 0.5, "about": "The name tag says BAGGS. You are not Baggs."},
     "robe": {"name": "Casino bathrobe", "look": "pankaj_robe", "warm": 0.3, "about": "LUCKY RAPIDS on the back. You can go anywhere in it."},
+    "gown": {"name": "Graduation gown", "look": "pankaj_gown", "warm": 0.3, "about": "One size. Fifty names on the label. One of them is yours."},
     "overcoat": {"name": "Camel overcoat", "look": "pankaj_overcoat", "warm": 0.9, "about": "The coat, the chain, the shades. Doors open."},
     "student": { "name": "Sweater vest", "look": "pankaj", "warm": 0.1, "about": "Mom ironed it. It is minus twenty-two." },
     "summer": { "name": "Shorts and a loud shirt", "look": "pankaj_summer", "warm": 0.05, "price": 60, "about": "Mom mailed them. The pineapples were her idea." },

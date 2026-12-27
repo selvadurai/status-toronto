@@ -1,6 +1,6 @@
 {
   "_about": "Missions as lists of steps, played in order by js/missions.js. Places can be [x, z] in metres, a place id with a part (basement.stop), or { house: [x, z] } for the nearest front door. check: a checkpoint; if you fail you restart there. along: things said on the way.",
-  "soon": {"number": 33, "title": "King of King West", "text": "Arrives in the next milestone"},
+  "soon": {"title": "The story is finished", "text": "The city is not. It is summer, and it stays summer"},
   "missions": [
     {
       "id": "m01",
@@ -1192,6 +1192,44 @@
         {"do": "call", "who": "sunny", "name": "Sunny Dhillon", "lines": ["m32_sun_65", "m32_pan_66", "m32_sun_67", "m32_pan_68", "m32_sun_69"]},
         {"do": "home", "id": "penthouse"},
         {"do": "give", "flags": {"ph": 1}, "banner": ["UNIT PH", "It is yours. Nobody was using it."]}
+      ]
+    },
+    {"id": "m33", "number": 33, "title": "King of King West", "sub": "One street, one tower, one landlord.", "act": 4, "reward": 150000, "police": false, "tough": 0.35, "noplanes": true, "start": [456.4, 411.4], "giver": "ree", "stand": [453.6, 411.6, 1.4], "ask": "Dhillon Tower, on King Street West. Everybody is there already. Wear the coat", "after": {"toasts": [[4, "You finished the story. The city stays open, and it stays summer.", 8]], "texts": []}, "steps": [
+        {"do": "world", "from": 16, "to": 20, "hour": 18.2, "weather": "clear"},
+        {"do": "check", "outfit": "overcoat", "player": [456.4, 409.6, 3.1416], "hour": 18.2, "weather": "clear", "cars": [["wall1", "suv", 446, 405.2, 1.5708], ["wall2", "rockycar", 464, 405.2, 1.5708]], "cast": [["ree", "ree", 451.6, 408.8, 3.0], ["rocky", "rocky", 461.4, 409, 3.3], ["cousin", "cousin", 448.4, 411.4, 2.6], ["dolly", "dolly", 464.4, 411, -2.8]]},
+        {"do": "quiet"},
+        {"do": "talk", "lines": ["m33_ree_01", "m33_pan_02", "m33_dol_03", "m33_roc_04", "m33_cou_05", "m33_pan_06", "m33_cou_07", "m33_pan_08", "m33_cou_09"]},
+        {"do": "give", "weapon": "minigun", "rounds": 300, "banner": ["FROM SERGEANT BAGGS", "Three hundred bullets and a card. “For the ducks.”"]},
+        {"do": "give", "weapon": "service_rifle", "rounds": 240, "armour": 100, "banner": ["FROM REE", "Rifle bullets and a fresh vest. No card. He nodded."]},
+        {"do": "fight", "crew": [["w1", "agent1", "sold_sign", [450, 391.6, 0]], ["w2", "agent2", "pistol_9mm", [458.6, 391.6, 0]], ["w3", "agent3", "sold_sign", [454, 390.8, 0]], ["w4", "agent4", "micro_smg", [466, 391.8, 0]], ["w5", "agent1", null, [443, 391.8, 0]]], "pals": [["ree", "ak_rifle"], ["rocky", "pistol_9mm"]], "hp": 56, "power": 6, "text": "Take King Street", "lines": ["m33_age_10", "m33_pan_11", "m33_age_12"]},
+        {"do": "give", "heal": true},
+        {"do": "fight", "crew": [["closer2", "closer2", "micro_smg", [454, 390.8, 0], 210], ["w6", "agent3", "sold_sign", [447, 391.6, 0]], ["w7", "agent4", "pump_shotgun", [461, 391.6, 0]], ["w8", "agent2", "sold_sign", [467, 391.8, 0]]], "boss": "THE OTHER CLOSER", "pals": [["ree", "ak_rifle"], ["rocky", "pistol_9mm"]], "hp": 56, "power": 6.5, "text": "Beat the Other Closer", "lines": ["m33_clo_13", "m33_pan_14", "m33_clo_15"]},
+        {"do": "give", "heal": true},
+        {"do": "check", "outfit": "overcoat", "player": [454, 394.6, 3.1416], "hour": 18.9, "weather": "clear", "cars": [["wall1", "suv", 446, 405.2, 1.5708], ["wall2", "rockycar", 464, 405.2, 1.5708]], "cast": [["ree", "ree", 451.4, 395.6, 2.6], ["rocky", "rocky", 457, 396, 3.6], ["cousin", "cousin", 448.6, 397.4, 2.4], ["dolly", "dolly", 460, 397.6, -2.6]]},
+        {"do": "quiet"},
+        {"do": "talk", "lines": ["m33_ree_16", "m33_roc_17", "m33_pan_18", "m33_roc_19", "m33_pan_20"]},
+        {"do": "use", "at": "dhillon.door", "r": 3, "label": "Go up", "text": "Take the elevator to the roof", "foot": true, "sound": "ding"},
+        {"do": "roof", "title": "9", "sub": "Sold", "floors": [["22", "Sold twice"], ["41", "This floor does not exist. Also sold"]], "last": "ROOF", "player": "dhillon.lift", "hour": 19.2, "cast": [["sunny", "sunny", {"at": "dhillon.sunny"}]]},
+        {"do": "check", "outfit": "overcoat", "player": "dhillon.lift", "hour": 19.2, "weather": "clear", "cast": [["sunny", "sunny", {"at": "dhillon.sunny"}]]},
+        {"do": "goto", "at": "dhillon.mid", "r": 3.4, "text": "Go and meet your landlord"},
+        {"do": "talk", "lines": ["m33_sun_21", "m33_pan_22", "m33_sun_23", "m33_pan_24", "m33_sun_25", "m33_pan_26", "m33_sun_27", "m33_pan_28", "m33_sun_29"]},
+        {"do": "fight", "crew": [["r1", "agent1", "pistol_9mm", {"at": "dhillon.a"}], ["r2", "agent2", "micro_smg", {"at": "dhillon.b"}], ["r3", "agent3", "sold_sign", {"at": "dhillon.c"}], ["r4", "agent4", "pistol_9mm", {"at": "dhillon.e"}], ["r5", "agent1", "sold_sign", {"at": "dhillon.f"}]], "hp": 56, "power": 6, "text": "Clear the pool party"},
+        {"do": "give", "heal": true},
+        {"do": "check", "outfit": "overcoat", "player": "dhillon.mid", "hour": 19.6, "weather": "clear", "cast": [["sunny", "sunny", {"at": "dhillon.sunny"}]]},
+        {"do": "talk", "lines": ["m33_sun_30", "m33_pan_31", "m33_sun_32"]},
+        {"do": "vanish", "id": "sunny", "sound": "rotor", "shake": 0.4},
+        {"do": "chopper", "name": "THE GOLD HELICOPTER", "hp": 2300, "crewhp": 50, "first": 5, "every": 17, "text": "Shoot down the gold helicopter", "agents": "He is coming back. Deal with his agents", "empty": "Get the crate Ree threw up", "lines": ["m33_sun_33", "m33_pan_34"], "says": [[0.85, ["m33_sun_35"]], [0.66, ["m33_sun_36"]], [0.5, ["m33_pan_37", "m33_sun_38"]], [0.33, ["m33_sun_39"]], [0.15, ["m33_sun_40"]]], "waves": [{"name": "OPEN HOUSE", "sub": "Three agents. They brought brochures.", "crew": [["x1", "agent2", "pistol_9mm", "lift"], ["x2", "agent4", "sold_sign", "g"], ["x3", "agent3", null, "h"]]}, {"name": "BIDDING WAR", "sub": "Everybody is over asking.", "crew": [["x4", "agent1", "micro_smg", "lift"], ["x5", "agent3", "sold_sign", "e"], ["x6", "agent2", "sold_sign", "d"]]}], "drops": ["m33_sun_41", "m33_sun_42", "m33_sun_43"], "throws": ["m33_ree_44", "m33_roc_45", "m33_dol_46"], "hits": ["You have been sold.", "Hit by the housing market. Again.", "SOLD. In red. On your forehead."], "got": ["Three rockets. There is a sandwich in here too.", "A hundred and fifty bullets, wrapped in a flyer."], "fall": "m33_sun_47"},
+        {"do": "cut", "title": "Nine stories of splash", "sub": "He landed in your money", "player": "dhillon.edge", "cars": [["gold", "goldheli", {"at": "dhillon.pad"}, 1]], "cast": [["sunny", "sunny", {"at": "dhillon.wet"}]]},
+        {"do": "check", "outfit": "overcoat", "player": "dhillon.near3", "hour": 20, "weather": "clear", "cars": [["gold", "goldheli", {"at": "dhillon.pad"}, 1]], "cast": [["sunny", "sunny", {"at": "dhillon.wet"}]]},
+        {"do": "talk", "lines": ["m33_sun_48", "m33_pan_49", "m33_sun_50", "m33_pan_51", "m33_sun_52"]},
+        {"do": "cutin", "cast": [["cop1", "cop1", {"at": "dhillon.near2"}], ["cop2", "cop2", {"at": "dhillon.near4"}]]},
+        {"do": "talk", "lines": ["m33_cop_53", "m33_sun_54", "m33_cop_55", "m33_sun_56", "m33_cop_57", "m33_sun_58"]},
+        {"do": "dismiss", "ids": ["sunny", "cop1", "cop2"]},
+        {"do": "cutin", "cast": [["ree", "ree", {"at": "dhillon.near2"}], ["cousin", "cousin", {"at": "dhillon.near4"}], ["rocky", "rocky", {"at": "dhillon.mid"}]]},
+        {"do": "talk", "lines": ["m33_roc_59", "m33_cou_60", "m33_ree_61", "m33_pan_62", "m33_ree_63", "m33_pan_64"]},
+        {"do": "choice", "flag": "ending", "title": "The end, twice", "text": "There is a gold bench behind you, and there is a flight at nine.", "options": [{"label": "Take the throne", "set": "throne"}, {"label": "Fly home", "set": "home"}]},
+        {"do": "give", "own": ["goldheli"], "flags": {"king": 1}},
+        {"do": "ending", "flag": "ending"}
       ]
     }
   ]
