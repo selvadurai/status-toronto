@@ -8,11 +8,14 @@
     constructor(G) { this.G = G; this.R = G.data.radio; this.at = -1; this.n = 0; this.next = 0; this.song = null; this.list = {}; this.talkT = 8; this.chipT = 0; this.heard = []; G.sound.radio = this; }
     get station() { return this.R.stations[this.at] || null; }
     get on() { return this.at >= 0 && !!this.G.player.car && !this.G.player.car.bike && this.G.playing && !this.G.scene_; }
+    /** Bars FM only starts once somebody is brave enough to broadcast it */
+    ok(i) { const s = this.R.stations[i]; return !!s && (!s.since || this.G.save.missions.includes(s.since)); }
+    any() { const L = this.R.stations.map((s, i) => i).filter((i) => this.ok(i)); return pick(L); }
     /** every car remembers where it was left */
-    enter(v) { if (v.bike) { this.at = -1; return; } if (v.station === undefined) v.station = v.mine === 'car' ? (this.G.save.station === undefined ? 0 : this.G.save.station) : v.id === 'police' ? -1 : (Math.random() * this.R.stations.length) | 0; this.tune(v.station, true); }
+    enter(v) { if (v.bike) { this.at = -1; return; } if (v.station === undefined) v.station = v.mine === 'car' ? (this.G.save.station === undefined ? 0 : this.G.save.station) : v.id === 'police' ? -1 : v.id === 'rockycar' ? this.R.stations.findIndex((s) => s.id === 'bars') : this.any(); if (v.station >= 0 && !this.ok(v.station) && v.id !== 'rockycar') v.station = 0; this.tune(v.station, true); }
     leave() { this.at = -1; $('radio').hidden = true; }
     /** T: the next station, and after the last one, silence */
-    turn() { const v = this.G.player.car; if (!v || v.bike) return; let n = this.at + 1; if (n >= this.R.stations.length) n = -1; v.station = n; if (v.mine === 'car') this.G.save.station = n; this.tune(n); this.G.sound.play('static'); this.G.event('radio'); }
+    turn() { const v = this.G.player.car; if (!v || v.bike) return; let n = this.at + 1; while (n < this.R.stations.length && !this.ok(n)) n++; if (n >= this.R.stations.length) n = -1; v.station = n; if (v.mine === 'car') this.G.save.station = n; this.tune(n); this.G.sound.play('static'); this.G.event('radio'); }
     tune(n) { this.at = n; if (n < 0) { this.song = null; this.chip('Radio off', 'Just you and the heater.'); return; } this.cue(); this.talkT = 11 + Math.random() * 8; }
     /** put on the next record */
     cue() { const s = this.station, k = (this.list[s.id] = (this.list[s.id] === undefined ? (Math.random() * s.songs.length) | 0 : this.list[s.id] + 1) % s.songs.length); this.song = s.songs[k]; this.n = 0; this.next = 0; this.hold = null; this.chip(s.name, this.song.name); }

@@ -1,5 +1,6 @@
 {
   "_about": "Places you can live. since: the mission after which it opens. price: what it costs; pay: what the bank takes each game day (about 25 minutes) after a 20% deposit. rent.modes: who lives in the basement. raid: a crew that visits if it does not like you. Rooms are drawn in js/rooms.js and js/sets3.js.",
+  "sunny": ["“PJ! I was JUST talking about you! To nobody! Have you considered a second mortgage?”", "“The market is HOT, PJ! It is on FIRE! That is a metaphor AND a listing in Etobicoke!”", "“I am in a bathroom right now, PJ! It is for SALE!”"],
   "terms": {
     "down": 0.2,
     "locks": 3,

@@ -23,7 +23,7 @@
       ]
     },
     {
-      "id": "bars", "gain": 1.35, "name": "Bars FM", "dj": "Your boy Harpreet. From the basement.", "color": "#2f7f4f",
+      "id": "bars", "since": "m19", "gain": 1.35, "name": "Bars FM", "dj": "Your boy Harpreet. From the basement.", "color": "#2f7f4f",
       "lines": ["Three hundred and twelve followers. THREE HUNDRED AND TWELVE.", "I recorded this one under a duct.", "Bunty snored on the track. We kept it.", "This station reaches as far as the driveway."],
       "season": {"spring": ["The basement flooded. The acoustics are INCREDIBLE.", "New track. It is about puddles. It is deep."]},
       "songs": [
@@ -66,6 +66,13 @@
     "m12": "News: rush hour on the 401 moved today. Witnesses are being offered counselling.",
     "m13": "News: loud noises at a Permit Road garage. The city says it was 'probably the elevator'.",
     "m14": "News: Prince Raja says his lyric book is missing. In other news, Rocky Bars has suddenly become good.",
+    "m15": "News: two men robbed a coffee shop and then ordered from it. Police say the order was correct, which is how they knew.",
+    "m16": "News: three luxury cars were renovated on Mortgage Drive last night. The owner says he feels unsafe. His tenants say, oh.",
+    "m17": "News: Highway 410 was closed for an hour after a disagreement between jackets.",
+    "m18": "News: “Carrots and Chains” has one million views. The Ministry of Culture has asked it to stop.",
+    "m19": "News: Bars FM is on the air. Doctors say it is not contagious.",
+    "m20": "News: a bungalow in Scarborough was attacked three times and is now listed as “lively”.",
+    "m21": "News: one point two million status applications were approved in one afternoon. The Ministry says it was a printer error. The printer has declined to comment.",
     "robbed": "News: a corner store was robbed today. The suspect was described as 'so polite'.",
     "wasted": "News: hospitals remind residents that the lake is not a road.",
     "busted": "News: a man was arrested and released today. His cousin was 'not even surprised'."

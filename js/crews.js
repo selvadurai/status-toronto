@@ -13,9 +13,11 @@
 
     // ---------------------------------------------------------------- what they think of you
     rep(crew, n) {
-      const S = this.S, C = this.R.crews[crew], was = S.gangs[crew] || 0, now = (S.gangs[crew] = clamp(was + n, n < 0 ? Math.min(was, this.R.rep.least) : -100, 100)); if (!C) return; if (was > C.mad && now <= C.mad) this.G.ui.toast(this.R.tells.mad.replace('%s', C.name), 5); else if (was < C.warm && now >= C.warm) this.G.ui.toast(this.R.tells.warm.replace('%s', C.name), 5); this.G.dirty();
+      const S = this.S, C = this.R.crews[crew], was = S.gangs[crew] || 0, now = (S.gangs[crew] = clamp(was + n, n < 0 ? Math.min(was, this.R.rep.least) : -100, Math.max(was, this.most(crew)))); if (!C) return; if (was > C.mad && now <= C.mad) this.G.ui.toast(this.R.tells.mad.replace('%s', C.name), 5); else if (was < C.warm && now >= C.warm) this.G.ui.toast(this.R.tells.warm.replace('%s', C.name), 5); this.G.dirty();
     }
-    mood(crew) { const C = this.R.crews[crew], n = this.S.gangs[crew] || 0; return n <= C.mad ? 'mad' : n >= C.warm ? 'warm' : 'calm'; }
+    /** some things are not forgiven */
+    most(crew) { const s = (this.R.crews[crew] || {}).sour; return s && this.did(s.since) ? s.most : 100; }
+    mood(crew) { const C = this.R.crews[crew], n = Math.min(this.most(crew), this.S.gangs[crew] || 0); return n <= C.mad ? 'mad' : n >= C.warm ? 'warm' : 'calm'; }
     /** the whole corner takes it personally */
     anger(crew) { for (const m of this.out) if (m.crew_ === crew && !m.foe && !m.ko && !m.gone && m.state !== 'down') { m.solidGuy = false; m.rage({ hp: 46, power: 7, quit: 30 }); m.arm(m.club0); } }
 
@@ -24,12 +26,12 @@
     update(dt) {
       this.t -= dt; if (this.t > 0) return; this.t = 0.7; const G = this.G, P = G.player.pos, busy = !!G.missions.now || G.indoors || !G.playing || G.scene_;
       for (const m of this.out.slice()) if (m.gone || (!m.foe && !m.ko && (busy || (hop(m.pos, P) > 120 && !G.sees(m.pos.x, 1, m.pos.z))))) { this.out.splice(this.out.indexOf(m), 1); if (!m.gone) G.people.remove(m); } if (busy) { this.fold(); return; }
-      for (const id in this.R.crews) { const C = this.R.crews[id]; if (!this.did(C.since)) continue; C.turf.forEach((T, n) => { const p = G.map.places[T.place], d = hop(p, P); if (d < 95 && !G.shut(p.x, p.z) && !this.out.some((m) => m.turf === id + n) && !(this.rest && this.rest[id + n] > G.time)) this.gather(id, n, C, T); }); }
+      for (const id in this.R.crews) { const C = this.R.crews[id]; if (!this.did(C.since)) continue; C.turf.forEach((T, n) => { if (T.since && !this.did(T.since)) return; const p = G.map.places[T.place], d = hop(p, P); if (d < 95 && !G.shut(p.x, p.z) && !this.out.some((m) => m.turf === id + n) && !(this.rest && this.rest[id + n] > G.time)) this.gather(id, n, C, T); }); }
       for (const m of this.out) { if (m.foe || m.ko || m.state !== 'idle') continue; const d = hop(m.pos, P), k = this.mood(m.crew_), C = this.R.crews[m.crew_]; if (d < 13 && k === 'mad' && !G.player.car && !G.busy) { G.people.bark(m, C.say.mad, true); this.anger(m.crew_); break; } if (d < 7) { m.face(P.x, P.z); if (Math.random() < 0.3) G.people.bark(m, C.say[k]); } }
       this.trunk(P); this.park(P);
     }
     gather(id, n, C, T) {
-      const G = this.G; T.spots.forEach((s, i) => { const q = this.at(T.place, s), k = (n * 2 + i) % C.members.length, m = new ST.Person(G, C.members[k], q.x, q.z, q.yaw, { voice: id === 'northside' ? 'north1' : 'flower1' }); m.crew = true; m.crew_ = id; m.turf = id + n; m.club0 = C.clubs[k % C.clubs.length]; m.after = 'idle'; m.leash = [q.x, q.z, 40]; m.char.pose.arms = ['cross', 'phone', 'talk'][i % 3]; m.onHit = () => { if (!m.told) { m.told = 1; this.rep(id, this.R.rep.hit); } this.anger(id); }; m.onOut = () => { this.rep(id, this.R.rep.ko); (this.rest = this.rest || {})[id + n] = G.time + 240; }; G.people.list.push(m); this.out.push(m); });
+      const G = this.G; T.spots.forEach((s, i) => { const q = this.at(T.place, s), k = (n * 2 + i) % C.members.length, m = new ST.Person(G, C.members[k], q.x, q.z, q.yaw, { voice: C.voice || C.members[0] }); m.crew = true; m.crew_ = id; m.turf = id + n; m.club0 = C.clubs[k % C.clubs.length]; m.after = 'idle'; m.leash = [q.x, q.z, 40]; m.char.pose.arms = ['cross', 'phone', 'talk'][i % 3]; m.onHit = () => { if (!m.told) { m.told = 1; this.rep(id, this.R.rep.hit); } this.anger(id); }; m.onOut = () => { this.rep(id, this.R.rep.ko); (this.rest = this.rest || {})[id + n] = G.time + 240; }; G.people.list.push(m); this.out.push(m); });
     }
 
     // ---------------------------------------------------------------- sellers
@@ -41,8 +43,8 @@
       const G = this.G, s = this.R.sellers.trunk, p = G.map.places[s.place], q = p[s.at], near = hop(q, P) < 80, on = near && this.here('trunk'); if (on && !this.stall) { const x = q.x - 1, z = q.z - 3.6; G.clearSpot(x, z, 1.5); const v = G.fleet.spawn('sedan', { x, z, yaw: PI, color: 0x26262b }); v.keep = true; v.hold = true; v.vendor = true; const k = new Kit(); k.box(0, 0.72, 0, 1.5, 0.06, 0.7, 0x8a5a3c); for (const a of [-0.65, 0.65]) for (const b of [-0.28, 0.28]) k.box(a, 0, b, 0.05, 0.72, 0.05, 0x4a4f57, { ol: 0.4 }); k.rbox(-0.4, 0.78, 0, 0.5, 0.12, 0.36, 0.05, 0x2b2b30); k.box(0.1, 0.78, 0, 0.3, 0.05, 0.16, 0x7d838c); k.rbox(0.5, 0.78, 0, 0.26, 0.2, 0.3, 0.06, 0xf3f1ea); k.sign('SOCKS $2', 0.5, 0.6, 0.37, 0.5, 0.2, { bg: '#fbf1d8', fg: '#2a170c' }); const g = k.build(); g.position.set(q.x + 0.4, p.y || 0, q.z - 0.2); G.scene.add(g); const m = G.people.actor('trunkguy', s.who, q.x + 0.6, q.z - 1.05, 0); m.char.pose.arms = 'cross'; this.stall = { v, g, m }; } else if (this.stall && !on) this.fold();
     }
     fold() { const s = this.stall; if (!s) return; this.stall = null; const G = this.G; s.g.removeFromParent(); if (!s.v.gone && s.v !== G.player.car) G.fleet.remove(s.v); if (G.people.actors.trunkguy === s.m) G.people.dismiss('trunkguy'); }
-    sell(k) {
-      const G = this.G, s = this.R.sellers[k], T = (this.S.trust = this.S.trust || {}), off = Math.min(this.R.trust.most, (T[k] || 0) * this.R.trust.each); G.stores.list(s.name, pick(s.says), s.sells, { deal: { mul: s.mul * (1 - off), street: true, bought: () => (T[k] = (T[k] || 0) + 1) }, more: off ? `<p style="margin-top:8px">Regular customer: ${Math.round(off * 100)}% off.</p>` : '' });
+    sell(k, s = this.R.sellers[k], bought) {
+      const G = this.G, T = (this.S.trust = this.S.trust || {}), off = Math.min(this.R.trust.most, (T[k] || 0) * this.R.trust.each); G.stores.list(s.name, pick(s.says), s.sells.filter((w) => !(s.later || {})[w] || this.did(s.later[w])), { deal: { mul: s.mul * (1 - off), street: true, bought: () => { T[k] = (T[k] || 0) + 1; if (bought) bought(); } }, more: off ? `<p style="margin-top:8px">Regular customer: ${Math.round(off * 100)}% off.</p>` : '' });
     }
     /** things to do where you stand */
     door(p) {
@@ -55,7 +57,7 @@
     listed(v) { const i = v.wanted && this.R.imports.find((q) => q.id === v.wanted); return i && !(this.S.imports || []).includes(i.id) ? i : null; }
     price(v) { const c = this.R.chop, i = this.listed(v), n = i ? i.pay : c.pay[v.id]; if (!n || v.mine || c.no[v.id]) return 0; const sold = this.S.sold && this.S.sold[0] === this.S.day ? this.S.sold[1] : 0; return Math.round((n * (0.4 + 0.6 * clamp(v.hp / 100, 0, 1)) * (i ? 1 : Math.pow(c.tired, sold))) / 5) * 5; }
     scrap(v, n) {
-      const G = this.G, c = this.R.chop, S = this.S, i = this.listed(v); if (!n) { G.sound.play('no'); G.ui.toast(c.no[v.mine === 'car' ? 'cousin' : v.id] || c.no.truck, 4.5); return; } G.player.leave(true); G.strays.delete(v); G.fleet.remove(v); const b = this.G.map.places.chop.bay; G.player.warp(b.x - 3.4, b.z + 3, -PI / 2); G.rig.behind(true); G.pay(n); G.sound.play('coin'); G.fx.burst(b.x, 1, b.z, 16, { size: 0.3, speed: 2.4, up: 1, color: 0xd9d3c4 }); if (G.police.stars === 1) { G.police.clear(); G.sound.play('clear'); } S.stats.sold = (S.stats.sold || 0) + 1;
+      const G = this.G, c = this.R.chop, S = this.S, i = this.listed(v); if (!n) { G.sound.play('no'); G.ui.toast(c.no[v.mine === 'car' ? (v.id === 'cousin' ? 'cousin' : 'hatch') : v.id] || c.no.truck, 4.5); return; } G.player.leave(true); G.strays.delete(v); G.fleet.remove(v); const b = this.G.map.places.chop.bay; G.player.warp(b.x - 3.4, b.z + 3, -PI / 2); G.rig.behind(true); G.pay(n); G.sound.play('coin'); G.fx.burst(b.x, 1, b.z, 16, { size: 0.3, speed: 2.4, up: 1, color: 0xd9d3c4 }); if (G.police.stars === 1) { G.police.clear(); G.sound.play('clear'); } S.stats.sold = (S.stats.sold || 0) + 1;
       if (i) { (S.imports = S.imports || []).push(i.id); delete this.imports[i.id]; const k = S.imports.length; G.ui.banner('On the list', `+${ST.money(n)}`, i.name, 'done', 3.4); G.ui.toast(c.news.list.replace('%d', k), 5); if (k === this.R.imports.length) { G.pay(c.bonus); setTimeout(() => G.ui.banner('The import list', `+${ST.money(c.bonus)}`, c.news.all, 'done', 6), 3600); } } else { S.sold = S.sold && S.sold[0] === S.day ? [S.day, S.sold[1] + 1] : [S.day, 1]; G.ui.toast(c.news.own, 4); } G.dirty(); G.store(true);
     }
     /** twenty cars, in Dolly's handwriting */
@@ -74,7 +76,7 @@
     }
     async ask(who) { const G = this.G, L = { ree: ['ree_call_01', 'ree_call_02', 'ree_call_03'], rocky: pick([['rocky_call_01', 'rocky_call_02', 'rocky_call_03'], ['rocky_call_04', 'rocky_call_05', 'rocky_call_06']]) }[who]; await G.talk(L, { phone: who, tag: '(on the phone)' }); G.sound.play('hangup'); G.player.arms = null; if (who === 'ree') this.package(); }
     /** it is your cousin's face on that app */
-    account(r) { const A = this.R.account, G = this.G; if (r.rating < A.low && !r.angry) { r.angry = true; this.S.relations.cousin--; G.phone.text(A.from, pick(A.texts)); G.ui.toast(`The account is under ${A.low}. Your cousin has seen it.`, 5); } else if (r.rating >= A.fine) r.angry = false; }
+    account(r) { const A = this.R.account, G = this.G; if (this.did('m17')) return; if (r.rating < A.low && !r.angry) { r.angry = true; this.S.relations.cousin--; G.phone.text(A.from, pick(A.texts)); G.ui.toast(`The account is under ${A.low}. Your cousin has seen it.`, 5); } else if (r.rating >= A.fine) r.angry = false; }
 
     // ---------------------------------------------------------------- on the map
     /** whose corner is whose */

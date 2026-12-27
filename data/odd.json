@@ -1,0 +1,70 @@
+{
+  "_about": "Silly jobs from Rocky, on the phone after Mission 19. Each one can be done once a day and is played like a small mission: the steps use the same verbs as data/missions.json, plus pet, cargo and fetch from js/unlocks.js.",
+  "since": "m19", "lead": "Rocky needs things. Rocky always needs things.",
+  "jobs": [
+    {
+      "id": "odd1", "odd": true, "act": 2, "title": "I Need a Tiger", "sub": "For a photo. Obviously.", "text": "bro. small thing. i need a TIGER", "reward": 2500, "tough": 0.6,
+      "steps": [
+        {"do": "chat", "lines": ["odd_roc_01", "odd_pan_02", "odd_roc_03"]},
+        {"do": "car", "id": "farm", "type": "pickup", "at": [{"at": "exotic.stop", "off": [5, -2], "turn": 1.5708}, 1]},
+        {"do": "goto", "at": "exotic.stop", "r": 9, "text": "Go to the Mostly Legal Animal Farm in Caledon", "stop": true, "cast": [["keeper", "keeper", {"at": "exotic.door", "off": [1.5, 1.5]}]]},
+        {"do": "talk", "lines": ["odd_kee_04", "odd_pan_05", "odd_kee_06", "odd_pan_07", "odd_kee_08"]},
+        {"do": "check", "player": "exotic.stop", "cars": [["farm", "pickup", {"at": "exotic.stop", "off": [5, -2], "turn": 1.5708}, 1]], "cast": [["keeper", "keeper", {"at": "exotic.door", "off": [1.5, 1.5]}]]},
+        {"do": "pet", "id": "tiger", "on": "farm", "up": 0.86, "back": -1.75, "size": 0.72, "turn": 0},
+        {"do": "enter", "car": "farm", "text": "Get in the farm truck. Slowly"},
+        {"do": "cargo", "car": "farm", "pet": "tiger", "at": "rocky.stop", "r": 8, "per": 5.2, "name": "Brian Junior", "moods": ["Asleep", "Awake", "Looking at you", "Standing up", "Remembering he is a tiger"], "text": "Take the tiger to Rocky. Smoothly", "ouch": ["Brian Junior did not like that.", "A low noise. It was not the engine.", "He is looking at the back of your neck."], "lines": ["odd_pan_09", "odd_pan_10"], "fail": "Brian Junior got out at a red light. He waited for the green. He is a better driver than you."},
+        {"do": "pet", "id": "tiger", "at": {"at": "rocky.door", "off": [-3.6, 2.4], "turn": 0.5}, "size": 0.9},
+        {"do": "exit", "text": "Get out. Quietly", "cast": [["rocky", "rocky", {"at": "rocky.door", "off": [1.2, 0.6]}]]},
+        {"do": "talk", "lines": ["odd_roc_11", "odd_pan_12", "odd_roc_13", "odd_pan_14", "odd_roc_15"]},
+        {"do": "give", "banner": ["THE ALBUM COVER", "Brian Junior is the only one looking at the camera"]}
+      ]
+    },
+    {
+      "id": "odd2", "odd": true, "act": 2, "title": "I Need a Rich Car", "sub": "He only needs it for eleven minutes.", "text": "bro. i need to look RICH. for like 11 minutes", "reward": 1600,
+      "steps": [
+        {"do": "chat", "lines": ["odd_roc_16", "odd_pan_17", "odd_roc_18"]},
+        {"do": "fetch", "types": ["luxury", "sports"], "at": "rocky.stop", "r": 8, "find": "Find a luxury car or a sports car. North York, downtown and Oakville have plenty", "text": "Bring it to Rocky's garage"},
+        {"do": "cast", "cast": [["rocky", "rocky", {"at": "rocky.door", "off": [1.2, 0.6]}]]},
+        {"do": "talk", "lines": ["odd_roc_19", "odd_pan_20", "odd_roc_21"]},
+        {"do": "give", "banner": ["ELEVEN MINUTES", "He leaned for nine. His arm got tired"]}
+      ]
+    },
+    {
+      "id": "odd3", "odd": true, "act": 2, "title": "There Are Two of Me", "sub": "Actually, three.", "text": "bro. somebody at the mall is being ME", "reward": 1500,
+      "steps": [
+        {"do": "chat", "lines": ["odd_roc_22", "odd_pan_23", "odd_roc_24"]},
+        {"do": "goto", "at": "flowermall.stop", "r": 15, "text": "Go to Flower City Centre and find the fake Rocky", "cast": [["fake1", "fakerocky1", {"at": "flowermall.door", "off": [2.5, 3]}]]},
+        {"do": "fight", "crew": [["fake1", "fakerocky1", null], ["fake2", "fakerocky2", "stick"], ["fake3", "fakerocky3", null]], "hp": 34, "power": 5, "text": "Explain copyright", "lines": ["odd_fak_25", "odd_pan_26", "odd_fak_27", "odd_fak_28"]},
+        {"do": "chat", "lines": ["odd_pan_29", "odd_roc_30"]},
+        {"do": "give", "banner": ["ONE ROCKY", "Down from four"]}
+      ]
+    },
+    {
+      "id": "odd4", "odd": true, "act": 2, "title": "I Need a Cake", "sub": "With his face on it. Life size.", "text": "bro. mom's birthday. the cake is my HEAD", "reward": 1400, "tough": 0.6,
+      "steps": [
+        {"do": "chat", "lines": ["odd_roc_31", "odd_pan_32", "odd_roc_33"]},
+        {"do": "car", "id": "cakecar", "type": "compact", "at": ["mithai.stop"]},
+        {"do": "goto", "at": "mithai.stop", "r": 9, "text": "Pick up the cake at Mithai Mahal, downtown", "stop": true},
+        {"do": "check", "player": {"at": "mithai.stop", "off": [2.4, -1]}, "cars": [["cakecar", "compact", "mithai.stop"]]},
+        {"do": "pet", "id": "cake", "on": "cakecar", "up": 1.5, "back": -0.25, "size": 0.85},
+        {"do": "enter", "car": "cakecar", "text": "Get in the car with a head on it"},
+        {"do": "cargo", "car": "cakecar", "pet": "cake", "at": "rocky.stop", "r": 8, "per": 6, "name": "The cake", "moods": ["Perfect", "A little lean", "Sliding", "One eyebrow is gone", "Abstract"], "text": "Take the cake to Rocky in Brampton. Gently", "ouch": ["The head nodded.", "Some of the beard is on the window.", "It is looking at you now."], "lines": ["odd_pan_34", "odd_pan_35"], "fail": "The head is on the highway. Two seagulls are arguing over the chain."},
+        {"do": "pet", "id": "cake", "at": {"at": "rocky.door", "off": [-1.8, 1.4]}, "size": 1},
+        {"do": "exit", "text": "Get out", "cast": [["rocky", "rocky", {"at": "rocky.door", "off": [1.2, 0.6]}], ["rockydad", "rockydad", {"at": "rocky.door", "off": [2.6, 0.2]}]]},
+        {"do": "talk", "lines": ["odd_roc_36", "odd_roc_37", "odd_roc_38"]},
+        {"do": "give", "banner": ["HAPPY BIRTHDAY", "She cut the chain first"]}
+      ]
+    },
+    {
+      "id": "odd5", "odd": true, "act": 2, "title": "I Need Views Again", "sub": "The internet has already forgotten him.", "text": "bro. the views went DOWN. they can go DOWN??", "reward": 2000, "tough": 0.45,
+      "steps": [
+        {"do": "chat", "lines": ["odd_roc_39", "odd_pan_40", "odd_roc_41"]},
+        {"do": "car", "id": "tour", "type": "rockycar", "at": ["rocky.stop"]},
+        {"do": "check", "player": {"at": "rocky.stop", "off": [2.6, 0]}, "cars": [["tour", "rockycar", "rocky.stop"]]},
+        {"do": "enter", "car": "tour", "text": "Get in Rocky's car at his garage"},
+        {"do": "views", "car": "tour", "goal": 150000, "time": 150, "roads": ["Highway 410", "Highway 401"], "at": [-450, -150], "name": "VIEWS", "text": "Go fast. Miss things narrowly. Drive on the wrong side", "go": "Get on the 410 or the 401", "say": {"fast": ["odd_roc_42"], "close": ["odd_roc_43"], "drift": ["odd_roc_44"], "wrong": ["odd_roc_45"], "crash": ["odd_roc_46"]}, "won": ["BACK ON TOP", "For about four hours."], "fail": "%n views. The ad had more."},
+        {"do": "chat", "lines": ["odd_roc_47", "odd_pan_48", "odd_roc_49"]}
+      ]
+    }
+  ]
+}

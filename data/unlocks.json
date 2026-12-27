@@ -1,0 +1,40 @@
+{
+  "_about": "What the story opens up. shop: Rocky's custom shop (since Mission 19). horns: notes as [hertz, start, length]. van: the man who sells from a van in Scarborough, somewhere new every day (since Mission 20). stock: what he may have; four of them each day. sting: how often the man in the parked car is a police officer. drone: metres, seconds and jokes. belt: the conveyor belt at The Beer Depot.",
+  "shop": {
+    "since": "m19", "place": "rocky", "name": "Rocky's custom shop", "reach": 7,
+    "says": ["Bro. Your car is boring. I say that with love.", "I can do anything. I cannot do brakes.", "Everything is held on with aero tape. Aero means air.", "My dad thinks this is a study group.", "More gold is always an option. It is the first option."],
+    "no": { "bike": "“Bro. That has pedals.”", "big": "“That does not fit in a garage, bro. I tried once. That is why there is no door.”", "police": "“Bro. BRO. Take that somewhere else.”", "hot": "“There are sirens, bro. Come back when there are fewer sirens.”" },
+    "keep": "Park it in a driveway you own, or it will be somebody else's nice car by tomorrow.",
+    "paint": { "price": 350, "colors": [["Snow", "#f3f1ea"], ["Midnight", "#26262b"], ["Toonie", "#8d9299"], ["Maple", "#b9242c"], ["Lake", "#2b5a80"], ["Moss", "#3f5a48"], ["Haldi", "#f3b429"], ["Creamsicle", "#f0792b"], ["Purple rain delay", "#6b4a9c"], ["Shaadi pink", "#d8577a"], ["Mint", "#8fd0b4"], ["Rocky gold", "#c49a3a"]] },
+    "parts": [
+      { "id": "wing", "name": "Spoiler", "about": "Does nothing. Does it beautifully.", "levels": [600] },
+      { "id": "fast", "name": "Engine", "about": "More horses. None of them are trained.", "levels": [1500, 3000, 5500], "each": "+7% speed, quicker off the line" },
+      { "id": "grip", "name": "Tires", "about": "They are round. That is already an upgrade.", "levels": [900, 1800], "each": "holds the road better" },
+      { "id": "tough", "name": "Bumpers", "about": "Steel, from a bus shelter. Do not ask.", "levels": [900, 1900], "each": "takes 25% less damage" }
+    ],
+    "neon": { "price": 700, "colors": [["Off", null], ["Gold", "#ffc23a"], ["Pink", "#ff4fa0"], ["Ice", "#4fd0ff"], ["Slime", "#7dff5a"], ["Purple", "#a45aff"]] },
+    "horn": { "price": 250, "list": [["As it was", null], ["Goose", "goose"], ["Wedding", "wedding"], ["Truck", "truck"], ["Rocky's song", "rocky"]] }
+  },
+  "horns": {
+    "goose": { "type": "sawtooth", "vol": 0.09, "notes": [[330, 0, 0.12], [262, 0.13, 0.22], [330, 0.46, 0.12], [262, 0.59, 0.3]] },
+    "wedding": { "type": "triangle", "vol": 0.16, "notes": [[587, 0, 0.12], [698, 0.13, 0.12], [784, 0.26, 0.12], [698, 0.39, 0.12], [587, 0.52, 0.12], [523, 0.65, 0.34]] },
+    "truck": { "type": "sawtooth", "vol": 0.1, "notes": [[147, 0, 0.9], [185, 0, 0.9], [220, 0, 0.9]] },
+    "rocky": { "type": "square", "vol": 0.05, "notes": [[392, 0, 0.16], [392, 0.2, 0.1], [370, 0.36, 0.1], [466, 0.5, 0.3], [349, 0.86, 0.5]] }
+  },
+  "van": {
+    "since": "m20", "name": "Van Man", "who": "vanman", "watch": "watcher", "mul": 1.1, "sting": 0.08, "hours": [9, 25],
+    "spots": [[1350, 392], [1325, 190], [1530, 130], [1120, 60], [1640, 200], [1200, 262]],
+    "stock": ["weapon:pistol_9mm", "weapon:micro_smg", "weapon:pump_shotgun", "weapon:ak_rifle", "weapon:taser", "weapon:molotov", "weapon:smoke_bomb", "weapon:grenade", "weapon:hunting_rifle", "ammo:pistol_9mm", "ammo:micro_smg", "ammo:pump_shotgun", "ammo:ak_rifle"],
+    "says": ["Everything must go. Including me. In ten minutes.", "I am a florist. These are flowers.", "Tomorrow I am on a different street. Tomorrow I am a different man.", "I have no loyalty card. Loyalty is a trap."],
+    "bark": ["Fresh. From somewhere.", "Do not look at the van. Look at the van.", "Ice cream? No."],
+    "watchbark": ["I am just a man. Near a car.", "Lovely newspaper today.", "Nothing to see. I would know."],
+    "shut": "The van is locked. There is a note: BACK AT 9. OR NEVER.",
+    "caught": "The man with the upside-down newspaper was not reading it."
+  },
+  "drone": {
+    "since": "m21", "id": "drone", "time": 45, "range": 110, "speed": 13, "high": 12, "sees": 34,
+    "far": "Out of signal. It is on the cheap plan.", "flat": "The battery is done. It is very cold up there, emotionally.", "inside": "Not indoors. It has seen ceiling fans.", "car": "Get out of the car first. You are not that person.", "none": "Nobody interesting. Statistically, that is nice.",
+    "sold": "The drone lives in the Gadget slice of your weapon wheel. Pick it to fly."
+  },
+  "belt": { "label": "Lie on the conveyor belt", "share": [0.45, 0.7], "clerk": "Sir? …Sir?", "title": "The back room", "text": "Cold. Quiet. A calendar from 2011, one chair, and a cash box about the size of a lunch.", "open": "Open the lunch", "out": "Leave by the loading dock", "won": "The belt was, in the end, a ride.", "calm": "You leave. The calendar watches you go." }
+}

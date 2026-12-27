@@ -122,17 +122,19 @@
     at(x, z, out = new V3()) { const s = Math.sin(this.yaw), c = Math.cos(this.yaw); return out.set(this.pos.x + x * c + z * s, this.pos.y, this.pos.z - x * s + z * c); }
     gap(x, z) { const dx = x - this.pos.x, dz = z - this.pos.z, s = Math.sin(this.yaw), c = Math.cos(this.yaw), u = Math.abs(dx * c - dz * s) - this.hw, v = Math.abs(dx * s + dz * c) - this.hl; return Math.hypot(Math.max(0, u), Math.max(0, v)); }
 
+    /** a new colour. It also fixes the dents, or at least covers them. */
+    repaint(c) { if (this.own) { this.own.dispose(); this.own = null; } this.color = c; this.geo = bodyGeo(this.id, this.spec, c); this.mesh.geometry = this.line.geometry = this.geo; }
     /** drive for one step. gas and turn run from -1 to 1. */
     drive(dt, gas, turn, hand, o = {}) {
       const S = this.spec, W = this.w, s = Math.sin(this.yaw), c = Math.cos(this.yaw), f = this.vel.x * s + this.vel.z * c;
       const road = this.pos.y > 0.4 || W.map.onRoad(this.pos.x, this.pos.z, 0) || W.paved(this.pos.x, this.pos.z), slick = lerp(W.grip, 1, 0.45) * (W.weather === 'storm' ? 0.82 : 1) * (road ? 1 : 0.72) * (o.grip || 1); this.road = road;
       const top = this.top * (road ? 1 : 0.42) * (this.hp < 25 ? 0.6 : 1) * (o.boost || 1), rev = -Math.min(9, this.top * 0.35); let a = 0; this.braking = false;
       if (this.sunk) gas = 0;
-      if (gas > 0) a = f < -0.5 ? ((this.braking = true), 14 * slick) : S.accel * gas * (0.35 + 0.65 * slick) * Math.max(0, 1 - Math.pow(Math.max(0, f) / top, 1.6)); else if (gas < 0) a = f > 0.6 ? ((this.braking = true), -15 * slick * -gas) : -S.accel * 0.7 * Math.max(0, 1 - f / rev);
+      if (gas > 0) a = f < -0.5 ? ((this.braking = true), 14 * slick) : S.accel * (this.kick || 1) * gas * (0.35 + 0.65 * slick) * Math.max(0, 1 - Math.pow(Math.max(0, f) / top, 1.6)); else if (gas < 0) a = f > 0.6 ? ((this.braking = true), -15 * slick * -gas) : -S.accel * 0.7 * Math.max(0, 1 - f / rev);
       a -= f * (road ? 0.12 : 0.5) + (gas === 0 ? Math.sign(f) * Math.min(Math.abs(f) * 2, 1.6) : 0); if (hand) { a -= Math.sign(f) * Math.min(Math.abs(f) * 4, 7 * slick); this.braking = true; } if (f > top) a -= (f - top) * 1.2;
       let nf = f + a * dt; if (gas < 0 && f > 0.6 && nf < 0) nf = 0; if (Math.abs(nf) < 0.05 && gas === 0) nf = 0;
       const v = Math.abs(nf), max = lerp(0.62, this.bike ? 0.2 : 0.085, clamp(v / (this.top * 0.72), 0, 1)); this.steer = damp(this.steer, turn, turn === 0 ? 9 : 5.5, dt);
-      const yr = (nf / (this.bike ? 1.15 : S.size[0] * 0.62)) * Math.tan(this.steer * max) * -1, hold = S.grip * slick * (hand ? 0.22 : 1); // turning right is a smaller yaw here
+      const yr = (nf / (this.bike ? 1.15 : S.size[0] * 0.62)) * Math.tan(this.steer * max) * -1, hold = S.grip * (this.sticky || 1) * slick * (hand ? 0.22 : 1); // turning right is a smaller yaw here
       this.av = damp(this.av, hand ? yr * 1.7 : yr, hand ? 3 : 9, dt); this.yaw = wrap(this.yaw + this.av * dt);
       const s2 = Math.sin(this.yaw), c2 = Math.cos(this.yaw), vx = this.vel.x + (nf - f) * s, vz = this.vel.z + (nf - f) * c, f2 = vx * s2 + vz * c2; let l2 = vx * c2 - vz * s2; this.slip = Math.abs(l2); l2 *= Math.exp(-hold * dt); this.vel.x = f2 * s2 + l2 * c2; this.vel.z = f2 * c2 - l2 * s2; this.spin += f2 * dt;
       this.pitch = damp(this.pitch, clamp(-a * 0.0045, -0.05, 0.06), 6, dt); this.roll = damp(this.roll, this.bike ? clamp(-this.av * f2 * 0.075, -0.6, 0.6) : clamp(this.av * f2 * 0.0062, -0.075, 0.075), 6, dt); this.move(dt);

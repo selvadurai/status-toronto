@@ -12,22 +12,36 @@
     },
     "flower_city": {
       "name": "Flower City Crew", "color": "#d8577a", "since": "m13", "mad": -10, "warm": 20, "members": ["flower1", "flower2", "flower3"], "clubs": ["hockey_stick", null, "stick"],
-      "turf": [{ "place": "flowermall", "r": 90, "spots": [[-13, 3.4, 0.5], [-11.4, 4.2, -1.2], [-14.2, 5, 1.8]] }],
+      "sour": { "since": "m17", "most": -14 },
+      "turf": [
+        { "place": "flowermall", "r": 90, "spots": [[-13, 3.4, 0.5], [-11.4, 4.2, -1.2], [-14.2, 5, 1.8]] },
+        { "place": "petroB", "since": "m17", "r": 70, "spots": [[7, 4, 0.4], [8.6, 5, -1.3]] },
+        { "place": "banquet", "since": "m19", "r": 70, "spots": [[12, 7, 0.4], [13.6, 8, -1.3]] }
+      ],
       "say": { "calm": "flower", "mad": "flowermad", "warm": "flower" }
+    },
+    "scarborough": {
+      "name": "The Last Bus Crew", "color": "#2f8f8a", "since": "m20", "mad": -10, "warm": 8, "members": ["bus1", "bus2", "bus3"], "clubs": ["stick", null, "cricket_bat"],
+      "turf": [
+        { "place": "plazaS", "r": 90, "spots": [[-14, 9, 0.4], [-12.4, 9.8, -1.2], [-15.2, 10.6, 1.8]] },
+        { "place": "plazaL", "r": 80, "spots": [[14, 9, -0.4], [15.6, 10, -1.6]] }
+      ],
+      "say": { "calm": "bus", "mad": "busmad", "warm": "buswarm" }
     }
   },
+  "cut": ["Voicemail. “If this is PJ: no. If this is not PJ: tell PJ no.”", "It rings once. He has a special ringtone for you. It is the hang-up noise.", "“The number you have called has decided.” It is his voice. He is doing the lady."],
   "rep": { "hit": -2, "ko": -3, "package": 2, "least": -40 },
   "tells": { "mad": "%s would like a word with you. Several, actually.", "warm": "%s nods at you now. It is a whole relationship." },
   "package": { "pay": [140, 260], "to": ["plazaF", "roastN", "petroN", "yorkgate", "hospitalN", "roastY", "plazaY"], "boxes": ["A sealed box. It is warm.", "A sealed box. It hums.", "An envelope with a face drawn on it", "A sealed box marked NOT DRUGS"], "notes": ["Do not shake it.", "Knock twice. Then leave.", "If the police ask, it is soup.", "Smile. You look guilty when you do not smile."], "names": ["A friend", "The barber", "Somebody's grandmother", "Aunty Marcia"] },
   "sellers": {
-    "trunk": { "place": "garageN", "at": "trunk", "who": "trunkguy", "name": "The Trunk Guy", "from": "m13", "hours": [22, 28], "mul": 1.4, "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:micro_smg", "ammo:micro_smg", "weapon:taser", "ammo:taser"], "says": ["Everything fell off a truck. The truck is fine.", "No receipts. No returns. No names.", "I also have socks."], "closed": "Nobody here but a pay machine. Try between 10 pm and 4 am." },
-    "back": { "place": "chop", "at": "back", "who": "dolly", "name": "The back room", "from": "m08", "hours": [0, 24], "mul": 1.3, "sells": ["weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:molotov", "ammo:molotov", "weapon:smoke_bomb", "ammo:smoke_bomb", "weapon:grenade", "ammo:grenade"], "says": ["This is a mop closet. These are mops.", "Point it at something you do not love.", "If anybody asks, you bought a muffler."], "closed": "Closed. There is a raid on. Come back tomorrow." }
+    "trunk": { "place": "garageN", "at": "trunk", "who": "trunkguy", "name": "The Trunk Guy", "from": "m13", "hours": [22, 28], "mul": 1.4, "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:micro_smg", "ammo:micro_smg", "weapon:taser", "ammo:taser", "weapon:drone"], "later": { "weapon:drone": "m21" }, "says": ["Everything fell off a truck. The truck is fine.", "No receipts. No returns. No names.", "I also have socks."], "closed": "Nobody here but a pay machine. Try between 10 pm and 4 am." },
+    "back": { "place": "chop", "at": "back", "who": "dolly", "name": "The back room", "from": "m08", "hours": [0, 24], "mul": 1.3, "sells": ["weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:molotov", "ammo:molotov", "weapon:smoke_bomb", "ammo:smoke_bomb", "weapon:grenade", "ammo:grenade", "weapon:drone"], "later": { "weapon:drone": "m21" }, "says": ["This is a mop closet. These are mops.", "Point it at something you do not love.", "If anybody asks, you bought a muffler."], "closed": "Closed. There is a raid on. Come back tomorrow." }
   },
   "raidEvery": 5, "trust": { "each": 0.02, "most": 0.16 },
   "chop": {
     "from": "m08", "reach": 5,
     "pay": { "sedan": 160, "compact": 120, "suv": 220, "minivan": 170, "pickup": 240, "taxi": 130, "van": 200, "sports": 620, "luxury": 520 },
-    "no": { "cousin": "Dolly looks at your cousin's car for a long time. “No.”", "ebike": "“That is a bicycle, honey.”", "police": "“That is a POLICE CAR. Take it away. I never saw it. I never saw YOU.”", "bus": "“I do cars. That is a route.”", "truck": "“Where would I even put that?”", "plow": "“It is spring. Come back in October. So, next week.”", "streetcar": "“How.”" },
+    "no": { "cousin": "Dolly looks at your cousin's car for a long time. “No.”", "hatch": "“That is Bunty's. There is a pillow in it. I am not a monster.”", "ebike": "“That is a bicycle, honey.”", "police": "“That is a POLICE CAR. Take it away. I never saw it. I never saw YOU.”", "bus": "“I do cars. That is a route.”", "truck": "“Where would I even put that?”", "plow": "“It is spring. Come back in October. So, next week.”", "streetcar": "“How.”" },
     "tired": 0.75, "news": { "own": "Sold. By Thursday it will be six other cars.", "list": "That one was on the list. %d of 20.", "all": "TWENTY OUT OF TWENTY. Somebody in another country is crying with joy." }, "bonus": 5000
   },
   "imports": [

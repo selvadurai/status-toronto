@@ -499,7 +499,7 @@
       ]
     },
     {
-      "id": "m14", "number": 14, "title": "Ghostwriter", "sub": "One notebook. Forty-one paintings. One duck.", "act": 2, "reward": 4000, "police": false, "start": [-957, -737.4], "giver": "rocky", "stand": [-958.6, -739.4, 0.7], "ask": "Rocky is outside Prince Raja's gate in Caledon", "after": {"toasts": [[4.8, "That is the end of Milestone 3. The city is yours to wander.", 7]], "texts": [["Rocky Bars", "I am on page 4. I have written SO much."], ["Priya", "My night manager quit. The one after that also quit. If you hear breaking glass, that is me."]]},
+      "id": "m14", "number": 14, "title": "Ghostwriter", "sub": "One notebook. Forty-one paintings. One duck.", "act": 2, "reward": 4000, "police": false, "start": [-957, -737.4], "giver": "rocky", "stand": [-958.6, -739.4, 0.7], "ask": "Rocky is outside Prince Raja's gate in Caledon", "after": {"toasts": [[4.8, "That is the end of Milestone 3. Mission 15 starts at the coffee shop in York.", 7]], "texts": [["Rocky Bars", "I am on page 4. I have written SO much."], ["Priya", "My night manager quit. The one after that also quit. If you hear breaking glass, that is me."]]},
       "steps": [
         {"do": "world", "from": 21, "to": 23.5, "hour": 22.4, "weather": "clear"},
         {"do": "outfit", "id": "trackblack"},
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "id": "m19", "number": 19, "title": "Release Party", "sub": "Eight hundred invitations. Eleven guests. One washroom.", "act": 2, "reward": 7500, "police": false, "start": [-825, 398.4], "giver": "rocky", "stand": [-823.4, 400.2, 3.3], "ask": "It is Rocky's release party at the Grand Golden Banquet Hall", "after": {"toasts": [[4.8, "Rocky's garage is a custom shop now. Drive a car up to the door: paint, spoiler, engine, neon, horn.", 8], [14, "New on your radio: Bars FM. It has one song. New in your phone: Odd jobs, from Rocky.", 7]], "texts": [["Rocky Bars", "bro. small thing. I need a TIGER. for a photo. check ODD JOBS on your phone"], ["Ree", "Got a house in Scarborough. The road is open. Come tonight. Bring something heavy."]]},
+      "id": "m19", "number": 19, "title": "Release Party", "sub": "Eight hundred invitations. Eleven guests. One washroom.", "act": 2, "reward": 7500, "police": false, "start": [-825, 398.4], "giver": "rocky", "stand": [-823.4, 400.2, 3.3], "ask": "It is Rocky's release party at the Grand Golden Banquet Hall", "after": {"toasts": [[4.8, "Rocky's garage is a custom shop now. Drive a car up to the door: paint, spoiler, engine, neon, horn.", 8], [14, "New on your radio: Bars FM. It has three songs. They are the same song. New in your phone: Odd jobs, from Rocky.", 7]], "texts": [["Rocky Bars", "bro. small thing. I need a TIGER. for a photo. check ODD JOBS on your phone"], ["Ree", "Got a house in Scarborough. The road is open. Come tonight. Bring something heavy."]]},
       "steps": [
         {"do": "world", "from": 19, "to": 23, "hour": 20.4, "weather": "clear"},
         {"do": "check", "player": [-825, 398.4, 0.4], "hour": 20.4, "weather": "clear", "cast": [["rocky", "rocky", -823.4, 400.2, 3.3]], "cars": [["hatch", "compact", -817, 392, 1.5708]]},

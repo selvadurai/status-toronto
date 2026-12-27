@@ -22,22 +22,22 @@
     ammo(id) { const d = this.items[id], S = this.S; if (!this.clip(id)) return null; if (id === 'snowball') return S.ammo[id] || (S.ammo[id] = [0, 0]); return S.ammo[id] || (S.ammo[id] = d.slot === 'throwable' ? [d.clip, 0] : [d.clip, d.reserve || 0]); }
     own(id) { return id === 'fists' || this.S.armoury.includes(id) || Object.values(this.S.equipped).includes(id); }
     /** can this be pulled out right now? */
-    can(id) { const G = this.G, d = this.items[id]; if (!d || d.slot === 'gadget') return false; if (G.player.car) return !!d.driveBy; if (d.seasonal && d.seasonal !== this.S.season) return false; return true; }
+    can(id) { const G = this.G, d = this.items[id]; if (!d || d.slot === 'gadget') return id === 'drone'; if (G.player.car) return !!d.driveBy; if (d.seasonal && d.seasonal !== this.S.season) return false; return true; }
     /** what the wheel offers in a slice: what you carry, plus fists and snow, which are everywhere */
     options(slot) { const c = this.S.equipped[slot], L = c ? [c] : []; if (slot === 'melee') L.unshift('fists'); if (slot === 'throwable' && this.S.season === 'winter' && c !== 'snowball' && !this.G.indoors) L.push('snowball'); return L.filter((id) => this.can(id)); }
-    all() { return SLOTS.flatMap((s) => this.options(s)); }
+    all() { return SLOTS.filter((s) => s !== 'gadget').flatMap((s) => this.options(s)); }
     /** get a new weapon. The old one in that slot goes home. */
     give(id, o = {}) {
       const S = this.S, d = this.items[id]; if (!d) return false; const had = this.own(id), old = S.equipped[d.slot]; if (id === 'snowball') { this.ammo(id)[0] = d.clip; return true; }
       if (had) { const a = this.ammo(id); if (a) { if (d.slot === 'throwable') a[0] = Math.max(a[0], d.clip); else a[1] += o.rounds || d.clip; } if (d.special === 'breaks_after_15_hits') S.ammo[id] = 15; } else { delete S.ammo[id]; if (d.special === 'breaks_after_15_hits') S.ammo[id] = 15; }
-      S.armoury = S.armoury.filter((q) => q !== id); if (old && old !== id) { if (o.home) { S.armoury.push(id); this.G.dirty(); return true; } S.armoury.push(old); if (!o.quiet) this.G.ui.toast(`${d.name} in hand. ${this.items[old].name} sent home.`); } S.equipped[d.slot] = id; if (o.hold !== false) this.equip(id); this.G.dirty(); this.tellHow(d); return true;
+      S.armoury = S.armoury.filter((q) => q !== id); if (old && old !== id) { if (o.home) { S.armoury.push(id); this.G.dirty(); return true; } S.armoury.push(old); if (!o.quiet) this.G.ui.toast(`${d.name} in hand. ${this.items[old].name} sent home.`); } S.equipped[d.slot] = id; if (d.slot === 'gadget') this.G.ui.toast(this.G.data.unlocks.drone.sold, 7); else if (o.hold !== false) this.equip(id); this.G.dirty(); this.tellHow(d); return true;
     }
     drop(id) { const S = this.S, d = this.items[id]; if (S.equipped[d.slot] === id) delete S.equipped[d.slot]; S.armoury = S.armoury.filter((q) => q !== id); delete S.ammo[id]; if (this.id === id) this.equip('fists'); }
     /** everything on you is gone */
     strip() { const S = this.S; for (const k in S.equipped) delete S.ammo[S.equipped[k]]; S.equipped = {}; S.hand = 'fists'; S.ammo.snowball = [0, 0]; this.last = 'fists'; this.shown = undefined; S.armour = 0; }
     keep() { const S = this.S; return JSON.stringify({ e: S.equipped, a: S.ammo, h: S.hand, r: S.armoury, m: S.armour || 0 }); }
     back(t) { const o = JSON.parse(t), S = this.S; S.equipped = o.e; S.ammo = o.a; S.hand = o.h; S.armoury = o.r; S.armour = o.m; this.shown = undefined; }
-    equip(id, quiet) { if (!this.can(id) || !(this.own(id) || id === 'snowball')) return false; if (id === this.id) return true; this.last = this.id; this.S.hand = id; this.reloadT = 0; this.swing = null; this.charge = 0; this.cool = Math.max(this.cool, 0.12); if (!quiet) this.G.sound.play('grab', { v: 0.6 }); this.G.dirty(); return true; }
+    equip(id, quiet) { if (id === 'drone') { if (!this.own(id)) return false; this.G.unlocks.fly(); return true; } if (!this.can(id) || !(this.own(id) || id === 'snowball')) return false; if (id === this.id) return true; this.last = this.id; this.S.hand = id; this.reloadT = 0; this.swing = null; this.charge = 0; this.cool = Math.max(this.cool, 0.12); if (!quiet) this.G.sound.play('grab', { v: 0.6 }); this.G.dirty(); return true; }
     swap() { this.equip(this.can(this.last) ? this.last : 'fists'); }
     cycle(d) { const L = this.all(); if (L.length < 2) return; this.equip(L[(L.indexOf(this.id) + d + L.length) % L.length]); }
     slot(i) { const L = this.options(SLOTS[i]); if (!L.length) { this.G.sound.play('close', { v: 0.4 }); return; } this.equip(L[(L.indexOf(this.id) + 1) % L.length]); }

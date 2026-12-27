@@ -1,6 +1,6 @@
 {
   "_about": "Codes for the Codes box on the title screen and in the pause menu. Capitals and spaces do not matter. Each milestone code starts a new game at the first mission of that milestone: save is laid over a fresh save, been lists the places already driven between, so the map has no clouds there. When a milestone is built, add its code here. built is the number of milestones a code can reach, all is how many there will be.",
-  "built": 4, "all": 8,
+  "built": 5, "all": 8,
   "say": {
     "wrong": "No such code. Check the spelling.",
     "later": "Milestone %d is not built yet. The furthest code is milestone%b.",
@@ -25,13 +25,22 @@
       "been": ["arrivals", "basement", "dhaba", "rootbun"]
     },
     {
-      "code": "milestone4", "title": "Milestone 4", "text": "Missions 1 to 14 are done. Mission 15 is not built yet.",
+      "code": "milestone4", "title": "Milestone 4", "text": "Missions 1 to 14 are done. Mission 15 is next, at the coffee shop in York.",
       "save": {
         "act": 2, "season": "spring", "mission": 15, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14"], "cash": 16070, "day": 9, "hour": 11, "weather": "clear", "outfit": "street", "wardrobe": ["student", "rydr", "street", "wedding", "trackblack"], "licence": "real",
         "equipped": { "throwable": "chappal", "pistol": "pistol_9mm" }, "ammo": { "pistol_9mm": [15, 60] },
         "flags": { "intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900 }, "relations": { "priya": 3, "cousin": 14 }, "gangs": { "northside": 36, "flower_city": -35 }, "rydr": { "account": "cousin", "rating": 4.88, "deliveries": 10 }
       },
       "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate"]
+    },
+    {
+      "code": "milestone5", "title": "Milestone 5", "text": "Missions 1 to 21 are done. Mission 22 is not built yet.",
+      "save": {
+        "act": 2, "season": "spring", "mission": 22, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21"], "cash": 66070, "day": 13, "hour": 11, "weather": "clear", "outfit": "street", "wardrobe": ["student", "rydr", "street", "wedding", "trackblack"], "licence": "real",
+        "equipped": { "throwable": "chappal", "melee": "cricket_bat", "pistol": "pistol_9mm", "smg": "micro_smg" }, "armoury": ["dhol"], "ammo": { "pistol_9mm": [15, 60], "micro_smg": [32, 96] },
+        "flags": { "intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900, "m15": "all", "m21": "all", "m21way": "card", "card": 1 }, "relations": { "priya": 10, "cousin": -10 }, "gangs": { "northside": 36, "flower_city": -40, "scarborough": 12 }, "rydr": { "account": "cousin", "rating": 4.88, "deliveries": 10 }
+      },
+      "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate", "ministry", "safehouse", "exotic"]
     }
   ]
 }
