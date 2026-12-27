@@ -8,6 +8,7 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "ruleuncle": {"build": "man", "skin": "#a8653a", "hair": {"style": "side", "color": "#b9b4aa"}, "stache": "#b9b4aa", "top": {"color": "#8a6a3f", "shirt": "#f3f1ea", "collar": "#f3f1ea"}, "bottom": {"color": "#4a4438"}, "feet": {"color": "#5a3722"}, "extras": {"glasses": "#26262b"}, "mood": "happy"},
     "simran": {"build": "woman", "skin": "#b9713c", "hair": {"style": "bun", "color": "#1b1310"}, "top": {"color": "#2f8f8a", "short": 1, "vneck": "#2f8f8a"}, "bottom": {"color": "#2f8f8a", "wide": 1.1}, "feet": {"color": "#f7f2e4"}, "extras": {"lanyard": "#f3b429", "badge": "#fff6dc"}, "mood": "tired"},
     "simran_night": {"build": "woman", "skin": "#b9713c", "hair": {"style": "long", "color": "#1b1310"}, "top": {"color": "#8f1f2c", "sleeves": "#8f1f2c", "trim": "#f5c518"}, "bottom": {"color": "#24304a"}, "feet": {"color": "#5a3722"}, "extras": {"earrings": "#f5c518"}, "mood": "happy"},
     "alexis": {"build": "woman2", "skin": "#6b4226", "hair": {"style": "curly", "color": "#17120e"}, "top": {"color": "#35405c", "collar": "#fffaf0", "vneck": "#fffaf0"}, "bottom": {"color": "#35405c"}, "feet": {"color": "#26262b"}, "extras": {"glasses": "#b0303a"}, "mood": "smug"},
