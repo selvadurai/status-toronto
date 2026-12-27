@@ -162,7 +162,7 @@
       for (let i = 0, j = L.length - 1; i < L.length; j = i++) if (L[i][1] > z !== L[j][1] > z && x < ((L[j][0] - L[i][0]) * (z - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) c = !c;
       return c && this.isle(x, z) === null;
     }
-    districtAt(x, z, pad = 0) { return this.districts.find((d) => x > d.x0 - pad && x < d.x1 + pad && z > d.z0 - pad && z < d.z1 + pad) || null; }
+    districtAt(x, z, pad = 0) { return this.districts.find((d) => x > d.x0 - pad && x < d.x1 + pad && z > d.z0 - pad && z < d.z1 + pad) || (!pad && this.districts.find((d) => d.also && d.also.some((r) => x > this.X(r[0]) && x < this.X(r[0] + r[2]) && z > this.Z(r[1]) && z < this.Z(r[1] + r[3])))) || null; }
     /** what to call this spot on screen */
     nameAt(x, z) {
       const B = this.places.wentB; if (B && Math.abs(x - B.x) < 48 && z > B.z - 12 && z < B.z + 18) return [B.name, 'Brampton']; for (const id of ['beach', 'festival']) { const q = this.places[id]; if (q && Math.abs(x - q.x) < 63 && Math.abs(z - q.z) < 15) return [q.name, 'Downtown']; } const d = this.districtAt(x, z), n = this.nearest(x, z);

@@ -1,0 +1,209 @@
+{
+ "_about": "Villa Fontana in Vaughan: a banquet hall, a family who sends invoices, and what they do about you afterwards. All made up. The jokes are about money, parking and weddings.",
+ "name": "Villa Fontana",
+ "sign": "VILLA FONTANA",
+ "tag": "WEDDINGS\nCONVENTIONS\nCONVERSATIONS",
+ "motto": "“Everybody pays the deposit”",
+ "board": "VILLA FONTANA\nTONIGHT: PRIVATE EVENT\nEVERY NIGHT: PRIVATE EVENT",
+ "valet": "VALET\n$40\n(not a tip)",
+ "back": "DELIVERIES. FACE THE WALL.",
+ "swan": "DO NOT LICK",
+ "box": "ENVELOPES\n(we count)",
+ "seating": "SEATING\nTable 1: family\nTable 2: family who still talk\nTable 9: by the washrooms\nTable 12: you",
+ "portraits": [
+  "FOUNDER",
+  "FOUNDER’S LAWYER",
+  "SHE PAID CASH",
+  "HE DID NOT"
+ ],
+ "from": {
+  "enzo": "Enzo, for the family",
+  "renata": "Mrs. Fontana"
+ },
+ "closed": {
+  "stars": "A man in a very good suit looks at the police behind you, and closes the door slowly.",
+  "early": [
+   "Private event. It has been the same private event since 1988.",
+   "The man at the door asks if you are on the list. There is no list. That is how he knows."
+  ],
+  "war": [
+   "They are still picking glass out of the cake. Not a good night.",
+   "The doorman says table twelve is closed. So is everything else, to you."
+  ]
+ },
+ "cake": {
+  "card": "IT IS ALL REAL\nEVEN THE GOLD",
+  "label": "Eat some cake",
+  "ate": "Lemon, and a layer nobody will explain. Health full.",
+  "again": "The cake is watching you now. Come back tomorrow."
+ },
+ "dues": {
+  "first": 100000,
+  "every": 7,
+  "share": 0.05,
+  "least": 2000,
+  "most": 20000,
+  "paid": "The family thanks you for your streets",
+  "short": "You were short. They took all of it, and your parking receipt",
+  "week": [
+   "Weekly amount collected: %n. Receipt attached. Have a lovely week.",
+   "%n received with thanks. Mrs. Fontana says you look thin.",
+   "%n. On time, as you had no choice. Kind regards."
+  ],
+  "broke": "You had %n, so we took %n. We also looked in the couch. Kind regards.",
+  "toast": "The family took its weekly cut: %n."
+ },
+ "stop": {
+  "label": "Talk about the invoice",
+  "title": "The invoice",
+  "text": "The next cut is in %d days: 5% of your cash, never more than $20,000. You can stop. People have. They move a lot.",
+  "keep": "Keep paying",
+  "quit": "Stop paying",
+  "kept": "“Good. Have some cake. You paid for the cake.”",
+  "gone": "“Then we are not family. Dino, get his coat. And the car.”"
+ },
+ "ambush": {
+  "times": 4,
+  "first": 7,
+  "soon": 2,
+  "again": 7,
+  "gap": [
+   9,
+   9
+  ],
+  "back": 90,
+  "car": 95,
+  "hp": 46,
+  "power": 5,
+  "aim": 0.42,
+  "pace": [
+   1.2,
+   1.3
+  ],
+  "tired": 85,
+  "cash": 2500,
+  "guns": [
+   "pistol_9mm",
+   "micro_smg",
+   "pistol_9mm",
+   "micro_smg"
+  ],
+  "warn": [
+   "A black car behind you has flashed its lights twice.",
+   "A black car. Four hats. One of them is waving.",
+   "There is a card for you from the Fontana family. It has headlights."
+  ],
+  "won": "They had %n between them, and a gift card. It is yours now.",
+  "lost": [
+   "You drive very fast for a man with nothing to hide. Another time.",
+   "My nephews got lost. They will ask for directions, and then they will ask for you."
+  ],
+  "texts": [
+   "That was my nephew Rocco. He is fine. He is thinking about college now.",
+   "The car was a lease. I have sent you the lease.",
+   "My dentist was in that car. Who will do my Tuesday?"
+  ],
+  "peace": "Enough. I am out of nephews. Keep the streets. Come for dinner. Table nine, by the washrooms."
+ },
+ "family": [
+  {
+   "id": "renata",
+   "look": "renata",
+   "at": "renata",
+   "pay": [
+    "Sit. You are paying for the chair.",
+    "My mother built this hall with one loan and no questions. I kept both.",
+    "You are my favourite client. I say that to all my clients."
+   ],
+   "peace": [
+    "You broke my swan. I bought a better swan. Now we both have a story.",
+    "I do not forgive. I reschedule.",
+    "Eat. You look like a man who fights on an empty stomach."
+   ],
+   "say": [
+    "Eat."
+   ]
+  },
+  {
+   "id": "dino",
+   "look": "dino",
+   "at": "dino",
+   "arms": "cross",
+   "pay": [
+    "I was THIS close to doing the fridge thing.",
+    "Ma likes you. Ma likes everybody who pays.",
+    "I run the valet now. It is a real job. It has a hat."
+   ],
+   "peace": [
+    "My knee clicks when it rains now. That is you. You are the click.",
+    "No hard feelings. Some medium feelings."
+   ],
+   "say": [
+    "What."
+   ]
+  },
+  {
+   "id": "enzo",
+   "look": "enzo",
+   "at": "enzo",
+   "arms": "hold",
+   "pay": [
+    "I invoice weddings, funerals and you. In that order.",
+    "The receipt is for your records. Please do not have records."
+   ],
+   "peace": [
+    "I have closed your file. It was a thick file. There were photographs.",
+    "I bill by the quarter hour. This is one."
+   ],
+   "say": [
+    "Hello."
+   ]
+  }
+ ],
+ "folks": [
+  {
+   "id": "w0",
+   "look": "posh1",
+   "at": "w0",
+   "dance": 1
+  },
+  {
+   "id": "w1",
+   "look": "guest1",
+   "at": "w1",
+   "dance": 1
+  },
+  {
+   "id": "w2",
+   "look": "posh3",
+   "at": "w2",
+   "dance": 1
+  },
+  {
+   "id": "w3",
+   "look": "kgirl1",
+   "at": "w3",
+   "dance": 1
+  },
+  {
+   "id": "w4",
+   "look": "auntv",
+   "at": "w4",
+   "arms": "talk",
+   "say": [
+    "A plate here is $240. I have eaten nine bread rolls. I am winning.",
+    "The couple met in a lineup for an apartment. Neither of them got it."
+   ]
+  },
+  {
+   "id": "w5",
+   "look": "unclev",
+   "at": "w5",
+   "arms": "cup",
+   "say": [
+    "The valet is forty dollars. I parked in Barrie.",
+    "They told me to put the envelope in the box. The box said thank you."
+   ]
+  }
+ ]
+}

@@ -10,6 +10,16 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "renata": {"build": "woman2", "skin": "#eec19c", "hair": {"style": "bun", "color": "#d9d4cc"}, "top": {"color": "#1f1c22", "collar": "#d9a93a"}, "bottom": {"kind": "dress", "color": "#1f1c22", "len": 0.95}, "feet": {"color": "#1f1c1b"}, "extras": {"earrings": "#ffffff", "necklace": "#ffffff", "glasses": "#7a1f36"}, "mood": "calm"},
+    "dino": {"build": "big", "skin": "#e6b088", "hair": {"style": "slick", "color": "#1d1512"}, "top": {"color": "#7a1f36", "shirt": "#ffffff", "collar": "#7a1f36"}, "bottom": {"color": "#7a1f36"}, "feet": {"color": "#1f1c1b"}, "extras": {"tie": "#d9a93a", "chain": 1}, "stache": "#1d1512", "mood": "mean"},
+    "enzo": {"build": "slim", "skin": "#f0c8a6", "hair": {"style": "side", "color": "#8f8378"}, "top": {"color": "#4a4f57", "shirt": "#ffffff", "collar": "#4a4f57"}, "bottom": {"color": "#4a4f57"}, "feet": {"color": "#1f1c1b"}, "extras": {"tie": "#24587c", "glasses": "#26232c"}, "mood": "calm"},
+    "neph1": {"build": "man", "skin": "#e9b896", "hair": {"style": "slick", "color": "#26190f"}, "top": {"color": "#26232c", "shirt": "#ffffff", "collar": "#26232c"}, "bottom": {"color": "#26232c"}, "feet": {"color": "#1f1c1b"}, "extras": {"tie": "#7a1f36", "shades": "#17120e", "glasses": "#17120e"}, "mood": "mean"},
+    "neph2": {"build": "big", "skin": "#dca57e", "hair": {"style": "bald", "color": "#4a3a30"}, "top": {"color": "#33303a", "shirt": "#ffffff", "collar": "#33303a"}, "bottom": {"color": "#33303a"}, "feet": {"color": "#1f1c1b"}, "extras": {"tie": "#d9a93a"}, "stache": "#4a3a30", "mood": "mean"},
+    "neph3": {"build": "slim", "skin": "#f2caa8", "hair": {"style": "curly", "color": "#6b4226"}, "top": {"color": "#26232c", "shirt": "#ffffff", "collar": "#26232c"}, "bottom": {"color": "#26232c"}, "feet": {"color": "#7a5233"}, "extras": {"tie": "#24587c", "cap": "#26232c"}, "mood": "mean"},
+    "neph4": {"build": "man", "skin": "#c98f66", "hair": {"style": "fade", "color": "#17120e"}, "beard": {"color": "#17120e"}, "top": {"color": "#3a2a36", "shirt": "#ffffff", "collar": "#3a2a36"}, "bottom": {"color": "#26232c"}, "feet": {"color": "#1f1c1b"}, "extras": {"tie": "#f5ecd8"}, "mood": "mean"},
+    "waiter9": {"build": "slim", "skin": "#e0aa80", "hair": {"style": "side", "color": "#3a2417"}, "top": {"color": "#ffffff", "zip": "#26232c", "collar": "#26232c"}, "bottom": {"color": "#26232c"}, "feet": {"color": "#1f1c1b"}, "extras": {"gloves": "#ffffff", "apron": "#26232c"}, "mood": "mean"},
+    "auntv": {"build": "woman2", "skin": "#e9b896", "hair": {"style": "bob", "color": "#b5762f"}, "top": {"color": "#3f8f9a", "collar": "#d9a93a"}, "bottom": {"kind": "dress", "color": "#3f8f9a", "len": 0.9}, "feet": {"color": "#d9a93a"}, "extras": {"earrings": "#d9a93a", "scarf": "#f2c4cc"}, "mood": "happy"},
+    "unclev": {"build": "big", "skin": "#d9a273", "hair": {"style": "side", "color": "#8d8f92"}, "top": {"color": "#5a6b7a", "shirt": "#ffffff", "collar": "#5a6b7a"}, "bottom": {"color": "#4a4f57"}, "feet": {"color": "#1f1c1b"}, "extras": {"tie": "#c9302c"}, "mood": "happy"},
     "dkulfi": {"build": "big", "skin": "#b9783f", "hair": {"style": "short", "color": "#8f8f98"}, "stache": "#6b6b72", "top": {"color": "#f7f2e4", "collar": "#e58aa5", "short": 1}, "bottom": {"color": "#4a5568"}, "feet": {"color": "#7a4a1c"}, "extras": {"apron": "#e58aa5", "cap": "#f7f2e4"}, "mood": "calm"},
     "dumbrella": {"build": "slim", "skin": "#5f3a24", "hair": {"style": "bald", "color": "#17120e"}, "beard": {"color": "#8f8f98"}, "top": {"color": "#24304a", "coat": 0.9, "collar": "#17202f", "zip": "#f5c518"}, "bottom": {"color": "#1f1f24"}, "feet": {"kind": "boots", "color": "#26232c"}, "extras": {"shades": "#17120e", "gloves": "#26232c"}, "mood": "smug"},
     "dgarage": {"build": "woman", "skin": "#f2c8a0", "hair": {"style": "bob", "color": "#e6e0d6"}, "top": {"color": "#8a6fb0", "coat": 0.45, "collar": "#f7f2e4"}, "bottom": {"color": "#6b5a45"}, "feet": {"color": "#f7f2e4"}, "extras": {"glasses": "#c9302c", "visor": "#7ab06a", "necklace": "#f7f2e4"}, "mood": "happy"},
@@ -491,6 +501,14 @@
     }
   },
   "voices": {
+    "renata": {"name": "Mrs. Fontana", "rate": 5},
+    "dino": {"name": "Dino Fontana", "rate": 7},
+    "enzo": {"name": "Enzo, the lawyer", "rate": 6},
+    "neph1": {"name": "Nephew", "rate": 7},
+    "neph2": {"name": "Another nephew", "rate": 5},
+    "neph3": {"name": "Nephew", "rate": 8},
+    "neph4": {"name": "Nephew", "rate": 6},
+    "waiter9": {"name": "Waiter", "rate": 8},
     "rake": {"name": "Rake", "rate": 5.4},
     "rakechain": {"name": "Rake", "rate": 5.4},
     "rakeguard": {"name": "Nigel, security", "rate": 6},
