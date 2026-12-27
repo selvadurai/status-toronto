@@ -67,7 +67,16 @@
     /** a spot on the road some way behind the player */
     behind_(back) { const G = this.G, P = G.player, y = P.car ? P.car.yaw : P.yaw, q = G.map.nearest(P.pos.x - Math.sin(y) * back, P.pos.z - Math.cos(y) * back, (e) => !e.barrier && !e.high), o = G.map.at(q.e, clamp(q.s, 6, q.e.len - 6), 1.5, {}); return [o.x, o.z, Math.atan2(P.pos.x - o.x, P.pos.z - o.z)]; },
     /** no stars, however you like */
-    async do_lose(s) { const G = this.G, P = G.player; let t = 0, w = null; await this.until((dt) => { t -= dt; if (!G.police.stars) return true; if (t <= 0) { t = 1.5; w = G.homes.wash(P.pos); if (w && P.car) G.setGoal({ x: w.x, z: w.z, y: 0, r: 2.4, text: s.text, flat: true }); else { G.setGoal(null); G.ui.goal(this.title, s.text); } } return false; }); G.setGoal(null); G.ui.goal(); G.sound.play('goal'); await this.sleep(0.8); },
+/** shake off the police. It never gets worse than when it started. wash: any car wash. hide: a place to stop at unseen.
+     *  road: a highway they give up on if you are fast enough. fade: now and then one of them is distracted by good news. */
+    async do_lose(s) {
+      const G = this.G, P = G.player, Q = G.police; let t = 0, w = null, cap = Q.stars || 1, fast = 0, fade = s.fade || 0, n = 0; const drop = (k) => { Q.heat = Math.min(Q.heat, k); if (Q.stars > k) Q.setStars(k); };
+      await this.until((dt) => {
+        t -= dt; if (!Q.stars) return true; if (Q.stars > cap) drop(cap); if (s.fade && (fade -= dt) <= 0) { fade = s.fade; cap--; G.ui.toast(s.jokes[n++ % s.jokes.length], 5); drop(cap); if (cap < 1) return true; }
+        if (s.road && P.car) { const e = G.map.nearest(P.pos.x, P.pos.z), on = e && s.road.names.includes(e.e.name) && e.d < e.e.half + 2; fast = on && P.car.kmh > s.road.kmh ? fast + dt : Math.max(0, fast - dt * 0.7); if (on && fast > 0.2) this.meter(s.road.name, `${Math.round(P.car.kmh)} km/h`, fast / s.road.sec); else this.meter(); if (fast > s.road.sec) { G.ui.toast(s.road.done, 5); Q.setStars(0); return true; } }
+        if (t <= 0) { t = 1; w = s.hide ? this.pos(s.hide.at) : G.homes.wash(P.pos); const d = w ? hop(w, P.pos) : 1e9; if (s.hide && d < s.hide.r) { if (!Q.seen) { Q.setStars(0); return true; } G.setGoal(null); G.ui.goal(this.title, s.wait); t = 0.3; return false; } if (w && (P.car || s.hide)) G.setGoal({ x: w.x, z: w.z, y: 0, r: s.hide ? s.hide.r : 2.4, text: s.text, flat: true }); else { G.setGoal(null); G.ui.goal(this.title, s.text); } } return false;
+      }); this.meter(); G.setGoal(null); G.ui.goal(); G.sound.play('goal'); await this.sleep(0.8);
+    },
 
     // ---------------------------------------------------------------- content
     /** drive like the algorithm is watching */
