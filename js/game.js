@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const T = THREE, ST = window.ST, { clamp, damp, pick } = ST, V3 = T.Vector3, PI = Math.PI, $ = (id) => document.getElementById(id), _v = new V3(), _w = new V3();
-  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes', 'crews', 'ministry', 'unlocks', 'odd', 'transit', 'malls', 'tower', 'streets', 'casino', 'border', 'fun', 'rides', 'papers', 'air', 'heist', 'north', 'finale', 'wonderland', 'clubs', 'bet', 'sights', 'dating', 'fares'];
+  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes', 'crews', 'ministry', 'unlocks', 'odd', 'transit', 'malls', 'tower', 'streets', 'casino', 'border', 'fun', 'rides', 'papers', 'air', 'heist', 'north', 'finale', 'wonderland', 'clubs', 'bet', 'sights', 'dating', 'fares', 'bonus'];
 
   class Game {
     constructor() {
@@ -118,10 +118,10 @@
 
     // ---------------------------------------------------------------- what the action button does right now
     /** trains, malls and towers each get asked */
-    extra(k, p) { for (const e of this.extras) { const a = e[k] && e[k](p); if (a) return a; } return null; }
+    extra(k, p) { if (k === 'inside' && this.missions.now && this.missions.venue) return null; for (const e of this.extras) { const a = e[k] && e[k](p); if (a) return a; } return null; }
     get action() {
       const P = this.player, p = P.pos; if (this.unlocks.air) return this.unlocks.air.act; if (this.police.hidden && !this.busy) return this.police.find(p); if (!this.playing || this.locked || this.busy || P.busy || P.down > 0 || this.photoOn || (this.phone.on && !this.phone.calling)) return null; if (this.phone.calling) return null; const o = this.offerAct && this.offerAct(); if (o) return o; if (this.tower.up) return this.tower.act(p); if (this.finale.up) { const f = this.finale.act(p); if (f) return f; } if (P.car) return this.border.door(p) || this.unlocks.door(p) || this.crews.door(p) || this.stores.door(p) || this.streets.door(p); if (this.indoors) return this.stores.now ? this.stores.inside(p) : this.extra('inside', p) || this.inside(p); const j = ST.glance(this, p) || this.jobs.find(p) || this.missions.find(p) || this.police.find(p) || this.unlocks.door(p) || this.crews.door(p) || this.stores.door(p) || this.extra('door', p); if (j) return j;
-      const h = this.homes.door(p); if (h) return h; const v = this.fleet.nearest(p.x, p.z, p.y, 1.7, (q) => q.id !== 'streetcar' && !q.spec.boat && !q.spec.air && !q.vendor && Math.abs(q.speed) < 9 && !q.sunk && !q.rider); if (v) return { label: v.mine === 'moto' ? 'Get on your motorcycle' : v.spec.call ? v.spec.call : v.mine ? this.ride(v.mine).drive : `Take the ${v.spec.name || v.id}`, car: v, run: () => P.enter(v) }; return this.streets.offer(p);
+      const h = this.homes.door(p); if (h) return h; const v = this.fleet.nearest(p.x, p.z, p.y, 1.7, (q) => (q.id !== 'streetcar' || q.mission) && !q.spec.boat && !q.spec.air && !q.vendor && Math.abs(q.speed) < 9 && !q.sunk && !q.rider); if (v) return { label: v.mine === 'moto' ? 'Get on your motorcycle' : v.spec.call ? v.spec.call : v.mine ? this.ride(v.mine).drive : `Take the ${v.spec.name || v.id}`, car: v, run: () => P.enter(v) }; return this.streets.offer(p);
     }
     act() { if (this.dlg && this.dlg.lock) { this.advance(); return; } if (this.unlocks.air) { this.unlocks.land(); return; } const P = this.player, a = this.action; if (a) { a.run(); return; } if (P.car && !this.locked && !this.busy) P.leave(); }
     /** at home */

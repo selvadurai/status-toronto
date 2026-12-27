@@ -8,6 +8,10 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "biker1": {"build": "big", "skin": "#e0a878", "hair": {"style": "long", "color": "#b9b4aa"}, "beard": {"color": "#b9b4aa", "full": 1}, "top": {"color": "#1f1c1b", "coat": 0.6, "zip": "#b9c0c4"}, "bottom": {"color": "#24262e"}, "feet": {"kind": "boots", "color": "#26262b", "sole": "#1a1715"}, "extras": {"glasses": "#17151b", "shades": "#17151b", "gloves": "#26262b"}, "mood": "mean"},
+    "biker2": {"build": "man", "skin": "#8a5230", "hair": {"style": "bald", "color": "#1d1512"}, "beard": {"color": "#1d1512", "full": 1}, "top": {"color": "#3a2a24", "coat": 0.6, "zip": "#d9a441"}, "bottom": {"color": "#2b3a52"}, "feet": {"kind": "boots", "color": "#3a2a24", "sole": "#1a1715"}, "extras": {"gloves": "#26262b"}, "mood": "mean"},
+    "biker3": {"build": "woman", "skin": "#f0c8a0", "hair": {"style": "long", "color": "#b9242c"}, "top": {"color": "#26262b", "coat": 0.6, "zip": "#ff8a3a"}, "bottom": {"color": "#1f1c1b"}, "feet": {"kind": "boots", "color": "#5a3722", "sole": "#1a1715"}, "extras": {"scarf": "#ff8a3a", "gloves": "#26262b"}, "mood": "mean"},
+    "medic": {"build": "woman", "skin": "#8a5230", "hair": {"style": "bun", "color": "#17120e"}, "top": {"color": "#24406b", "collar": "#24406b", "hivis": 1}, "bottom": {"color": "#1b2233"}, "feet": {"kind": "boots", "color": "#26262b", "sole": "#1f1c1b"}, "extras": {"lanyard": "#f3f1ea", "gloves": "#9fd6ea"}, "mood": "calm"},
     "ruleuncle": {"build": "man", "skin": "#a8653a", "hair": {"style": "side", "color": "#b9b4aa"}, "stache": "#b9b4aa", "top": {"color": "#8a6a3f", "shirt": "#f3f1ea", "collar": "#f3f1ea"}, "bottom": {"color": "#4a4438"}, "feet": {"color": "#5a3722"}, "extras": {"glasses": "#26262b"}, "mood": "happy"},
     "simran": {"build": "woman", "skin": "#b9713c", "hair": {"style": "bun", "color": "#1b1310"}, "top": {"color": "#2f8f8a", "short": 1, "vneck": "#2f8f8a"}, "bottom": {"color": "#2f8f8a", "wide": 1.1}, "feet": {"color": "#f7f2e4"}, "extras": {"lanyard": "#f3b429", "badge": "#fff6dc"}, "mood": "tired"},
     "simran_night": {"build": "woman", "skin": "#b9713c", "hair": {"style": "long", "color": "#1b1310"}, "top": {"color": "#8f1f2c", "sleeves": "#8f1f2c", "trim": "#f5c518"}, "bottom": {"color": "#24304a"}, "feet": {"color": "#5a3722"}, "extras": {"earrings": "#f5c518"}, "mood": "happy"},
@@ -286,6 +290,13 @@
     }
   },
   "voices": {
+    "biker1": {"name": "Road captain", "rate": 6},
+    "biker2": {"name": "A biker", "rate": 6},
+    "biker3": {"name": "A biker", "rate": 6},
+    "medic": {"name": "Paramedic", "rate": 6},
+    "aquaclerk": {"name": "The ticket desk", "rate": 6},
+    "nadine": {"name": "Nadine", "rate": 6},
+    "marco": {"name": "Marco", "rate": 6},
     "agent4": {"name": "Sunny's agent", "rate": 6},
     "closer2": {"name": "The Other Closer", "rate": 6},
     "agent1": {"name": "Sunny's agent", "rate": 6},

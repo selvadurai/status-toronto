@@ -84,6 +84,7 @@
   /** props that sit in, on, or next to things: a tiger, a cake */
   const PET = {
     tiger: (k) => ST.cat(k, 0, 0, 0, 1.05, 0xe8862a),
+    turtle: (k) => { k.put(ST.g.ball(0.5, 18, 12), 0x5f6b3a, { p: [0, 0.2, 0], s: [1, 0.62, 1.16] }); for (let i = 0; i < 9; i++) { const a = i * 0.7, r = i ? 0.34 : 0; k.put(ST.g.ball(0.13, 8, 6), i % 2 ? 0x7f8a4a : 0x4d5930, { p: [Math.sin(a) * r, 0.5 - r * 0.42, Math.cos(a) * r * 1.16], s: [1, 0.5, 1], ol: 0.5 }); } k.put(ST.g.ball(0.5, 16, 8), 0xc9b872, { p: [0, 0.12, 0], s: [0.96, 0.26, 1.12], ol: 0.6 }); k.ball(0, 0.24, 0.74, 0.17, 0x8a9a5a); k.bar([0, 0.16, 0.5], [0, 0.22, 0.7], 0.1, 0x8a9a5a); for (const s of [-1, 1]) { k.ball(s * 0.08, 0.32, 0.86, 0.035, 0x17151b, { ol: 0 }); for (const z of [-0.36, 0.36]) k.put(ST.g.ball(0.17, 10, 8), 0x8a9a5a, { p: [s * 0.46, 0.08, z], s: [1.2, 0.5, 0.8] }); } k.cone(0, 0.06, -0.62, 0.07, 0.24, 0x8a9a5a, { n: 6 }); },
     cake: (k) => { k.cyl(0, 0, 0, 0.62, 0.62, 0.34, 0xf7c9dc, { n: 20 }); k.cyl(0, 0.34, 0, 0.46, 0.46, 0.32, 0xfbf6ea, { n: 20 }); k.ball(0, 0.98, 0, 0.34, 0xc4732f); k.ball(0, 1.12, -0.03, 0.33, 0x1d1512, { ol: 0.6 }); for (const s of [-1, 1]) k.box(s * 0.13, 0.98, 0.31, 0.2, 0.1, 0.06, 0x17151b); k.box(0, 1.0, 0.31, 0.1, 0.03, 0.05, 0x17151b, { ol: 0 }); for (let i = 0; i < 9; i++) { const a = -1 + i * 0.25; k.ball(Math.sin(a) * 0.45, 0.63 - Math.cos(a) * 0.05, Math.cos(a) * 0.45, 0.055, 0xf3c14a, { lo: 1, ol: 0.4 }); } },
   };
   Object.assign(M, {
