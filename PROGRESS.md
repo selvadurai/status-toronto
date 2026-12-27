@@ -1,5 +1,19 @@
 # Progress
 
+## Milestone 8: new streets, new enemies (being built)
+
+### Done so far
+- **Chinatown** on Spadina Avenue: a gate, lanterns, a market, a bakery, and Moon Gate, where you can sit down and eat.
+- **The Village** on Church Street: rainbow crosswalks, a cafe, The Spare Room bar with trivia, and Sequin Court with a drag show at night.
+- **Three more clubs** on King Street: Heat Advisory, Cold Storage and The Landlord. Each has its own music, look, dress code and prices.
+- **King Street at night is packed** (`js/throng.js`): 200 to 500 people, depending on the device. The nearest ones are real people you can bump, scare or shoot. A gunshot clears the street.
+- **The Stacys** run bottle service in every club. Outside: women in cocktail dresses, and sleazy men who "know the owner".
+- **Looksmaxxers and influencers** on King Street and around downtown (`js/crowd.js`, `data/crowd.json`). You can be in a video, or have your face audited.
+- **Blood** when somebody is shot, asked for by the player. It is cartoon red, it fades, and Settings can switch it off. This replaces the "no blood" line in the brief.
+
+### Next in this milestone
+Rake's mansion, the Jane and Finch corner, the gunshot rule, planes at Pearson, the jetpack, and four extra missions.
+
 ## Milestone 7: city life
 
 Status: finished. After the story, or in between missions, there is a city to waste money in.
@@ -217,7 +231,7 @@ Status: finished.
 ### What is new
 - **Missions 3 to 6:** Tuition Due, Guaranteed Pass (buy a fake licence or drive the real test), Bike Gone, Borrowed Not Stolen. All of them have checkpoints, and you can replay them from the phone.
 - **New places:** the York plaza and Oakville, with gates that open at Missions 5 and 6. Corner stores, gas stations, the college, DriveCheck, the farm store.
-- **Fighting:** fists, kicks, blocks, thrown and swung things, guns with aim help, knockdowns with no blood. Weapon wheel, a chest at home for the rest.
+- **Fighting:** fists, kicks, blocks, thrown and swung things, guns with aim help, knockdowns. (Blood for gunshots came in Milestone 8.) Weapon wheel, a chest at home for the rest.
 - **Police:** one to five stars, witnesses, patrols, foot and car chases, hiding places, masks, traffic stops, a helicopter at five stars. BUSTED goes to the police station, WASTED goes to the hospital. In a mission you can retry or give up.
 - **Shops and food:** restaurants, drive-thru, Northern Outfitters coats, real gun licence test, stores you can walk into and rob.
 - **People:** Priya (a good delivery zone once a day), Uncle Bobby (boxes to deliver, fake gun licence), Mom's parcel at home after Mission 3 (a belan and three jars of achaar that heal you).

@@ -33,7 +33,8 @@
   },
   "heat": {
    "name": "Heat Advisory",
-   "pen": "VERY IMPORTANT PLANTS", "short": "35°",
+   "pen": "VERY IMPORTANT PLANTS",
+   "short": "35°",
    "sign": "HEAT ADVISORY",
    "style": "heat",
    "temp": 35,
@@ -57,7 +58,8 @@
   },
   "cold": {
    "name": "Cold Storage",
-   "pen": "VERY IMPORTANT PENGUINS", "short": "-5°",
+   "pen": "VERY IMPORTANT PENGUINS",
+   "short": "-5°",
    "sign": "COLD STORAGE",
    "style": "cold",
    "temp": -5,
@@ -83,7 +85,8 @@
   },
   "lord": {
    "name": "The Landlord",
-   "pen": "VERY IMPORTANT PROPERTY", "short": "THE LANDLORD",
+   "pen": "VERY IMPORTANT PROPERTY",
+   "short": "THE LANDLORD",
    "sign": "THE LANDLORD",
    "style": "lord",
    "needs": 15,
@@ -385,8 +388,39 @@
   "clubber3"
  ],
  "servers": [
-  "server1",
-  "server2",
-  "server3"
+  "stacy1",
+  "stacy2",
+  "stacy3",
+  "stacy4"
+ ],
+ "stacys": [
+  {
+   "name": "Stacy",
+   "look": "stacy1",
+   "at": [9.7, 7.6, 3.3],
+   "arms": "hipsy",
+   "say": ["Hi! I am Stacy, with a Y. I have a law degree and a sparkler. Guess which one pays my rent.", "He ordered the Kingpin, and then he asked to split it eleven ways. ELEVEN.", "Smile, carry the bottle, read the contract. I do all three in heels."]
+  },
+  {
+   "name": "Stacey",
+   "look": "stacy2",
+   "at": [9.9, 2.4, -1.3],
+   "arms": "hold",
+   "say": ["Stacey, with an E. We are not sisters. We are a brand.", "That man told me he is in real estate. He is. He is in a basement.", "I made more in tips tonight than his whole startup made in a year. I saw the slides."]
+  },
+  {
+   "name": "Staci",
+   "look": "stacy3",
+   "at": [-9.9, 7.4, 2.6],
+   "arms": "wave",
+   "say": ["Staci. With an I. The I stands for invoice.", "He winked at me. I added it to the bill.", "I put a firework in a bottle and carry it over a crowd. The airport hired me for less."]
+  },
+  {
+   "name": "Stacie",
+   "look": "stacy4",
+   "at": [-9.4, -5.2, 1.2],
+   "arms": "cross",
+   "say": ["Stacie, I-E. My degree is in engineering. The bottle tower was my thesis.", "He said “keep the change.” It was forty cents. I kept it. I framed it.", "We rate the tables. You are a six. That is very high for a man in that shirt."]
+  }
  ]
 }

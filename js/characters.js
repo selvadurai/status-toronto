@@ -10,7 +10,7 @@
   const soft = (v, k) => Math.sign(v) * Math.pow(Math.abs(v), k);
   const headPoint = (H, az, el, off = 0) => {
     const ce = Math.cos(el), y = soft(Math.sin(el), 0.92);
-    const wide = 1 + H.cheek * Math.exp(-Math.pow((y + 0.38) / 0.45, 2));
+    const wide = 1 + H.cheek * Math.exp(-Math.pow((y + 0.38) / 0.45, 2)) + (H.jaw ? H.jaw * Math.exp(-Math.pow((y + 0.72) / 0.24, 2)) : 0);
     return [soft(Math.sin(az) * ce, 0.94) * (H.rx * wide + off), y * (H.ry + off), Math.cos(az) * ce * (H.rz * (1 + (wide - 1) * 0.5) + off)];
   };
 
@@ -62,6 +62,8 @@
       gr.addColorStop(0, `rgba(238,92,52,${o.cheek})`); gr.addColorStop(1, 'rgba(238,92,52,0)');
       g.fillStyle = gr; g.fillRect(x - 60, y - 60, 120, 120);
     }
+    if (o.hollow) for (const s of [-1, 1]) { g.save(); g.globalAlpha = 0.34; g.fillStyle = o.deep; g.beginPath(); g.moveTo(cx + s * 196, 236); g.quadraticCurveTo(cx + s * 128, 262, cx + s * 98, 306); g.quadraticCurveTo(cx + s * 150, 300, cx + s * 200, 286); g.fill(); g.restore(); }
+    if (o.gels) for (const s of [-1, 1]) { g.fillStyle = '#f5c518'; g.beginPath(); g.ellipse(cx + s * EX, EY + 50, 38, 17, s * 0.14, 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
     // nose
     line(6, () => { g.arc(cx, 214, 11, 0.25, PI * 0.85); }, o.deep);
     // eyes
@@ -116,6 +118,7 @@
       if (o.gap) { g.fillStyle = '#8c1f1c'; g.fillRect(cx + 9, my - 12, 17, 28); }
       g.restore(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.restore();
     };
+    if (o.lips) { g.strokeStyle = '#' + o.lips.toString(16).padStart(6, '0'); g.lineCap = g.lineJoin = 'round'; g.beginPath(); if (o.mouth === 'grin' || o.mouth === 'laugh' || o.mouth === 'yell') { const w = o.mouth === 'grin' ? 58 : 66, h = w; g.lineWidth = 26; g.moveTo(cx - w, my - 14); g.quadraticCurveTo(cx, my + 2, cx + w, my - 14); g.bezierCurveTo(cx + w * 0.95, my + h * 1.1, cx - w * 0.95, my + h * 1.1, cx - w, my - 14); } else if (o.mouth === 'smile') { g.lineWidth = 27; g.arc(cx, my - 34, 46, PI * 0.24, PI * 0.76); } else if (o.mouth === 'smirk') { g.lineWidth = 25; g.moveTo(cx - 36, my + 7); g.quadraticCurveTo(cx + 10, my + 14, cx + 40, my - 12); } else if (o.mouth === 'flat' || o.mouth === 'frown') { g.lineWidth = 25; g.moveTo(cx - 26, my + 3); g.quadraticCurveTo(cx, my + 7, cx + 28, my + 1); } g.stroke(); }
     if (o.mouth === 'grin') open(58, 58);
     else if (o.mouth === 'laugh') open(70, 82);
     else if (o.mouth === 'yell') open(62, 74);
@@ -138,7 +141,7 @@
     if (o.stache) line(6, () => { for (let i = -5; i <= 5; i++) if (i) { g.moveTo(cx + i * 9, 246); g.lineTo(cx + i * 10.5, 256); } }, '#5d3a24');
   };
   const EXPR = {
-    happy: { brow: 'up', eyes: 'open', mouth: 'grin' }, calm: { brow: 'flat', eyes: 'open', mouth: 'smile' },
+    stone: { brow: 'sly', eyes: 'mean', mouth: 'flat' }, happy: { brow: 'up', eyes: 'open', mouth: 'grin' }, calm: { brow: 'flat', eyes: 'open', mouth: 'smile' },
     wink: { brow: 'sly', eyes: 'wink', mouth: 'grin' }, aim: { brow: 'sly', eyes: 'wink', mouth: 'smirk' },
     laugh: { brow: 'up', eyes: 'closed', mouth: 'laugh' }, hurt: { brow: 'sad', eyes: 'squint', mouth: 'wobble' },
     sad: { brow: 'sad', eyes: 'shut', mouth: 'wobble', tears: true }, mean: { brow: 'angry', eyes: 'mean', mouth: 'smirk' },
@@ -221,11 +224,12 @@
       add('shin' + s, G.cyl(w * 0.8 * (dress ? 0.7 : wide), w * 0.72 * (dress ? 0.7 : wide), shin - 0.07, 14), col, { p: [0, -(shin - 0.07) / 2, 0] });
       const fy = -shin, k = S.foot || 1, F = S.feet;
       if (F.sock) add('shin' + s, G.cyl(legR * 1.1, legR * 1.1, 0.08, 12), F.sock, { p: [0, fy + 0.085, 0], ol: 0.6 });
+      if (F.heel) add('shin' + s, G.cyl(0.016, 0.02, 0.075, 8), F.color, { p: [0, fy - 0.045, -0.052], ol: 0.6 });
       if (F.kind === 'boots') add('shin' + s, G.cyl(w * 0.8, w * 0.72, 0.2, 14), F.color, { p: [0, fy + 0.13, 0.004] });
       add('shin' + s, G.ball(1, 14, 10), F.color, { p: [0, fy + 0.018, 0.045], s: [0.069 * k, 0.064, 0.128 * k] });
       add('shin' + s, G.ball(1, 14, 8), F.sole || 0xfffaf0, { p: [0, fy - 0.026, 0.05], s: [0.075 * k, 0.029, 0.139 * k], ol: 0.7 });
     }
-    if (B.kind === 'dress') { const l = S.leg * (B.len || 0.7); add('hips', new T.LatheGeometry([[rHem * 0.96, 0.05], [rHem * 1.08, -l * 0.4], [rHem * 1.28, -l], [rHem * 1.05, -l]].map((q) => new T.Vector2(q[0], q[1])).reverse(), 20), B.color, { s: [1, 1, flat * 1.05] }); }
+    if (B.kind === 'dress') { const l = S.leg * (B.len || 0.7); add('hips', new T.LatheGeometry((B.fit ? [[rHem * 0.97, 0.06], [rHem * 1.1, -l * 0.3], [rHem * 1.09, -l * 0.62], [rHem * 1.04, -l], [rHem * 0.9, -l]] : [[rHem * 0.96, 0.05], [rHem * 1.08, -l * 0.4], [rHem * 1.28, -l], [rHem * 1.05, -l]]).map((q) => new T.Vector2(q[0], q[1])).reverse(), 20), B.color, { s: [1, 1, flat * 1.05] }); }
     // head: modelled big, then scaled down to an adult size
     const hy = H.ry * hs * 0.95, HM = new T.Matrix4().makeScale(hs, hs, hs).setPosition(0, hy, 0);
     const ph = (geo, color, o = {}) => add('head', geo, color, { ...o, m: o.m ? HM.clone().multiply(o.m) : HM.clone() });
@@ -278,6 +282,7 @@
       ph(ST.surface((u, v) => { const az = (u * 2 - 1) * PI, a = Math.abs(az), el = lerp(PI / 2, curve(a, [[0, 0.56], [0.7, 0.34], [1.3, 0.02], [PI, -0.32]]), v); return headPoint(H, az, el, 0.05 + 0.1 * Math.sin(Math.min(1, v * 1.1) * 2.6) + Math.sin(v * 26 + az * 2.2) * 0.009); }, 40, 14), X.turban, { top: blend(X.turban, 0xffffff, 0.16) });
       ph(G.ball(1, 14, 8), X.turban, { p: [0, H.ry * 1.18, 0.02], s: [H.rx * 0.62, 0.1, H.rz * 0.62] });
     }
+    if (X.mouthtape) ph(ST.surface((u, v) => headPoint(H, lerp(-0.23, 0.23, u), lerp(-0.42, -0.6, v), 0.012), 8, 4), 0xf7f2e4, { ol: 0.4 });
     if (X.headset) { ph(G.ring(H.rx + 0.07, 0.018, 6, 22, PI), 0x232126, { p: [0, 0.02, 0], ol: 0.4 }); ph(G.cyl(0.075, 0.075, 0.05, 12), 0x232126, { p: [H.rx + 0.07, -0.03, 0], r: [0, 0, PI / 2], ol: 0.5 }); ph(G.pill(0.012, 0.2, 3, 5), 0x232126, { p: [H.rx - 0.02, -0.16, 0.2], r: [1.1, 0.5, 0], ol: 0.4 }); }
     if (X.earrings) for (const s of [-1, 1]) ph(G.ball(0.03, 8, 6), X.earrings, { p: [s * (H.rx + 0.05), -0.16, 0.01], ol: 0.6 });
     if (X.headphones) { ph(G.ring(H.rx + 0.1, 0.028, 6, 22, PI), X.headphones, { p: [0, 0.03, 0], ol: 0.5 }); for (const s of [-1, 1]) ph(G.cyl(0.1, 0.1, 0.07, 14), X.headphones, { p: [s * (H.rx + 0.08), -0.04, 0], r: [0, 0, PI / 2], ol: 0.6 }); }
@@ -286,6 +291,7 @@
     if (X.tie) { add('spine', G.box(0.045, 0.27, 0.014), X.tie, { p: [0, tH * 0.66, rChest * flat + 0.01], r: [0.03, 0, 0], ol: 0.4 }); }
     if (X.apron) add('spine', ST.surface((u, v) => { const y = lerp(0.8, -0.42, v) * tH, a = (u * 2 - 1) * lerp(0.5, 1.15, Math.min(1, v * 1.8)), r = (y < 0 ? rHem * 1.08 : prof(y)) + 0.014; return [Math.sin(a) * r, y, Math.cos(a) * r * flat]; }, 12, 8), X.apron, { ol: 0.5 });
     if (X.badge) add('spine', G.box(0.075, 0.035, 0.012), X.badge, { p: [0.08, tH * 0.72, rChest * flat + 0.004], r: [0, 0.35, 0], ol: 0.3 });
+    if (X.necklace) { add('spine', G.ring(rTop * 0.6, 0.009, 6, 24), X.necklace, { p: [0, tH - 0.05, 0.03], r: [PI / 2 + 0.62, 0, 0], ol: 0.4 }); add('spine', G.ball(0.017, 8, 6), X.necklace, { p: [0, tH - 0.115, rChest * flat * 0.86], ol: 0.4 }); }
     if (X.chain === 2) { add('spine', G.ring(rTop * 0.92, 0.021, 6, 26), 0xf5c518, { p: [0, tH - 0.1, rChest * flat * 0.42], r: [PI / 2 + 0.72, 0, 0], ol: 0.7 }); add('spine', G.cyl(0.05, 0.05, 0.02, 14), 0xf5c518, { p: [0, tH * 0.6, rChest * flat + 0.03], r: [PI / 2, 0, 0], ol: 0.7 }); } else if (X.chain) add('spine', G.ring(rTop * 0.66, 0.014, 6, 24), 0xf5c518, { p: [0, tH - 0.055, 0.035], r: [PI / 2 + 0.6, 0, 0], ol: 0.6 });
     if (X.straps) { // backpack
       const c = X.straps; add('spine', G.ball(1, 14, 10), c, { p: [0, tH * 0.55, -rChest * flat - 0.075], s: [0.16, 0.24, 0.12] }); add('spine', G.ball(1, 12, 8), shade(c, 0.8), { p: [0, tH * 0.4, -rChest * flat - 0.16], s: [0.11, 0.1, 0.05] });
@@ -310,6 +316,8 @@
     rydr: () => ST.canvas(256, 142, (g) => { g.fillStyle = '#f0792b'; g.fillRect(0, 0, 256, 142); g.textAlign = 'center'; g.font = `900 84px ${ST.FONT}`; g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = '#2a170c'; g.strokeText('RYDR', 128, 84); g.fillStyle = '#fff6dc'; g.fillText('RYDR', 128, 84); g.font = `900 34px ${ST.FONT}`; g.fillText('EATS', 128, 126); }),
   };
   const tagTex = {};
+
+  ST.faceOf = faceTexture;
 
   // ---------- two-bone IK, everything in the spine's space ----------
   const DOWN = new V3(0, -1, 0), d1 = new V3(), d2 = new V3(), d3 = new V3(), d4 = new V3(), d5 = new V3(), q1 = new T.Quaternion(), q2 = new T.Quaternion();
