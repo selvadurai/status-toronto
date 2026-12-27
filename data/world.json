@@ -183,7 +183,7 @@
     { "id": "mithai", "name": "Mithai Mahal", "icon": "food", "at": [448, 249], "district": "downtown", "build": "eatery", "hours": [9, 23] },
     { "id": "birdD", "name": "Bayou Bird", "icon": "food", "at": [408, 233.5], "district": "downtown", "build": "eatery", "hours": [11, 26] },
     { "id": "rydrhub", "name": "Rydr bike rack", "icon": "bag", "at": [417, 253.5], "district": "downtown", "build": "rydrhub", "about": "Your e-bike waits here when you are downtown" },
-    { "id": "queencentre", "name": "Queen Centre", "icon": "shirt", "at": [432, 236], "district": "downtown", "build": "queencentre", "opens": "Milestone 7" },
+    { "id": "queencentre", "name": "Queen Centre", "icon": "shirt", "at": [432, 236], "district": "downtown", "build": "queencentre", "about": "Clothes, a barber, an arcade and a food court" },
 
     { "id": "institute", "name": "Institute of Excellence", "icon": "shop", "at": [138.3, 126.9], "district": "brampton", "build": "unit", "about": "Accredited by itself" },
     { "id": "drivecheck", "name": "DriveCheck Centre", "icon": "shop", "at": [187.6, 113.6], "district": "brampton", "build": "drivecheck", "about": "Next road test: eight months" },
