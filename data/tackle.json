@@ -45,10 +45,10 @@
   "finder": {"name": "Fish finder", "keep": 1, "price": 180, "about": "For the boat. Bites come sooner, and it names names."}
  },
  "tabs": [
-  {"id": "rods", "name": "Rods and line", "sells": ["rod:light", "rod:medium", "rod:heavy", "rod:big", "line:l15", "line:l25", "line:l50"]},
+  {"id": "rods", "name": "Rods", "sells": ["rod:light", "rod:medium", "rod:heavy", "rod:big", "line:l15", "line:l25", "line:l50"]},
   {"id": "bait", "name": "Bait", "sells": ["bait:worm", "bait:corn", "bait:stink", "bait:minnow", "bait:leech", "bait:roe"]},
   {"id": "lures", "name": "Lures", "sells": ["lure:spoon", "lure:spinner", "lure:crank", "lure:jig", "lure:musky", "lure:troll"]},
-  {"id": "bits", "name": "Floats and gear", "sells": ["extra:float", "extra:sinker", "extra:net", "extra:cooler", "extra:belt", "extra:finder"]}
+  {"id": "bits", "name": "Gear", "sells": ["extra:float", "extra:sinker", "extra:net", "extra:cooler", "extra:belt", "extra:finder"]}
  ],
  "guns": {"says": "Licence first. Then we talk about hobbies.", "sells": ["weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:pistol_9mm", "ammo:pistol_9mm", "outfit:plaid", "outfit:parka"], "licensed": ["hunting_rifle", "pump_shotgun", "pistol_9mm"]},
  "derby": {"title": "Weigh-in", "lead": "Every pound is worth something. Beat the name on the board and there is a prize.", "none": "Nothing in the cooler. Go outside. There is a lake.", "sell": "Weigh in all of it", "done": "%n fish, %w lb. %p.", "board": "The board", "beat": "You", "says": ["The scale is honest. It is the only one here.", "Hold still. The fish, not you."]},
