@@ -44,9 +44,9 @@
   },
   "_malls": "Shopping centres, outside only for now. yaw 0 faces south.",
   "malls": {
-    "yorkgate": { "sign": "YORKGATE", "bg": "#e4d8bd", "fg": "#24587c", "wall": "#d9cfc0", "trim": "#24587c", "dome": "#8fc2cf", "size": [88, 36], "lot": 26, "tenant": "DEPARTMENT STORE\n(liquidating since 2009)", "tbg": "#8f2c3a", "note": "OPENING HOURS\nWait for Milestone 7" },
-    "plazaone": { "sign": "PLAZA ONE", "bg": "#e9e6dc", "fg": "#b9242c", "wall": "#e9e6dc", "trim": "#b9242c", "dome": "#cfe0d8", "size": [80, 38], "lot": 28, "tenant": "HYPER STORE\n(there is no Plaza Two)", "tbg": "#2f7f4f", "note": "OPENING HOURS\nWait for Milestone 7" },
-    "eastgate": { "sign": "EASTGATE CENTRE", "bg": "#e9e6dc", "fg": "#2f7f8f", "wall": "#dcd6cc", "trim": "#2f7f8f", "dome": "#cfe0d8", "size": [80, 36], "lot": 28, "tenant": "HOODIE WAREHOUSE\n(all sizes: extra large)", "tbg": "#5a3f9c", "note": "OPENING HOURS\nWait for Milestone 7" }
+    "yorkgate": { "sign": "YORKGATE", "bg": "#e4d8bd", "fg": "#24587c", "wall": "#d9cfc0", "trim": "#24587c", "dome": "#8fc2cf", "size": [88, 36], "lot": 26, "tenant": "DEPARTMENT STORE\n(liquidating since 2009)", "tbg": "#8f2c3a", "note": "OPEN\nYou have been here before. You have not." },
+    "plazaone": { "sign": "PLAZA ONE", "bg": "#e9e6dc", "fg": "#b9242c", "wall": "#e9e6dc", "trim": "#b9242c", "dome": "#cfe0d8", "size": [80, 38], "lot": 28, "tenant": "HYPER STORE\n(there is no Plaza Two)", "tbg": "#2f7f4f", "note": "OPEN\nYou have been here before. You have not." },
+    "eastgate": { "sign": "EASTGATE CENTRE", "bg": "#e9e6dc", "fg": "#2f7f8f", "wall": "#dcd6cc", "trim": "#2f7f8f", "dome": "#cfe0d8", "size": [80, 36], "lot": 28, "tenant": "HOODIE WAREHOUSE\n(all sizes: extra large)", "tbg": "#5a3f9c", "note": "OPEN\nYou have been here before. You have not." }
   },
   "_stores": "Shops you can walk into. sign to size: how the outside looks. gas: the price sign of a gas station. room: how the inside looks (js/rooms.js, counter). clerk: who works there. rob: cash range, cameras, odds the clerk fights, odds of an alarm, least stars. sells: ids from goods, armoury or clothing.",
   "stores": {

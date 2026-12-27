@@ -1,6 +1,14 @@
 {
   "_about": "Outfits. look: the cast entry in people.json that shows it. warm: 0 to 1. price: what the shop wants for it; no price means you cannot buy it.",
   "outfits": {
+    "sherwani": {"name": "Gold-trim sherwani", "look": "pankaj_sherwani", "warm": 0.55, "price": 900, "about": "Forty buttons. You are nobody's groom. Dress like it anyway."},
+    "kurta": {"name": "Festival kurta", "look": "pankaj_kurta", "warm": 0.3, "price": 130, "about": "Teal and gold. Aunties approve. Aunties never approve."},
+    "drip": {"name": "Purple drip set", "look": "pankaj_drip", "warm": 0.45, "price": 340, "about": "The shoes glow. The credit card also glows."},
+    "jersey": {"name": "Talons jersey", "look": "pankaj_jersey", "warm": 0.1, "price": 150, "about": "Number 0. The name on the back is NAME."},
+    "suit": {"name": "Actual Italian suit", "look": "pankaj_suit", "warm": 0.45, "price": 4500, "about": "Made in Vaughan, by an Italian. It counts."},
+    "fur": {"name": "White fake fur", "look": "pankaj_fur", "warm": 0.95, "price": 2800, "about": "No animals were harmed. Several people were jealous."},
+    "rain": {"name": "Yellow raincoat", "look": "pankaj_rain", "warm": 0.4, "price": 75, "about": "Cars can see you. They will not stop, but they can see you."},
+    "golf": {"name": "Country club set", "look": "pankaj_golf", "warm": 0.1, "price": 260, "about": "Pink on top, mint below. Somebody will hand you their keys."},
     "army": {"name": "Borrowed uniform", "look": "pankaj_army", "warm": 0.5, "about": "The name tag says BAGGS. You are not Baggs."},
     "robe": {"name": "Casino bathrobe", "look": "pankaj_robe", "warm": 0.3, "about": "LUCKY RAPIDS on the back. You can go anywhere in it."},
     "gown": {"name": "Graduation gown", "look": "pankaj_gown", "warm": 0.3, "about": "One size. Fifty names on the label. One of them is yours."},
@@ -16,10 +24,10 @@
     "track": { "name": "Grey tracksuit", "look": "pankaj_track", "warm": 0.4, "price": 70, "about": "For not running." },
     "trackblack": { "name": "Black tracksuit", "look": "pankaj_night", "warm": 0.4, "price": 85, "about": "For running." },
     "bluepuffer": { "name": "Blue puffer vest", "look": "pankaj_vest", "warm": 0.62, "price": 120, "about": "Your arms are on their own." },
-    "wedding": { "name": "Wedding suit", "look": "pankaj_wedding", "warm": 0.4, "about": "Rocky guessed your size. He guessed his own." },
+    "wedding": { "name": "Wedding suit", "look": "pankaj_wedding", "warm": 0.4, "price": 650, "about": "Rocky guessed your size. He guessed his own." },
     "varsity": { "name": "Varsity jacket", "look": "pankaj_varsity", "warm": 0.55, "price": 140, "about": "For a school you have paid but not attended." },
     "denim": { "name": "Canadian tuxedo", "look": "pankaj_denim", "warm": 0.45, "price": 110, "about": "Denim on denim. A formal occasion somewhere." },
     "lucky": { "name": "Lucky hoodie", "look": "pankaj_lucky", "warm": 0.35, "about": "Free, from the casino. It cost you $250,000 in bets." },
-    "street": { "name": "Black puffer and toque", "look": "pankaj_street", "warm": 0.85, "about": "Nobody asks what you are studying any more." }
+    "street": { "name": "Black puffer and toque", "look": "pankaj_street", "warm": 0.85, "price": 420, "about": "Nobody asks what you are studying any more." }
   }
 }

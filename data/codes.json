@@ -44,6 +44,10 @@
    "title": "The 6 Tower",
    "text": "The big one. The lift is right in front of you, and the first ride is free."
   },
+  {"codes": ["flowercitycentre", "flowermall", "gold"], "at": "flowermall", "back": 3, "title": "Flower City Centre", "text": "Wedding clothes, gold, chaat and an elephant called Baljit."},
+  {"codes": ["plazaone", "foodcourt"], "at": "plazaone", "back": 3, "needs": 8, "from": "milestone3", "title": "Plaza One", "text": "The best food court in the west. Look for the fork."},
+  {"codes": ["yorkgate"], "at": "yorkgate", "back": 3, "needs": 10, "from": "milestone3", "title": "Yorkgate", "text": "Suits, fake fur, and a car you will not win."},
+  {"codes": ["eastgate", "eastgatecentre", "sneakers"], "at": "eastgate", "back": 3, "needs": 20, "from": "milestone4", "title": "Eastgate Centre", "text": "Shoes, hoodies, chains and a haircut."},
   {"codes": ["wonderland", "vaughan", "rides", "rollercoaster", "coaster"], "at": "wonderland", "back": 6, "hour": 11, "needs": 7, "from": "milestone3", "title": "Wonderland North", "text": "Two coasters, a drop tower, a log, and bumper cars. The gate is straight ahead. It closes for the winter."},
   {
    "codes": ["casino", "luckyrapids", "poker", "roulette", "slots"],

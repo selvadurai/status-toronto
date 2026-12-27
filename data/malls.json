@@ -1,30 +1,366 @@
 {
-  "_about": "Shopping malls you can walk into. Each one: the shops, what they say and sell, who is wandering about, and the arcade game. sells uses the same words as stores.json. cuts: hair style and beard. ice: things to wear, added to every outfit.",
-  "queencentre": {
-    "name": "Queen Centre", "exit": "Back to Queen Street", "stars": "The doors are locked. Security has seen the news. You are the news.", "banned": "Security remembers you. Come back tomorrow, as someone else.",
-    "upper": ["LINENS AND THEN SOME", "CANDLES", "MORE CANDLES", "FOR LEASE", "VITAMIN SITUATION", "SHOES, PROBABLY", "FOR LEASE (AGAIN)", "ONE GOOD KNIFE"],
-    "boards": ["YOU ARE HERE\n(we checked)", "WASHROOMS\nSOMEWHERE ELSE", "FLIGHT OF THE RACCOONS\nPERMANENT EXHIBIT. THEY WILL NOT LEAVE."],
-    "shoppers": [["aunty", [[-9, 3.6], [9, 4.4], [15, -4.2], [-6, -4]]], ["customer1", [[12, 2], [-14, 1.4], [-16.5, -5]]], ["bro", [[5.5, -4.8], [-3.6, 4], [-14, 5]]], ["customer4", [[17, -4.6], [4, 4.6], [12, 5]]], ["worker3", [[-18, -3], [18, 3]]], ["guest3", [[-5.5, -4.6], [5.5, -4.6], [0, 4.8]]]],
-    "fountain": { "label": "Throw in a dollar", "says": ["You wish for status. The fountain is processing it.", "Your dollar lands on another dollar. Networking.", "Splash. A raccoon marks where it fell.", "You wish for a parking spot. Dream smaller."], "win": "A tourist mistakes you for the attraction and tips you $20.", "chance": 0.08 },
-    "guard": { "who": "guard", "run": ["No running. I have wheels.", "Walk. Like the sign. Like a citizen.", "Slow down. This thing does twelve kilometres an hour."], "hit": "One more of those and you are leaving on my wheels.", "out": "Out. You can shop online like everyone else." },
-    "clothes": { "sign": "THREADBARE & SONS", "label": "Threadbare & Sons", "says": "Everything is forty percent off a number we made up.", "sells": ["outfit:summer", "outfit:varsity", "outfit:denim", "outfit:track", "outfit:trackblack", "outfit:bluepuffer", "outfit:puffer"], "who": "clerk2" },
-    "barber": { "sign": "FADE INTO DEBT", "label": "Get a haircut", "title": "Fade Into Debt", "says": ["Same as last time? You have never been here. Same as last time.", "Do not move. I am also watching the cricket.", "How is work? Do not answer. Nobody answers."], "done": ["He shows you the back of your head. You nod. You will never know why.", "Fresh. Your mother will notice from space.", "You look like you have a lawyer."], "price": 25, "who": "customer3",
-      "cuts": [["The usual", null, 1, "Mom's idea of a haircut."], ["Skin fade", "fade", 1, "So fresh it has an expiry date."], ["Slicked back", "slick", 1, "For meetings you were not invited to."], ["Short and messy", "short", 1, "Costs more than neat."], ["Curls", "curly", 1, "They were in there the whole time."], ["All of it, off", "bald", 1, "Aerodynamic."]],
-      "beard": [["Keep the beard", 1], ["Lose the beard", 0], ["Big beard", 2]] },
-    "phones": { "sign": "ROAMING CHARGES", "label": "Roaming Charges", "title": "Roaming Charges", "says": ["Unlimited data. The limit is three gigs.", "Your phone is cracked. So is our service.", "The plan is $85. The feeling is priceless. The feeling is $15."], "price": 15, "who": "clerk3", "sells": ["ice:headphones"],
-      "cases": [["Black, like the screen", ""], ["Maple red", "#c9302c"], ["Rydr orange", "#e07a1f"], ["Transit teal", "#1d8f7a"], ["Bubble pink", "#e58aa5"], ["Royal purple", "#5a2f86"], ["Gold-ish", "#d9a520"]] },
-    "jeweller": { "sign": "ICE ROAD JEWELLERS", "label": "Ice Road Jewellers", "title": "Ice Road Jewellers", "says": ["Is it real? It is really here.", "It will turn green. That is the patina of success.", "Financing available. Pride not included."], "who": "bro", "sells": ["ice:chain", "ice:bigchain", "ice:studs", "ice:none"] },
-    "ice": { "headphones": ["Big headphones", "So people know you are not listening.", 60, { "headphones": "#f7f2e4" }], "chain": ["Gold chain", "Fourteen karat. Fourteen dollars of karat.", 240, { "chain": 1 }], "bigchain": ["Bigger gold chain", "It has a pendant. The pendant has a smaller chain.", 1200, { "chain": 2 }], "studs": ["Diamond studs", "You did not have pierced ears. You do now.", 400, { "earrings": "#dff3ff" }], "none": ["Take it all off", "Humble. For the photo.", 0, null] },
-    "food": [
-      { "id": "qcpoutine", "sign": "POUTINE ECONOMICS", "label": "Poutine", "bg": "#7a3a24", "fg": "#ffe2ad", "who": "student" },
-      { "id": "qcpretzel", "sign": "PRETZEL LOGIC", "label": "Pretzels", "bg": "#c9872c", "fg": "#2a170c", "who": "clerk1" },
-      { "id": "qcboba", "sign": "BOBA FRET", "label": "Bubble tea", "bg": "#6b4a86", "fg": "#ffe9f4", "who": "clerk4" },
-      { "id": "sample", "sign": "CHICKEN OR ELSE", "label": "Free chicken sample", "bg": "#b9242c", "fg": "#fff3d8", "who": "customer2" }
-    ],
-    "sample": { "health": 5, "says": ["A cube of chicken on a stick. +5 health. Free. Suspiciously free.", "Another one? You have the same jacket as the last guy. +5 health.", "You put on a small accent and ask again. +5 health."], "full": "“Sir. That was all of them. That was the store.”" }
+ "_about": "Shopping malls you can walk into. Each one: the shops, what they say and sell, who is wandering about, and the arcade game. sells uses the same words as stores.json. cuts: hair style and beard. ice: things to wear, added to every outfit.",
+ "queencentre": {
+  "name": "Queen Centre",
+  "exit": "Back to Queen Street",
+  "stars": "The doors are locked. Security has seen the news. You are the news.",
+  "banned": "Security remembers you. Come back tomorrow, as someone else.",
+  "upper": [
+   "LINENS AND THEN SOME",
+   "CANDLES",
+   "MORE CANDLES",
+   "FOR LEASE",
+   "VITAMIN SITUATION",
+   "SHOES, PROBABLY",
+   "FOR LEASE (AGAIN)",
+   "ONE GOOD KNIFE"
+  ],
+  "boards": [
+   "YOU ARE HERE\n(we checked)",
+   "WASHROOMS\nSOMEWHERE ELSE",
+   "FLIGHT OF THE RACCOONS\nPERMANENT EXHIBIT. THEY WILL NOT LEAVE."
+  ],
+  "shoppers": [
+   ["aunty", [[-9, 3.6], [9, 4.4], [15, -4.2], [-6, -4]]],
+   ["customer1", [[12, 2], [-14, 1.4], [-16.5, -5]]],
+   ["bro", [[5.5, -4.8], [-3.6, 4], [-14, 5]]],
+   ["customer4", [[17, -4.6], [4, 4.6], [12, 5]]],
+   ["worker3", [[-18, -3], [18, 3]]],
+   ["guest3", [[-5.5, -4.6], [5.5, -4.6], [0, 4.8]]]
+  ],
+  "fountain": {
+   "label": "Throw in a dollar",
+   "says": ["You wish for status. The fountain is processing it.", "Your dollar lands on another dollar. Networking.", "Splash. A raccoon marks where it fell.", "You wish for a parking spot. Dream smaller."],
+   "win": "A tourist mistakes you for the attraction and tips you $20.",
+   "chance": 0.08
   },
-  "arcade": {
-    "sign": "INSERT COIN ARCADE", "label": "Play STATUS '87 ($1)", "title": "STATUS '87", "price": 1, "prize": 1000, "outfit": "hoodie",
-    "lead": "Deliver samosas. Miss the potholes, plows and streetcars. Left and right to change lanes.", "won": "1,000 points! The prize counter gives you a blue hoodie. One size.", "over": ["DELIVERED: LATE", "PERMIT DENIED", "THE STREETCAR WON", "PLEASE HOLD"], "best": "Best"
+  "guard": {
+   "who": "guard",
+   "run": ["No running. I have wheels.", "Walk. Like the sign. Like a citizen.", "Slow down. This thing does twelve kilometres an hour."],
+   "hit": "One more of those and you are leaving on my wheels.",
+   "out": "Out. You can shop online like everyone else."
+  },
+  "clothes": {
+   "sign": "THREADBARE & SONS",
+   "label": "Threadbare & Sons",
+   "says": "Everything is forty percent off a number we made up.",
+   "sells": ["outfit:summer", "outfit:varsity", "outfit:denim", "outfit:track", "outfit:trackblack", "outfit:bluepuffer", "outfit:puffer"],
+   "who": "clerk2"
+  },
+  "barber": {
+   "sign": "FADE INTO DEBT",
+   "label": "Get a haircut",
+   "title": "Fade Into Debt",
+   "says": ["Same as last time? You have never been here. Same as last time.", "Do not move. I am also watching the cricket.", "How is work? Do not answer. Nobody answers."],
+   "done": ["He shows you the back of your head. You nod. You will never know why.", "Fresh. Your mother will notice from space.", "You look like you have a lawyer."],
+   "price": 25,
+   "who": "customer3",
+   "cuts": [["The usual", null, 1, "Mom's idea of a haircut."], ["Skin fade", "fade", 1, "So fresh it has an expiry date."], ["Slicked back", "slick", 1, "For meetings you were not invited to."], ["Short and messy", "short", 1, "Costs more than neat."], ["Curls", "curly", 1, "They were in there the whole time."], ["All of it, off", "bald", 1, "Aerodynamic."]],
+   "beard": [["Keep the beard", 1], ["Lose the beard", 0], ["Big beard", 2]]
+  },
+  "phones": {
+   "sign": "ROAMING CHARGES",
+   "label": "Roaming Charges",
+   "title": "Roaming Charges",
+   "says": ["Unlimited data. The limit is three gigs.", "Your phone is cracked. So is our service.", "The plan is $85. The feeling is priceless. The feeling is $15."],
+   "price": 15,
+   "who": "clerk3",
+   "sells": ["ice:headphones"],
+   "cases": [["Black, like the screen", ""], ["Maple red", "#c9302c"], ["Rydr orange", "#e07a1f"], ["Transit teal", "#1d8f7a"], ["Bubble pink", "#e58aa5"], ["Royal purple", "#5a2f86"], ["Gold-ish", "#d9a520"]]
+  },
+  "jeweller": {
+   "sign": "ICE ROAD JEWELLERS",
+   "label": "Ice Road Jewellers",
+   "title": "Ice Road Jewellers",
+   "says": ["Is it real? It is really here.", "It will turn green. That is the patina of success.", "Financing available. Pride not included."],
+   "who": "bro",
+   "sells": ["ice:chain", "ice:bigchain", "ice:studs", "ice:none"]
+  },
+  "ice": {
+   "headphones": ["Big headphones", "So people know you are not listening.", 60, {"headphones": "#f7f2e4"}],
+   "chain": ["Gold chain", "Fourteen karat. Fourteen dollars of karat.", 240, {"chain": 1}],
+   "bigchain": ["Bigger gold chain", "It has a pendant. The pendant has a smaller chain.", 1200, {"chain": 2}],
+   "studs": ["Diamond studs", "You did not have pierced ears. You do now.", 400, {"earrings": "#dff3ff"}],
+   "shades": ["Dark glasses", "For indoors, mostly.", 90, {"shades": "#26262b"}],
+   "goldchain": ["Wedding-weight gold chain", "Twenty-four karat. Your neck now has a job.", 6500, {"chain": 2}],
+   "bluestuds": ["Blue diamond studs", "They came with a certificate. The certificate came with a stain.", 2400, {"earrings": "#5fb3ff"}],
+   "none": ["Take it all off", "Humble. For the photo.", 0, null]
+  },
+  "food": [
+   {"id": "qcpoutine", "sign": "POUTINE ECONOMICS", "label": "Poutine", "bg": "#7a3a24", "fg": "#ffe2ad", "who": "student"},
+   {"id": "qcpretzel", "sign": "PRETZEL LOGIC", "label": "Pretzels", "bg": "#c9872c", "fg": "#2a170c", "who": "clerk1"},
+   {"id": "qcboba", "sign": "BOBA FRET", "label": "Bubble tea", "bg": "#6b4a86", "fg": "#ffe9f4", "who": "clerk4"},
+   {"id": "sample", "sign": "CHICKEN OR ELSE", "label": "Free chicken sample", "bg": "#b9242c", "fg": "#fff3d8", "who": "customer2"}
+  ],
+  "sample": {
+   "health": 5,
+   "says": ["A cube of chicken on a stick. +5 health. Free. Suspiciously free.", "Another one? You have the same jacket as the last guy. +5 health.", "You put on a small accent and ask again. +5 health."],
+   "full": "“Sir. That was all of them. That was the store.”"
   }
+ },
+ "arcade": {
+  "sign": "INSERT COIN ARCADE",
+  "label": "Play STATUS '87 ($1)",
+  "title": "STATUS '87",
+  "price": 1,
+  "prize": 1000,
+  "outfit": "hoodie",
+  "lead": "Deliver samosas. Miss the potholes, plows and streetcars. Left and right to change lanes.",
+  "won": "1,000 points! The prize counter gives you a blue hoodie. One size.",
+  "over": [
+   "DELIVERED: LATE",
+   "PERMIT DENIED",
+   "THE STREETCAR WON",
+   "PLEASE HOLD"
+  ],
+  "best": "Best"
+ },
+ "flowermall": {
+  "name": "Flower City Centre",
+  "street": "Main Street North",
+  "exit": "Back outside",
+  "stars": "The doors are locked. An uncle has already forwarded your photo to four hundred people.",
+  "banned": "Security remembers you. So does every aunty. Come back tomorrow.",
+  "palette": [
+   "#8f1f2c",
+   "#c49a3a",
+   "#2f7f8f",
+   "#d8577a",
+   "#5a2f86",
+   "#f0792b"
+  ],
+  "room": [
+   "#efe3cc",
+   "#d9b98a",
+   "#f3e7d0",
+   "#8f1f2c"
+  ],
+  "mid": "elephant",
+  "midsign": "PLEASE DO NOT FEED BALJIT",
+  "midlabel": "Pat the elephant",
+  "midsays": [
+   "His name is Baljit. He is fibreglass. He has been to more weddings than you.",
+   "You pat the elephant. A bride moves you gently out of her photo.",
+   "There is a baby shower booked under him until June."
+  ],
+  "banners": [
+   "WEDDING\nSEASON",
+   "ALSO\nWEDDING\nSEASON",
+   "GOLD\nIS UP",
+   "STILL\nWEDDING"
+  ],
+  "shoppers": [
+   "aunty",
+   "guest1",
+   "customer1",
+   "guest3",
+   "mom",
+   "customer4"
+  ],
+  "guard": {
+   "who": "guard",
+   "run": ["Slowly, beta. The floor is wet and so is my patience.", "No running. This is not a baraat.", "Walk! There are brides here. They bite."],
+   "hit": "One more and I am calling your mother. I have her number. Everybody has her number.",
+   "out": "Out. Your mother has been informed."
+  },
+  "shops": [
+   {"sign": "KARAT AND STICK", "bg": "#8f1f2c", "fg": "#ffd98a", "kind": "gold", "label": "Karat and Stick", "says": ["This one is very light. Only half a kilo.", "Is it for a wedding? It is always for a wedding."], "who": "aunty", "sells": ["ice:chain", "ice:bigchain", "ice:goldchain", "ice:studs", "ice:none"], "floor": "#c9875a", "wall": "#f3e3c6"},
+   {"sign": "BAND BAAJA BILL", "bg": "#c49a3a", "fg": "#5a1a22", "kind": "rack", "label": "Band Baaja Bill", "says": ["You need a sherwani. I don't know why yet. You will know.", "We rent. We sell. We cry at the ceremony.", "Forty buttons. Start on Tuesday."], "who": "guest2", "sells": ["outfit:sherwani", "outfit:kurta", "outfit:wedding"], "dolls": [["#f3e3c6", "#f7f2e4", "#c49a3a", "#8f1f2c"], ["#c9302c", "#8f1f2c", "#f5c518", null, 1]], "poster": "GROOMS: TUESDAY\nCOUSINS: WHENEVER", "pbg": "#8f1f2c", "pfg": "#ffd98a", "floor": "#8f1f2c", "wall": "#f7e8c8"},
+   {"sign": "PHONE UNCLE", "bg": "#24587c", "fg": "#ffe9a8", "kind": "desk", "label": "Phone Uncle", "says": ["Screen, battery, visa photos, taxes. What do you need first?", "I unlock phones. I also unlock potential.", "Case is ten dollars. For you, fifteen."], "who": "clerk3", "sells": ["ice:headphones", "goods:coffee", "weapon:camera"], "poster": "TAXES + SAMOSAS", "floor": "#c9ced4", "wall": "#dfe9f0"},
+   {"sign": "FADE TO BROWN", "bg": "#26262b", "fg": "#ffd98a", "kind": "chairs", "label": "Get a haircut", "says": ["Fade? Beard line-up? Marriage advice? It is one package.", "Hold still. I am watching a wedding on my phone.", "Your cousin was here. He did not tip."], "who": "bro", "do": "barber", "floor": "#c9c0b2", "wall": "#3a4a5a"},
+   {"sign": "SUITCASE KINGDOM", "bg": "#5a2f86", "fg": "#ffffff", "kind": "rack", "label": "Suitcase Kingdom", "says": ["Twenty-three kilos. The aunty at the counter will weigh it with her eyes.", "Every suitcase comes with a smaller suitcase. Nobody knows why.", "Going home, or coming from it?"], "who": "clerk4", "sells": ["outfit:rain", "outfit:puffer", "outfit:parka", "outfit:summer"], "dolls": [["#f3c829", "#34435c"], ["#f0792b", "#2f3440"]], "poster": "23 KG\nOR 22.9", "floor": "#d9b98a", "wall": "#e9dcf3"}
+  ],
+  "court": "THE FAMILY FUNCTION",
+  "food": [
+   {"id": "fcchaat", "sign": "CHAAT ROOM", "label": "Chaat", "bg": "#c9302c", "fg": "#fff3d8", "who": "cook"},
+   {"id": "fckulfi", "sign": "KULFI CONSEQUENCES", "label": "Kulfi", "bg": "#d8577a", "fg": "#fff8e6", "who": "clerk1"},
+   {"id": "fcdosa", "sign": "DOSA OF REALITY", "label": "Dosa", "bg": "#2f7f4f", "fg": "#ffe9a8", "who": "student"}
+  ]
+ },
+ "plazaone": {
+  "name": "Plaza One",
+  "street": "Hurontario Street",
+  "exit": "Back outside",
+  "stars": "The doors are locked. There is no Plaza Two to hide in.",
+  "banned": "Security remembers you. Try Plaza Two. (There is no Plaza Two.)",
+  "palette": [
+   "#b9242c",
+   "#2f7f4f",
+   "#f3b429",
+   "#24587c",
+   "#f0792b",
+   "#2f7f8f"
+  ],
+  "room": [
+   "#e6e2d8",
+   "#cfd6cc",
+   "#eef0ea",
+   "#b9242c"
+  ],
+  "mid": "fork",
+  "midsign": "THE FORK · 1973 · NOBODY KNOWS",
+  "midlabel": "Look up at the fork",
+  "midsays": [
+   "A four-metre fork. The spoon was a budget cut.",
+   "People propose here. The fork has seen three yes, two no and one “let me finish my noodles”.",
+   "A plaque says ART. Somebody added: AND ALSO LUNCH."
+  ],
+  "banners": [
+   "EAT",
+   "THEN\nSHOP",
+   "THEN EAT",
+   "LOST?\nGOOD"
+  ],
+  "shoppers": [
+   "customer2",
+   "worker2",
+   "customer1",
+   "student",
+   "guest4",
+   "bro"
+  ],
+  "guard": {
+   "who": "guard",
+   "run": ["No running. You will spill somebody's soup.", "Walk. The noodles are not going anywhere.", "This is a food court, not a basketball court."],
+   "hit": "Hit one more person and you are banned from soup.",
+   "out": "Out. No soup."
+  },
+  "shops": [
+   {"sign": "SQUARE OF ONE SIZE", "bg": "#2f7f4f", "fg": "#fff8e6", "kind": "rack", "label": "Square of One Size", "says": ["It fits. Breathe out. It fits.", "We have one size. It is a feeling.", "Everything is final sale. So are you."], "who": "clerk1", "sells": ["outfit:plaid", "outfit:track", "outfit:denim", "outfit:hoodie", "outfit:rain"], "dolls": [["#b9242c", "#34435c"], ["#4a6f98", "#3f6089"]], "poster": "ONE SIZE\nFITS ONE"},
+   {"sign": "BOGEY MEN", "bg": "#24587c", "fg": "#c9f0d8", "kind": "rack", "label": "Bogey Men", "says": ["You golf? You look like you hold somebody's bag. No offence.", "The pants are mint. The course is mint. You will vanish.", "It is a sport where you pay to be angry outside."], "who": "guest4", "sells": ["outfit:golf", "weapon:golf_club", "goods:chips"], "dolls": [["#f3b8c8", "#8fc9a0"], ["#ffffff", "#24587c"]], "poster": "FORE!\nFORTY PERCENT OFF", "pbg": "#2f7f4f", "pfg": "#ffffff", "floor": "#8fc9a0"},
+   {"sign": "CHEQUES MIX", "bg": "#f3b429", "fg": "#26262b", "kind": "desk", "label": "Cheques Mix", "says": ["We cash cheques. We take nine percent. We take the pen back.", "Rent? Payday? Bail? No judgement. Small fee.", "Your bank closes at four. We never close. We never sleep. Help."], "who": "shift1", "poster": "WE KEEP 9%\nYOU KEEP TRYING"},
+   {"sign": "BLOCKBUSTED VIDEO", "bg": "#5a5550", "fg": "#fbf1d8", "kind": "shut", "poster": "CLOSED 2011\nLATE FEES STILL DUE", "label": "Look", "says": ["You owe $4.25. They found you.", "Behind the shutter, a TV is still playing the menu of a movie."]},
+   {"sign": "THE EVERYTHING DOLLAR STORE", "bg": "#c9302c", "fg": "#ffffff", "kind": "desk", "label": "The Everything Dollar Store", "says": ["Everything is a dollar! Except the things.", "It is four dollars. It is a state of mind.", "Batteries not included. Dignity not included. Bag is ten cents."], "who": "clerk2", "sells": ["goods:chips", "goods:coffee", "weapon:rubber_chicken", "weapon:smoke_bomb", "weapon:spray_can"], "poster": "EVERYTHING $1*\n* from $4", "floor": "#f3e3c6", "wall": "#fff8e6"}
+  ],
+  "court": "THE BEST FOOD COURT IN THE WEST",
+  "food": [
+   {"id": "pzramen", "sign": "RAMEN IN PEACE", "label": "Ramen", "bg": "#26262b", "fg": "#ffd24a", "who": "clerk4"},
+   {"id": "pzshawarma", "sign": "SHAWARMA LAWYER", "label": "Shawarma", "bg": "#2f7f4f", "fg": "#ffffff", "who": "cook"},
+   {"id": "pzjerk", "sign": "JERK REACTION", "label": "Jerk chicken", "bg": "#f3b429", "fg": "#1f3a1f", "who": "worker3"},
+   {"id": "pzpho", "sign": "PHO REAL", "label": "Pho", "bg": "#c9302c", "fg": "#ffe9a8", "who": "clerk1"}
+  ]
+ },
+ "eastgate": {
+  "name": "Eastgate Centre",
+  "street": "McCowan Road",
+  "exit": "Back outside",
+  "stars": "The doors are locked. The kid at the shoe store is already selling your photo.",
+  "banned": "Security remembers you. The line does not. Come back tomorrow.",
+  "palette": [
+   "#2f7f8f",
+   "#f0792b",
+   "#5a3f9c",
+   "#26262b",
+   "#c9302c",
+   "#f3b429"
+  ],
+  "room": [
+   "#d6d9dc",
+   "#b9c0c6",
+   "#e6e9ea",
+   "#2f7f8f"
+  ],
+  "mid": "shoe",
+  "midsign": "DO NOT CREASE",
+  "midlabel": "Look at the shoe",
+  "midsays": [
+   "A shoe the size of a car. It costs less than the ones in the window.",
+   "A man is taking its picture for a resale app. Size: 480.",
+   "Somebody has been in line for this shoe since March. It is not for sale."
+  ],
+  "banners": [
+   "DROPS\nFRIDAY",
+   "SOLD OUT\nFRIDAY",
+   "RESALE\nSATURDAY",
+   "TEARS\nSUNDAY"
+  ],
+  "shoppers": [
+   "bro",
+   "student",
+   "customer3",
+   "shift2",
+   "bro",
+   "customer2"
+  ],
+  "guard": {
+   "who": "guard",
+   "run": ["Yo, walk. You will crease them.", "No running, fam. The floor just got mopped by my cousin.", "Slow it down. This is a mall, not a drop."],
+   "hit": "Touch somebody again and you are off the list.",
+   "out": "Out. You are off every list."
+  },
+  "shops": [
+   {"sign": "SOLE CUSTODY", "bg": "#26262b", "fg": "#f0792b", "kind": "shoes", "label": "Sole Custody", "says": ["The good ones are in the back. The back is also in the back.", "They are not used. They are experienced.", "You cannot wear them. You can only own them."], "who": "shift2", "sells": ["outfit:drip", "outfit:track"], "floor": "#4a4f57", "wall": "#e6e9ea", "wood": "#26262b"},
+   {"sign": "HOODIE LIFE CRISIS", "bg": "#5a3f9c", "fg": "#8fffd8", "kind": "rack", "label": "Hoodie Life Crisis", "says": ["It is oversized. It is all oversized. You are undersized.", "This drop is limited to four thousand.", "Purple is a personality. Congratulations."], "who": "bro", "sells": ["outfit:drip", "outfit:hoodie", "outfit:trackblack", "outfit:bluepuffer"], "dolls": [["#5a2f86", "#26262b", "#8fffd8"], ["#3f6fa8", "#34435c"]], "poster": "LIMITED DROP\nUNLIMITED REGRET", "pbg": "#26262b", "pfg": "#8fffd8", "floor": "#3a3f49", "wall": "#cfc6ea"},
+   {"sign": "TALON SHOW", "bg": "#8f1f2c", "fg": "#f3b429", "kind": "rack", "label": "Talon Show", "says": ["This is the year. I say it every year. This is the YEAR.", "The jersey does not come with a win.", "Playoffs? Please leave."], "who": "customer3", "sells": ["outfit:jersey", "outfit:varsity", "weapon:hockey_stick"], "dolls": [["#8f1f2c", "#8f1f2c", "#f3b429"], ["#f3b429", "#8f1f2c"]], "poster": "THIS IS\nTHE YEAR", "pbg": "#8f1f2c", "pfg": "#f3b429"},
+   {"sign": "CLIP CITY", "bg": "#24587c", "fg": "#ffffff", "kind": "chairs", "label": "Get a haircut", "says": ["Say less. I already started.", "Walk-ins wait two hours. Appointments wait three.", "I will fix what the last guy did. I am the last guy."], "who": "worker2", "do": "barber", "floor": "#c9c0b2", "wall": "#24304a"},
+   {"sign": "ICED OUT & OVERDRAWN", "bg": "#17151b", "fg": "#8fd9ff", "kind": "glass", "label": "Iced Out & Overdrawn", "says": ["This one? Eleven carats. All of them orange.", "We finance. We also find you.", "The chain is heavy so you remember it."], "who": "shift2", "sells": ["ice:shades", "ice:chain", "ice:bigchain", "ice:bluestuds", "ice:none"], "cloth": "#2f7f8f", "floor": "#3a3f4a", "wall": "#24304a", "poster": "0% DOWN\n94% LATER"}
+  ],
+  "food": [
+   {"id": "egpatty", "sign": "PATTY OF THE FIRST PART", "label": "Beef patty", "bg": "#f3b429", "fg": "#1f3a1f", "who": "worker3"},
+   {"id": "eghakka", "sign": "HAKKA IF YOU'RE HUNGRY", "label": "Chili chicken", "bg": "#c9302c", "fg": "#ffe9a8", "who": "clerk4"},
+   {"id": "egmango", "sign": "MANGO UNCHAINED", "label": "Mango lassi", "bg": "#f0792b", "fg": "#fff8e6", "who": "student"}
+  ]
+ },
+ "yorkgate": {
+  "name": "Yorkgate",
+  "street": "Dufferin Street",
+  "exit": "Back outside",
+  "stars": "The doors are locked. Politely.",
+  "banned": "Security remembers you. Security has a file, a folder and a linen napkin about you.",
+  "palette": [
+   "#24304a",
+   "#c49a3a",
+   "#8f8478",
+   "#5a1a22",
+   "#2f5a3f",
+   "#26262b"
+  ],
+  "room": [
+   "#f3f1ec",
+   "#d9d3c8",
+   "#f7f5f0",
+   "#24304a"
+  ],
+  "mid": "car",
+  "midsign": "WIN THIS CAR. (YOU WILL NOT.)",
+  "midlabel": "Look at the car",
+  "midsays": [
+   "One ballot per household. You live with eleven people.",
+   "The same car has been here since 2016. So has the winner. He never left.",
+   "You fill out a ballot. A bank calls you four minutes later."
+  ],
+  "banners": [
+   "PLEASE\nDO NOT",
+   "TOUCH",
+   "LOOK\nQUIETLY",
+   "THANK\nYOU"
+  ],
+  "shoppers": [
+   "guest4",
+   "customer4",
+   "aunty",
+   "guest1",
+   "customer1",
+   "guest3"
+  ],
+  "guard": {
+   "who": "guard",
+   "run": ["Sir. We glide here.", "Running suggests a budget. Please walk.", "Slowly. The marble is a rental."],
+   "hit": "Sir. Another touch, and I shall raise my voice.",
+   "out": "I have raised my voice. Goodbye, sir."
+  },
+  "shops": [
+   {"sign": "SUIT YOURSELF", "bg": "#24304a", "fg": "#e9d9a8", "kind": "rack", "label": "Suit Yourself", "says": ["Sir is a forty-two regular. Sir's wallet is a six.", "It takes three fittings. The third is emotional.", "We do not have a sale. We have an understanding."], "who": "guest4", "sells": ["outfit:suit", "outfit:sherwani", "outfit:wedding"], "dolls": [["#24304a", "#24304a", "#c49a3a"], ["#26262b", "#26262b", "#f3f1ea"]], "poster": "BY APPOINTMENT\nOR BY WALKING IN", "pbg": "#24304a", "pfg": "#e9d9a8", "floor": "#8a6a4a", "wall": "#efe9dc"},
+   {"sign": "FAUX REAL", "bg": "#5a1a22", "fg": "#f7f2e4", "kind": "rack", "label": "Faux Real", "says": ["It is fake. It is VERY expensive fake.", "This one came from a very fancy raccoon. I am joking. Mostly.", "You look like a cloud with money."], "who": "aunty", "sells": ["outfit:fur", "outfit:street", "outfit:parka"], "dolls": [["#f7f2e4", "#26262b", "#c49a3a"], ["#26262b", "#2f3440"]], "poster": "NO ANIMALS\nNO DISCOUNTS", "floor": "#b9a6a0", "wall": "#f3ead8"},
+   {"sign": "KARATS AND SONS", "bg": "#17151b", "fg": "#f3d68a", "kind": "glass", "label": "Karats and Sons", "says": ["May I see sir's credit score? ... Oh.", "This one was worn by nobody famous.", "Do not breathe on the glass. The glass is forty dollars."], "who": "guest1", "sells": ["ice:goldchain", "ice:bluestuds", "ice:studs", "ice:shades", "ice:none"], "floor": "#24304a", "wall": "#17151b", "cloth": "#24304a", "poster": "PRICE ON\nREQUEST.\nREQUEST DENIED.", "pbg": "#17151b", "pfg": "#f3d68a"},
+   {"sign": "COMING SOON: ANOTHER WATCH STORE", "bg": "#24304a", "fg": "#fbf1d8", "kind": "shut", "poster": "COMING SOON\nSINCE 2019", "label": "Look", "says": ["Through the crack you can see a chandelier and a man eating a sandwich.", "A ninth watch store. The other eight are worried."]},
+   {"sign": "SIT HAPPENS", "bg": "#8f8478", "fg": "#ffffff", "kind": "desk", "label": "Sit Happens", "says": ["This chair is not for sitting. It is for being near.", "It is Danish. It does not like you.", "The sofa is $11,000. The cushion is $900. The silence is free."], "who": "guest3", "poster": "PLEASE STAND", "floor": "#d9d3c8", "wall": "#f7f5f0"}
+  ],
+  "court": "THE FOOD GALLERY",
+  "food": [
+   {"id": "ygtoast", "sign": "TOAST OF THE TOWN", "label": "Avocado toast", "bg": "#8fc97a", "fg": "#1f3a1f", "who": "clerk2"},
+   {"id": "yggelato", "sign": "GELATO BACK TO WORK", "label": "Gelato", "bg": "#d8577a", "fg": "#ffffff", "who": "clerk1"},
+   {"id": "ygcoffee", "sign": "GROUNDS FOR DIVORCE", "label": "Coffee", "bg": "#5a3422", "fg": "#f3e3c6", "who": "clerk4"}
+  ]
+ }
 }
