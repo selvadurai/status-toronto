@@ -21,9 +21,18 @@
   "care": 0.55, "bikes": 0.35, "callTime": 4.5, "cool": [0, 11, 17, 25, 34, 44], "cars": [0, 1, 2, 3, 4, 4], "ring": [0, 45, 65, 90, 120, 150], "view": 40,
   "officer": { "hp": 75, "power": 7, "run": 5.3, "hold": 1, "door": 2.6 },
   "door": "They are at your door. Drive!",
-  "bail": { "share": 0.1, "min": 50, "max": 5000, "hours": 6 }, "bill": { "acts": [100, 500, 2000, 2000], "hours": 8 },
+  "bail": { "share": 0.1, "min": 50, "max": 5000, "hours": 6 }, "bill": {
+  "_about": "Coming out of hospital. Canada keeps nothing and charges nothing. place is the one hospital that sends a bill: cost, in dollars. You keep your weapons there too.",
+  "hours": 8, "place": "hospitalBF", "cost": 2000,
+  "says": ["Eight hours. They charged for the pillow, the ice, and the word “pillow”.", "The doctor said rest. The bill said otherwise.", "American hospital. The first bill arrived before the doctor.", "They asked for your insurance. You showed them your library card."],
+  "toast": {
+   "free": "Hospital: free. You still have your money and your weapons. %h hours lost.",
+   "usa": "Buffalo hospital bill: −%p. You still have your weapons. %h hours lost.",
+   "half": "Buffalo hospital bill: −%p. Simran phoned them and got you half off. You still have your weapons. %h hours lost."
+  }
+ },
   "stops": { "over": 32, "fine": 120, "none": 200, "fakeCaught": 0.3, "wait": 13 },
   "busted": ["Six hours of fluorescent light.", "They kept your weapons. And your dignity.", "The bench was bolted to the floor. So were you, nearly.", "You met a guy named Doug. You do not want to talk about Doug."],
-  "wasted": ["Eight hours in Emergency. Six were the waiting room.", "The doctor said rest. The bill said otherwise.", "They sewed you up and took your weapons.", "Your health card was from another country. So was the doctor."],
+  "wasted": ["Eight hours in Emergency. Six were the waiting room.", "The doctor said rest. Then he asked if you could park his car.", "They sewed you up and gave you your weapons back in a clear plastic bag.", "Your health card was from another country. So was the doctor."],
   "lake": "The lake. In Canada. On purpose, apparently."
 }

@@ -284,10 +284,10 @@
    "stood": "I waited. I waited the way people wait in MY waiting room. Now I understand the reviews.",
    "cops": "You brought POLICE? I see them all day at work. Call me when it is just you.",
    "perk": {
-    "short": "You keep your weapons when WASTED",
+    "short": "The Buffalo hospital charges you half",
     "title": "Simran has your back",
-    "text": "When you are WASTED, she keeps your things in a drawer. You wake up with all your weapons.",
-    "msg": "I told the front desk: his stuff goes in MY drawer. I did not ask why it is so heavy. Do not tell me."
+    "text": "Hospitals here are free. The one in Buffalo is not. Simran knows somebody in billing there, and you pay half.",
+    "msg": "I know a girl in billing in Buffalo. If you ever end up there, you pay half. Do not end up there."
    }
   },
   "alexis": {
