@@ -161,7 +161,7 @@
     { "id": "birdB", "name": "Bayou Bird", "icon": "food", "at": [180, 114], "district": "brampton", "build": "eatery", "hours": [11, 24] },
     { "id": "park", "name": "Cricket ground", "icon": "park", "at": [160, 90], "district": "brampton", "build": "park" },
 
-    { "id": "tower6", "name": "The 6 Tower", "icon": "tower", "at": [390, 273], "district": "downtown", "build": "tower6", "opens": "Milestone 7" },
+    { "id": "tower6", "name": "The 6 Tower", "icon": "tower", "at": [390, 273], "district": "downtown", "build": "tower6", "about": "A lift to an open deck over the whole city" },
     { "id": "aquarium", "name": "Ripplez Aquarium", "icon": "park", "at": [397, 268], "district": "downtown", "build": "aquarium", "opens": "Milestone 7" },
     { "id": "union", "name": "Union Station", "icon": "train", "at": [412, 275], "district": "downtown", "build": "union", "about": "WENT trains to Brampton, and the subway" },
     {"id": "wentB", "name": "Brampton Station", "icon": "train", "at": [123, 145], "district": "brampton", "build": "went", "about": "WENT trains to Union"},

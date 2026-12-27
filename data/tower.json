@@ -1,0 +1,27 @@
+{
+  "_about": "The lookout on top of The 6 Tower. price: dollars, first visit free. scopes: telescopes, a = compass degrees from the middle of the deck (0 is south, 90 east, 180 north, 270 west), to = a place id to look at. folk: visitors, [look, degrees, how far from the middle, arms, what they say].",
+  "name": "The 6 Tower", "price": 15, "coin": 1, "deck": 176.35, "inner": 4.6, "outer": 11.9, "ledge": { "a": 62, "half": 1.7, "out": 16.2 },
+  "up": "Ride to the lookout", "free": "Ride to the lookout (first time free)", "down": "Take the lift down",
+  "first": ["You are visitor number 45,000,001", "Visitor number 45,000,000 got a car."],
+  "lift": ["Fifty-eight seconds. Please do not discuss rent in the lift.", "Your ears will pop. Your wallet already has.", "If the lift stops, that is the slow part of the tour."],
+  "storm": "You paid to stand inside a cloud. No refunds. The cloud is included.",
+  "map": "You can see all of downtown. So now your map can too.",
+  "text": ["Mom", "Beta, your cousin says you are on top of the big tower. Come down. Did you eat?"],
+  "ledgeSays": ["The floor is glass. It can hold thirty-five moose. Nobody tested thirty-six.", "Your knees have resigned. Your legs are temps now.", "A man on the street waves. He is an ant. A polite ant."],
+  "poor": "The ticket is %s. Looking up is still free.", "stars": "The lift operator looks at you, then at the police, then presses “Close”.", "busy": "Finish what you are doing first.", "banned": "The lift is out of order. For you. Until tomorrow.",
+  "out": "“We do not do that up here. Lift. Now.”", "wanted": "Security would like a word. Downstairs. With the police.",
+  "scopes": [
+    { "a": 292, "to": "basement", "up": 6, "label": "Telescope: Brampton", "text": "Your basement. You can see it from here. From inside it, you cannot see anything." },
+    { "a": 205, "to": "ttsF", "up": 14, "label": "Telescope: North York", "text": "Forty towers and one parking spot. It is taken." },
+    { "a": 118, "to": "queencentre", "up": 8, "label": "Telescope: Queen Centre", "text": "Queen Centre. From up here you can see the sales are the same size as everything else." },
+    { "a": 20, "to": [610, 1230], "up": 2, "label": "Telescope: the lake", "text": "On a clear day you can see America. On a better day you look the other way." }
+  ],
+  "folk": [
+    ["customer1", 320, 10.6, "phone", "I came up here for the signal. There is no signal."],
+    ["guest3", 100, 10.8, "phone", "This will get eleven likes. Ten are my sister."],
+    ["customer3", 164, 6.2, "cross", "I have lived here forty years. First time up. Never again. It moves."],
+    ["student", 40, 9.2, "wide", "My whole tuition is down there somewhere."],
+    ["aunty", 246, 10.4, "cross", "That is my house. No. That one. No. That is a Rootbun."],
+    ["guard", 78, 5.5, "cross", "No jumping. No dropping. No proposing before noon."]
+  ]
+}

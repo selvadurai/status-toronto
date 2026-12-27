@@ -11,7 +11,8 @@
     { "codes": ["gotrain", "train", "went", "wenttrain"], "at": "wentB", "back": 3, "flag": "pass", "title": "WENT train", "text": "You have a transit pass now. Every train and subway is free. The platform is through the arch." },
     { "codes": ["ttc", "subway", "tts"], "at": "ttsG", "back": 2.5, "flag": "pass", "title": "The subway", "text": "You have a transit pass now. Every train and subway is free. The stairs are right here." },
     { "codes": ["union", "unionstation"], "at": "union", "back": 2, "title": "Union Station", "text": "Trains, a subway and a very confident board." },
-    { "codes": ["queencentre", "queencenter", "mall"], "at": "queencentre", "back": 1.5, "title": "Queen Centre", "text": "Clothes, haircuts, jewellery, an arcade and four kinds of lunch. Go through the doors." }
+    { "codes": ["queencentre", "queencenter", "mall"], "at": "queencentre", "back": 1.5, "title": "Queen Centre", "text": "Clothes, haircuts, jewellery, an arcade and four kinds of lunch. Go through the doors." },
+    { "codes": ["cntower", "tower", "thetower", "sixtower", "the6tower"], "at": "tower6", "back": 2, "title": "The 6 Tower", "text": "The big one. The lift is right in front of you, and the first ride is free." }
   ],
   "milestones": [
     { "code": "milestone1", "title": "Milestone 1", "text": "A new game, from the airport." },
