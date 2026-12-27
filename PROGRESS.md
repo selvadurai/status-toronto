@@ -1,26 +1,79 @@
 # Progress
 
-## Milestone 8: new streets, new enemies (being built)
+## Milestone 8: new streets, new enemies
 
-### Done so far
+Status: finished, waiting for feedback. New things are spread over the whole game, from Milestone 1 to the last. Polish moved to Milestone 9.
+
+### New places
 - **Chinatown** on Spadina Avenue: a gate, lanterns, a market, a bakery, and Moon Gate, where you can sit down and eat.
-- **The Village** on Church Street: rainbow crosswalks, a cafe, The Spare Room bar with trivia, and Sequin Court with a drag show at night.
-- **Three more clubs** on King Street: Heat Advisory, Cold Storage and The Landlord. Each has its own music, look, dress code and prices.
-- **King Street at night is packed** (`js/throng.js`): 200 to 500 people, depending on the device. The nearest ones are real people you can bump, scare or shoot. A gunshot clears the street.
-- **The Stacys** run bottle service in every club. Outside: women in cocktail dresses, and sleazy men who "know the owner".
-- **Looksmaxxers and influencers** on King Street and around downtown (`js/crowd.js`, `data/crowd.json`). You can be in a video, or have your face audited.
+- **The Village** on Church Street: rainbow crosswalks, flags, a cafe, The Spare Room bar with trivia, and Sequin Court with a drag show at night.
+- **Three more clubs** on King Street: Heat Advisory, Cold Storage (after Mission 7) and The Landlord (after Mission 14). Each has its own music, look, dress code and prices.
+- **Yonge and Dundas:** giant screens, the square, dancers, a drummer, a juggler and more, and people who preach conspiracy theories.
+- **Casa Loma:** a castle on Spadina you can go into, with a hall, a library, a secret tunnel, a wedding and a tower.
+- **Rake House in Oakville:** a gate made of rakes, driveway, pool, studio and half a basketball court. The gate opens after Mission 12. The living room opens after the mission "Rake's Chain".
+- **Jane and Finch,** at the west end of Finch Avenue: two towers, a plaza with a patty shop, a court, and the grey house with four rooms. After "Rake's Chain" it is a community kitchen.
+- **Sudsy's Coin Laundry in Hamilton,** with a room behind the dryer, and **Villa Fontana in Vaughan,** a banquet hall.
+- **Steve's Sky School at Pearson,** a parachute school with one teacher.
+
+### Crowds
+`js/throng.js` draws a few hundred people in a few batches. The nearest ones are real people you can bump, scare or shoot. A gunshot clears the street. Phones show fewer people. Four places are packed: **King Street at night, Yonge and Dundas, the Niagara Falls lookout with Honeymoon Hill, and Wonderland North** (when it is open, with rope lineups at every ride, giant plush prizes, balloons and funnel cake).
+- **The Stacys** run bottle service in every club. Women in cocktail dresses and sleazy men who "know the owner" stand outside.
+- **Looksmaxxers and influencers** on King Street and around downtown (`js/crowd.js`, `data/crowd.json`).
+
+### New systems
+- **Gunshots and police** (`js/heard.js`, `shots` in `data/police.json`): if nobody hears it, nothing happens. If people hear it, some of them phone, and how many depends on the area. One call sends one car to look around. They only chase you if they see you. Three calls in 75 seconds, shooting in front of police, or hitting somebody still means a chase.
+- **Planes at Pearson:** a prop plane, a stunt plane and a cargo plane, and a real runway. With your wings you can rent or steal. Without them you can only steal (2 or 3 stars). You can fly over places the story has not opened, but not land there.
+- **Parachutes** (`js/chute.js`, `data/chute.json`): every plane and helicopter carries one. Get out above 22 metres and you fall. Steer the fall, dive, open it, turn, and slow down just before the ground. It opens by itself if you forget. Seven painted targets pay $200 to $1,500, once a day each. Steve sells jumps for $150, or $350 above a target. The third jump gives you your own parachute.
+- **Jetpack** (`js/jetpack.js`): type `jetpack`. Hold Jump to rise, Duck to come down, Run for speed. Guns work in the air. Type it again to take it off.
+- **Gun dealers** have their own icon and filter on the map. Nine new ones, each with a cover story.
 - **Blood** when somebody is shot, asked for by the player. It is cartoon red, it fades, and Settings can switch it off. This replaces the "no blood" line in the brief.
 
-- **Rake House in Oakville:** a gate made of rakes, driveway, pool, studio, half a basketball court, and lawn rakes that hit you in the face. The gate opens after Mission 12. The living room opens after the mission "Rake's Chain".
-- **Jane and Finch, at the west end of Finch Avenue:** two towers, a plaza with a patty shop, a court, a community garden, and the grey house with four rooms. After "Rake's Chain" it is a community kitchen.
-- **Gunshots and police** (`js/heard.js`, `shots` in `data/police.json`): if nobody hears it, nothing happens. If people hear it, some of them phone, and how many depends on the area. One call sends one car to look around. They only chase you if they see you. Three calls in 75 seconds, shooting in front of police, or hitting somebody still means a chase.
+### Four extra story missions
+They do not change the numbers of the 33 old ones. Each has its own yellow mark, checkpoints, a row in the phone and a code. `js/extra.js`, `data/extra.json`.
 
-- **Planes at Pearson:** a hangar called Loonie Rentals with a prop plane, a stunt plane and a cargo plane, and a real runway. With your wings you can rent or steal. Without them you can only steal (2 or 3 stars). You can fly over places the story has not opened, but not land there.
-- **Jetpack** (`js/jetpack.js`): type `jetpack`. Hold Jump to rise, Duck to come down, Run for speed. Guns work in the air. Keyboard, touch and gamepad. Type it again to take it off.
-- **Easier cheat words:** `allguns` does the same as `naan`, `ammo` the same as `brampton`.
+| Mission | Opens after | Where | Code |
+|---|---|---|---|
+| Rake's Chain | Mission 12 | Oakville, then Jane and Finch | `rakeschain` |
+| Wrong Platform | Mission 14, until Mission 17 (then as a memory in the phone) | Beside the WENT line | `wrongplatform` |
+| Bad Chemistry | Mission 23 | Hamilton | `badchemistry` |
+| Family Meeting | Mission 29 | Vaughan | `familymeeting` |
 
-### Next in this milestone
-Four extra missions.
+- After "Bad Chemistry" the laundry is yours and pays every day.
+- In "Family Meeting" you pay (a lot now, 5% of your cash every week, at least and at most a fixed amount) or fight. If you fight, the nephews come back four times, then Mrs. Fontana calls it even.
+
+### Codes
+- Places: `chinatown`, `dumplings`, `village`, `dragshow`, `heat`, `coldstorage`, `landlord`, `kingstreet`, `yongedundas`, `casaloma`, `rakehouse`, `janefinch`, `laundry`, `villafontana`, `falls`, `planes`, `parachute`.
+- `milestone8` now starts after the story with three extra stories waiting on the map. `milestone9` has everything done, and $2,000,000.
+- Easier cheat words: `allguns` does the same as `naan`, `ammo` the same as `brampton`.
+
+### Fixed on the way
+- **A save could load to a blue screen.** If the next step after a checkpoint opened a window (the casino vault in Mission 29, the last choice in Mission 33), the loading curtain never went up. It has been wrong since Milestone 6. Games stuck there load again. `begin` in `js/game.js` now lifts the curtain first.
+- **"Bad Chemistry" could hang at the truck stop** when a biker was stuck behind something. Stuck bikers now fall off.
+- In "Rake's Chain" the spare car now faces the gate.
+- On small screens the lesson box no longer covers messages or the radio card.
+
+### How it was tested
+- The 33 missions were played from a new game to the end on desktop and on phone size, by a script that drives, walks and shoots. When it was stuck for some seconds it was helped: moved closer to the goal. Both endings were watched on phone size, and one on desktop.
+- The four extra missions were each played from the first step to the last in one go, on both sizes (Family Meeting both ways: paying and fighting).
+- A save was loaded at every one of the 226 checkpoints.
+- Saves written by the real Milestone 7 version load and go on.
+- All new codes, all three planes on phone size, parachutes from all eight aircraft, the shops in Chinatown and The Village.
+- No console errors at the end of any of these.
+
+### Known limits
+- Tested only on a computer without a graphics card. The crowds draw slowly there, so the real speed on a phone or laptop is not known. If a street is slow, lower the picture quality in Settings.
+- No real phone, no Safari and no real gamepad. The gamepad code for the jetpack, planes and parachutes is written but untested.
+- Tests have no sound, so nobody has listened to the new club music, drums and violin.
+- While the jetpack or a plane passes over a closed area you can look, but you cannot land there.
+- The golf club sign says "Closed until May", also in summer.
+
+### Left out on purpose
+- Character voices, background noise and the fall season (your rules).
+- Haryana.
+- The mansion has one room you can enter. The studio and the pool are outside.
+
+### Where things are
+`js/extra.js` (the four stories), `js/rake.js`, `js/rails.js` (train ride), `js/lab.js`, `js/family.js`, `js/chute.js`, `js/airport.js`, `js/jetpack.js`, `js/heard.js`, `js/throng.js`, `js/dundas.js`, `js/lookout.js`, `js/castle.js`, `js/dealers.js`, `js/quarters.js`. Words and numbers are in files with the same names in `data/`.
 
 ## Milestone 7: city life
 
@@ -181,7 +234,8 @@ Open **Codes** on the title screen or in the pause menu and type one. It starts 
 | `milestone5` | Mission 22, in summer, with Missions 1 to 21 done and $66,070 |
 | `milestone6` | Mission 27, with Missions 1 to 26 done and $171,070 |
 | `milestone7` | After the story: all 33 missions done, $791,070, a coat and a gold helicopter |
-| `milestone8` | The same, with the loft, the club, real papers, wings and $1,500,000 |
+| `milestone8` | The same, with the loft, the club, real papers, wings and $1,500,000. Three of the extra stories are still to play |
+| `milestone9` | Everything done, extra stories too, and $2,000,000 |
 
 The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheat words go in the same box.
 
@@ -306,5 +360,5 @@ Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/cl
 - `js/game.js`: the main loop. `js/missions.js` runs the steps written in `data/missions.json`.
 - `reference/` is ignored by git on purpose: the repo is public and that game is private.
 
-## Next: Milestone 8
+## Next: Milestone 9
 Polish: balance, speed, accessibility and bug fixing. See section 10 of `docs/game-brief.md`.
