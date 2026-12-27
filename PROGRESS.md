@@ -23,8 +23,14 @@ Status: finished. After the story, or in between missions, there is a city to wa
 
 `milestone8` starts after the story with everything open: the loft, the club, real papers, wings and $1,500,000.
 
+### Fixed on the way
+- **Mission 31 could not be finished.** The game crashed when the soup truck arrived, so the story stopped there. It has been wrong since Milestone 6. A game that got stuck there goes on from its checkpoint.
+- Mission 18 has a second checkpoint, after the million views.
+- Missions 18, 25 and 31: the hardest step gets a little easier every time you lose it.
+
 ### Known limits
-- Tested in Chromium at desktop and phone size, by scripted players. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Two scripted players went through the whole story on one save each, one at desktop size and one at phone size: all 33 missions, with one ending each. When they got stuck, a helper moved them to the goal, cleared the police or gave them a rifle (Missions 31 and 33). So this shows that nothing blocks the story. It does not show that every drive and fight is a fair one.
+- Not yet played by a person, on a real phone, in Safari or with a real gamepad.
 - Saves written by the Milestone 6 version were loaded in this one, before, between and in the middle of missions. Nothing was lost.
 - Difficulty and prices are guesses until people play. The parts to watch: the third bowler in cricket, the samosa contest, and how fast the club pays back its price.
 - On a slow computer the timing games (dancing, cricket, volleyball) are harder, because the picture updates less often. The game corrects for some of that.
@@ -40,7 +46,7 @@ The park is `js/wonderland.js` and `js/rides.js`, the malls `js/malls.js`, clubs
 
 ## Milestone 6: Niagara and Buffalo
 
-Status: finished. The whole story can be played, from the airport to either ending.
+Status: finished. The whole story can be played, from the airport to either ending. (Until the fix noted under Milestone 7, Mission 31 crashed at its end.)
 
 ### What is new
 - **The seasons** are winter (Missions 1 to 6), spring (7 to 21) and summer (22 to the end). There is no fall. Old saves that were in fall wake up in summer.
