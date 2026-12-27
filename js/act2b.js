@@ -65,7 +65,7 @@
       }); G.ui.goal(); for (const q of L) { q.v.hold = q.v.driver = q.v.on = false; q.v.onBump = null; } this.tails = []; if (boxed > 5) { this.fail(s.fail); throw STOP; } G.sound.play('goal'); if (s.lost) G.chat(s.lost);
     },
     /** a spot on the road some way behind the player */
-    behind_(back) { const G = this.G, P = G.player, y = P.car ? P.car.yaw : P.yaw, q = G.map.nearest(P.pos.x - Math.sin(y) * back, P.pos.z - Math.cos(y) * back, (e) => !e.barrier && !e.high), o = G.map.at(q.e, clamp(q.s, 6, q.e.len - 6), 1.5, {}); return [o.x, o.z, Math.atan2(P.pos.x - o.x, P.pos.z - o.z)]; },
+    behind_(back, from) { const G = this.G, P = from || G.player, y = from ? from.yaw : P.car ? P.car.yaw : P.yaw, q = G.map.nearest(P.pos.x - Math.sin(y) * back, P.pos.z - Math.cos(y) * back, (e) => !e.barrier && !e.high), o = G.map.at(q.e, clamp(q.s, 6, q.e.len - 6), 1.5, {}); return [o.x, o.z, Math.atan2(P.pos.x - o.x, P.pos.z - o.z)]; },
     /** no stars, however you like */
 /** shake off the police. It never gets worse than when it started. wash: any car wash. hide: a place to stop at unseen.
      *  road: a highway they give up on if you are fast enough. fade: now and then one of them is distracted by good news. */

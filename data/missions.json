@@ -1,6 +1,6 @@
 {
   "_about": "Missions as lists of steps, played in order by js/missions.js. Places can be [x, z] in metres, a place id with a part (basement.stop), or { house: [x, z] } for the nearest front door. check: a checkpoint; if you fail you restart there. along: things said on the way.",
-  "soon": {"number": 31, "title": "QEW Convoy", "text": "Arrives in the next milestone"},
+  "soon": {"number": 32, "title": "Penthouse", "text": "Arrives in the next milestone"},
   "missions": [
     {
       "id": "m01",
@@ -1112,6 +1112,36 @@
         {"do": "talk", "lines": ["m30_ree_57", "m30_roc_58", "m30_ree_59", "m30_roc_60", "m30_ree_61", "m30_dot_62", "m30_ree_63", "m30_pan_64", "m30_dot_65", "m30_roc_66", "m30_dot_67"]},
         {"do": "give", "weapon": "service_rifle", "rounds": 180, "armour": 100, "banner": ["SURPLUS", "Service rifle, 180 rounds and a government vest. The vest is a men’s large. Everybody is a men’s large."]},
         {"do": "call", "who": "sunny", "name": "Unknown number", "lines": ["m30_sun_68", "m30_pan_69", "m30_sun_70", "m30_pan_71", "m30_sun_72", "m30_pan_73"]}
+      ]
+    },
+    {"id": "m31", "number": 31, "title": "QEW Convoy", "sub": "Eleven barrels of juice. Nobody has ever wanted juice this much.", "act": 4, "reward": 120000, "police": false, "tough": 0.3, "start": [-471, 1879], "giver": "ree", "stand": [-467.4, 1877, -1.4], "ask": "The casino money is still in the wine barns in St. Catharines. Time to bring it home", "after": {"toasts": [[5, "All that money, and it is under a building you do not own. Nobody owns anything here. Somebody owns EVERYTHING here.", 9]], "texts": [["Cousin", "bro I left the group chat. they added me back. they changed the name to PANKAJ MONEY LIVE LOCATION"], ["Sunny Dhillon", "CONGRATULATIONS on your new HOME! For your MONEY! Rent is due on the FIRST! It is the FIRST! 🏡🏡"]]}, "steps": [
+        {"do": "world", "from": 13, "to": 18, "hour": 16, "weather": "clear"},
+        {"do": "check", "player": [-471, 1879, 1.5708], "hour": 16, "weather": "clear", "cars": [["truck", "truck", -478, 1893, -1.5708]], "cast": [["ree", "ree", -467.4, 1877, -1.4], ["dot", "dot", -467, 1881.6, -1.9], ["cousin", "cousin", -469.6, 1874.6, -0.4], ["rocky", "rocky", -465.4, 1879.4, -1.6]]},
+        {"do": "talk", "lines": ["m31_dot_01", "m31_ree_02", "m31_cou_03", "m31_pan_04", "m31_cou_05", "m31_ree_06", "m31_roc_07", "m31_pan_08", "m31_dot_09"]},
+        {"do": "give", "weapon": "rocket_launcher", "rounds": 5, "banner": ["JUST IN CASE", "Ree put five rockets in a lunch bag. There is also a sandwich."]},
+        {"do": "enter", "car": "truck", "text": "Get in Dot's truck"},
+        {"do": "haul", "car": "truck", "at": [-868, 1082], "r": 17, "stop": true, "text": "Get the barrels to the Burlington truck stop", "name": "The barrels", "weak": 0.8, "fresh": true, "say": [[80, ["m31_dot_10"]], [52, ["m31_dot_11"]], [28, ["m31_cou_12"]]], "good": "Every barrel is still a barrel. Dot is crying a little.", "bad": "One of them leaks. Hamilton says thank you. %n% off your pay.", "fail": "Eleven barrels, all over the QEW. Traffic stopped. Traffic got OUT.", "along": [{"t": 4, "lines": ["m31_cou_13", "m31_pan_14", "m31_cou_15"]}], "chase": {"after": 16, "cars": [["gr1", "van", 60], ["gr2", "van", 80]], "tired": 38, "far": 150, "top": 17, "hp": 60, "voice": "grape1", "bark": "grapemad", "lines": ["m31_gra_16", "m31_pan_17"], "lost": ["m31_dot_18"], "wrecked": "One van less. It smells expensive.", "gone": "One van stopped for wine. It is a job."}},
+        {"do": "exit", "text": "Get out. Rocky wants to drive"},
+        {"do": "cut", "title": "Burlington", "sub": "Rocky has never driven a truck. He has rapped about it.", "hour": 18.4, "player": [-878, 1088, -1.4], "cars": [["truck", "truck", -888, 1086, 3.1416]], "cast": [["rocky", "rocky", -881, 1089.6, 1.4], ["ree", "ree", -880.4, 1085.6, 1.9]]},
+        {"do": "check", "player": [-878, 1088, -1.4], "hour": 18.4, "weather": "clear", "cars": [["truck", "truck", -888, 1086, 3.1416]], "cast": [["rocky", "rocky", -881, 1089.6, 1.4], ["ree", "ree", -880.4, 1085.6, 1.9]]},
+        {"do": "talk", "lines": ["m31_ree_19", "m31_roc_20", "m31_pan_21", "m31_ree_22", "m31_pan_23", "m31_ree_24", "m31_pan_25"]},
+        {"do": "dismiss", "ids": ["rocky", "ree"]},
+        {"do": "give", "weapon": "service_rifle", "rounds": 320, "banner": ["ROOF KIT", "Ten boxes of rifle bullets. They were beside the soup."]},
+        {"do": "escort", "car": "truck", "path": [[-716, 980], [-620, 665], [-375, 570], [-125, 574], [100, 575.4]], "speed": 18.5, "crates": 9, "climb": "Climb on the roof", "text0": "Climb on the roof of the truck", "kick": "Kick off a crate of soup", "wait": "The next crate…", "none": "No more soup. Only you", "name": "The barrels", "text": "Keep them off the truck", "calm": "Clear, for now. Hold on to something", "good": "Not a scratch. Rocky drove with his EYES OPEN.", "bad": "They got a few handfuls. %n% off your pay.", "fail": "They got the barrels. Eleven thousand people liked the message.", "soup": ["Tomato. Direct hit.", "That is a lot of soup for one windshield.", "Soup of the day.", "He has soup in his radio now.", "Minestrone. The heavy one."], "lines": ["m31_roc_26", "m31_pan_27", "m31_roc_28"], "say": [[0.3, ["m31_roc_29", "m31_pan_30"]], [0.56, ["m31_cou_31"]], [0.86, ["m31_roc_32", "m31_pan_33"]]], "waves": [{"at": 0.05, "name": "BITTER GRAPES", "sub": "They brought more vans.", "cars": [["e1", "van", 46], ["e2", "van", 64], ["e3", "van", 84]], "hp": 58, "far": 190, "top": 24, "voice": "grape1", "bark": "grapemad", "wrecked": "A van went home. By tow truck.", "gone": "One van missed the exit. All of the exits."}, {"at": 0.36, "name": "THE PINK CARS", "sub": "They would like to remind you that you know nothing about flowers.", "cars": [["e4", "compact", 44], ["e5", "compact", 58], ["e6", "sports", 76]], "hp": 46, "color": "#e58aa5", "far": 190, "top": 26, "voice": "flower1", "bark": "flowermad", "wrecked": "One pink car less. Petals everywhere.", "gone": "One of them turned around. It was a one-way."}, {"at": 0.64, "name": "THE LATE BUS", "sub": "It has never been on time before today.", "cars": [["e7", "bus", 56], ["e8", "pickup", 80], ["e9", "pickup", 98]], "hp": 84, "far": 200, "top": 24, "voice": "blueboss", "bark": "bluemad", "wrecked": "Out of service.", "gone": "Not in service."}]},
+        {"do": "wanted", "stars": 4},
+        {"do": "check", "player": [100, 572, 1.5708], "hour": 19.4, "weather": "clear", "cars": [["truck", "truck", 100, 579.4, 1.5708]], "in": "truck", "stars": 4},
+        {"do": "chat", "lines": ["m31_ree_34", "m31_pan_35", "m31_ree_36"]},
+        {"do": "lose", "hide": {"at": [650, 412.6], "r": 20}, "text": "Get the truck to the Vault on King Street", "wait": "Not while they can see you. Go around the block", "fade": 32, "jokes": ["One cruiser stopped to look at a condo. He got pre-approved.", "One of them is stuck behind a streetcar. They all are, in a way.", "The last one is on his break. He has a sandwich. It is a good sandwich."]},
+        {"do": "goto", "at": [650, 412.6], "r": 15, "stop": true, "in": "truck", "text": "Stop in front of the Vault"},
+        {"do": "exit", "text": "Get out"},
+        {"do": "cut", "title": "One hour later", "sub": "Eleven barrels, one freight elevator, and a very tired cousin", "hour": 21.4, "player": [655, 411, 1.4], "cars": [["truck", "truck", 628, 404.6, 1.5708]], "cast": [["ree", "ree", 658.4, 410, -1.4], ["cousin", "cousin", 658, 412.8, -1.8], ["rocky", "rocky", 655.6, 413.6, 2.6]]},
+        {"do": "check", "player": [655, 411, 1.4], "hour": 21.4, "weather": "clear", "cars": [["truck", "truck", 628, 404.6, 1.5708]], "cast": [["ree", "ree", 658.4, 410, -1.4], ["cousin", "cousin", 658, 412.8, -1.8], ["rocky", "rocky", 655.6, 413.6, 2.6]]},
+        {"do": "talk", "lines": ["m31_roc_37", "m31_pan_38", "m31_cou_39", "m31_ree_40", "m31_cou_41", "m31_pan_42"]},
+        {"do": "cutin", "cast": [["sunny", "sunny", 661.6, 411.4, -1.6]]},
+        {"do": "talk", "lines": ["m31_sun_43", "m31_pan_44", "m31_sun_45", "m31_ree_46", "m31_sun_47", "m31_pan_48", "m31_sun_49", "m31_sun_50"]},
+        {"do": "dismiss", "ids": ["sunny"]},
+        {"do": "talk", "lines": ["m31_pan_51", "m31_roc_52", "m31_pan_53", "m31_ree_54"]},
+        {"do": "give", "flags": {"sunny": 1}, "banner": ["LANDLORD", "He has the money, the club, and every bench in the city."]}
       ]
     }
   ]
