@@ -1,0 +1,183 @@
+{
+ "_about": "Everything you can sit in. price in dollars, crew: how many strangers ride with you, views: seat (your eyes), far (from the ground) or [across, up, back, look ahead]. say: [when, 0 to 1, what]. season: which seasons it runs in.",
+ "stars": "“Sir, the ride has a height limit and a warrant limit.”",
+ "poor": "You can't afford to be scared here.",
+ "shut": "Closed for the season. It rests.",
+ "badges": {
+  "3": [
+   "Thrill seeker",
+   "Three different rides. Your stomach has asked for a meeting.",
+   50
+  ],
+  "6": [
+   "Regular",
+   "Six different rides. The operators wave now.",
+   150
+  ],
+  "10": [
+   "Coaster person",
+   "Ten different rides. You own a lanyard.",
+   500
+  ]
+ },
+ "rides": {
+  "slowwheel": {
+   "name": "The Slow Wheel",
+   "price": 15,
+   "crew": 5,
+   "views": [
+    [
+     3.4,
+     1.6,
+     5.2,
+     0
+    ],
+    "seat",
+    "far"
+   ],
+   "upright": 1,
+   "far": [
+    34,
+    5,
+    44
+   ],
+   "leave": 1,
+   "after": "Thirty-seven seconds. It felt like a rental agreement.",
+   "brave": "You put your hands up on a Ferris wheel. A stranger clapped.",
+   "say": [
+    [
+     0.06,
+     "The gate is held shut with a shoelace. It's a good shoelace."
+    ],
+    [
+     0.3,
+     "You can see the falls from here. The motel was not lying. You just needed to be 45 metres up."
+    ],
+    [
+     0.52,
+     "The top. It stops for a moment. It does that. It's fine. It's fine."
+    ],
+    [
+     0.8,
+     "You can see Buffalo. Buffalo can see you."
+    ]
+   ]
+  },
+  "mooseround": {
+   "name": "Moose-Go-Round",
+   "price": 6,
+   "crew": 4,
+   "views": [
+    [
+     3.6,
+     1.5,
+     -3.6,
+     0
+    ],
+    "seat",
+    "far"
+   ],
+   "far": [
+    0,
+    3,
+    15
+   ],
+   "leave": 1,
+   "after": "Four times round on a moose. You have never felt more Canadian. Or more sick.",
+   "brave": "No hands on a moose. The operator has seen it all, but not that.",
+   "say": [
+    [
+     0.05,
+     "The moose is called Gord. Gord does not make small talk."
+    ],
+    [
+     0.45,
+     "The goose behind you is gaining. It can't be. It is bolted down."
+    ],
+    [
+     0.8,
+     "An old man on a beaver nods at you. You nod back."
+    ]
+   ]
+  },
+  "zipline": {
+   "name": "The Zip-ish Line",
+   "price": 45,
+   "crew": 0,
+   "views": [
+    [
+     1.6,
+     0.9,
+     -3.4,
+     3
+    ],
+    "seat",
+    "far"
+   ],
+   "upright": 1,
+   "far": [
+    -26,
+    4,
+    60
+   ],
+   "after": "You landed. You have a bug in your teeth and a story.",
+   "brave": "Hands up on a zip line. The only thing holding you was the point.",
+   "say": [
+    [
+     0.02,
+     "“Any last words?” “Pardon?” “It's just something we ask.”"
+    ],
+    [
+     0.3,
+     "THE FALLS. ALL OF THEM. IN YOUR FACE."
+    ],
+    [
+     0.75,
+     "The brakes are a mattress and a man called Doug."
+    ]
+   ]
+  },
+  "barrel": {
+   "name": "Over the Falls in a Barrel",
+   "price": 60,
+   "crew": 0,
+   "verb": "Get in",
+   "views": [
+    [
+     0,
+     2.6,
+     -6.4,
+     3
+    ],
+    "seat",
+    "far"
+   ],
+   "upright": 1,
+   "far": [
+     46,
+     5,
+     34
+    ],
+   "after": "You went over Niagara Falls in a barrel. Your insurance company has unfollowed you.",
+   "brave": "Hands up, over the falls, in a barrel. Somewhere, a cat from 1901 nods.",
+   "say": [
+    [
+     0.02,
+     "It smells of pickles in here. You signed page 1 of 900."
+    ],
+    [
+     0.22,
+     "The river is getting faster. The barrel has no opinion about it."
+    ],
+    [
+     0.33,
+     "Oh no."
+    ],
+    [
+     0.62,
+     "You are alive! You are upside down! You are alive!"
+    ]
+   ]
+  }
+ }
+}

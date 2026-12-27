@@ -19,7 +19,7 @@
 
     // ---------------------------------------------------------------- on foot
     update(dt, I) {
-      const G = this.G, P = this.char.pose; this.faceT -= dt; this.calm = Math.max(0, (this.calm || 0) - dt); this.tough = Math.max(0, (this.tough || 0) - dt); this.fuel = Math.max(0, (this.fuel || 0) - dt); { const top = G.data.settings.heal[G.save.difficulty] || 60; if (this.calm <= 0 && this.health < top) this.health = Math.min(top, this.health + dt * 4); }
+      if (this.ridden) { this.faceT -= dt; this.ridden(dt); this.char.update(dt); return; } const G = this.G, P = this.char.pose; this.faceT -= dt; this.calm = Math.max(0, (this.calm || 0) - dt); this.tough = Math.max(0, (this.tough || 0) - dt); this.fuel = Math.max(0, (this.fuel || 0) - dt); { const top = G.data.settings.heal[G.save.difficulty] || 60; if (this.calm <= 0 && this.health < top) this.health = Math.min(top, this.health + dt * 4); }
       if (this.faceT <= 0 && !(this.char.talking > 0)) this.char.setFace(this.health < 30 ? 'worry' : G.cold() ? 'cold' : 'calm');
       if (this.car) this.ride(dt, I); else if (this.busy) this.act(dt); else if (this.swim && G.boats.wet) G.boats.paddle(dt, I); else if (this.down > 0) this.tumble(dt); else this.walk(dt, I);
       P.shiver = !this.car && !this.busy && this.down <= 0 && G.cold() && Math.hypot(this.vel.x, this.vel.z) < 0.4 && Math.sin(G.time * 0.9) > 0.1 ? 1 : 0; this.char.update(dt);
@@ -121,7 +121,7 @@
       if (this.cut) { this.blend = 1; this.cut = false; this.d = undefined; if (mode !== 'shot') { this.d = undefined; } }
       if (this.blend < 1) { this.blend = Math.min(1, this.blend + dt * 2); const k = smooth(0, 1, this.blend); _b.lerpVectors(this.op, p, k); _c.lerpVectors(this.ol, l, k); c.position.copy(_b); this.look.copy(_c); } else { c.position.copy(p); this.look.copy(l); }
       if (G.shake > 0) { const s = G.shake * G.calm; c.position.x += Math.sin(G.time * 61) * s * 0.16; c.position.y += Math.sin(G.time * 73) * s * 0.16; G.shake = Math.max(0, G.shake - dt * 1.1); }
-      c.lookAt(this.look); if (this.roll) c.rotateZ(this.roll); if (G.photoOn && this.lens) fov = this.fov = this.lens; this.fov = mode === 'shot' && this.blend >= 1 ? fov : damp(this.fov, fov, 5, dt); if (Math.abs(this.fov - c.fov) > 0.05) { c.fov = this.fov; c.updateProjectionMatrix(); }
+      c.lookAt(this.look); { const s = mode === 'shot' && this.shotData, q = s && s.turn && s.turn(); if (q) c.quaternion.copy(q); } if (this.roll) c.rotateZ(this.roll); if (G.photoOn && this.lens) fov = this.fov = this.lens; this.fov = mode === 'shot' && this.blend >= 1 ? fov : damp(this.fov, fov, 5, dt); if (Math.abs(this.fov - c.fov) > 0.05) { c.fov = this.fov; c.updateProjectionMatrix(); }
     }
     /** pull the camera back from l until something is in the way */
     back(l, D, dt) {

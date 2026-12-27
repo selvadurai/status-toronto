@@ -360,7 +360,22 @@
     {"id": "airfieldBF", "name": "Buffalo Airfield", "icon": "plane", "at": [566, 512.6], "district": "airfield", "build": "airfield", "about": "Loonie Air, and anything you flew here"},
     {"id": "islandair", "name": "Island Airport", "icon": "plane", "at": [427, 332], "district": "downtown", "build": "islandair", "opens": "Mission 26", "about": "Flight school. Take the ferry from Harbourfront"},
     {"id": "luckyrapids", "name": "Lucky Rapids", "icon": "star", "at": [362, 519.6], "district": "niagara", "build": "casino", "about": "Slots, tables, poker and no clocks"},
-    {"id": "strip", "name": "Honeymoon Hill", "icon": "park", "at": [384, 540], "district": "niagara", "build": "strip", "about": "Wax people, fun houses, regret"}
+    {"id": "strip", "name": "Honeymoon Hill", "icon": "star", "at": [371, 545], "district": "niagara", "build": "strip", "about": "Museums, haunted houses, rides, fudge"},
+    {"id": "waxworks", "name": "Wax People of Note", "icon": "park", "at": [355, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "Wax. Mostly"},
+    {"id": "houserent", "name": "House of Rent", "icon": "park", "at": [377.4, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "A haunted house with a lease"},
+    {"id": "mirrormaze", "name": "Mirror, Mirror, Rent", "icon": "park", "at": [382, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "A mirror maze"},
+    {"id": "fudgeN", "name": "Fudge", "icon": "food", "at": [386, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "Four hundred kinds"},
+    {"id": "ministryfear", "name": "Ministry of Fear", "icon": "park", "at": [390, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "A haunted house with a form"},
+    {"id": "upsidedown", "name": "The Upside-Down House", "icon": "park", "at": [354.3, 550.5], "yaw": 180, "district": "niagara", "build": "fun", "about": "Take a photo"},
+    {"id": "daredevils", "name": "Daredevil Hall", "icon": "park", "at": [357.7, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "about": "Barrels, ropes, regret"},
+    {"id": "mapleN", "name": "Maple Everything", "icon": "shop", "at": [367.9, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "about": "Souvenirs"},
+    {"id": "oddities", "name": "Believe It or Nah", "icon": "park", "at": [377.4, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "about": "A museum of things"},
+    {"id": "dinogolf", "name": "Prehistoric Putt", "icon": "park", "at": [382.4, 550.5], "yaw": 180, "district": "niagara", "build": "fun", "about": "Mini golf with dinosaurs"},
+    {"id": "deadlords", "name": "Deadlords", "icon": "park", "at": [387.6, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "about": "Zombie shooting gallery"},
+    {"id": "slowwheel", "name": "The Slow Wheel", "icon": "park", "at": [340.4, 555.4], "yaw": 0, "district": "niagara", "build": "ride", "about": "It goes round. Get in"},
+    {"id": "mooseround", "name": "Moose-Go-Round", "icon": "park", "at": [334.4, 550.6], "yaw": 0, "district": "niagara", "build": "ride", "about": "Adults only. The moose insists"},
+    {"id": "zipline", "name": "The Zip-ish Line", "icon": "park", "at": [399.6, 527], "yaw": -90, "district": "niagara", "build": "ride", "about": "Over the river, towards the falls"},
+    {"id": "barrel", "name": "Barrel Ride", "icon": "park", "at": [399.8, 545.6], "yaw": -90, "district": "niagara", "build": "ride", "about": "Over the falls. Mostly legal"}
   ],
 
   "_works": "Lanes the road crews close when a season has works: k = how far along the road, dir = which side, len in metres.",

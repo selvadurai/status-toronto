@@ -905,6 +905,7 @@
     },
     {
       "id": "m26",
+      "border": false,
       "number": 26,
       "title": "Into the Mist",
       "sub": "Ponchos are free. Everything else is contraband.",

@@ -1,0 +1,1646 @@
+{
+ "_about": "Honeymoon Hill in Niagara Falls. fronts: every building (room: walk in, game: a fairground game, photo: a photo spot). rooms: what is inside, at is [across, towards the door, which way in quarter turns]. pops: the scares, on is where you have to step. games: rules and prizes of the fairground games, also used at Wonderland North. street: people on the pavement.",
+ "stars": "The ticket lady looks at you, then at the police car. “Not today, sweetie.”",
+ "poor": "You don't have the money. The machine makes a sad little noise.",
+ "fronts": {
+  "waxworks": {
+   "name": "Wax People of Note",
+   "room": "waxworks",
+   "price": 18,
+   "w": 20,
+   "h": 10,
+   "color": "#a8326e",
+   "trim": "#5a1f4a",
+   "bg": "#5a1f4a",
+   "fg": "#ffe9a8",
+   "top": "wax",
+   "sign": "WAX PEOPLE OF NOTE\nSome of them melted",
+   "posters": [
+    "12 FAMOUS\nPEOPLE\n(9 are you\nroommates)",
+    "NOW WITH\nAIR\nCONDITIONING\n(too late)"
+   ]
+  },
+  "oddities": {
+   "name": "Believe It or Nah",
+   "room": "oddities",
+   "price": 22,
+   "w": 22,
+   "h": 10,
+   "color": "#f3b429",
+   "trim": "#c9302c",
+   "bg": "#c9302c",
+   "fg": "#ffffff",
+   "top": "odd",
+   "sign": "BELIEVE IT OR NAH\nA museum of things",
+   "posters": [
+    "SEE THE\nAFFORDABLE\nAPARTMENT",
+    "SEE THE\nSTREETCAR\nTHAT WAS\nON TIME"
+   ]
+  },
+  "daredevils": {
+   "name": "Daredevil Hall of Fame",
+   "room": "daredevils",
+   "price": 15,
+   "w": 15,
+   "h": 9,
+   "color": "#2f7f8f",
+   "trim": "#24406b",
+   "bg": "#24406b",
+   "fg": "#ffd24a",
+   "top": "dare",
+   "sign": "DAREDEVIL HALL\nBarrels. Regret.",
+   "posters": [
+    "THEY WENT\nOVER THE\nFALLS",
+    "WHY?\n(nobody\nasked)"
+   ]
+  },
+  "mirrormaze": {
+   "name": "Mirror, Mirror, Rent",
+   "room": "mirrormaze",
+   "price": 14,
+   "w": 18,
+   "h": 10,
+   "color": "#5a2f86",
+   "trim": "#f3b429",
+   "bg": "#2a1c46",
+   "fg": "#ffb0e0",
+   "top": "maze",
+   "sign": "MIRROR MAZE\nFind yourself. Then the door",
+   "posters": [
+    "YOU\nARE\nHERE",
+    "AND HERE\nAND HERE\nAND HERE"
+   ]
+  },
+  "houserent": {
+   "name": "House of Rent",
+   "room": "houserent",
+   "price": 24,
+   "w": 22,
+   "h": 11,
+   "color": "#4f4a5c",
+   "trim": "#17151b",
+   "bg": "#17151b",
+   "fg": "#7fe06a",
+   "top": "rent",
+   "win": [
+    2,
+    2.7,
+    3
+   ],
+   "sign": "HOUSE OF RENT\nThe scariest number wins",
+   "posters": [
+    "FIRST,\nLAST AND\nYOUR SOUL",
+    "NOT FOR\nPEOPLE\nWITH A\nLEASE"
+   ]
+  },
+  "ministryfear": {
+   "name": "Ministry of Fear",
+   "room": "ministryfear",
+   "price": 24,
+   "w": 20,
+   "h": 10,
+   "color": "#8a9aa0",
+   "trim": "#34424a",
+   "bg": "#1f3a5f",
+   "fg": "#ffffff",
+   "top": "ministry",
+   "win": [
+    2,
+    2.7,
+    3
+   ],
+   "sign": "MINISTRY OF FEAR\nTake a number. Take two.",
+   "posters": [
+    "YOUR FILE\nIS IN\nHERE\nSOMEWHERE",
+    "NOW\nSERVING:\nNOT YOU"
+   ]
+  },
+  "deadlords": {
+   "name": "Deadlords",
+   "game": "deadlords",
+   "price": 8,
+   "verb": "Play",
+   "w": 18,
+   "h": 9,
+   "color": "#3f5a3a",
+   "trim": "#26332a",
+   "bg": "#26332a",
+   "fg": "#c9f07a",
+   "top": "dead",
+   "sign": "DEADLORDS\nZombie shooting gallery",
+   "posters": [
+    "AIM FOR\nTHE HAT",
+    "DO NOT\nSHOOT THE\nTENANTS"
+   ]
+  },
+  "dinogolf": {
+   "name": "Prehistoric Putt",
+   "game": "dinogolf",
+   "price": 12,
+   "verb": "Play",
+   "build": "minigolf",
+   "w": 22,
+   "d": 15,
+   "h": 9,
+   "near": 3.4,
+   "bg": "#2f7f4f",
+   "fg": "#ffe9a8",
+   "sign": "PREHISTORIC PUTT\n18 holes. 3 are built."
+  },
+  "upsidedown": {
+   "name": "The Upside-Down House",
+   "photo": "Hold the phone the wrong way round. Or don't. The house won't care.",
+   "verb": "Take a photo at",
+   "build": "upside",
+   "w": 13,
+   "d": 12,
+   "h": 11,
+   "near": 3.4,
+   "bg": "#8f2c3a",
+   "fg": "#ffe9a8",
+   "sign": "THE UPSIDE-DOWN HOUSE\nSame rent"
+  },
+  "fudgeN": {
+   "name": "Fudge",
+   "w": 16,
+   "h": 8,
+   "color": "#f3e3c6",
+   "trim": "#7c4522",
+   "bg": "#7c4522",
+   "fg": "#ffe9a8",
+   "top": "fudge",
+   "sign": "FUDGE\nJust fudge. 400 kinds.",
+   "posters": [
+    "MAPLE\nMAPLE MAPLE\nAND\nPLAIN",
+    "FREE\nSAMPLE\n(ONE)\n(1)"
+   ]
+  },
+  "mapleN": {
+   "name": "Maple Everything",
+   "w": 14,
+   "h": 8,
+   "color": "#fbf1d8",
+   "trim": "#c9302c",
+   "bg": "#c9302c",
+   "fg": "#ffffff",
+   "top": "maple",
+   "sign": "MAPLE EVERYTHING\nMade in various places",
+   "posters": [
+    "MAPLE\nTEA\nMAPLE\nSOAP",
+    "MAGNETS\n3 FOR\nREGRET"
+   ]
+  }
+ },
+ "rooms": {
+  "waxworks": {
+   "name": "Wax People of Note",
+   "banner": "PEOPLE OF NOTE (THE NOTE IS SMALL)",
+   "desk": "DO NOT HUG THE EXHIBITS",
+   "colors": [
+    "#8f4a6a",
+    "#4a2f3a",
+    "#a8326e"
+   ],
+   "hello": "It is very quiet in here. One of them blinked. No, it didn't.",
+   "prize": 60,
+   "done": "You looked at every one of them. They looked back. They gave you your ticket money and then some.",
+   "people": [
+    [
+     "clerk2",
+     -4.6,
+     7.5,
+     2,
+     "swing",
+     "Please do not touch. The last guy touched. He is number nine now.",
+     "The one with the hat melted in July. We kept the hat.",
+     "Is it a good likeness? Of who?"
+    ]
+   ],
+   "figures": [
+    {
+     "at": [
+      -10.6,
+      -5.6,
+      0
+     ],
+     "look": "landlord",
+     "pose": "hipsy",
+     "face": "smug",
+     "title": "THE LANDLORD, c. 2023",
+     "text": "Shown here pointing at a window that does not open. He called it ventilation."
+    },
+    {
+     "at": [
+      -7,
+      -6.2,
+      0
+     ],
+     "look": "student",
+     "pose": "cheer",
+     "face": "happy",
+     "title": "MAN WHO GOT A DOCTOR'S APPOINTMENT",
+     "text": "It was for the same week. He framed the text message."
+    },
+    {
+     "at": [
+      -3.4,
+      -6.2,
+      0
+     ],
+     "look": "cook",
+     "pose": "cross",
+     "face": "tired",
+     "title": "DRIVER WITH TWO DEGREES",
+     "text": "One is in physics. He is rated 4.7 because somebody's curry arrived with an opinion."
+    },
+    {
+     "at": [
+      0.2,
+      -6.2,
+      0
+     ],
+     "look": "bro",
+     "pose": "phone",
+     "face": "smug",
+     "title": "FIRST PERSON TO PAY OFF A CONDO",
+     "text": "Artist's impression. The artist has never met one either."
+    },
+    {
+     "at": [
+      3.8,
+      -6.2,
+      0
+     ],
+     "look": "redvest",
+     "pose": "up",
+     "face": "mean",
+     "title": "HOCKEY FAN, 1967 TO PRESENT",
+     "text": "Arms up since the last cup. We dust him every spring. Every spring he thinks it is the year."
+    },
+    {
+     "at": [
+      7.4,
+      -6.2,
+      0
+     ],
+     "look": "bunty",
+     "pose": "swing",
+     "face": "tired",
+     "title": "BUNTY",
+     "text": "Nobody knows who commissioned this. He visits it on Sundays and tells it things."
+    },
+    {
+     "at": [
+      10.8,
+      -5.6,
+      0
+     ],
+     "look": "concierge",
+     "pose": "hipsy",
+     "face": "mean",
+     "title": "CONDO CONCIERGE",
+     "text": "Even in wax he will not let you use the front door."
+    },
+    {
+     "at": [
+      11,
+      -1.2,
+      -1
+     ],
+     "look": "raja3",
+     "pose": "cross",
+     "face": "mean",
+     "title": "BODYGUARD OF NOTHING",
+     "text": "He came with the building. We are afraid to ask him to leave."
+    },
+    {
+     "at": [
+      11,
+      2.8,
+      -1
+     ],
+     "short": "JULY",
+     "puddle": 1,
+     "title": "HEAT WAVE, JULY",
+     "text": "This was the mayor of somewhere. The air conditioning was a campaign promise."
+    },
+    {
+     "at": [
+      -11,
+      -1.2,
+      1
+     ],
+     "look": "aunty",
+     "pose": "point",
+     "face": "mean",
+     "melt": 1,
+     "title": "AUNTY WHO KNEW YOUR MARKS",
+     "text": "A bit melted. Still disappointed. Still knows your marks."
+    },
+    {
+     "at": [
+      -11,
+      2.8,
+      1
+     ],
+     "look": "guard",
+     "live": 1,
+     "pose": "cross",
+     "title": "SECURITY GUARD",
+     "text": "“I am not wax. I am on break. This is the only place nobody asks me anything.”"
+    },
+    {
+     "at": [
+      7,
+      2.4,
+      -1
+     ],
+     "look": null,
+     "you": {
+      "yes": "Do it",
+      "price": 4000,
+      "done": "Eleven minutes later you are made of wax. They made you taller. You will not be mentioning it.",
+      "after": "It is you, in wax. A tourist is telling it her problems. It is a good listener."
+     },
+     "title": "RESERVED: YOU",
+     "text": "An empty plinth with your name spelled almost right. They only need $4,000 and somebody to hold still."
+    }
+   ]
+  },
+  "oddities": {
+   "name": "Believe It or Nah",
+   "banner": "REAL THINGS THAT SHOULD NOT BE",
+   "desk": "EVERYTHING HERE IS TRUE. WE CRIED.",
+   "colors": [
+    "#d9b45a",
+    "#6a4a30",
+    "#c9302c"
+   ],
+   "hello": "A museum of things nobody would believe back home.",
+   "prize": 80,
+   "done": "You believed it all. The curator is worried about you. She gave you a prize for it.",
+   "people": [
+    [
+     "curator",
+     -4.6,
+     7.5,
+     2,
+     "swing",
+     "Everything is real. We had the letter checked twice.",
+     "The goose is stuffed. We think. It moves on weekends.",
+     "People faint at the apartment. We keep a chair there."
+    ]
+   ],
+   "items": [
+    {
+     "at": [
+      -10.6,
+      -5.4,
+      0
+     ],
+     "prop": "apartment",
+     "title": "ONE-BEDROOM UNDER $2,500",
+     "text": "Found in 2019, still warm. The den is also the bed. So is the bed."
+    },
+    {
+     "at": [
+      -6.6,
+      -6.1,
+      0
+     ],
+     "prop": "streetcar",
+     "r": 1.05,
+     "title": "THE STREETCAR THAT CAME ON TIME",
+     "text": "Tuesday, 8:14 am. Eleven witnesses. Two of them quit their jobs and moved to the country."
+    },
+    {
+     "at": [
+      -2.4,
+      -6.1,
+      0
+     ],
+     "prop": "letter",
+     "title": "JOB OFFER THAT DID NOT ASK FOR CANADIAN EXPERIENCE",
+     "short": "JOB OFFER",
+     "text": "Scientists have carbon dated it. It appears to be genuine. The company does not exist any more."
+    },
+    {
+     "at": [
+      1.8,
+      -6.1,
+      0
+     ],
+     "prop": "parking",
+     "r": 1.05,
+     "title": "PARKING SPOT, DOWNTOWN",
+     "text": "Sold for $72,000. Does not come with a car. Does not come with a roof. Has a view of a wall."
+    },
+    {
+     "at": [
+      6,
+      -6.1,
+      0
+     ],
+     "prop": "degree",
+     "title": "MASTER'S DEGREE, IN USE",
+     "text": "The owner says it finally supports something. Usually a large pepperoni."
+    },
+    {
+     "at": [
+      10.4,
+      -5.4,
+      0
+     ],
+     "prop": "queue",
+     "title": "SECOND PERSON IN LINE",
+     "text": "Ticket B-0002. The office opened in 1998. The first person got told to come back with a photocopy."
+    },
+    {
+     "at": [
+      11,
+      -1,
+      -1
+     ],
+     "prop": "cup",
+     "title": "A CUP, BRIEFLY",
+     "text": "On loan until somebody wins one. The spider has been here since 1974 and is now a season ticket holder."
+    },
+    {
+     "at": [
+      11,
+      3,
+      -1
+     ],
+     "prop": "samosa",
+     "r": 1.05,
+     "title": "WORLD'S LARGEST SAMOSA",
+     "text": "Weighs 153 kilos. The green chutney came in a barrel. That barrel later went over the falls."
+    },
+    {
+     "at": [
+      -11,
+      -1,
+      1
+     ],
+     "prop": "escalator",
+     "title": "A WORKING ESCALATOR",
+     "text": "Rescued from a subway station the day before it could be repaired."
+    },
+    {
+     "at": [
+      -11,
+      3,
+      1
+     ],
+     "prop": "toonie",
+     "title": "THE TOONIE IN THE FLOOR",
+     "text": "Glued down in 1996. Four hundred thousand people have bent over. You bent over."
+    },
+    {
+     "at": [
+      -6.2,
+      1.6,
+      1
+     ],
+     "prop": "pothole",
+     "title": "HERITAGE POTHOLE",
+     "text": "Donated by the city, which is not sure how it got out. Fourteen years old. Three axles."
+    },
+    {
+     "at": [
+      6.2,
+      1.6,
+      -1
+     ],
+     "prop": "goose",
+     "title": "THE GOOSE",
+     "text": "Do not make eye contact. It remembers your car."
+    },
+    {
+     "at": [
+      7.8,
+      5.6,
+      -1
+     ],
+     "prop": "transfer",
+     "title": "TRANSFER, STILL VALID",
+     "text": "Paper. Pink. Accepted by one bus driver, in Scarborough, who was having a nice day."
+    },
+    {
+     "at": [
+      -8.6,
+      -2.6,
+      1
+     ],
+     "prop": "snowman",
+     "title": "THE LAST SNOWMAN",
+     "text": "Kept cold so you remember. You remember. Your ears remember."
+    }
+   ]
+  },
+  "daredevils": {
+   "name": "Daredevil Hall of Fame",
+   "banner": "THEY WENT OVER. SOME CAME BACK UP.",
+   "desk": "PLEASE DO NOT GET IDEAS",
+   "colors": [
+    "#3f7f8f",
+    "#4a3a30",
+    "#24406b"
+   ],
+   "hello": "The walls are covered in people who were told not to.",
+   "prize": 50,
+   "done": "You read every plaque. You now want to do something stupid. The barrel ride is by the river.",
+   "people": [
+    [
+     "clerk3",
+     -4.6,
+     7.5,
+     2,
+     "swing",
+     "Everybody asks if it hurts. Ask the barrel.",
+     "My uncle went over in a fridge. He still talks about the shelves.",
+     "The ride by the river is safer. Slightly. There is a form."
+    ]
+   ],
+   "items": [
+    {
+     "at": [
+      -9.6,
+      -5.6,
+      0
+     ],
+     "prop": "barrel",
+     "title": "GLADYS P., 1901-ISH",
+     "text": "First over the falls in a barrel. She sent the cat first. The cat never forgave anybody."
+    },
+    {
+     "at": [
+      -4.8,
+      -6.1,
+      0
+     ],
+     "prop": "tightrope",
+     "r": 1.25,
+     "title": "THE GREAT ALMOST",
+     "text": "Crossed the gorge on a rope while cooking an omelette. The omelette did not make it."
+    },
+    {
+     "at": [
+      0,
+      -6.1,
+      0
+     ],
+     "prop": "jetski",
+     "r": 1.2,
+     "title": "ROBBIE-ISH, 1995-ISH",
+     "text": "Jet ski, parachute, confidence. He packed two of the three."
+    },
+    {
+     "at": [
+      4.8,
+      -6.1,
+      0
+     ],
+     "prop": "snowman",
+     "title": "THE MAN IN THE FRIDGE",
+     "text": "Went over in a refrigerator. He said the light really does go off."
+    },
+    {
+     "at": [
+      9.6,
+      -5.6,
+      0
+     ],
+     "prop": "form",
+     "title": "THE WAIVER",
+     "text": "Nine hundred pages. More people have been hurt by the waiver than by the water."
+    },
+    {
+     "at": [
+      11,
+      -0.6,
+      -1
+     ],
+     "prop": "samosa",
+     "r": 1.05,
+     "title": "THE CHUTNEY INCIDENT",
+     "text": "A festival barrel, 80 kilos of green chutney, one loose rope. The mist was delicious for a week."
+    },
+    {
+     "at": [
+      -11,
+      -0.6,
+      1
+     ],
+     "prop": "barrel",
+     "title": "BARREL, CHIPS, LAST YEAR",
+     "text": "Recovered from the river near a cave. Smells of ketchup. The police are still looking for a man in a poncho."
+    },
+    {
+     "at": [
+      -6.4,
+      1.8,
+      1
+     ],
+     "prop": "goose",
+     "title": "THE GOOSE THAT WENT OVER",
+     "text": "Forty-one times. On purpose. It just likes it."
+    }
+   ]
+  },
+  "mirrormaze": {
+   "name": "Mirror, Mirror, Rent",
+   "maze": 1,
+   "hello": "The way out is at the far corner. So are you. So are you.",
+   "prize": 40,
+   "won": "%t in the maze. You were looking good from every side.",
+   "coward": "You left by the way in, after %. You were very brave in all of them.",
+   "signs": [
+    "ARE YOU SURE?",
+    "NICE HAIR",
+    "THIS IS YOU\n(also)",
+    "NOT THE EXIT",
+    "WARMER",
+    "COLDER",
+    "YOU LOOK TIRED",
+    "CALL YOUR MOTHER"
+   ]
+  },
+  "houserent": {
+   "name": "House of Rent",
+   "hello": "The door locks behind you. A voice asks for first and last.",
+   "prize": 100,
+   "won": "%t inside. You screamed %n times. They gave your deposit back, which is the most frightening part.",
+   "coward": "You lasted %. The house kept your deposit.",
+   "notice": "NOTICE\nOF RENT\nINCREASE\n\n$1,200\n→ $4,850\n\nstarting\nYESTERDAY",
+   "signs": [
+    [
+     "THE VIEWING\n(42 people are ahead of you)",
+     -8.6,
+     3.2,
+     9.82,
+     4.6,
+     0.9,
+     "s"
+    ],
+    [
+     "FORMER TENANTS",
+     -0.2,
+     3.5,
+     9.82,
+     4,
+     0.5,
+     "s"
+    ],
+    [
+     "THIS WAY\nIT GETS WORSE",
+     10.6,
+     2.6,
+     4.84,
+     2,
+     0.8,
+     "n"
+    ],
+    [
+     "THE KITCHEN\nShared. With what, we don't know.",
+     2,
+     3.3,
+     0.16,
+     5,
+     0.8,
+     "n"
+    ],
+    [
+     "THE BASEMENT\nAlso called a garden suite",
+     2,
+     3.3,
+     -0.16,
+     5,
+     0.8,
+     "s"
+    ],
+    [
+     "LAUNDRY: $9\nHOPE: EXTRA",
+     11.84,
+     2.2,
+     -2.6,
+     2.4,
+     1,
+     "e"
+    ],
+    [
+     "THE BILL",
+     0,
+     3.75,
+     -9.86,
+     3.4,
+     0.6,
+     "n"
+    ],
+    [
+     "BREATHING FEE\nAPPLIES HERE",
+     8.6,
+     2.4,
+     -9.86,
+     2.6,
+     1,
+     "n"
+    ]
+   ],
+   "pops": [
+    {
+     "what": "landlord",
+     "on": [
+      2.6,
+      7.4
+     ],
+     "near": 1.8,
+     "from": [
+      6.4,
+      -3,
+      7.4
+     ],
+     "to": [
+      5,
+      0,
+      7.6
+     ],
+     "ry": -1,
+     "say": "First. Last. And a little something for the smell.",
+     "sound": "boom"
+    },
+    {
+     "what": "raccoon",
+     "on": [
+      9.6,
+      4.2
+     ],
+     "near": 1.9,
+     "from": [
+      11.4,
+      -2.6,
+      1.6
+     ],
+     "to": [
+      10,
+      0,
+      2
+     ],
+     "ry": 0,
+     "say": "(It lives here. It pays less than you.)",
+     "sound": "crash"
+    },
+    {
+     "what": "mould",
+     "on": [
+      4,
+      2.6
+     ],
+     "near": 1.7,
+     "from": [
+      1.4,
+      -2.6,
+      1.4
+     ],
+     "to": [
+      1.8,
+      0,
+      2.2
+     ],
+     "ry": 1,
+     "say": "I was here first. I pay nine hundred.",
+     "sound": "splat"
+    },
+    {
+     "what": "hand",
+     "on": [
+      -9.8,
+      -1
+     ],
+     "near": 2,
+     "from": [
+      -7,
+      -3,
+      -2.6
+     ],
+     "to": [
+      -7.6,
+      0.1,
+      -2.4
+     ],
+     "ry": -1,
+     "size": 1.2,
+     "say": "Is that… my deposit?",
+     "sound": "thud"
+    },
+    {
+     "what": "landlord",
+     "on": [
+      0,
+      -2.2
+     ],
+     "near": 1.7,
+     "from": [
+      3.4,
+      4.6,
+      -2
+     ],
+     "to": [
+      3,
+      0,
+      -2.2
+     ],
+     "ry": -1,
+     "size": 1.1,
+     "say": "I need the unit back. For my… son.",
+     "sound": "boom"
+    },
+    {
+     "what": "notice",
+     "on": [
+      2.4,
+      -7.5
+     ],
+     "near": 1.8,
+     "from": [
+      -0.6,
+      5,
+      -7.4
+     ],
+     "to": [
+      -0.4,
+      0.1,
+      -7.4
+     ],
+     "ry": 1,
+     "say": "NOTICE OF RENT INCREASE.",
+     "sound": "boom"
+    },
+    {
+     "what": "raccoon",
+     "on": [
+      -6.4,
+      -7.4
+     ],
+     "near": 1.6,
+     "from": [
+      -8.6,
+      -2.6,
+      -9
+     ],
+     "to": [
+      -8.4,
+      0,
+      -8.6
+     ],
+     "ry": 0,
+     "say": "(It would like you to know it is a co-signer.)",
+     "sound": "crash"
+    }
+   ]
+  },
+  "ministryfear": {
+   "name": "Ministry of Fear",
+   "hello": "Please take a number. You are 4,812. They are serving 7. It is going down.",
+   "prize": 100,
+   "won": "%t inside. You jumped %n times. Your file is now older than you. Here is a refund, in six to eight weeks. Fine, here.",
+   "coward": "You left after %. You have lost your place in line.",
+   "notice": "FORM\n5257-ZZ\n\nPART 1\nOF 900\n\nUSE BLACK\nINK ONLY\n(not that\nblack)",
+   "signs": [
+    [
+     "WAITING ROOM A\n(for Waiting Room B)",
+     -8.4,
+     3.2,
+     9.82,
+     4.6,
+     0.9,
+     "s"
+    ],
+    [
+     "THIS WAY\nTHAT WAY IS CLOSED",
+     10.6,
+     2.6,
+     4.84,
+     2,
+     0.8,
+     "n"
+    ],
+    [
+     "FILES: A TO A",
+     0,
+     3.4,
+     3.84,
+     4,
+     0.5,
+     "n"
+    ],
+    [
+     "YOUR CALL IS IMPORTANT TO US",
+     0,
+     3.4,
+     0.16,
+     6,
+     0.5,
+     "n"
+    ],
+    [
+     "SERVICE COUNTER",
+     2,
+     3.4,
+     -0.16,
+     5,
+     0.6,
+     "s"
+    ],
+    [
+     "PLEASE HAVE READY:\neverything",
+     11.84,
+     2.2,
+     -2.6,
+     2.8,
+     1,
+     "e"
+    ],
+    [
+     "RECORDS OF RECORDS",
+     0,
+     3.6,
+     -9.86,
+     5,
+     0.6,
+     "n"
+    ],
+    [
+     "ALMOST DONE\n(68 to 214 weeks)",
+     -8.2,
+     3.1,
+     -9.86,
+     3.2,
+     0.9,
+     "n"
+    ]
+   ],
+   "pops": [
+    {
+     "what": "skeleton",
+     "on": [
+      1.6,
+      7.4
+     ],
+     "near": 1.8,
+     "from": [
+      5,
+      -2.4,
+      7.4
+     ],
+     "to": [
+      4.2,
+      0,
+      7.4
+     ],
+     "ry": -1,
+     "size": 1.5,
+     "say": "Are you in the line? I am also in the line.",
+     "sound": "boom"
+    },
+    {
+     "what": "drawers",
+     "on": [
+      8,
+      2.4
+     ],
+     "near": 1.8,
+     "from": [
+      5.6,
+      -2.8,
+      3.6
+     ],
+     "to": [
+      5.6,
+      0,
+      2.6
+     ],
+     "ry": 0,
+     "say": "We found your file. It is somebody else's.",
+     "sound": "crash"
+    },
+    {
+     "what": "copier",
+     "on": [
+      -1,
+      2.2
+     ],
+     "near": 1.8,
+     "from": [
+      -4,
+      -2.6,
+      2
+     ],
+     "to": [
+      -3.6,
+      0,
+      2.2
+     ],
+     "ry": 1,
+     "say": "BOTH SIDES. BOTH SIDES. BOTH SIDES.",
+     "sound": "alarm"
+    },
+    {
+     "what": "clerk",
+     "on": [
+      -9.8,
+      -1
+     ],
+     "near": 2,
+     "from": [
+      -6.6,
+      -2.6,
+      -2.6
+     ],
+     "to": [
+      -7.4,
+      0,
+      -2.6
+     ],
+     "ry": -1,
+     "size": 1.15,
+     "say": "Do you have an appointment?",
+     "sound": "boom"
+    },
+    {
+     "what": "stamp",
+     "on": [
+      1.4,
+      -2.4
+     ],
+     "near": 1.7,
+     "from": [
+      4,
+      5,
+      -2.6
+     ],
+     "to": [
+      3.8,
+      0,
+      -2.6
+     ],
+     "ry": -1,
+     "say": "DENIED. Next.",
+     "sound": "boom"
+    },
+    {
+     "what": "form",
+     "on": [
+      3,
+      -7.5
+     ],
+     "near": 1.8,
+     "from": [
+      0,
+      5,
+      -7.5
+     ],
+     "to": [
+      0,
+      0.1,
+      -7.5
+     ],
+     "ry": 1,
+     "say": "You missed page 700.",
+     "sound": "boom"
+    },
+    {
+     "what": "clerk",
+     "on": [
+      -6,
+      -7.4
+     ],
+     "near": 1.5,
+     "from": [
+      -8.4,
+      -2.6,
+      -8.8
+     ],
+     "to": [
+      -8.2,
+      0,
+      -8.4
+     ],
+     "ry": 0,
+     "size": 1.1,
+     "say": "One more thing. We need the first thing again.",
+     "sound": "alarm"
+    }
+   ]
+  }
+ },
+ "games": {
+  "deadlords": {
+   "kind": "popper",
+   "name": "Deadlords",
+   "lead": "They came back. They want it on the first of the month.",
+   "how": "Tap the landlords. Leave the tenants alone. Keys: arrows to aim, Space to shoot.",
+   "scene": "flats",
+   "rows": 3,
+   "cols": 3,
+   "sec": 30,
+   "bad": "landlord",
+   "good": "tenant",
+   "splat": "#f3b429",
+   "shot": "swing",
+   "oops": [
+    "Tenant! −20",
+    "He just moved in −20",
+    "She pays on time −20"
+   ],
+   "none": "They raised the rent. Try again.",
+   "prizes": [
+    {
+     "at": 60,
+     "cash": 8,
+     "say": "Rent frozen for a month. You get your money back."
+    },
+    {
+     "at": 140,
+     "cash": 25,
+     "say": "A whole building set free. $25 and a sticker."
+    },
+    {
+     "at": 220,
+     "cash": 40,
+     "plush": 1,
+     "say": "Landlord season is over. $40 and a plush raccoon."
+    }
+   ]
+  },
+  "dinogolf": {
+   "kind": "golf",
+   "name": "Prehistoric Putt",
+   "lead": "Three holes. The dinosaurs do not respect par.",
+   "how": "Pull back from the ball and let go. Keys: left and right to aim, hold Space for power.",
+   "low": true,
+   "one": "HOLE IN ONE!",
+   "under": "Under par. Smug.",
+   "par": "Par. Very Canadian.",
+   "over": [
+    "Over par.",
+    "The dinosaur laughed.",
+    "That counts."
+   ],
+   "mercy": "Nine shots. We'll call it nine.",
+   "none": "The course record is safe.",
+   "prizes": [
+    {
+     "at": 12,
+     "cash": 12,
+     "say": "Respectable. Your game was free."
+    },
+    {
+     "at": 9,
+     "cash": 30,
+     "say": "Better than the dinosaur. $30."
+    },
+    {
+     "at": 7,
+     "cash": 60,
+     "plush": 1,
+     "say": "The dinosaur wants a rematch. $60 and a plush T. rex."
+    }
+   ],
+   "holes": [
+    {
+     "par": 2,
+     "tee": [
+      56,
+      168
+     ],
+     "cup": [
+      364,
+      168
+     ],
+     "walls": [
+      [
+       190,
+       40,
+       22,
+       94
+      ],
+      [
+       190,
+       196,
+       22,
+       94
+      ]
+     ],
+     "sand": [
+      [
+       270,
+       196,
+       70,
+       60
+      ]
+     ]
+    },
+    {
+     "par": 3,
+     "tee": [
+      60,
+      250
+     ],
+     "cup": [
+      360,
+      84
+     ],
+     "walls": [
+      [
+       130,
+       120,
+       20,
+       170
+      ],
+      [
+       260,
+       40,
+       20,
+       170
+      ]
+     ],
+     "sand": [
+      [
+       300,
+       60,
+       34,
+       60
+      ]
+     ],
+     "movers": [
+      [
+       196,
+       160,
+       30,
+       34,
+       70,
+       1.3
+      ]
+     ]
+    },
+    {
+     "par": 4,
+     "tee": [
+      56,
+      80
+     ],
+     "cup": [
+      214,
+      250
+     ],
+     "walls": [
+      [
+       110,
+       40,
+       18,
+       170
+      ],
+      [
+       128,
+       192,
+       120,
+       18
+      ],
+      [
+       300,
+       110,
+       18,
+       180
+      ]
+     ],
+     "sand": [
+      [
+       320,
+       220,
+       80,
+       50
+      ]
+     ],
+     "movers": [
+      [
+       256,
+       120,
+       30,
+       30,
+       50,
+       1.7
+      ],
+      [
+       160,
+       226,
+       26,
+       26,
+       24,
+       2.4
+      ]
+     ]
+    }
+   ]
+  },
+  "whack": {
+   "kind": "popper",
+   "name": "Whack-a-Raccoon",
+   "lead": "Green bin day. They know the schedule better than you.",
+   "how": "Tap the raccoons. Do not hit the skunk. Keys: arrows to aim, Space to whack.",
+   "scene": "bins",
+   "bin": "ORGANICS",
+   "rows": 2,
+   "cols": 4,
+   "sec": 30,
+   "bad": "raccoon",
+   "good": "skunk",
+   "splat": "#fffaf0",
+   "shot": "whack",
+   "oops": [
+    "SKUNK! −20",
+    "Oh no. −20",
+    "You smell that? −20"
+   ],
+   "none": "The raccoons have voted. They are keeping the park.",
+   "prizes": [
+    {
+     "at": 60,
+     "cash": 5,
+     "say": "Your money back, slightly chewed."
+    },
+    {
+     "at": 140,
+     "cash": 15,
+     "say": "The raccoons respect you now. $15."
+    },
+    {
+     "at": 220,
+     "cash": 25,
+     "plush": 1,
+     "say": "Garbage peace in our time. $25 and a plush raccoon."
+    }
+   ]
+  },
+  "hoops": {
+   "kind": "hoops",
+   "name": "Definitely Regulation Hoops",
+   "lead": "The hoop is the right size. The hoop is also moving.",
+   "how": "Tap where the hoop is going to be. Keys: left and right to aim, Space to throw.",
+   "balls": 10,
+   "swish": "SWISH!",
+   "good": [
+    "In!",
+    "Off the glass!",
+    "Bucket!"
+   ],
+   "miss": [
+    "Rim.",
+    "So close.",
+    "Air."
+   ],
+   "none": "The hoop says better luck next year. So do the Talons.",
+   "prizes": [
+    {
+     "at": 40,
+     "cash": 5,
+     "say": "Warm. Have your five dollars."
+    },
+    {
+     "at": 80,
+     "cash": 15,
+     "say": "On fire. $15."
+    },
+    {
+     "at": 120,
+     "cash": 30,
+     "plush": 1,
+     "say": "A scout looked up. $30 and a plush talon."
+    }
+   ]
+  },
+  "bottles": {
+   "kind": "bottles",
+   "name": "The Milk Bottles",
+   "lead": "Six bottles, three balls. One of them is glued. We're not supposed to say.",
+   "how": "Tap once to line up, again to throw. Key: Space.",
+   "all": "ALL OF THEM!",
+   "good": [
+    "Crash!",
+    "Down they go!",
+    "That one had cream."
+   ],
+   "miss": [
+    "Swing and a miss.",
+    "It wobbled!",
+    "Glued."
+   ],
+   "none": "The bottles win. The bottles always win.",
+   "prizes": [
+    {
+     "at": 30,
+     "cash": 5,
+     "say": "Half of them. Five dollars."
+    },
+    {
+     "at": 60,
+     "cash": 15,
+     "say": "Not bad. $15."
+    },
+    {
+     "at": 100,
+     "cash": 25,
+     "plush": 1,
+     "say": "Even the glued one! $25 and a plush moose."
+    }
+   ]
+  }
+ },
+ "street": [
+  {
+   "look": "beaverman",
+   "at": [
+    357.4,
+    543.9,
+    0
+   ],
+   "pose": "wave",
+   "bounce": 1,
+   "verb": "Take a photo · $5",
+   "tip": 5,
+   "call": "Photos! Five bucks!",
+   "say": [
+    "Smile. I can't see you. The eyes are painted on.",
+    "It is 41 degrees in here. I have a degree in marine biology.",
+    "Thank you. You are now my best friend and also my lunch."
+   ]
+  },
+  {
+   "look": "magician",
+   "at": [
+    380.6,
+    543.8,
+    0
+   ],
+   "pose": "wide",
+   "verb": "Watch the trick · $10",
+   "tip": 10,
+   "call": "Pick a card! Any card!",
+   "say": [
+    "Is this your card? No? Then it is a very good trick. For somebody else.",
+    "And your ten dollars… is gone! Thank you, goodnight.",
+    "I sawed a lease in half once. Both halves went up."
+   ]
+  },
+  {
+   "look": "statueman",
+   "at": [
+    386.8,
+    548.4,
+    2
+   ],
+   "pose": "point",
+   "face": "calm",
+   "verb": "Talk",
+   "call": "",
+   "say": [
+    "…",
+    "… (He has not moved since May.)",
+    "… is it five yet? Forget I spoke."
+   ]
+  },
+  {
+   "look": "hillcouple1",
+   "at": [
+    368.6,
+    543.8,
+    0
+   ],
+   "pose": "facepalm",
+   "call": "This is our honeymoon.",
+   "say": [
+    "He booked the falls view. It is a picture of the falls.",
+    "We came for the falls. We have been in the fudge for three hours."
+   ]
+  },
+  {
+   "look": "hillcouple2",
+   "at": [
+    368.9,
+    543.6,
+    -1
+   ],
+   "pose": "phone",
+   "call": "It said ocean view!",
+   "say": [
+    "It was non-refundable. So is she.",
+    "We are having a wonderful time. Please send help."
+   ]
+  },
+  {
+   "look": "barker",
+   "at": [
+    376.2,
+    543.9,
+    0
+   ],
+   "pose": "cheer",
+   "bounce": 0.6,
+   "call": "The scariest number wins!",
+   "say": [
+    "House of Rent! A man came out last week and moved to Alberta!",
+    "Two haunted houses. One is rent. One is paperwork. Real people chose this.",
+    "You look like you have a deposit. Come in, come in."
+   ]
+  },
+  {
+   "look": "busker",
+   "at": [
+    352.9,
+    548.4,
+    2
+   ],
+   "pose": "dance",
+   "bounce": 0.8,
+   "verb": "Tip the busker · $5",
+   "tip": 5,
+   "call": "This one's about parking!",
+   "say": [
+    "Thank you! This next one is about my landlord. They're all about my landlord.",
+    "I used to play stadiums. Outside them.",
+    "Five dollars! That's six thousand streams!"
+   ]
+  },
+  {
+   "look": "hilltourist",
+   "at": [
+    371,
+    543.7,
+    0
+   ],
+   "pose": "phone",
+   "call": "Which way are the falls?",
+   "say": [
+    "We walked past them. My wife says that was them.",
+    "Is this America? It feels like America. It smells like fudge.",
+    "I bought a magnet. The magnet was forty dollars. It's a good magnet."
+   ]
+  },
+  {
+   "look": "psychic",
+   "at": [
+    388.6,
+    548.3,
+    2
+   ],
+   "pose": "offer",
+   "verb": "Hear your future · $20",
+   "tip": 20,
+   "call": "I see… paperwork.",
+   "say": [
+    "I see a letter. It says please resubmit.",
+    "I see water. A lot of water. Wait, no. That's the falls.",
+    "You will meet somebody tall. He will want your parking spot.",
+    "Your lucky number is 4,812. Your number is not being served."
+   ]
+  }
+ ],
+ "carts": [
+  {
+   "at": [
+    345.8,
+    548.6,
+    2
+   ],
+   "name": "HOT DOGS",
+   "color": "#c9302c"
+  },
+  {
+   "at": [
+    366.2,
+    543.5,
+    0
+   ],
+   "name": "SUGAR SHACK\nlemonade",
+   "color": "#f3b429"
+  },
+  {
+   "at": [
+    379.4,
+    548.5,
+    2
+   ],
+   "name": "POPCORN",
+   "color": "#c9302c"
+  },
+  {
+   "at": [
+    393,
+    543.4,
+    0
+   ],
+   "name": "PONCHOS $15",
+   "color": "#2f7f8f"
+  }
+ ]
+}

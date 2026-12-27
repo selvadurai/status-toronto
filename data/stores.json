@@ -1,6 +1,7 @@
 {
   "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
   "goods": {
+    "fudgemaple": { "name": "Maple fudge, one kilo", "price": 18, "health": 35, "about": "Your dentist just felt something." }, "fudgeplain": { "name": "Plain fudge", "price": 14, "health": 30, "about": "For people who also order plain pizza." }, "fudgepoutine": { "name": "Poutine fudge", "price": 20, "health": 45, "about": "Why. (It is very good.)" }, "magnet": { "name": "Falls magnet", "price": 40, "keep": "magnet", "about": "It says NIAGRA. They printed nine thousand." }, "snowglobe": { "name": "Snow globe", "price": 25, "keep": "snowglobe", "about": "The only snow left this season." },
     "maple": { "name": "Maple syrup, travel size", "price": 24, "health": 20, "about": "Allowed on the bridge. Not allowed on the plane." }, "perfume": { "name": "Perfume, Eau de 401", "price": 90, "keep": "perfume", "about": "Notes of brake light and regret. Dates notice." }, "choco": { "name": "Giant triangle chocolate", "price": 14, "health": 30, "about": "Only exists in airports and at borders." },
     "helmet": { "name": "Motorcycle helmet", "price": 180, "keep": "helmet", "wear": 1, "about": "You fall off for much less money." },
     "chips": { "name": "Ketchup chips", "price": 3, "health": 10, "about": "The national vegetable." },
@@ -53,6 +54,8 @@
     "dhabaM": "dhaba", "roastS": "roast", "pattyS": "patty", "roastU": "roast", "roastH": "roast", "roastG": "roast", "fruit": "fruit"
   },
   "counters": {
+    "fudgeN": {"says": "Free sample? It is one sample. We remember faces.", "sells": ["goods:fudgemaple", "goods:fudgeplain", "goods:fudgepoutine", "goods:choco"]},
+    "mapleN": {"says": "Everything is maple. The magnets are maple. I am maple.", "sells": ["goods:maple", "goods:magnet", "goods:snowglobe", "goods:perfume", "outfit:summer"]},
     "libertyBF": { "says": "Welcome! Milk on the left, everything else on the right. Do you have ID? For the milk.", "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:hunting_rifle", "ammo:hunting_rifle", "goods:chips", "goods:helmet"] },
     "dutyfree": { "says": "Lockers are free. Perfume is $90. We make it back on the perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"] },
     "bikesO": { "says": "Nobody NEEDS a motorcycle. That is the whole business model.", "sells": ["goods:helmet", "ride:scooter", "ride:dirtbike", "ride:sportbike"] },
