@@ -10,6 +10,67 @@
   "other": "Your first mission has to be finished before you can roam. This starts a second game, just after Mission 2, in an empty slot. Your own game stays as it is.",
   "full": "You need Mission %n for that, and all three save slots are full. Try it from a game that is far enough."
  },
+ "cheats": {
+  "title": "CHEAT ACTIVATED",
+  "ended": "CHEAT ENDED",
+  "before": "Start or load a game first. Then type the cheat.",
+  "mark": "Cheats used",
+  "spared": [
+   "You should be WASTED. The word you typed says no.",
+   "That one hit you. You did not notice. Your grandmother is proud.",
+   "Too much milk in the blood. Nothing happened."
+  ],
+  "words": {
+   "brampton": {
+    "do": "ammo",
+    "toggle": 1,
+    "name": "Brampton",
+    "text": "Unlimited ammo. No reloading. No questions",
+    "off": "Ammo costs money again"
+   },
+   "haryana": {
+    "do": "lives",
+    "toggle": 1,
+    "name": "Haryana",
+    "text": "You cannot be WASTED. You can still be arrested",
+    "off": "You are made of normal parts again"
+   },
+   "dosa": {
+    "do": "cash",
+    "name": "Dosa",
+    "text": "+$100,000. The crispy kind"
+   },
+   "naan": {
+    "do": "arms",
+    "name": "Naan",
+    "text": "Every weapon, full. What does not fit in your hands is at home"
+   },
+   "chai": {
+    "do": "stars",
+    "name": "Chai",
+    "text": "The police have gone for chai"
+   },
+   "doubledouble": {
+    "do": "coffee",
+    "name": "Double Double",
+    "text": "+15 health and very fast feet"
+   },
+   "snowday": {
+    "do": "snow",
+    "toggle": 1,
+    "name": "Snow day",
+    "text": "No school. No grip either",
+    "off": "The snow has apologised"
+   },
+   "401": {
+    "do": "traffic",
+    "toggle": 1,
+    "name": "401",
+    "text": "The road is empty. This has never happened before",
+    "off": "Everybody is back. In the left lane"
+   }
+  }
+ },
  "visits": [
     {"codes": ["fly", "flying", "pilot", "wings", "plane", "helicopter", "island"], "gift": "air", "at": "islandair", "back": 3, "needs": 27, "from": "milestone6", "title": "Pilot", "text": "Wings, a parachute, two planes and a helicopter. They are parked outside. Nobody taught you to land."},
     {"codes": ["loonieair", "flights", "airplane"], "at": "airport", "back": 3, "needs": 27, "from": "milestone6", "flag": "flights", "title": "Loonie Air", "text": "The desk is inside the doors. Buffalo is fifteen seconds away. The snack costs $9."},

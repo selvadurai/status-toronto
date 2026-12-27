@@ -9,7 +9,7 @@
       this.G = G; this.map = G.map; this.fleet = G.fleet; this.cars = []; this.parked = new Map(); this.taken = new Map(); this.off = false; this.t = 0; this.scan = 0;
       const ty = G.data.vehicles.types; this.bag = Object.keys(ty).flatMap((k) => Array(ty[k].traffic).fill(k)); this.tram = 0;
     }
-    get want() { const h = this.G.world.hour, q = this.G.q.cars; const e = this.G.player.car && this.G.map.nearest(this.G.focus.x, this.G.focus.z); return this.off || this.G.indoors ? 0 : Math.round(q * (e && e.e.barrier && e.d < 20 ? 1.5 : 1) * (h < 5 ? 0.4 : h < 7 || h > 22 ? 0.65 : 1) * Math.max(1, Math.min(this.rush || 1, 30 / q))); }
+    get want() { const h = this.G.world.hour, q = this.G.q.cars; const e = this.G.player.car && this.G.map.nearest(this.G.focus.x, this.G.focus.z); return this.off || this.none || this.G.indoors ? 0 : Math.round(q * (e && e.e.barrier && e.d < 20 ? 1.5 : 1) * (h < 5 ? 0.4 : h < 7 || h > 22 ? 0.65 : 1) * Math.max(1, Math.min(this.rush || 1, 30 / q))); }
     /** the highway you are on, if everybody else is on it too */
     get jam() { const P = this.G.focus, n = this.rush > 1 && this.G.player.car && this.G.map.nearest(P.x, P.z, (e) => e.barrier); return n && n.d < 24 ? n : null; }
 

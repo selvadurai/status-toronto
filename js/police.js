@@ -133,7 +133,7 @@
     /** seconds beside you before it is over: longer at a car door, and longer after each try at the same mission */
     patience(car) { const O = this.R.officer; return (car ? O.door : O.hold) * this.G.hard.time * (1 + 0.35 * this.mercy()); }
     mercy() { const M = this.G.missions.now; return M && this.soft && this.soft.id === M.id ? Math.min(3, this.soft.n) : 0; }
-    wasted(why) { this.end('wasted', null, why); }
+    wasted(why) { if (this.G.cheats.spare()) return; this.end('wasted', null, why); }
     end(kind, cop, why) {
       const G = this.G, P = G.player; if (this.held || !G.playing || G.busy) return; this.held = { kind, t: 0, cop, why }; this.grab = 0; if (G.missions.now) this.soft = { id: G.missions.now.id, n: this.mercy() + 1 }; G.phone.quiet(); G.hush(); G.wheel.close(); if (this.hidden) this.unhide(); G.controls.clear(); G.event(kind); G.stats[kind] = (G.stats[kind] || 0) + 1; G.slowmo = 0.32; const v = P.car; if (kind === 'busted') { if (v) { const s = v.at(v.hw + 0.7, 0.2, new V3()); v.vel.set(0, 0, 0); P.leave(true); P.warp(s.x, s.z, v.yaw); } P.arms = 'up'; G.sound.play('busted'); } else { if (v && !why) { P.leave(true); } if (!v || !why) P.fall(P.vel.x * 0.4, P.vel.z * 0.4, 99); G.sound.play('wasted'); } for (const q of this.cops) { q.foe = false; q.arm(null); if (!q.ko && q.state !== 'down') q.state = 'cop'; }
       document.body.classList.add('fade'); const f = $('fate'); f.className = kind; f.querySelector('b').textContent = kind === 'busted' ? 'BUSTED' : 'WASTED'; f.querySelector('span').textContent = why === 'lake' ? this.R.lake : ''; f.hidden = false; G.locked = true; G.canDrive = false; setTimeout(() => this.after(kind, why), 3300);
