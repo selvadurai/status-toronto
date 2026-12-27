@@ -249,6 +249,7 @@
     { "id": "roastY", "name": "Northern Roast", "icon": "food", "at": [329, 186], "district": "york", "build": "eatery", "hours": [0, 24] },
     { "id": "estoY", "name": "Esto Gas", "icon": "shop", "at": [307.6, 184.2], "district": "york", "build": "mart", "hours": [0, 24] },
     { "id": "beerY", "name": "The Beer Depot", "icon": "shop", "at": [350.6, 186.2], "district": "york", "build": "mart", "hours": [10, 21] },
+    { "id": "bikesO", "name": "Midlife Cycles", "icon": "shop", "at": [83, 318], "yaw": 0, "district": "oakville", "build": "mart", "hours": [9, 21], "about": "Motorcycles for dentists" },
     { "id": "golfO", "name": "Glen Mortgage Golf Club", "icon": "park", "at": [126, 334.6], "district": "oakville", "build": "golf", "about": "Closed until May" },
     { "id": "northside", "name": "Northside plaza", "icon": "shop", "at": [375, 119.2], "district": "northyork", "build": "plaza", "about": "Ree's office. It has no door" },
     { "id": "yorkgate", "name": "Yorkgate mall", "icon": "shirt", "at": [400.5, 122], "district": "northyork", "build": "mallN", "opens": "Milestone 7" },

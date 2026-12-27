@@ -4,7 +4,7 @@
     "dent": { "heat": 0.2 }, "prank": { "heat": 0.06 }, "fight": { "heat": 0.32 }, "crew": { "heat": 0.1 }, "steal": { "heat": 0.75, "least": 1 }, "jack": { "heat": 1, "least": 1 }, "hitrun": { "heat": 0.55, "least": 1 }, "cop": { "heat": 0.7, "least": 2, "sure": true },
     "gun": { "heat": 0.6, "least": 1 }, "shoot": { "heat": 0.7, "least": 2, "loud": true }, "boom": { "heat": 1.2, "least": 3, "loud": true, "sure": true }, "rob": { "heat": 1, "least": 2, "sure": true }, "fake": { "heat": 1, "least": 2, "sure": true }, "run": { "heat": 0.8, "least": 1, "sure": true }
   },
-  "care": 0.55, "callTime": 4.5, "cool": [0, 11, 17, 25, 34, 44], "cars": [0, 1, 2, 3, 4, 4], "ring": [0, 45, 65, 90, 120, 150], "view": 40,
+  "care": 0.55, "bikes": 0.35, "callTime": 4.5, "cool": [0, 11, 17, 25, 34, 44], "cars": [0, 1, 2, 3, 4, 4], "ring": [0, 45, 65, 90, 120, 150], "view": 40,
   "officer": { "hp": 75, "power": 7, "run": 5.3, "hold": 1, "door": 2.6 },
   "door": "They are at your door. Drive!",
   "bail": { "share": 0.1, "min": 50, "max": 5000, "hours": 6 }, "bill": { "acts": [100, 500, 2000, 2000], "hours": 8 },

@@ -1,5 +1,6 @@
 {
   "_about": "One control at a time. key: keyboard text, with {action} replaced by the key you have set. touch: for thumbs. pad: for a gamepad. done: what finishes the lesson (or it ends with the step).",
+  "wheelie": { "key": "Hold [{hand}] while you hold [{up}] to lift the front wheel. Let go before it lets go of you.", "touch": "Hold [Drift] while you hold [Gas] to lift the front wheel. Let go in time.", "pad": "Hold [A] while you pull [RT] to lift the front wheel. Let go in time.", "sec": 9 },
   "move": { "key": "Walk with [{up}] [{left}] [{down}] [{right}]. Drag the mouse to look around.", "touch": "Slide your left thumb to walk. Slide your right thumb to look around.", "pad": "Left stick walks. Right stick looks around." },
   "run": { "key": "Hold [{run}] to run", "touch": "Push the stick all the way out to run", "pad": "Press the left stick to run", "done": "run" },
   "enter": { "key": "Stand by the door and press [{act}]", "touch": "Stand by the door and tap the yellow button", "pad": "Stand by the door and press [X]" },

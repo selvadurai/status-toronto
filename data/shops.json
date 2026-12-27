@@ -58,6 +58,7 @@
     "lcbN": {"sign": "LCB-NO", "sub": "Your ID is expired. So is the cooler.", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "size": [26, 13], "high": 5.2, "window": "ALL SALES FINAL\nSO ARE YOU"},
     "lcbM": {"sign": "LCB-NO", "sub": "Now with a parking lot", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "yaw": 180, "size": [26, 13], "high": 5.2, "window": "TASTING BAR\nCLOSED FOR GOOD"},
     "petroN": {"sign": "NORTHERN PETRO", "sub": "Fuel and feelings", "bg": "#b9242c", "fg": "#ffffff", "wall": "#e9e6dc", "trim": "#b9242c", "size": [15, 8], "gas": "REGULAR\n193.9 (sorry)", "window": "WASHROOM KEY:\nLOST"},
+    "bikesO": {"sign": "MIDLIFE CYCLES", "sub": "Your wife said yes. We called.", "bg": "#26262b", "fg": "#f3b429", "wall": "#d9d3c4", "trim": "#26262b", "size": [18, 11], "lot": 12, "window": "HELMETS\n(PLEASE)"},
     "petroU": {"sign": "NORTHERN PETRO", "sub": "Last gas before the next gas", "bg": "#b9242c", "fg": "#ffffff", "wall": "#e9e6dc", "trim": "#b9242c", "size": [15, 8], "gas": "REGULAR\n201.9 (laugh)", "window": "ICE SCRAPERS\nALL YEAR"},
     "mackU": {"sign": "MACK'S MART", "sub": "Open. Always. Help.", "bg": "#c9302c", "fg": "#ffe9a8", "wall": "#e9dcc0", "trim": "#c9302c", "size": [17, 9], "lot": 12, "window": "HOT DOGS\nROTATING SINCE MAY"},
     "lcbU": {"sign": "LCB-NO", "sub": "Closes at nine. Like you.", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "size": [26, 13], "high": 5.2, "window": "SENIORS DAY\nEVERY DAY"},

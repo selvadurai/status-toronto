@@ -24,7 +24,7 @@
     // ---------------------------------------------------------------- Rocky's custom shop
     /** the car turns slowly while you spend */
     shop(v) {
-      const G = this.G, R = this.R.shop, no = v.bike ? 'bike' : v.id === 'police' ? 'police' : BIG.has(v.id) ? 'big' : G.police.stars ? 'hot' : ''; if (no) { G.sound.play('no'); G.ui.toast(R.no[no], 5); return; }
+      const G = this.G, R = this.R.shop, no = v.bike ? 'bike' : v.id.startsWith('police') ? 'police' : BIG.has(v.id) ? 'big' : G.police.stars ? 'hot' : ''; if (no) { G.sound.play('no'); G.ui.toast(R.no[no], 5); return; }
       v.vel.set(0, 0, 0); v.mods = { ...(v.mods || {}) }; const P = G.player; P.char.root.visible = false; let live = true, a = v.yaw + 0.7, last = performance.now(), tab = this.tab || 'paint'; const keep = [G.cam.position.clone(), G.cam.fov]; G.sound.play('door'); G.ui.hud(false);
       const spin = (t) => { if (!live) return; requestAnimationFrame(spin); a += Math.min(0.05, (t - last) / 1000) * 0.35; last = t; const tall = innerHeight > innerWidth, wide = innerWidth > innerHeight, d = tall ? 8.6 : 6.6, H = v.spec.size[2], side = wide ? 1.5 : 0, y = v.pos.y + H * 0.6 + (tall ? -1.5 : 0), c = G.cam; c.fov = 46; c.position.set(v.pos.x + Math.sin(a) * d, v.pos.y + H * 0.6 + 1.7, v.pos.z + Math.cos(a) * d); c.lookAt(v.pos.x + Math.cos(a) * side, y, v.pos.z - Math.sin(a) * side); c.updateProjectionMatrix(); };
       const done = () => { live = false; P.char.root.visible = true; G.cam.position.copy(keep[0]); G.cam.fov = keep[1]; G.cam.updateProjectionMatrix(); G.rig.behind(true); G.ui.hud(true); G.setPaused(false); this.save(v); if (!v.mine && !v.garaged && this.spent) G.ui.toast(R.keep, 6); this.spent = false; };

@@ -30,7 +30,7 @@
     cool(o) { const G = this.G, c = this.R.cool, car = G.player.car, k = G.indoors ? c.inside : car ? (car.bike ? c.bike : c.car) : c.foot; return ((o.cool || k) * (o.cool && car && !car.bike ? 0.75 : 1) * (this.storm ? c.storm : 1) * G.hard.cool) / (o.keeps || 1); }
     shake(v) { for (const o of this.list) if (o.got) { o.heat = Math.max(0, o.heat - v * this.R.shake * 0.5); o.hurt += v; } }
     update(dt) {
-      const G = this.G; for (const o of this.list) if (o.got && !(G.dlg && G.dlg.lock)) o.heat = Math.max(0, o.heat - this.cool(o) * dt);
+      const G = this.G; for (const o of this.list) if (o.got && !(G.dlg && G.dlg.lock)) { o.heat = Math.max(0, o.heat - this.cool(o) * dt); if (G.player.car && G.player.car.spec.rush && G.player.car.speed > 5) o.quick = (o.quick || 0) + dt; }
       G.ui.orders(this.list.map((o) => ({ food: o.food, line: o.got ? 'To ' + o.who : 'At ' + o.place, heat: o.got ? o.heat : undefined, time: o.time })));
       if (this.offer) { this.offer.life -= dt; if (this.offer.life <= 0) this.pass(true); else G.ui.offer(this.offer); }
       else if (this.online && !G.missions.now && !G.indoors && this.list.length < this.R.stack) { this.wait -= dt; if (this.wait <= 0) { const o = this.make(); if (o) { o.life = o.full = this.R.offerFor; this.offer = o; G.sound.play('order'); } const [a, b] = this.R.offerEvery; this.wait = a + Math.random() * (b - a); } }
@@ -53,7 +53,7 @@
       if (who) who.face(G.player.pos.x, G.player.pos.z); const crushed = o.hurt > 34, stars = Math.max(1, this.stars(o.heat) - (crushed ? 1 : 0)), tip = stars === 5 ? Math.round(this.R.tip * (0.6 + Math.random() * 0.6)) : stars === 4 ? Math.round(this.R.tip * 0.4) : 0, i = this.list.indexOf(o); if (i >= 0) this.list.splice(i, 1);
       G.sound.play('grab'); if (who) { who.char.pose.arms = 'offer'; G.player.arms = 'offer'; setTimeout(() => G.player.arms === 'offer' && (G.player.arms = null), 700); } this.finish(o, stars, tip); if (o.crew) G.crews.rep(o.crew, G.crews.R.rep.package); const kind = crushed ? 'crushed' : stars >= 5 ? 'good' : stars >= 3 ? 'ok' : 'bad', [id, t] = this.said(kind); if (who) { who.char.pose.arms = stars >= 4 ? 'hold' : 'hipsy'; await G.chatRaw(id, who.look, t, stars >= 4 ? 'happy' : 'mean', who, o.who); await G.sleep(500); if (G.people.actors.buyer === who) G.people.dismiss('buyer'); } this.busy = false;
     }
-    finish(o, stars, tip) { const G = this.G, r = G.save.rydr; r.deliveries++; this.rate(stars); G.pay(o.pay + tip); G.stats.bestTip = Math.max(G.stats.bestTip || 0, tip); G.sound.play(stars >= 4 ? 'star5' : stars <= 2 ? 'star1' : 'coin'); G.ui.banner(`${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}`, `+${ST.money(o.pay + tip)}`, tip ? `Tip ${ST.money(tip)}. Rating ${r.rating.toFixed(2)}` : `No tip. Rating ${r.rating.toFixed(2)}`, stars >= 4 ? 'done' : '', 2.6); G.dirty(); }
+    finish(o, stars, tip) { const G = this.G, r = G.save.rydr, fast = o.quick > 5 && !o.crew; if (fast) o.pay *= 2; r.deliveries++; this.rate(stars); G.pay(o.pay + tip); G.stats.bestTip = Math.max(G.stats.bestTip || 0, tip); G.sound.play(stars >= 4 ? 'star5' : stars <= 2 ? 'star1' : 'coin'); G.ui.banner(`${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}`, `+${ST.money(o.pay + tip)}`, (fast ? 'Sport bike: double pay. ' : '') + (tip ? `Tip ${ST.money(tip)}. Rating ${r.rating.toFixed(2)}` : `No tip. Rating ${r.rating.toFixed(2)}`), stars >= 4 ? 'done' : '', 2.6); G.dirty(); }
   }
   ST.Jobs = Jobs;
 })();

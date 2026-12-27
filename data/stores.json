@@ -1,6 +1,7 @@
 {
   "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
   "goods": {
+    "helmet": { "name": "Motorcycle helmet", "price": 180, "keep": "helmet", "wear": 1, "about": "You fall off for much less money." },
     "chips": { "name": "Ketchup chips", "price": 3, "health": 10, "about": "The national vegetable." },
     "jerky": { "name": "Gas station jerky", "price": 6, "health": 15, "about": "Best before: yes." },
     "samosa": { "name": "Counter samosa", "price": 2, "health": 12, "about": "It has seen things." },
@@ -49,6 +50,7 @@
     "dhabaM": "dhaba", "roastS": "roast", "pattyS": "patty", "roastU": "roast", "roastH": "roast", "roastG": "roast", "fruit": "fruit"
   },
   "counters": {
+    "bikesO": { "says": "Nobody NEEDS a motorcycle. That is the whole business model.", "sells": ["goods:helmet", "ride:scooter", "ride:dirtbike", "ride:sportbike"] },
     "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
     "outfitters": { "says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true },
     "styleY": { "says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"] }
