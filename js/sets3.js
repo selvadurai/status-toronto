@@ -48,5 +48,14 @@
       for (const [x, z, s] of [[4.6, 2.8, 1], [4, 3.4, 0.8], [4.8, 2, 0.7], [-5, 3.7, 0.9]]) k.box(x, 0, z, 0.7 * s, 0.6 * s, 0.6 * s, 0xc99a63, { ol: 0.7 }); W.box(4.5, 2.9, 1.3, 1.4, 0, 0.7); k.box(-1, 0.8, 4.14, 2.6, 1.2, 0.06, 0xf7f2e4, { ol: 0.5 }); for (let i = 0; i < 3; i++) k.box(-1, 0.86 + i * 0.38, 4.09, 2.6, 0.3, 0.05, 0x9c6a3c, { ol: 0.6, r: [0, 0, (i - 1) * 0.05] }); k.ball(-1.2, 2.34, 0.6, 0.14, 0xffe2a0, { glow: 2.2, ol: 0.5 });
     },
   };
+  /** the same hall, eleven guests, one song */
+  SETS.party = {
+    ...SETS.sangeet, name: 'Carrots and Chains: the party', title: 'ROCKY BARS: LIVE\nCARROTS AND CHAINS', cover: true, light: [0.92, 0.78, 0.86],
+    spots: { ...SETS.sangeet.spots, mic: [0, -3.4, 0], dad: [-10.2, 1.2, HALF], wash: [13.6, 1.8, HALF], washout: [12, 1.8, -HALF], in2: [-12.4, 7.4, HALF], in3: [-12.6, 3.6, HALF], in4: [-10.8, 6.2, HALF] },
+    build(k, W, g) {
+      SETS.sangeet.build.call(this, k, W, g); k.box(14.94, 0, 1.8, 0.12, 2.6, 1.6, 0xf7f2e4); k.box(14.88, 0.04, 1.8, 0.1, 2.4, 1.3, 0x6b9fd8); k.ball(14.8, 1.1, 1.3, 0.06, 0xf5c518, { lo: 1 }); k.sign('WASHROOM\nOccupied. Emotionally.', 14.86, 3, 1.8, 2.2, 0.66, { bg: '#fbf1d8', fg: '#24587c', ry: -HALF }); k.at(0, 0, -4.3, 0, (q) => { q.cyl(0, 0, 0, 0.24, 0.28, 0.05, 0x26232c); q.bar([0, 0.04, 0], [0, 1.42, 0], 0.02, 0x4a4f57); q.ball(0, 1.5, 0, 0.07, 0x26232c); });
+      k.sign('800 INVITED\n11 CAME\n1 IS TRUCKDAD', 9.4, 3.4, -9.84, 3.4, 1.3, { bg: '#26232c', fg: '#ffd24a' }); for (const [x, z, r] of [[-6.4, 9, 0.2], [4.4, 9.2, -0.3]]) k.at(x, 0, z, PI + r, (q) => { q.box(0, 0, 0, 1.2, 2.2, 0.06, 0xc49a3a); q.sign('CARROTS\nAND\nCHAINS', 0, 1.5, 0.04, 1.06, 1, { bg: '#26232c', fg: '#f0792b' }); q.ball(0, 0.62, 0.04, 0.24, 0xc4732f, { ol: 0.6 }); });
+    },
+  };
   ST.homeParts = { bed, sofa, door, closet };
 })();

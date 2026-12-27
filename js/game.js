@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const T = THREE, ST = window.ST, { clamp, damp, pick } = ST, V3 = T.Vector3, PI = Math.PI, $ = (id) => document.getElementById(id), _v = new V3(), _w = new V3();
-  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes', 'crews'];
+  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes', 'crews', 'ministry'];
 
   class Game {
     constructor() {
@@ -102,7 +102,7 @@
 
     // ---------------------------------------------------------------- what the action button does right now
     get action() {
-      const P = this.player, p = P.pos; if (this.police.hidden && !this.busy) return this.police.find(p); if (!this.playing || this.locked || this.busy || P.busy || P.down > 0 || this.photoOn || (this.phone.on && !this.phone.calling)) return null; if (this.phone.calling) return null; const o = this.offerAct && this.offerAct(); if (o) return o; if (P.car) return this.crews.door(p) || this.stores.door(p); if (this.indoors) return this.stores.now ? this.stores.inside(p) : this.inside(p); const j = this.jobs.find(p) || this.missions.find(p) || this.police.find(p) || this.crews.door(p) || this.stores.door(p); if (j) return j;
+      const P = this.player, p = P.pos; if (this.police.hidden && !this.busy) return this.police.find(p); if (!this.playing || this.locked || this.busy || P.busy || P.down > 0 || this.photoOn || (this.phone.on && !this.phone.calling)) return null; if (this.phone.calling) return null; const o = this.offerAct && this.offerAct(); if (o) return o; if (P.car) return this.crews.door(p) || this.stores.door(p); if (this.indoors) return this.stores.now ? this.stores.inside(p) : this.inside(p); const j = ST.glance(this, p) || this.jobs.find(p) || this.missions.find(p) || this.police.find(p) || this.crews.door(p) || this.stores.door(p); if (j) return j;
       const h = this.homes.door(p); if (h) return h; const v = this.fleet.nearest(p.x, p.z, p.y, 1.7, (q) => q.id !== 'streetcar' && !q.vendor && Math.abs(q.speed) < 9 && !q.sunk && !q.rider); if (v) return { label: v.bike ? 'Get on the e-bike' : v.mine ? "Drive your cousin's car" : `Take the ${v.spec.name || v.id}`, car: v, run: () => P.enter(v) }; return null;
     }
     act() { if (this.dlg && this.dlg.lock) { this.advance(); return; } const P = this.player, a = this.action; if (a) { a.run(); return; } if (P.car && !this.locked && !this.busy) P.leave(); }

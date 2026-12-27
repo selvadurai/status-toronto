@@ -222,5 +222,17 @@
       "after": "DOWNTOWN! You did it! The concierge asked if you were the delivery guy. I said NO, he is the RESIDENT. Then I cried again!",
       "sleep": "The man in the other tower turned off his light too."
     }
+  },
+  "wash": {
+    "price": 12,
+    "start": "Car wash: $12. Windows up. Dignity up.",
+    "lost": "The wash took off the salt, the mud and the police.",
+    "seen": "They watched you go in. They waited. One star came off with the mud.",
+    "clean": [
+      "The car is clean. It is confused.",
+      "You can see out of the back window. There was a back window!",
+      "It smells like pink."
+    ],
+    "broke": "Twelve dollars. The machine is patient. You are not rich."
   }
 }

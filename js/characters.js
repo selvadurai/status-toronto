@@ -450,7 +450,7 @@
   ST.loadCast = (data) => {
     const num = (o) => { if (typeof o === 'string' && o[0] === '#') return parseInt(o.slice(1), 16); if (Array.isArray(o)) return o.map(num); if (o && typeof o === 'object') { const r = {}; for (const k in o) r[k] = num(o[k]); return r; } return o; };
     const D = num(data), base = D.builds, cast = {};
-    const make = (key, p) => { const like = p.like ? cast[p.like] : null, b = base[p.build || 'man']; cast[key] = { ...(like || b), ...p, head: { ...(like ? like.head : b.head), ...(p.head || {}) }, face: { ...((like || b).face || {}), ...(p.face || {}) }, key }; };
+    const make = (key, p) => { if (p.like && !cast[p.like]) make(p.like, D.cast[p.like]); const like = p.like ? cast[p.like] : null, b = base[p.build || 'man']; cast[key] = { ...(like || b), ...p, head: { ...(like ? like.head : b.head), ...(p.head || {}) }, face: { ...((like || b).face || {}), ...(p.face || {}) }, key }; };
     for (const k in D.cast) make(k, D.cast[k]);
     // passers-by, mixed from lists
     const C = D.crowd, n = C.count; for (let i = 0; i < n; i++) {

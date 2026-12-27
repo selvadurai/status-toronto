@@ -8,6 +8,18 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "sunny": {"build": "man", "skin": "#c4732f", "hair": {"style": "slick", "color": "#1d1512"}, "beard": {"color": "#1d1512", "full": 1}, "stache": "#1d1512", "top": {"color": "#f0b429", "shirt": "#ffffff", "collar": "#ffffff"}, "bottom": {"color": "#f0b429"}, "feet": {"color": "#8f4a1f", "sole": "#5a3722"}, "extras": {"turban": "#d8577a", "tie": "#d8577a", "badge": "#ffffff", "glasses": "#ffffff"}, "mood": "happy"},
+    "robber1": {"build": "big", "skin": "#e3b08a", "hair": {"style": "bald", "color": "#5a3a26"}, "beard": {"color": "#7a4a26"}, "top": {"color": "#4a4338", "sleeves": "#4a4338", "puffer": 1, "zip": "#8d9299"}, "bottom": {"color": "#2f3440"}, "feet": {"color": "#26262b", "sock": "#f3f1ea"}, "extras": {"mask": "#26262b", "maskHoles": "#f3f1ea", "gloves": "#26262b"}, "mood": "mean"},
+    "robber2": {"like": "robber1", "build": "slim", "top": {"color": "#5a6a7a", "sleeves": "#5a6a7a", "cuff": "#3a4a5a"}, "extras": {"hood": 1, "facemask": "#e8a13a", "gloves": "#26262b"}, "mood": "worry"},
+    "bus1": {"build": "man", "skin": "#8a5230", "hair": {"style": "fade", "color": "#1d1512"}, "beard": {"color": "#8d8f92", "full": 1}, "top": {"color": "#2f8f8a", "puffer": 1, "zip": "#f3f1ea"}, "bottom": {"color": "#3a3f4a"}, "feet": {"kind": "boots", "color": "#5a3722", "sole": "#1f1c1b"}, "extras": {"toque": "#f3b429", "scarf": "#f3b429"}, "mood": "mean"},
+    "bus2": {"build": "woman2", "skin": "#c98a52", "hair": {"style": "bun", "color": "#b9b2a8"}, "top": {"color": "#2f8f8a", "coat": 1, "collar": "#f3b429"}, "bottom": {"color": "#3a3a40"}, "feet": {"color": "#26262b"}, "extras": {"glasses": "#1b1513", "scarf": "#f3b429", "gloves": "#26262b"}, "mood": "mean"},
+    "bus3": {"build": "big", "skin": "#5a3420", "hair": {"style": "bald", "color": "#1d1512"}, "stache": "#8d8f92", "top": {"color": "#26262b", "sleeves": "#2f8f8a", "cuff": "#2f8f8a", "zip": "#f3b429"}, "bottom": {"color": "#4a4338"}, "feet": {"color": "#f3f1ea", "sock": "#2f8f8a"}, "extras": {"cap": "#2f8f8a", "lanyard": "#f3b429"}, "mood": "tired"},
+    "busboss": {"build": "big", "skin": "#e3b08a", "hair": {"style": "side", "color": "#b9b2a8"}, "beard": {"color": "#d9d4cc", "full": 1}, "stache": "#d9d4cc", "top": {"color": "#1f5f5a", "coat": 1, "collar": "#f3b429", "zip": "#f3b429"}, "bottom": {"color": "#26262b"}, "feet": {"kind": "boots", "color": "#26262b", "sole": "#1f1c1b"}, "extras": {"cap": "#1f5f5a", "badge": "#f3b429", "gloves": "#26262b", "chain": 1}, "mood": "mean"},
+    "scratch": {"like": "guest2"},
+    "caseworker": {"build": "man", "skin": "#e9b896", "hair": {"style": "side", "color": "#8d8f92"}, "stache": "#8d8f92", "top": {"color": "#8fa39c", "shirt": "#f3f1ea", "collar": "#f3f1ea"}, "bottom": {"color": "#7a6a4a"}, "feet": {"color": "#5a3722"}, "extras": {"glasses": "#1b1513", "lanyard": "#b9242c", "tie": "#5a3f5c"}, "mood": "tired"},
+    "worker2": {"build": "woman2", "skin": "#8a5230", "hair": {"style": "bun", "color": "#1d1512"}, "top": {"color": "#5a3f5c", "coat": 0.4, "collar": "#f3f1ea"}, "bottom": {"color": "#26262b"}, "feet": {"color": "#26262b"}, "extras": {"lanyard": "#b9242c", "glasses": "#1b1513"}, "mood": "tired"},
+    "worker3": {"build": "slim", "skin": "#e3b08a", "hair": {"style": "side", "color": "#7a4a26"}, "top": {"color": "#9fb0c8", "shirt": "#f3f1ea", "collar": "#f3f1ea"}, "bottom": {"color": "#3a3f4a"}, "feet": {"color": "#26262b"}, "extras": {"lanyard": "#b9242c", "tie": "#24587c"}, "mood": "tired"},
+    "ministryguard": {"build": "big", "skin": "#c98a52", "hair": {"style": "bald", "color": "#b9b2a8"}, "stache": "#d9d4cc", "top": {"color": "#24587c", "collar": "#24587c", "zip": "#f3b429"}, "bottom": {"color": "#26262b"}, "feet": {"kind": "boots", "color": "#26262b", "sole": "#1f1c1b"}, "extras": {"cap": "#24587c", "badge": "#f3b429", "glasses": "#1b1513"}, "mood": "calm"},
     "pankaj": {
       "build": "man", "skin": "#c4732f", "hair": { "style": "side", "color": "#33211a" }, "beard": { "color": "#4a2a16" },
       "top": { "color": "#8f2c3a", "sleeves": "#a9cfe0", "vneck": "#eef2f2", "collar": "#a9cfe0", "cuff": "#dfe9ee", "trim": "#7a2431" },
@@ -145,6 +157,18 @@
     }
   },
   "voices": {
+    "sunny": {"name": "Sunny Dhillon", "rate": 9},
+    "robber1": {"name": "Robber", "rate": 6.4},
+    "robber2": {"name": "Other robber", "rate": 7},
+    "bus1": {"name": "Last Bus Crew", "rate": 6},
+    "bus2": {"name": "Last Bus Crew", "rate": 6},
+    "bus3": {"name": "Last Bus Crew", "rate": 6},
+    "busboss": {"name": "The Dispatcher", "rate": 5.4},
+    "scratch": {"name": "Supercar owner", "rate": 7},
+    "ministryguard": {"name": "Guard", "rate": 5},
+    "caseworker": {"name": "Doug", "rate": 4.6},
+    "woman1": {"name": "Somebody", "rate": 7},
+    "man1": {"name": "Somebody else", "rate": 7},
     "pankaj": { "name": "Pankaj", "rate": 6.2 },
     "cousin": { "name": "Cousin", "rate": 8.4 },
     "mom": { "name": "Mom", "rate": 6.8 },

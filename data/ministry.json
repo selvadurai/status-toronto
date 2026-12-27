@@ -1,0 +1,32 @@
+{
+  "_about": "Words for the Ministry of Status in Mission 21. files: ten lost applications, picked up by walking into them; at: metres from the middle of the room. queue: what falls on you while you drag your file up the line, and the people you pass. stamps: names on the rubber stamps. printer: what the little screen asks for, and what it says when you get it wrong.",
+  "files": [
+    { "id": "f1", "at": [-14.6, 8.2], "no": "0,214,077", "name": "Min-jun, 24", "text": "Asked for a study permit extension to finish his thesis. The thesis was about waiting times. The extension came four months after he graduated.", "why": "Lost because: filed under Fish." },
+    { "id": "f2", "at": [-8.4, -11.6], "no": "0,602,418", "name": "Adaeze, 27", "text": "Nurse. Works nights at a hospital that calls her every day to ask when she can start full time. She calls us every day too.", "why": "Lost because: somebody put a plant on it." },
+    { "id": "f3", "at": [-3.6, -5.6], "no": "0,733,190", "name": "Lucas, 22", "text": "Included a photo. The photo was the wrong size by two millimetres. Sent another. Also two millimetres. He now owns a very good ruler.", "why": "Lost because: two millimetres." },
+    { "id": "f4", "at": [1.6, 3.4], "no": "0,805,662", "name": "Gurleen, 21", "text": "Paid $24,000 to a college above a nail salon. The college closed. The nail salon wrote her a very kind reference letter.", "why": "Lost because: the college's address is now a vape shop." },
+    { "id": "f5", "at": [6.2, -8.2], "no": "0,918,355", "name": "Mateo, 29", "text": "Engineer. Built bridges back home. Here he builds sandwiches. He says the principles are similar, but the sandwich has better parking.", "why": "Lost because: overqualified." },
+    { "id": "f6", "at": [9.8, 1.2], "no": "0,951,204", "name": "Harpreet, 23", "text": "You know this one. He wrote the whole form in green pen because it was the only pen in the basement. He asked if that was okay. Nobody answered.", "why": "Lost because: green." },
+    { "id": "f7", "at": [-10.4, 1.4], "no": "0,977,031", "name": "Linh, 26", "text": "Every month she mails a card to the caseworker, to say she hopes they are well. There are thirty-one cards. All unopened. All here.", "why": "Lost because: mistaken for a birthday." },
+    { "id": "f8", "at": [16.8, 3.2], "no": "0,983,540", "name": "Yusuf, 25", "text": "Missed his sister's wedding because leaving would restart the clock. He watched it on a phone, on a break, behind a pizza oven. He danced.", "why": "Lost because: the clock was broken anyway." },
+    { "id": "f9", "at": [4.2, 11.2], "no": "0,988,201", "name": "Priya, 23", "text": "Five years. Never late once. In the box marked “Anything else we should know?” she wrote: “I am very tired, but I am fine.”", "why": "Lost because: it fell behind a cabinet. The cabinet was then renovated." },
+    { "id": "f10", "at": [13.4, 10.8], "no": "0,000,004", "name": "Walter, 81", "text": "Applied in 1974. Became a citizen, a grandfather and a curling champion some other way. Still technically next.", "why": "Not lost. NOW SERVING." }
+  ],
+  "found": "Lost file %n of 10",
+  "all": "All ten lost files. You put them on the desk, in order, where somebody has to see them.",
+  "queue": {
+    "title": "Part 1 of 3: The queue", "help": "Drag your file up the line. The higher you hold it, the faster the line moves. Audits send you back.", "keys": "Drag it, or use the arrow keys.",
+    "blocks": ["AUDIT", "HOLIDAY", "LUNCH", "NEW FORM", "AUDIT", "SYSTEM DOWN", "WRONG PEN", "2 MM", "AUDIT", "FRIDAY", "REORG", "FAX JAM"],
+    "hit": ["AUDITED. Back you go.", "Closed for a holiday nobody has heard of.", "There is a new form. It is the old form.", "Your photo is two millimetres sad.", "Try again between 9:58 and 10:02."],
+    "pass": ["You passed a man who applied by mistake.", "You passed somebody's grandfather. He says go ahead.", "You passed 40,000 people. They all looked up.", "You passed yourself, from 2019.", "You passed the inventor of the queue."],
+    "done": "Now serving: YOU"
+  },
+  "stamps": { "title": "Part 2 of 3: The stamps", "help": "Turn the desks until the red tape runs from RECEIVED to APPROVED.", "from": "RECEIVED", "to": "APPROVED", "names": ["Reviewed", "Lost", "Found", "Re-read", "Un-read", "Initialled", "Sat on", "Weighed", "Sniffed", "Forwarded", "Returned", "Blessed", "Copied", "Shredded", "Un-shredded"], "done": "APPROVED. The ink is still wet. It has been wet since 1998." },
+  "printer": {
+    "title": "Part 3 of 3: The printer", "help": "Press what the printer asks for. Then hold to pull the paper, and let go before it rips.", "pull": "Hold to pull",
+    "asks": [["Slap the side", "PC LOAD SORRY"], ["Open tray 2", "TRAY 2 IS LONELY"], ["Turn it off and on", "HAVE YOU TRIED"]],
+    "wrong": ["NO. WHY WOULD YOU DO THAT", "THAT IS THE FAX", "I WILL REMEMBER THIS"], "rip": ["RIPPED. NOW THERE ARE TWO", "THAT WAS LOAD-BEARING PAPER"], "good": ["ONE DOWN", "KEEP GOING. I HATE IT", "PRINTING... PRINTING..."],
+    "caught": "The guard looked in. You stood very still. He took you for a coat rack and hung up his coat. Then he took it back.", "steps": "Footsteps"
+  },
+  "card": { "label": "Show your status card", "good": ["Looks shiny. Move along.", "Oh. APPROVED. Sorry, sir. Have a good night.", "Is that a hologram? Nice. Go."], "bad": ["Sir, this says PROCESSING ERROR.", "I looked at it twice. That was your mistake.", "This is laminated with tape."] }
+}

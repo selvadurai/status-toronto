@@ -73,13 +73,21 @@
     keepCar(c, key) { c.keep = true; c.garaged = key; c.wanted = null; this.cars[key] = c; const e = { bay: key, type: c.id, color: c.color }; if (c.mods) e.mods = c.mods; this.S.garage = this.S.garage.filter((q) => q.bay !== key); this.S.garage.push(e); this.G.dirty(); }
     marks() { const out = []; for (const k in this.cars) { const v = this.cars[k]; if (v && !v.gone && v !== this.G.player.car) out.push({ x: v.pos.x, z: v.pos.z, icon: 'car', name: `Your ${v.spec.name}` }); } return out; }
 
+    // ---------------------------------------------------------------- the car wash: nobody looks inside
+    wash(P) { const M = this.G.map.places; let b = null, d = 1e9; for (const id in M) { const w = M[id].wash; if (!w || this.G.shut(w.x, w.z)) continue; const q = hop(w, P); if (q < d) { d = q; b = w; } } return b; }
+    /** drive in, stop, wait for the brushes */
+    washing(dt) {
+      const G = this.G, v = G.player.car, R = this.R.wash; this.dry = (this.dry || 0) - dt; const W = this.wet; if (W) { W.t -= dt; if (G.player.car !== W.v) { this.wet = null; W.v.dead = false; return; } W.v.vel.multiplyScalar(Math.exp(-9 * dt)); for (let i = 0; i < 2; i++) G.fx.puff(W.v.pos.x + (Math.random() - 0.5) * 3.4, 1 + Math.random() * 2, W.v.pos.z + (Math.random() - 0.5) * 5.4, 0, -0.8, 0, 0.16 + Math.random() * 0.2, 0.8, pick([0xffffff, 0xd8f0fa, 0xf7c9dc]), 1, 0.4); if (!G.sound.limit('scrub', 420)) G.sound.play('splash', { v: 0.5 }); if (W.t <= 0) { W.v.dead = false; this.wet = null; this.dry = 40; const p = G.police, n = p.stars; if (n) { if (p.seen) { p.heat = Math.max(0, n - 1); p.setStars(n - 1); G.ui.toast(R.seen, 5); } else { p.clear(); G.sound.play('clear'); G.ui.toast(R.lost, 5); } } else G.ui.toast(pick(R.clean), 4); G.event('wash'); } return; }
+      if (!v || v.bike || this.dry > 0 || G.busy) return; const w = this.wash(v.pos); if (!w || hop(w, v.pos) > 2.6) return; if (Math.abs(v.speed) > 5) return; if (G.save.cash < R.price && !G.missions.now) { this.dry = 6; G.ui.toast(R.broke); return; } G.pay(-Math.min(G.save.cash, R.price)); this.wet = { v, t: 3.4 }; v.dead = true; G.sound.play('till'); G.ui.toast(R.start, 3);
+    }
+
     // ---------------------------------------------------------------- signs on the lawn
     sign(id) {
       const G = this.G, h = this.list[id], p = G.map.places[h.place], q = p.sign || { x: p.door.x + 3.4, z: p.door.z + 1, yaw: p.yaw || 0 }, near = hop(q, G.player.pos) < 170, state = !h.price || !this.did(h.since) ? '' : this.deed(id) ? 'sold' : 'sale', old = this.signs[id]; if (old && (old.state !== state || !near)) { old.g.removeFromParent(); delete this.signs[id]; } if (!near || !state || this.signs[id]) return;
       const k = new Kit(), L = h.sign[state]; k.box(0, 0, 0, 0.12, 2.1, 0.12, 0xf7f2e4); k.box(0.62, 2.02, 0, 1.36, 0.1, 0.1, 0xf7f2e4); for (const s of [0.24, 1.1]) k.bar([s, 2.02, 0], [s, 1.86, 0], 0.012, 0x8d959b, { ol: 0.3 }); k.box(0.67, 0.86, 0, 1.2, 1, 0.06, 0xf3f1ea); for (const r of [0, PI]) k.sign(L, 0.67, 1.36, r ? -0.04 : 0.04, 1.14, 0.94, { bg: state === 'sold' ? '#2f7f4f' : '#b9242c', fg: '#ffffff', ry: r, border: 0 }); const g = k.build(); g.position.set(q.x, G.world.ground(q.x, q.z, 0), q.z); g.rotation.y = q.yaw; G.scene.add(g); this.signs[id] = { g, state };
     }
 
-    update(dt) { const G = this.G; if (!G.playing) return; this.raiding(dt); this.t -= dt; if (this.t > 0) return; this.t = 1; if (!G.indoors) for (const id in this.list) this.sign(id); if (G.scene_ || G.busy) return; if (!G.missions.now) { this.bills(); if (!G.indoors) this.garage(); } }
+    update(dt) { const G = this.G; if (!G.playing) return; this.raiding(dt); this.washing(dt); this.t -= dt; if (this.t > 0) return; this.t = 1; if (!G.indoors) for (const id in this.list) this.sign(id); if (G.scene_ || G.busy) return; if (!G.missions.now) { this.bills(); if (!G.indoors) this.garage(); } }
   }
 
   /** things Rocky did to a car */
