@@ -41,12 +41,12 @@
     stop() { const c = this.clip; if (!c) return; this.clip = null; if (this.G.player.arms === 'dance') this.G.player.arms = null; }
     update(dt) {
       const G = this.G, P = G.player; if (this.clip) this.roll(dt); this.perform(dt); if ((this.t -= dt) > 0) return; this.t = 0.8; const f = G.focus, h = G.world.hour, most = G.q.people < 8 ? 2 : G.q.people < 12 ? 3 : 4, shows = most * 2 + 1;
-      const L = G.indoors || G.missions.now ? [] : this.R.groups.map((g, i) => [i, stop(g, h) ? Math.hypot(g.at[0] - f.x, g.at[1] - f.z) : 1e9]).filter((q) => q[1] < 85).sort((a, b) => a[1] - b[1]).filter((q, i, A) => (this.R.groups[q[0]].show ? A.slice(0, i).filter((r) => this.R.groups[r[0]].show).length < shows : A.slice(0, i).filter((r) => !this.R.groups[r[0]].show).length < most)).map((q) => q[0]);
+      const L = G.indoors || G.missions.now ? [] : this.R.groups.map((g, i) => [i, stop(g, h) && !G.shut(g.at[0], g.at[1]) ? Math.hypot(g.at[0] - f.x, g.at[1] - f.z) : 1e9]).filter((q) => q[1] < 85).sort((a, b) => a[1] - b[1]).filter((q, i, A) => (this.R.groups[q[0]].show ? A.slice(0, i).filter((r) => this.R.groups[r[0]].show).length < shows : A.slice(0, i).filter((r) => !this.R.groups[r[0]].show).length < most)).map((q) => q[0]);
       for (const i in this.out) if (!L.includes(+i)) this.drop(i); for (const i of L) if (!this.out[i]) this.put(i);
     }
     put(i) {
       const G = this.G, g = this.R.groups[i], y = G.world.ground(g.at[0], g.at[1], 0), ids = g.who.map(([look, dx, dz, face, arms, say, more], j) => { const id = `crowd${i}_${j}`, a = G.people.actor(id, look, g.at[0] + dx, g.at[1] + dz, (face * PI) / 180, {}); a.char.pose.arms = arms; const m = more || {}; if (m.lift) { a.floor = y + m.lift; a.pos.y = a.floor; } if (m.hold) a.char.hold(small('hold_' + m.hold, HOLD[m.hold]), 'R'); a.act = { say, ...m }; a.rest = arms; a.home = a.yaw; return id; });
-      const sheet = ST.atlas, city = g.at[1] > 800 ? 'atlasS' : g.at[0] > 350 ? 'atlasD' : 'atlasE'; ST.atlas = ST[city]; const props = (g.props || []).map(([kind, dx, dz, face, t]) => { const k = new ST.Kit(); PROPS[kind](k, t); const m = k.build(); m.position.set(g.at[0] + dx, y, g.at[1] + dz); m.rotation.y = (face * PI) / 180; G.scene.add(m); return m; }); ST.atlas = sheet; this.out[i] = { ids, props, show: g.show, mem: { props }, x: g.at[0], z: g.at[1] };
+      const sheet = ST.atlas, city = g.at[1] > 800 ? (g.at[0] > 450 ? 'atlasU' : 'atlasS') : g.at[0] > 350 ? 'atlasD' : 'atlasE'; ST.atlas = ST[city]; const props = (g.props || []).map(([kind, dx, dz, face, t]) => { const k = new ST.Kit(); PROPS[kind](k, t); const m = k.build(); m.position.set(g.at[0] + dx, y, g.at[1] + dz); m.rotation.y = (face * PI) / 180; G.scene.add(m); return m; }); ST.atlas = sheet; this.out[i] = { ids, props, show: g.show, mem: { props }, x: g.at[0], z: g.at[1] };
     }
     /** drums, oranges, a goose in a hat, and people who have figured it all out */
     perform(dt) {

@@ -399,6 +399,7 @@
     {"id": "northwood", "name": "CFB Northwood", "icon": "badge", "at": [269, 15.4], "district": "northwood", "build": "northwood", "about": "A tank, a flag, and a lot of soup"},
     {"id": "oldbarn", "name": "The quiet barn", "icon": "park", "at": [193, 56], "district": "northwood", "build": "oldbarn", "about": "Nothing in here"},
     {"id": "luckyrapids", "name": "Lucky Rapids", "icon": "star", "at": [362, 519.6], "district": "niagara", "build": "casino", "about": "Slots, tables, poker and no clocks"},
+    {"id": "lookout", "name": "Falls Lookout", "icon": "star", "at": [400, 567], "district": "niagara", "build": "lookout", "about": "The railing, the mist, and everybody's elbows"},
     {"id": "strip", "name": "Honeymoon Hill", "icon": "star", "at": [371, 545], "district": "niagara", "build": "strip", "about": "Museums, haunted houses, rides, fudge"},
     {"id": "waxworks", "name": "Wax People of Note", "icon": "park", "at": [355, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "Wax. Mostly"},
     {"id": "houserent", "name": "House of Rent", "icon": "park", "at": [377.4, 541.7], "yaw": 0, "district": "niagara", "build": "fun", "about": "A haunted house with a lease"},

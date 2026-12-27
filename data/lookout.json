@@ -1,0 +1,26 @@
+{
+ "_about": "The promenade by the Falls. x and z in metres. round: the lookout (x, z, how wide). scopes: coin binoculars (x, z, facing). beds: flower beds (x, z, wide, long).",
+ "name": "NIAGARA FALLS",
+ "back": "FALLS THIS WAY. YOU CANNOT MISS IT.",
+ "spot": [500, 1931],
+ "round": [501, 1937, 10],
+ "scopes": [[510.4, 1926, 110], [510.6, 1932, 130], [510.6, 1938, 140], [510.4, 1944, 150], [510.4, 1950, 160], [510.4, 1839, 90], [510.4, 1833, 90]],
+ "beds": [[486.4, 1826, 1.8, 16], [486.4, 1856, 1.8, 20], [486.4, 1892, 1.8, 22], [486.4, 1920, 1.8, 14], [486.4, 1952, 1.8, 16]],
+ "benches": [[507.4, 1829, 90], [507.4, 1843, 90], [507.4, 1954, 120], [494, 1915.4, 180], [499, 1915.4, 180]],
+ "carts": [
+  {"at": [491, 1922.4], "face": 90, "color": "#5fb3e0", "sign": "DRY PONCHOS", "bg": "#ffffff", "fg": "#24587c"},
+  {"at": [490.6, 1946], "face": 90, "color": "#c9302c", "sign": "MAPLE ICE $14", "bg": "#fff8e6", "fg": "#c9302c"},
+  {"at": [490.6, 1839], "face": 90, "color": "#f0792b", "sign": "HOT DOG, WET", "bg": "#26262b", "fg": "#ffd24a"},
+  {"at": [502.6, 1957.6], "face": 200, "color": "#8f5fd0", "sign": "LOST HUSBANDS", "bg": "#f7f2e4", "fg": "#5a3a90"}
+ ],
+ "boards": [
+  {"t": "DO NOT CLIMB\nTHE RAILING\nIt has been tried.\nSee: BARREL.", "at": [508.4, 1923], "face": -90, "w": 2.6, "h": 1.6, "bg": "#f5c518", "fg": "#26262b"},
+  {"t": "PHOTO WITH THE FALLS $30\nFalls not included", "at": [505.6, 1914.6], "face": 180, "w": 3.2, "h": 1.2, "bg": "#a8326e", "fg": "#ffffff"},
+  {"t": "THE FALLS\nOpen since: 12,000 years\nClosed: never\nWashroom: 2 km", "at": [489.2, 1931], "face": 90, "w": 2.8, "h": 1.7, "bg": "#24587c", "fg": "#ffffff"}
+ ],
+ "flags": [[492, 1961], [495, 1961.6], [498, 1962], [489, 1960.4], [491, 1815.6], [494, 1815.6], [497, 1815.6]],
+ "lamps": [[508.6, 1824], [508.6, 1836], [508.6, 1847], [508.6, 1917], [492.6, 1926], [492.6, 1950], [508.6, 1956]],
+ "clock": [491, 1909.6],
+ "buses": [447, 1884, 464, 1902],
+ "look": {"ask": "Binoculars: $2", "price": 2, "poor": "It wants two dollars. You have a button and a receipt.", "done": "Clack. The falls continue without you.", "see": ["Water. A LOT of water. You were warned.", "A bird. It is also looking at you. It paid nothing.", "A boat full of blue ponchos, screaming together. It looks like joy, or a refund.", "A man on the other side, looking at you with binoculars. You both wave. You both stop.", "Mist. The most expensive mist of your life.", "The hotel has forty floors. Every curtain is open. You look away.", "A rainbow. It ends at the parking lot. Of course it does.", "A sign: SMILE, YOU ARE ON THE OTHER BINOCULARS."]}
+}
