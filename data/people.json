@@ -427,6 +427,17 @@
     }
   },
   "voices": {
+    "rake": {"name": "Rake", "rate": 5.4},
+    "rakechain": {"name": "Rake", "rate": 5.4},
+    "rakeguard": {"name": "Nigel, security", "rate": 6},
+    "rakeeng": {"name": "The engineer", "rate": 6},
+    "rakechef": {"name": "The chef", "rate": 6},
+    "pattyaunt": {"name": "Auntie Vee", "rate": 6},
+    "overtime": {"name": "Bruno Overtime", "rate": 6},
+    "night1": {"name": "The Night Shift", "rate": 6},
+    "night2": {"name": "The Night Shift", "rate": 6},
+    "night3": {"name": "The Night Shift", "rate": 6},
+    "night4": {"name": "The Night Shift", "rate": 6},
     "queen1": {"name": "Gardina Expressway", "rate": 5.5},
     "queen2": {"name": "Anita Deposit", "rate": 5.5},
     "queen3": {"name": "Miss Appropriation", "rate": 5.5},
