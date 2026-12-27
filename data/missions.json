@@ -1227,6 +1227,7 @@
         {"do": "dismiss", "ids": ["sunny", "cop1", "cop2"]},
         {"do": "cutin", "cast": [["ree", "ree", {"at": "dhillon.near2"}], ["cousin", "cousin", {"at": "dhillon.near4"}], ["rocky", "rocky", {"at": "dhillon.mid"}]]},
         {"do": "talk", "lines": ["m33_roc_59", "m33_cou_60", "m33_ree_61", "m33_pan_62", "m33_ree_63", "m33_pan_64"]},
+        {"do": "check", "outfit": "overcoat", "player": "dhillon.near3", "hour": 20.2, "weather": "clear", "cars": [["gold", "goldheli", {"at": "dhillon.pad"}, 1]], "cast": [["ree", "ree", {"at": "dhillon.near2"}], ["cousin", "cousin", {"at": "dhillon.near4"}], ["rocky", "rocky", {"at": "dhillon.mid"}]]},
         {"do": "choice", "flag": "ending", "title": "The end, twice", "text": "There is a gold bench behind you, and there is a flight at nine.", "options": [{"label": "Take the throne", "set": "throne"}, {"label": "Fly home", "set": "home"}]},
         {"do": "give", "own": ["goldheli"], "flags": {"king": 1}},
         {"do": "ending", "flag": "ending"}
