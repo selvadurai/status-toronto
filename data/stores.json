@@ -1,6 +1,9 @@
 {
  "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
  "goods": {
+    "beefpatty": {"name": "Beef patty in coco bread", "price": 6, "health": 45, "about": "A patty inside a bread. The bread is a coat. The patty is the sun."},
+    "jerkbox": {"name": "Jerk chicken on rice and peas", "price": 14, "health": 80, "about": "It arrives with cabbage, plantain and respect."},
+    "sorrel": {"name": "Sorrel in a bottle", "price": 4, "health": 15, "about": "Cold, red, and it knows your grandmother."},
     "pinebun": {"name": "Pineapple bun", "price": 3, "health": 18, "about": "Contains no pineapple. It has never contained pineapple."},
     "eggtart": {"name": "Egg tart, still hot", "price": 3, "health": 16, "fuel": 60, "about": "You will burn your mouth. You will do it again."},
     "porkbun": {"name": "BBQ pork bun", "price": 4, "health": 25, "about": "A small warm pillow with a secret."},
@@ -106,7 +109,8 @@
   "bikesO": {"says": "Nobody NEEDS a motorcycle. That is the whole business model.", "sells": ["goods:helmet", "ride:scooter", "ride:dirtbike", "ride:sportbike"]},
   "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
   "outfitters": {"says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
-  "styleY": {"says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"]}
+  "patties": {"says": "It is hot. I said it is hot. You did not listen. They never listen.", "sells": ["goods:beefpatty", "goods:jerkbox", "goods:sorrel"]},
+    "styleY": {"says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"]}
  },
  "inside": {
     "lucky8": {"clerk": "marketclerk", "goods": "sacks8", "sells": ["durian", "lychee", "tealeaf", "chips", "energy", "maple"], "rob": {"cash": [300, 700], "cams": 2, "fight": 0.3, "alarm": 0.2, "stars": 2}},

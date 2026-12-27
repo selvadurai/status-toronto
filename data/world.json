@@ -12,7 +12,7 @@
     { "id": "brampton", "name": "Brampton", "sub": "home", "rect": [70, 74, 132, 71], "build": true, "act": 1 },
     { "id": "downtown", "name": "Downtown", "sub": "the goal", "rect": [378, 224, 106, 80], "build": true, "act": 1 },
     { "id": "york", "name": "York", "sub": "first jobs", "rect": [270, 165, 95, 75], "act": 1, "opens": "Mission 5", "needs": 5, "build": true, "roads": ["Black Creek Drive"], "gate": [[318, 163.4, 0, 22]], "fence": [[270, 165, 315.8, 165], [320.2, 165, 365, 165], [270, 240, 365, 240], [270, 165, 270, 240], [365, 165, 365, 240]] },
-    { "id": "northyork", "name": "North York", "sub": "Northside Crew", "rect": [360, 55, 120, 85], "act": 2, "opens": "Mission 10", "needs": 10, "build": true, "roads": ["Keele Street", "Bathurst Street"], "gate": [[388, 143.4, 0, 22], [438, 143.4, 0, 22]], "fence": [[360, 140, 385.8, 140], [390.2, 140, 435.8, 140], [440.2, 140, 480, 140], [360, 55, 480, 55], [360, 55, 360, 140], [480, 55, 480, 140]] },
+    { "id": "northyork", "name": "North York", "sub": "Northside Crew", "rect": [347, 55, 133, 85], "act": 2, "opens": "Mission 10", "needs": 10, "build": true, "roads": ["Keele Street", "Bathurst Street"], "gate": [[388, 143.4, 0, 22], [438, 143.4, 0, 22]], "fence": [[347, 140, 385.8, 140], [390.2, 140, 435.8, 140], [440.2, 140, 480, 140], [347, 55, 480, 55], [347, 55, 347, 140], [480, 55, 480, 140]] },
     { "id": "scarborough", "name": "Scarborough", "sub": "rival turf", "rect": [497, 158, 143, 88], "act": 2, "opens": "Mission 20", "needs": 20, "build": true, "roads": ["McCowan Road", "Markham Road"], "gate": [[527, 162, 0, 22], [578, 162, 0, 22]], "fence": [[497, 158, 524.8, 158], [529.2, 158, 575.8, 158], [580.2, 158, 640, 158], [497, 158, 497, 246], [640, 158, 640, 246]] },
     { "id": "vaughan", "name": "Vaughan", "sub": "Wonderland North", "rect": [225, 75, 122, 48], "act": 1, "build": true, "roads": ["Jane Street", "Edgeley Boulevard"] },
     { "id": "mississauga", "name": "Mississauga", "sub": "chop shops", "rect": [96, 215, 88, 52], "act": 3, "opens": "Mission 8", "needs": 8, "build": true, "roads": ["Hurontario Street", "Burnhamthorpe Road"], "gate": [[168, 160, 0, 22], [91, 252.9, 82, 22], [168.9, 267, 0, 24]], "fence": [[96, 215, 165.8, 215], [170.2, 215, 184, 215], [96, 267, 166.4, 267], [171.4, 267, 184, 267], [184, 215, 184, 267], [96, 215, 96, 249.4], [96, 254, 96, 267]] },
@@ -120,7 +120,7 @@
     { "name": "Keele Street", "type": "avenue", "pts": [[388, 152], [388, 136], [388, 112], [388, 86]] },
     { "name": "Bathurst Street", "type": "avenue", "pts": [[438, 152], [438, 136], [438, 112], [438, 86]] },
     { "name": "Permit Road", "type": "street", "pts": [[413, 136], [413, 112], [413, 86]] },
-    { "name": "Lineup Road", "type": "street", "pts": [[364, 136], [364, 112], [364, 86]] },
+    { "name": "Jane Street", "type": "street", "pts": [[364, 136], [364, 112], [364, 86]] },
     { "name": "Idling Avenue", "type": "street", "pts": [[463, 136], [463, 112], [463, 86]] },
     { "name": "Sheppard Avenue", "type": "avenue", "pts": [[364, 136], [388, 136], [413, 136], [438, 136], [463, 136]] },
     { "name": "Finch Avenue", "type": "avenue", "pts": [[364, 112], [388, 112], [413, 112], [438, 112], [463, 112]] },
@@ -217,6 +217,10 @@
   ],
 
   "places": [
+    {"id": "rakehouse", "name": "Rake House", "icon": "star", "at": [101, 336.4], "yaw": 180, "district": "oakville", "build": "rakehouse", "about": "A rapper lives here. So do his feelings"},
+    {"id": "janefinch", "name": "Jane and Finch", "icon": "star", "at": [352.6, 112], "yaw": 90, "district": "northyork", "build": "janefinch", "about": "Towers, a plaza, and the best patties in the city"},
+    {"id": "patties", "name": "Golden Corner Patties", "icon": "food", "at": [352.8, 105.8], "yaw": 90, "district": "northyork", "build": "none", "hours": [8, 23], "about": "Hot. She said hot"},
+    {"id": "trap", "name": "The grey house", "icon": "home", "at": [356.8, 133.6], "yaw": 90, "district": "northyork", "build": "none", "about": "Everybody there works nights"},
     {"id": "heat", "name": "Heat Advisory", "icon": "note", "at": [396, 262.2], "yaw": 180, "district": "downtown", "build": "club3", "hours": [22, 27], "about": "Nightclub: soca and afrobeats, 35 degrees"},
     {"id": "cold", "name": "Cold Storage", "icon": "note", "at": [409.6, 257.8], "district": "downtown", "build": "club3", "hours": [22, 27], "about": "Nightclub: techno in a fish freezer"},
     {"id": "lord", "name": "The Landlord", "icon": "note", "at": [451.4, 262.2], "yaw": 180, "district": "downtown", "build": "club3", "hours": [22, 27], "about": "Nightclub: suits only, very expensive"},

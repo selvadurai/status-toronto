@@ -11,8 +11,11 @@
 - **Looksmaxxers and influencers** on King Street and around downtown (`js/crowd.js`, `data/crowd.json`). You can be in a video, or have your face audited.
 - **Blood** when somebody is shot, asked for by the player. It is cartoon red, it fades, and Settings can switch it off. This replaces the "no blood" line in the brief.
 
+- **Rake House in Oakville:** a gate made of rakes, driveway, pool, studio, half a basketball court, and lawn rakes that hit you in the face. The gate opens after Mission 12. The living room opens after the mission "Rake's Chain".
+- **Jane and Finch, at the west end of Finch Avenue:** two towers, a plaza with a patty shop, a court, a community garden, and the grey house with four rooms. After "Rake's Chain" it is a community kitchen.
+
 ### Next in this milestone
-Rake's mansion, the Jane and Finch corner, the gunshot rule, planes at Pearson, the jetpack, and four extra missions.
+The gunshot rule, planes at Pearson, the jetpack, and four extra missions.
 
 ## Milestone 7: city life
 

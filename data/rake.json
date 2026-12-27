@@ -1,0 +1,97 @@
+{
+ "_about": "Rake's estate in Oakville and the corner of Jane and Finch: signs, people, the house, the room with the four doors, and Rake's own songs. Rake is made up: his face, his clothes, his songs and his label. Built in js/rake.js.",
+ "rake": {
+  "needs": 13,
+  "mission": "x_rake",
+  "label": "SAD MONEY RECORDS",
+  "house": "RAKE HOUSE",
+  "hello": "A gate made of rakes. A house behind it with eleven bathrooms and one feeling.",
+  "gate": [
+   "Intercom: “Rake is not home. Rake is home, but not for you.”",
+   "Intercom: “Delivery? Leave it at the gate. Fan? Leave yourself at the gate.”",
+   "Intercom: “Mr. Rake is in his process. The process is lying down.”",
+   "Intercom: “Please step back. You are standing on a very expensive gravel.”"
+  ],
+  "climbed": "A speaker in a plant: “Sir. How did you get in here? Never mind. The front door is locked, and so is Rake.”",
+  "door": "The door has no handle. A voice says: “Rake opens for invitations. He has not opened yours.”",
+  "step": [
+   "The rake wins. It is undefeated since the invention of the lawn.",
+   "You found a rake. With your face.",
+   "That is not a trap. That is the logo."
+  ],
+  "swim": "The pool is heated to exactly the temperature of a tear.",
+  "guests": [
+   {"id": "rake", "look": "rake", "at": "rake", "arms": "talk", "say": ["You brought it back. I wrote nine songs about you. In eight of them you leave.", "I have eleven bathrooms. I have cried in nine. I am saving two.", "My new album is called “Fine.” It is four hours long.", "People think it is about the chain. It is about how the chain made me FEEL. Also it is about the chain.", "I am from here. I tell everyone I am from here. I have a map of here on my ceiling.", "You know what money cannot buy? Me neither. I have a man looking into it."]},
+   {"id": "guard", "look": "rakeguard", "at": "guard", "arms": "cross", "say": ["I guard the house. I also guard the mood.", "Twelve cameras. All of them get his good side.", "I used to protect a prime minister. He cried less."]},
+   {"id": "eng", "look": "rakeeng", "at": "eng", "arms": "hold", "say": ["I have pressed the same button for six years. It is the button that adds rain.", "He sings one line. I copy it forty times. That is the chorus. That is my mortgage.", "The secret of the sound? He records it lying down."]},
+   {"id": "chef", "look": "rakechef", "at": "chef", "arms": "cross", "say": ["He asked for “something sad, with cheese.” So: lasagna, for one, in the dark.", "I trained nine years in Lyon. Yesterday I cut the crusts off a sandwich."]}
+  ],
+  "records": [
+   "WALL OF PLATES: eleven gold, six platinum, and one from a dinner set. Nobody has told him.",
+   "“BEST SAD SONG, seven years in a row.” In the eighth year he was happy. The industry does not talk about it."
+  ],
+  "piano": [
+   "You press one key. It is in a minor key. You did not know one key could do that.",
+   "The piano sighs before you touch it."
+  ],
+  "adlib": {
+   "label": "Get on the record · $50",
+   "price": 50,
+   "title": "One word, on a Rake song",
+   "text": "The engineer points at you. A red light comes on. You have one second, and the city is listening.",
+   "words": [["“RENT!”", "RENT", "Forty times, in the chorus. Every tenant in Toronto screams it in the car."], ["“Ay, my cousin is calling.”", "Ay, my cousin is calling", "It is the realest thing on the album. Critics call it “haunting.”"], ["“SKRRT.” (like a bus)", "SKRRT", "It is a bus. Everybody knows it is a bus. The bus is in the credits."]],
+   "after": "%w is on the new Rake single. Respect +3.",
+   "again": "The engineer: “You already have a word on it. Two words is a feature. Features cost money.”",
+   "respect": 3
+  },
+  "music": {
+   "id": "rake",
+   "name": "Sad Money Radio",
+   "dj": "Rake",
+   "color": "#8fe0c8",
+   "gain": 1,
+   "songs": [{"name": "Left on Read (In My Helicopter)", "bpm": 76, "root": 43, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "box", "low": "x.....x.x.......", "high": "....x.......x...", "hat": "x.x.x.x.x.x.xxx.", "voice": "keys", "lead": ["b...9...7.......", "9...7...5...7...", "7...9...b...c...", "b.......9......."], "bass": ["0...............", "5...............", "3...............", "4.......4......."], "bars": 32, "slide": 1}, {"name": "Eleven Bathrooms", "bpm": 144, "root": 41, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "trap", "low": "x.......x..x....", "high": "........x.......", "hat": "x.x.x.xxx.x.x.x.", "voice": "bell", "lead": ["7...a...9.......", "7...5...4.......", "5...7...9...a...", "9.......7......."], "bass": ["0.........0.....", "5.........5.....", "3.........3.....", "4.........4....."], "bars": 32, "slide": 1}, {"name": "Fine (I Am Not)", "bpm": 84, "root": 45, "scale": [0, 2, 4, 5, 7, 9, 11], "kit": "box", "low": "x...x.....x.....", "high": "....x.......x...", "hat": "x.xxx.x.x.xxx.x.", "voice": "piano", "lead": ["b.9.b...9.7.....", "a.8.a...8.6.....", "9.7.9...7.5.....", "8...9...b......."], "bass": ["0.....0.........", "6.....6.........", "5.....5.........", "4.....4........."], "bars": 32}],
+   "lines": ["This one is about a parking spot.", "This one is about her. And her lawyer."]
+  }
+ },
+ "jane": {
+  "name": "Jane and Finch",
+  "mission": "x_rake",
+  "rect": [
+   344,
+   79,
+   20,
+   60
+  ],
+  "hello": "Jane and Finch. Best patties in the city. Slowest elevators in the world.",
+  "towers": [
+   ["15 JANE GATE", "Elevator 1 of 3 works.\nWe do not say which."],
+   ["25 JANE GATE", "Heat: on in July.\nAsk about June."]
+  ],
+  "row": [
+   {"sign": "GOLDEN CORNER PATTIES", "bg": "#f5c518", "fg": "#8a1f1f"},
+   {"sign": "JANE'S BRAIDS", "bg": "#6b2f86", "fg": "#ffe9f4"},
+   {"sign": "SUDS LAW LAUNDROMAT", "bg": "#2f7fb0", "fg": "#ffffff"},
+   {"sign": "FRIDGE REPAIR & GOSSIP", "bg": "#fbf1d8", "fg": "#24507a"},
+   {"sign": "FINCH & CHIPS", "bg": "#1f4f6c", "fg": "#ffd24a"},
+   {"sign": "TAX RETURN OF THE KING", "bg": "#26232c", "fg": "#f5c518"},
+   {"sign": "ONE LOVE RECORDS", "bg": "#1f7f4a", "fg": "#ffd24a"},
+   {"sign": "PHO TWO ONE SIX", "bg": "#c9302c", "fg": "#ffffff"}
+  ],
+  "mural": "WE LIVE HERE.\nWE ALWAYS DID.",
+  "court": "NEXT BASKET WINS\nsince 1994",
+  "garden": "COMMUNITY GARDEN\nTomatoes: ask. Kale: take. Please take the kale.",
+  "trap": {
+   "knock": ["A slot opens. Two eyes. “Wrong house.” The slot closes. The house has nine cameras and no garden.", "“We are a normal family. We all work nights.” Eleven voices say it at the same time.", "A sign on the door: NO SOLICITORS. NO POLICE. NO DAY SHIFT."],
+   "signs": ["NOT A TRAP HOUSE", "SMILE. SMILE. SMILE.\nSMILE. (4 cameras)"],
+   "after": "JANE STREET KITCHEN",
+   "aftersub": "Free dinner, 6 pm.\nBring a chair if you have one."
+  },
+  "kitchen": {
+   "name": "Jane Street Kitchen",
+   "hello": "The same house. The windows open now.",
+   "cast": [{"id": "cook1", "look": "pattyaunt", "at": [-6.6, 2.2, 0.4], "arms": "hold", "say": ["This was a counting room. Now we count plates.", "One hundred and forty dinners last night. The oven has never been so proud."]}, {"id": "cook2", "look": "tenantj", "at": [4, -6.4, -0.6], "arms": "offer", "say": ["You are the one who cleaned the place. With a very loud broom.", "We kept the reinforced door. It keeps the soup warm."]}, {"id": "cook3", "look": "baller2", "at": [5.4, 14.4, -2.4], "arms": "cup", "say": ["Second plate. Do not tell her. She knows.", "I sat where a man counted money. The chair is still too good."]}],
+   "help": {"label": "Pay for tonight’s dinner · $200", "price": 200, "respect": 2, "say": ["Two hundred dollars. One hundred and forty plates. The math only works here.", "She writes your name on the board. She spells it right the first time."], "done": "Tonight is paid for. Come back tomorrow."}
+  }
+ }
+}
