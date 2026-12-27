@@ -234,7 +234,7 @@
     { "id": "park", "name": "Cricket ground", "icon": "park", "at": [160, 90], "district": "brampton", "build": "park" },
 
     { "id": "tower6", "name": "The 6 Tower", "icon": "tower", "at": [390, 273], "district": "downtown", "build": "tower6", "about": "A lift to an open deck over the whole city" },
-    { "id": "aquarium", "name": "Ripplez Aquarium", "icon": "park", "at": [397, 268], "district": "downtown", "build": "aquarium", "opens": "Milestone 7" },
+    { "id": "aquarium", "name": "Ripplez Aquarium", "icon": "park", "at": [397, 268], "district": "downtown", "build": "aquarium", "about": "Sharks, a tunnel, an octopus with a system" },
     { "id": "union", "name": "Union Station", "icon": "train", "at": [412, 275], "district": "downtown", "build": "union", "about": "WENT trains to everywhere it goes, and the subway" },
     {"id": "wentB", "name": "Brampton Station", "icon": "train", "at": [123, 145], "district": "brampton", "build": "went", "track": {"x": -885, "z": -162, "yaw": 0, "far": 333.5, "grand": 1}, "about": "WENT trains to Union"},
     {"id": "wentM", "name": "Mississauga Station", "icon": "train", "at": [176, 232], "track": {"yaw": 90}, "district": "mississauga", "build": "went", "about": "WENT trains along the lake"},

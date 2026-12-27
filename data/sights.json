@@ -1,0 +1,102 @@
+{
+ "_about": "Ripplez Aquarium, the turning restaurant, the edge walk and the jump off The 6 Tower. a = compass degrees on the deck (0 south, 90 east, 180 north, 270 west). Rooms and rules: js/sights.js.",
+ "aquarium": {
+  "name": "Ripplez Aquarium",
+  "price": 44,
+  "hours": [
+   9,
+   23
+  ],
+  "closed": "A sign: OPEN 9 AM TO 11 PM. THE FISH ARE ASLEEP. SOME OF THEM. WE CANNOT TELL.",
+  "stars": "“Sir, the police cannot swim. Please take them somewhere dry.”",
+  "poor": "$44. That is more than most fish make.",
+  "hello": [
+   "It smells like the lake, but expensive.",
+   "Every ticket saves one fish. They will not say which one."
+  ],
+  "pool": [
+   "It feels like a wet phone case.",
+   "The ray looked at you. You have been judged by a pancake.",
+   "You touched a ray. The ray would like to speak to your manager."
+  ],
+  "feed": {
+   "verb": "Feed the fish · %n",
+   "price": 8,
+   "say": ["Sixty fish arrived. They all have your phone number now.", "The shark watched you feed everyone else. He is making a list.", "The small orange one got nothing. He is used to it. He is an intern."]
+  },
+  "octo": {
+   "sign": "OLLIE KNOWS WHO WINS",
+   "verb": "Ask Ollie about tonight · %n",
+   "price": 20,
+   "right": 64,
+   "pick": "Ollie put one arm on a flag: %t. The other seven arms are not sure. (He is right about two times in three.)"
+  },
+  "turtle": {
+   "sign": "SHELLEY\nRare. Ninety-one years old.\nHas a permanent address.",
+   "say": ["Shelley blinked. It took a minute. You felt better about everything.", "Shelley is ninety-one. She has never paid rent. She IS the house."],
+   "gone": ["A note: “Shelley is on a wellness holiday. Please stop calling.”"]
+  },
+  "cast": [
+   {"id": "desk", "look": "aquaclerk", "at": [-7.8, 18.4, 1.57], "arms": "swing", "say": ["Straight through the tunnel. The walkway does the walking.", "People ask if the sharks are fed. We say yes. We do not say what.", "The octopus made more than me last year."]},
+   {"id": "kid", "look": "customer4", "at": "a", "arms": "point", "say": ["That shark has a scar. He got it from a Zamboni. I was told that.", "I come here to think. The fish do not ask how the job search is going."]},
+   {"id": "couple", "look": "customer2", "at": "b", "arms": "phone", "say": ["I have been filming this ray for forty minutes. It has ten likes. They are from the aquarium.", "We broke up in this tunnel. Then we got back together at the jellyfish."]},
+   {"id": "diver", "look": "diver", "at": "c", "arms": "hipsy", "say": ["I clean the glass from the INSIDE. My degree is in marine biology. And also in accounting.", "The big one is called The Landlord. I did not name him. He named himself."]}
+  ]
+ },
+ "table": {
+  "name": "Three Sixty-ish",
+  "sign": "THREE SIXTY-ISH\nThe room turns. So do you.",
+  "hello": [
+   "The whole room turns once an hour. The prices turn your stomach right away."
+  ],
+  "waiter": [
+   "“The view is free. The chair is not.”",
+   "“Your table has moved. It is over there now. It will be back.”",
+   "“We have still, sparkling, or whatever is going past the window.”"
+  ],
+  "food": [
+   {"name": "One scallop", "price": 38, "about": "It is lonely on purpose.", "health": 15, "say": ["It was very good. It was one."]},
+   {"name": "Prime rib, going round", "price": 96, "about": "You start it facing the lake and finish it facing Mississauga.", "health": 70, "say": ["You ate the whole of downtown. +70 health."]},
+   {"name": "Tower butter chicken", "price": 64, "about": "They call it “spiced tomato velouté”.", "health": 60, "say": ["It is butter chicken. It is butter chicken in a hat."]},
+   {"name": "Bread basket", "price": 19, "about": "The bread is free everywhere else in the world.", "health": 20, "say": ["You put two in your pocket. The waiter saw. The waiter has also done this."]}
+  ],
+  "cast": [
+   {"id": "host", "look": "waiter", "at": [2.8, 3.6, 0.4], "arms": "offer", "say": ["Would sir like the window? They are ALL the window.", "A man proposed here in June. It took so long that she said yes in Etobicoke."]},
+   {"id": "g1", "look": "guest2", "at": "a", "arms": "cup", "say": ["I got up to use the washroom. When I came back, my wife was in the east."]},
+   {"id": "g2", "look": "guest1", "at": "b", "arms": "phone", "say": ["I can see my condo. I can see INTO my condo. Who is that."]},
+   {"id": "g3", "look": "customer1", "at": "c", "arms": "cross", "say": ["I am not dizzy. The city is dizzy."]}
+  ]
+ },
+ "tower": {
+  "table": {
+   "a": 270,
+   "label": "Dinner at Three Sixty-ish"
+  },
+  "edge": {
+   "a": 180,
+   "width": 1.5,
+   "price": 195,
+   "label": "The Edge Walk",
+   "name": "The Edge Walk",
+   "title": "Outside. Of the outside",
+   "poor": "$195 to be scared. Rent does it for free.",
+   "storm": "“Not in this. We lost a tent last week. It is in Hamilton.”",
+   "start": ["You are clipped to a rail. The rail is clipped to hope.", "They took your phone, your keys and your confidence."],
+   "next": "Very good. %n more lean(s) to go. Follow the walkway.",
+   "won": "All four sides of Toronto have now seen you scream.",
+   "mutter": ["Do not look down. You looked down.", "A pigeon is flying BELOW you. It looks up. It looks worried.", "The wind has a Montreal accent today.", "Your harness says SIZE: FAMILY."],
+   "spots": [{"a": 284, "label": "Lean out: west", "say": "You can see Brampton. Your cousin is on the roof. He is waving a slipper."}, {"a": 350, "label": "Lean out: south", "say": "The lake. If you fell now, you would have time to finish a sandwich."}, {"a": 82, "label": "Lean out: east", "say": "Scarborough goes on forever. So does the 54 bus."}, {"a": 140, "label": "Lean out: north", "say": "There are forty-one cranes. You count them, because the other choice is looking down."}]
+  },
+  "jump": {
+   "label": "Step off",
+   "title": "The quick way down",
+   "price": 350,
+   "rent": "A man behind the glass has a parachute in a grocery bag. “%n. I pack them myself. My name is Steve.” The police do not like this at all: two stars.",
+   "ask": "176 metres. You have a parachute. The police do not like this at all: two stars.",
+   "yes": "Jump",
+   "none": "176 metres is a long way without a parachute. A man called Steve rents one for $350.",
+   "off": ["Somewhere behind you, a tour guide has stopped talking.", "Your cousin was right. This IS the fastest way down."],
+   "landed": ["A tourist clapped. A police officer did not.", "You landed. Your stomach is still on the lift."]
+  }
+ }
+}
