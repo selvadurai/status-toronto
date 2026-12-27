@@ -249,7 +249,7 @@
     {"id": "ttsK", "name": "Kipling station", "icon": "train", "at": [301, 228], "district": "york", "build": "tts", "yaw": -90, "short": "KIPLING", "about": "Subway"},
     {"id": "ttsS", "name": "Scarborough station", "icon": "train", "at": [530.4, 216.8], "district": "scarborough", "build": "tts", "yaw": 180, "short": "SCARBOROUGH", "about": "Subway"},
     { "id": "dhillon", "name": "Dhillon Tower", "icon": "star", "at": [390.8, 254.2], "district": "downtown", "build": "dhillon", "about": "Now leasing. Again" },
-    { "id": "arena", "name": "Bank Arena", "icon": "park", "at": [412, 288], "district": "downtown", "build": "arena", "opens": "Milestone 7" },
+    { "id": "arena", "name": "Bank Arena", "icon": "park", "at": [412, 288], "district": "downtown", "build": "arena", "about": "Talons games, tickets, half-time" },
     { "id": "vault", "name": "The Vault", "icon": "note", "at": [432, 266], "district": "downtown", "build": "vault", "hours": [22, 27], "about": "Nightclub: bhangra, hip-hop, Latin" },
     { "id": "ministry", "name": "Ministry of Status", "icon": "shop", "at": [451.5, 274], "district": "downtown", "build": "ministry", "about": "Now serving 4. You are 1,284,553" },
     { "id": "condo", "name": "Harbourfront condo", "icon": "house", "at": [469, 273], "district": "downtown", "build": "condo" },

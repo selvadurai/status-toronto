@@ -1,0 +1,148 @@
+{
+ "_about": "BetNorth, the Talons and Bank Arena. In-game cash only. sports: line = usual total score, vary = how much it moves, gap = biggest usual winning margin. The day's games are worked out from the date in js/sports.js. since: the mission that opens the app.",
+ "since": 8,
+ "stakes": [
+  10,
+  50,
+  250,
+  1000,
+  5000
+ ],
+ "sports": {
+  "talons": {
+   "name": "Toronto Talons",
+   "short": "Talons",
+   "line": 214,
+   "vary": 22,
+   "gap": 19,
+   "foes": ["Buffalo Herd", "Montreal Saints", "Vancouver Waves"]
+  },
+  "blades": {
+   "name": "Toronto Maple Blades",
+   "short": "Blades",
+   "line": 6,
+   "vary": 2,
+   "gap": 3,
+   "foes": ["Montreal Moose", "Ottawa Copper", "Buffalo Herd"]
+  },
+  "bluebirds": {
+   "name": "Toronto Bluebirds",
+   "short": "Bluebirds",
+   "line": 8,
+   "vary": 4,
+   "gap": 5,
+   "foes": ["Buffalo Herd", "Montreal Saints", "Vancouver Waves"]
+  },
+  "united": {
+   "name": "Toronto United",
+   "short": "United",
+   "line": 3,
+   "vary": 1,
+   "gap": 2,
+   "foes": ["Montreal Moose", "Vancouver Waves", "Ottawa Copper"]
+  }
+ },
+ "foes": {
+  "Buffalo Herd": "#2f5fb0",
+  "Montreal Moose": "#7a4a2a",
+  "Montreal Saints": "#3f3f8a",
+  "Ottawa Copper": "#a8602a",
+  "Vancouver Waves": "#1f7f7a"
+ },
+ "slogans": [
+  "Bet with your heart. We bet with a calculator.",
+  "You feel lucky. We feel your phone vibrating.",
+  "Every fan is an expert until 10 pm.",
+  "Now with 40% more buttons.",
+  "The house does not always win. The house always wins eventually."
+ ],
+ "empty": "Tap a price to make a bet. Tap two or three to make a parlay, which is French for “goodbye”.",
+ "fine": "You are %n so far. The house keeps 5%, every time, forever. This is pretend money. So was your cousin’s salary.",
+ "placed": [
+  "Bet placed. The feeling you have now is the best part.",
+  "Bet placed. Please do not call the team."
+ ],
+ "won": [
+  "YOU WON %n! Tell everyone! They love hearing about it!",
+  "%n is yours. Your hands are shaking. That is normal. That is the plan.",
+  "%n! You are a genius until the next one."
+ ],
+ "lost": [
+  "%n gone. The ref was blind. So were you.",
+  "So close! (It was not close.) %n is ours now.",
+  "%n. Think of it as a donation to our new building.",
+  "Unlucky! Here is a $0 bonus."
+ ],
+ "radio": [
+  "BetNorth! Because a hunch is a kind of maths!",
+  "BetNorth: bet responsibly, says a very fast voice at the end that you cannot hear."
+ ],
+ "arena": {
+  "name": "Bank Arena",
+  "price": 120,
+  "seat": "A courtside seat",
+  "use": "Use a scalped ticket",
+  "gate": "Doors are open. The hot dog is $17 and has a loan officer.",
+  "no": "Not tonight",
+  "early": "“Doors open two hours before the game.” He points at a clock. The clock has a sponsor.",
+  "stars": "“Sir, you have a police.”",
+  "poor": "You check your wallet. The crowd groans.",
+  "lines": [
+   "Sixteen thousand people and one hopeful chant.",
+   "The anthem was eleven minutes long. You missed it. Lucky."
+  ],
+  "practice": {
+   "verb": "Open shoot-around · %n",
+   "price": 20
+  },
+  "half": {
+   "title": "Half-time",
+   "text": "A man with a microphone points at the crowd. The big screen shows your face. Your mouth is open. “YOU! Ten shots! Come down!”",
+   "yes": "Go down there",
+   "no": "Point at someone else",
+   "need": 80,
+   "won": "The arena stood up for you. Eight of them were leaving, but still. Respect +3.",
+   "sat": ["He picked a woman in row two. She hit nine out of ten. She is a dentist.", "He picked a man who cried. It was good television."]
+  },
+  "won": [
+   "The Talons WON! Strangers are hugging you. One is still hugging you.",
+   "Pizza for everyone! (One slice. While supplies last. They did not last.)"
+  ],
+  "lost": [
+   "We will get them next year. We have been saying this since 1995.",
+   "A man in a jersey sat down on the floor. He lives there now."
+  ],
+  "calls": {
+   "dunk": ["HE CLIMBED THE LADDER! THERE IS NO LADDER!", "That dunk had an address in Scarborough!", "The rim has filed a complaint!"],
+   "three": ["From DOWNTOWN! Literally, we are downtown!", "He shot that from Mississauga!", "Three! Count it! Tax it!"],
+   "mid": ["Two points. Quiet, like a good roommate.", "Off the glass! The glass said thank you!"],
+   "them": ["Booooo. Politely.", "They scored. Somebody apologised for them.", "Silence. A man drops one popcorn."]
+  },
+  "regulars": [
+   {"look": "superfan", "arms": "cheer", "say": ["I have not missed a game since 1998. My family has missed me.", "WE THE WEST END! Wait. That is not it.", "I have a system. I sit down, we lose. So I am STANDING."]},
+   {"look": "customer3", "arms": "cup", "say": ["This beer was seventeen dollars. I am making it last until May.", "I came for the half-time show. There is a dog on a skateboard sometimes."]},
+   {"look": "aunty", "arms": "cross", "say": ["Number eleven is too thin. Someone should feed number eleven.", "My nephew is six foot four. He is in ACCOUNTING. What a waste."]}
+  ],
+  "pack": {
+   "verb": "Whisper with Steve: 4 tickets · %n",
+   "n": 4,
+   "price": 480,
+   "poor": "“Come back with money, chief.” He whispers this so loudly that three people leave.",
+   "full": "“Whoa, whoa. Eight is a business. I am the business.”",
+   "say": ["“Four courtside. Real ones. One of them is REALLY real.” Sell them to the people by the doors before the game.", "“You did not get these from me. My name is Steve. Forget that. It is Steve.”"]
+  },
+  "fan": {
+   "looks": ["superfan", "customer1", "guest3", "clubber5", "customer4", "student"],
+   "verb": "Sell a ticket",
+   "title": "A fan, whispering back",
+   "risk": 0.12,
+   "more": "Ask for more",
+   "no": "Keep it",
+   "offers": ["“%n. Cash. Do not make me say it louder.”", "“I have %n and a granola bar.”", "“%n! That is my whole phone bill!”"],
+   "sold": ["They kissed the ticket. They kissed the wrong side.", "They ran inside. The doors are not open yet.", "“Is this for basketball?” “Yes.” “Fine.”"],
+   "walk": ["“For THAT I will watch it on my cousin’s phone.” They walked off.", "“No, no. My rent is hearing this conversation.”"],
+   "none": ["“You got tickets?” You do not. A man called Steve does.", "“Tickets?” You check your pockets. Lint. Get some from Steve."],
+   "caught": "A police officer was next in line. He would also like a ticket. He is writing you one."
+  }
+ }
+}

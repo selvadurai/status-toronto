@@ -222,6 +222,7 @@
   }
  },
  "games": {
+  "halftime": {"kind": "hoops", "name": "Ten shots at half-time", "lead": "Sixteen thousand people are watching. Most of them are in line for nachos.", "how": "Tap where the hoop is going to be. Keys: left and right to aim, Space to throw.", "balls": 10, "swish": "NOTHING BUT NET!", "good": ["IN!", "BANK!", "COUNT IT!"], "miss": ["Brick.", "Front rim.", "That hit a drum."], "none": "The crowd says “awww” in the same key.", "prizes": [{"at": 40, "cash": 50, "say": "A gift card. It is for the arena. $50."}, {"at": 80, "cash": 250, "say": "They are chanting something close to your name. $250."}, {"at": 120, "cash": 1000, "say": "A giant cheque! $1,000. It does not fit in the car."}]},
   "deadlords": {
    "kind": "popper",
    "name": "Deadlords",
