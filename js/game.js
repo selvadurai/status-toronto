@@ -37,7 +37,7 @@
       const fresh = !save, S = (this.save = save || ST.Save.fresh()); this.slot = slot; if (difficulty) S.difficulty = difficulty; S.stats = S.stats || {}; this.missions.stop(true); this.hush(); this.busy = true; this.ui.shut(); this.setPaused(false); this.phone.shut();
       const go = async () => { this.ui.untitle(); this.case.visible = false; this.rig.release(true); this.rooms.leave(); if (this.save) this.cheats.end(); for (const v of this.fleet.list.slice()) { if (v === this.player.car) this.player.leave(true); this.fleet.remove(v); } this.traffic.cars.length = 0; this.traffic.parked.clear(); this.strays.clear(); this.rides = {}; for (const id in this.people.actors) this.people.dismiss(id); this.player.arms = null; this.player.lookAt = null; this.player.faceT = 0; this.player.health = 100; this.player.hold(null); this.fight.clear(); this.police.clear(); this.stores.gone(); this.crews.clear(); this.homes.clear(); this.unlocks.clear(); this.city.open(S.mission); this.wheel.close(); this.wheel.warm(); this.player.down = 0; this.phone.roll = []; this.phone.ping = {}; this.playing = true; this.locked = false; this.scene_ = false; this.wear(S.outfit); this.season(S.season); this.world.setHour(S.hour); this.world.setWeather(S.weather, true); this.maps.way = S.way; this.maps.tv = null; this.maps.nav = null; this.ui.lastCash = undefined; this.weatherT = 200; this.momT = 300; this.savedAt = S.playTime; if (fresh) return; const at = S.pos || { x: this.map.places.basement.door.x - 5, z: this.map.places.basement.door.z, yaw: -PI / 2 }; this.player.warp(at.x, at.z, at.yaw); this.rig.behind(true); this.ui.hud(true); };
       if (fresh) { this.store(true); await this.ui.wipe('', '', go, 1, false, true); await this.scenes.intro(); if (!this.playing) return; this.busy = false; this.missions.start('m01'); return; }
-      await this.ui.wipe('', '', async () => { await go(); const c = S.check, m = this.missions.next; if (c && this.missions.defs[c.id]) this.missions.resume(c); else if (m && m.auto) this.missions.start(m.id); else this.settle(); }, 200); this.busy = false;
+      let then = null; /* what comes next may open a window, so the curtain goes up first */ await this.ui.wipe('', '', async () => { await go(); const c = S.check, m = this.missions.next; if (c && this.missions.defs[c.id]) then = await this.missions.resume(c, true); else if (m && m.auto) this.missions.start(m.id); else this.settle(); }, 200); this.busy = false; if (then) then();
     }
     /** a milestone code: a fresh game, already part of the way through the story */
     async jump(m, slot) {
@@ -74,7 +74,7 @@
     get calm() { return this.opt.still ? 0.12 : 1; }
     get stats() { return this.save.stats; }
     /** resolves after some seconds of unpaused play */
-    sleep(ms) { return new Promise((ok) => this.sleeps.push({ t: ms / 1000, ok })); }
+    sleep(ms, hard) { return new Promise((ok) => this.sleeps.push({ t: ms / 1000, ok, hard })); } // hard: also runs while the game is paused
     sees(x, y, z) { _v.set(x, y, z).project(this.cam); return _v.z < 1 && Math.abs(_v.x) < 1.15 && Math.abs(_v.y) < 1.4; }
     cold() { return this.save.act === 1 && this.world.S.snow > 0 && !this.indoors && !(this.player.car && !this.player.car.bike) && this.outfit.warm < 0.6; }
     wear(id) { const O = this.data.clothing.outfits, o = O[id] || O.student; this.outfit = o; this.save.outfit = O[id] ? id : 'student'; if (!this.save.wardrobe.includes(this.save.outfit)) this.save.wardrobe.push(this.save.outfit); this.dress(); if (this.mall) this.mall.case(); }
@@ -176,7 +176,7 @@
       this.fpsT += real; this.fpsN++; if (this.fpsT > 3) { const f = this.fpsN / this.fpsT; this.fps = f; this.fpsT = this.fpsN = 0; if (this.opt.fps) $('fps').textContent = Math.round(f) + ' fps · ' + this.qid; if (this.opt.gfx === 'auto' && this.playing && !this.paused && document.hasFocus()) { this.slow = f < (this.touch ? 25 : 38) ? (this.slow || 0) + 1 : 0; if (this.slow >= 3 && this.auto !== 'low') { this.slow = 0; this.auto = this.auto === 'high' ? 'medium' : 'low'; this.setGfx(); } } }
     }
     frame(real, first) {
-      const live = !this.paused && !this.photoOn; if (!this.paused) { for (const s of this.sleeps.slice()) { s.t -= real; if (s.t <= 0) { this.sleeps.splice(this.sleeps.indexOf(s), 1); s.ok(); } } }
+      const live = !this.paused && !this.photoOn; for (const s of this.sleeps.slice()) { if (this.paused && !s.hard) continue; s.t -= real; if (s.t <= 0) { this.sleeps.splice(this.sleeps.indexOf(s), 1); s.ok(); } }
       if (live) { const n = Math.min(6, Math.ceil(real / 0.05)), dt = Math.min(0.05, real / Math.max(1, n)); const k = this.wheel && this.wheel.on ? 0.2 : this.slowmo || 1; for (let i = 0; i < n; i++) this.step(dt * k); if (first) this.step(0.016); } else if (this.photoOn) { this.controls.poll(real); this.rig.lens = +$('ph-zoom').value; this.rig.update(real); } else this.controls && this.controls.poll(real); this.draw(); if (this.playing && !this.paused) { this.maps.update(real); this.ui.tick(real); }
     }
     draw() { const c = this.cam.position; this.fleet.draw(c); this.gl.render(this.scene, this.cam); }

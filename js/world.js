@@ -210,7 +210,7 @@
       }
     }
     setHour(h) {
-      this.hour = h; const K = this.keys; let i = 1; while (K[i].h < h) i++;
+      h = Number.isFinite(h) ? ((h % 24) + 24) % 24 : 12; this.hour = h; const K = this.keys; let i = 1; while (i < K.length - 1 && K[i].h < h) i++;
       const a = K[i - 1], b = K[i], t = (h - a.h) / (b.h - a.h), U = this.skyU, n = lerp(a.n, b.n, t), gr = this.grey * 0.85;
       ST.night.value = Math.max(n, this.weather === 'storm' ? 0.35 * this.grey : 0);
       U.top.value.copy(a.top).lerp(b.top, t).lerp(_c.copy(GREY_TOP).multiplyScalar(1 - n * 0.82), gr); U.low.value.copy(a.low).lerp(b.low, t).lerp(_c.copy(GREY_LOW).multiplyScalar(1 - n * 0.78), gr); U.uGrey.value = this.grey;

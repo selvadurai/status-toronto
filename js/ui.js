@@ -17,7 +17,7 @@
     load(k, say) { document.querySelector('#load i').style.width = k * 100 + '%'; if (say) $('loadsay').textContent = say; }
     ready() { const l = $('loading'); l.style.opacity = 0; setTimeout(() => (l.hidden = true), 520); }
     /** cover the screen, do something, uncover it */
-    async wipe(title = '', sub = '', mid, hold = 650, slam, stay) { const w = $('wipe'); w.className = slam ? 'slam' : ''; w.querySelector('b').textContent = title; w.querySelector('span').textContent = sub; void w.offsetWidth; w.classList.add('in'); this.G.sound.play(slam ? 'title' : 'whoosh'); await this.G.sleep(440); if (mid) await mid(); await this.G.sleep(hold); if (!stay) this.uncover(); }
+    async wipe(title = '', sub = '', mid, hold = 650, slam, stay) { const w = $('wipe'); w.className = slam ? 'slam' : ''; w.querySelector('b').textContent = title; w.querySelector('span').textContent = sub; void w.offsetWidth; w.classList.add('in'); this.G.sound.play(slam ? 'title' : 'whoosh'); await this.G.sleep(440, true); if (mid) await mid(); await this.G.sleep(hold, true); if (!stay) this.uncover(); }
     uncover() { const w = $('wipe'); w.classList.add('out'); w.classList.remove('in'); setTimeout(() => { if (!w.classList.contains('in')) w.className = ''; }, 460); }
     flash() { if (this.G.opt.still) return; const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 

@@ -54,7 +54,7 @@
    {"do": "goto", "at": "rakehouse.stop", "r": 12, "in": "loan", "stop": true, "clear": true, "clearText": "Lose the police first. Rake has enough songs about sirens", "text": "Bring the chain back to Rake House"},
    {"do": "exit", "text": "Get out"},
    {"do": "room", "id": "rakehouse", "at": "door"},
-   {"do": "check", "room": "rakehouse", "roomAt": "door", "hour": 24.4, "cast": [["rake", "rake", "rake"], ["rakeguard", "rakeguard", "guard"], ["rakeeng", "rakeeng", "eng"]]},
+   {"do": "check", "room": "rakehouse", "roomAt": "door", "hour": 0.4, "cast": [["rake", "rake", "rake"], ["rakeguard", "rakeguard", "guard"], ["rakeeng", "rakeeng", "eng"]]},
    {"do": "goto", "at": "room.pj", "r": 1.6, "text": "Give Rake his loss back"},
    {"do": "talk", "lines": ["xr_rak_41", "xr_pan_42", "xr_rak_43", "xr_gua_44"]},
    {"do": "cut", "title": "He puts it on", "sub": "There is a lighting change. There is a second lighting change.", "cast": [["rake", "rakechain", "rake"]]},
