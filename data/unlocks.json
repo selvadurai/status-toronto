@@ -34,6 +34,7 @@
   "drone": {
     "since": "m21", "id": "drone", "time": 45, "range": 110, "speed": 13, "high": 12, "sees": 34,
     "far": "Out of signal. It is on the cheap plan.", "flat": "The battery is done. It is very cold up there, emotionally.", "inside": "Not indoors. It has seen ceiling fans.", "car": "Get out of the car first. You are not that person.", "none": "Nobody interesting. Statistically, that is nice.",
+    "about": "Flies for 45 seconds. Tells on everybody.",
     "sold": "The drone lives in the Gadget slice of your weapon wheel. Pick it to fly."
   },
   "belt": { "label": "Lie on the conveyor belt", "share": [0.45, 0.7], "clerk": "Sir? …Sir?", "title": "The back room", "text": "Cold. Quiet. A calendar from 2011, one chair, and a cash box about the size of a lunch.", "open": "Open the lunch", "out": "Leave by the loading dock", "won": "The belt was, in the end, a ride.", "calm": "You leave. The calendar watches you go." }
