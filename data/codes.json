@@ -10,7 +10,7 @@
   "other": "Your first mission has to be finished before you can roam. This starts a second game, just after Mission 2, in an empty slot. Your own game stays as it is.",
   "full": "You need Mission %n for that, and all three save slots are full. Try it from a game that is far enough."
  },
- "cheats": {
+ "jet": {"speed": 15, "fast": 32, "rise": 10, "sink": 12, "roof": 240, "up": ["You are flying. Transport Canada has questions.", "Below you, somebody just dropped a coffee.", "No plate, no permit, no plan."], "top": "Any higher and the airport starts asking for a boarding pass."}, "cheats": {
   "title": "CHEAT ACTIVATED",
   "ended": "CHEAT ENDED",
   "before": "Start or load a game first. Then type the cheat.",
@@ -28,7 +28,8 @@
     "text": "Unlimited ammo. No reloading. No questions",
     "off": "Ammo costs money again"
    },
-   "haryana": {
+   "ammo": { "do": "ammo", "toggle": 1, "name": "Unlimited ammo", "text": "No reloading. No questions", "off": "Ammo costs money again" },
+      "haryana": {
     "do": "lives",
     "toggle": 1,
     "name": "Haryana",
@@ -45,7 +46,8 @@
     "name": "Naan",
     "text": "Every weapon, full. What does not fit in your hands is at home"
    },
-   "chai": {
+   "allguns": { "do": "arms", "name": "All guns", "text": "Every weapon, full. What does not fit in your hands is at home" },
+      "chai": {
     "do": "stars",
     "name": "Chai",
     "text": "The police have gone for chai"
@@ -62,7 +64,8 @@
     "text": "No school. No grip either",
     "off": "The snow has apologised"
    },
-   "401": {
+   "jetpack": { "do": "jet", "toggle": 1, "name": "Jetpack", "text": "Two jets, no permit. Hold Jump to go up", "off": "You take it off. Your back says thank you" },
+      "401": {
     "do": "traffic",
     "toggle": 1,
     "name": "401",

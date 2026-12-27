@@ -31,7 +31,7 @@
 
   // ---------------------------------------------------------------- the air
   /** what is really up there. Some walls are only pretending to be sixty metres tall. */
-  const high = (o) => (o.top < 98 || o.top > 99.5 ? o.top : o.r !== undefined ? 8 : 13), IN = ST.World.inside;
+  const high = (o) => (o.top < 98 || o.top > 99.5 ? o.top : o.r !== undefined ? 8 : 13), IN = ST.World.inside; ST.high = high;
   /** like Object.assign, but getters stay getters */
   ST.mix = (to, from) => Object.defineProperties(to, Object.getOwnPropertyDescriptors(from));
   ST.mix(ST.Vehicle.prototype, {
@@ -90,8 +90,8 @@
     owned(id) { return (this.S.hangar || []).includes(id); }
 
     update(dt) {
-      const G = this.G, P = G.player, v = this.v; for (const q of this.loose.slice()) this.adrift(q, dt); if (v) this.flight(v, dt); else if (this.far) this.wide(false); if (this.chute) return; if (!v && P.air && P.vy < -8 && !G.indoors && !P.ridden && this.S.items.chute && P.pos.y - G.world.ground(P.pos.x, P.pos.z, P.pos.y) > 16) { this.dive(P.vel.clone()); return; }
-      this.t -= dt; if (this.t > 0) return; this.t = 0.7; const F = G.focus; if (!this.was || hop(this.was, F) > 90) this.warm = false; this.was = { x: F.x, z: F.z }; for (const o of G.fleet.list) if (o.spec.air && o !== v && !o.auto && !this.loose.includes(o)) { o.on = false; if (o.rpm > 0) { o.fly(0.05, 0, 0); } }
+      const G = this.G, P = G.player, v = this.v; for (const q of this.loose.slice()) this.adrift(q, dt); if (v) this.flight(v, dt); else if (this.far && !G.jet.up) this.wide(false); if (this.chute) return; if (!v && P.air && P.vy < -8 && !G.indoors && !P.ridden && this.S.items.chute && P.pos.y - G.world.ground(P.pos.x, P.pos.z, P.pos.y) > 16) { this.dive(P.vel.clone()); return; }
+      this.t -= dt; if (this.t > 0) return; this.t = 0.7; const F = G.focus; if (this.over && !v && !G.jet.up && G.playing && !G.busy && !G.indoors && !P.air && !P.ridden && P.down <= 0 && !G.locked && !G.police.held) { if (this.over_(P.pos)) { this.escort(); return; } this.over = null; } if (!this.was || hop(this.was, F) > 90) this.warm = false; this.was = { x: F.x, z: F.z }; for (const o of G.fleet.list) if (o.spec.air && o !== v && !o.auto && !this.loose.includes(o)) { o.on = false; if (o.rpm > 0) { o.fly(0.05, 0, 0); } }
       for (const b of this.spots) { const q = this.parked[b.i], d = hop(b, F); if (q) { if (q.gone || !G.fleet.list.includes(q)) { delete this.parked[b.i]; continue; } if (q.took) { if (hop(q.pos, b) > 60) delete this.parked[b.i]; continue; } if (d > 330 || !this.open(b)) { G.fleet.remove(q); delete this.parked[b.i]; } continue; } if (d > 260 || G.indoors || !this.open(b) || (d < 60 && this.warm && G.sees(b.x, 1, b.z))) continue; if (G.fleet.list.some((o) => hop(o.pos, b) < 7)) continue; const n = G.fleet.spawn(b.type, { x: b.x, z: b.z, yaw: b.yaw, y: b.y, color: b.color ? parseInt(b.color.slice(1), 16) : undefined }); n.keep = true; n.stand = b; n.roads = G.roads; n.hold = true; n.floor = n.pos.y; this.parked[b.i] = n; } this.warm = true;
     }
     /** engine, height, radar, smoke, and the end of the world */
@@ -108,9 +108,15 @@
     trick(v) { const G = this.G; if (!v.spec.air.tricks) { G.sound.horn(v); return; } if (v.trick || !v.aloft) return; const I = G.I; if (v.speed < v.spec.air.stall * 1.25) { G.ui.toast('Too slow for that. Physics called.', 2); return; } const loop = I.lift > 0.3; v.trick = { kind: loop ? 'loop' : 'roll', t: 0, T: loop ? 3.1 : 1.15, a: 0, way: I.steer < -0.2 ? -1 : 1 }; G.sound.play('whoosh'); }
     /** the map ends. The aircraft turns around before you do. */
     edge(v, dt) {
-      const G = this.G, b = G.map.bounds, p = v.pos, m = 90; let to = null, name = ''; for (const l of G.map.limits) if (this.S.mission < l.needs && p.x > l.x0 && p.x < l.x1 && p.z > l.z0 && p.z < l.z1) { to = Math.atan2(0, -1); name = `${l.opens} opens with Mission ${l.needs}. Not yet.`; }
-      if (p.x < b.x0 + m) to = HALF; else if (p.x > b.x1 - m) to = -HALF; else if (p.z < b.z0 + m) to = 0; else if (p.z > b.z1 - m) to = PI; if (to === null) return; { const y0 = v.yaw, f = v.speed; v.yaw = ST.dampAngle(y0, to, 1.6, dt); v.vel.x = Math.sin(v.yaw) * f; v.vel.z = Math.cos(v.yaw) * f; } p.x = clamp(p.x, b.x0 + 30, b.x1 - 30); p.z = clamp(p.z, b.z0 + 30, b.z1 - 30); if (!G.sound.limit('edge', 7000)) G.ui.toast(name || pick(this.R.say.edge), 4);
+      const G = this.G, h = v.height, b = G.map.bounds, p = v.pos, m = 90; let to = null, name = ''; for (const l of G.map.limits) if (this.S.mission < l.needs && p.x > l.x0 && p.x < l.x1 && p.z > l.z0 && p.z < l.z1) { to = Math.atan2(0, -1); name = `${l.opens} opens with Mission ${l.needs}. Not yet.`; }
+      if (to === null && this.over_(p) && h < 34 && v.hp > 0) { v.vy = Math.max(v.vy, 5); p.y += dt * 5; this.warn(); } if (p.x < b.x0 + m) to = HALF; else if (p.x > b.x1 - m) to = -HALF; else if (p.z < b.z0 + m) to = 0; else if (p.z > b.z1 - m) to = PI; if (to === null) return; { const y0 = v.yaw, f = v.speed; v.yaw = ST.dampAngle(y0, to, 1.6, dt); v.vel.x = Math.sin(v.yaw) * f; v.vel.z = Math.cos(v.yaw) * f; } p.x = clamp(p.x, b.x0 + 30, b.x1 - 30); p.z = clamp(p.z, b.z0 + 30, b.z1 - 30); if (!G.sound.limit('edge', 7000)) G.ui.toast(name || pick(this.R.say.edge), 4);
     }
+    /** places the story has not opened yet can be seen, not visited. Says which one is below you */
+    over_(p) { const G = this.G, d = G.map.districtAt(p.x, p.z), on = d && !G.missions.now && G.maps.closed(d) ? d : null; if (on) this.over = on; return on; }
+    warn() { const d = this.over; if (d && !this.G.sound.limit('edge', 7000)) this.G.ui.toast(this.R.say.shut.replace('%d', d.name).replace('%o', d.opens || 'later'), 4); }
+    /** came down in one of them anyway */
+    async escort() { const G = this.G, P = G.player, d = this.over, R = this.R.say.escort, q = G.map.places.arrivals.stop; this.over = null; G.busy = true; await G.ui.wipe(R[0], R[1].replace('%d', d.name).replace('%o', d.opens || 'later'), () => { if (P.car) P.leave(true); P.warp(q.x, q.z, 0); G.rig.release(true); G.rig.behind(true); }); G.busy = false; }
+
     /** over there, somebody is watching a green screen */
     radar(v, dt) {
       const G = this.G, B = G.border, S = this.S, R = this.R.radar, over = v.aloft && B.abroad(v.pos.x, v.pos.z); if (!over || S.flags.pr || B.off || G.missions.now) { if (this.ping) { this.ping = 0; G.missions.meter(); } if (over && S.flags.pr && !this.hello) { this.hello = 1; G.ui.toast(R.legal, 5); } if (!over) this.hello = 0; return; }
@@ -122,11 +128,12 @@
 
     // ---------------------------------------------------------------- getting in
     door(p) { const G = this.G, P = G.player; if (P.car || G.missions.wants('foot')) return null; const v = G.fleet.nearest(p.x, p.z, p.y, 2.2, (q) => q.spec.air && !q.sunk && !q.aloft && !q.vendor && q.hp > 0); return v ? { label: this.label(v), car: v, run: () => this.take(v) } : null; }
-    price(v) { const b = v.stand; return b && !v.took && !b.own && b.rent && !this.owned(v.id) && !this.G.missions.now ? b.rent : 0; }
-    label(v) { const n = this.price(v), b = v.stand; return n ? `Rent the ${v.spec.short}: ${ST.money(n)}` : b && b.steal && !v.took ? `Take the ${v.spec.short}` : `Get in the ${v.spec.short}`; }
-    take(v) {
-      const G = this.G, S = this.S, R = this.R, n = this.price(v), b = v.stand, no = (t) => { G.sound.play('no'); G.ui.toast(t, 5); }; if (!this.wings && !v.mission && !(G.missions.now && G.missions.now.def.anywings)) return no(R.say.nowings); if (S.cash < n) return no(R.say.poor.replace('%s', ST.money(n)));
-      if (n) { G.pay(-n); G.sound.play('till'); G.ui.toast(pick(R.say.rent), 5); } if (b && b.steal && !v.took) { G.ui.toast(R.say.steal[v.spec.mood] || R.say.steal.any, 5); G.police.last = { x: v.pos.x, z: v.pos.z }; G.police.atLeast(b.steal); } v.took = true; G.strays.add(v); v.keep = !!v.mission; if (!S.flags.flew) { S.flags.flew = 1; setTimeout(() => G.player.car === v && G.tip(v.spec.air.heli ? 'heli' : 'plane', 12), 900); } G.player.enter(v);
+    price(v) { const b = v.stand; return b && !v.took && !b.own && b.rent && (!b.free || this.wings) && !this.owned(v.id) && !this.G.missions.now ? b.rent : 0; }
+    label(v) { const n = this.price(v), b = v.stand; if (b && b.free && !v.took && !this.owned(v.id)) return n ? `The ${v.spec.short}: rent or steal` : `Steal the ${v.spec.short}`; return n ? `Rent the ${v.spec.short}: ${ST.money(n)}` : b && b.steal && !v.took ? `Take the ${v.spec.short}` : `Get in the ${v.spec.short}`; }
+    take(v, how) {
+      const G = this.G, S = this.S, R = this.R, b = v.stand, open = b && b.free && !v.took && !v.mission && !this.owned(v.id), n = how === 'steal' ? 0 : this.price(v), no = (t) => { G.sound.play('no'); G.ui.toast(t, 5); }; if (open && G.missions.now && !this.wings) return no(R.say.notnow);
+      if (open && !how && n) { G.sound.play('ui'); const go = (h) => () => { G.ui.shut(); G.setPaused(false); if (h && !v.gone && !v.took) this.take(v, h); }; G.setPaused(true); G.ui.choice(R.say.free[0], R.say.free[1].replace('%p', ST.money(n)).replace('%s', `${b.steal} stars`), [[`Rent it: ${ST.money(n)}`, go('rent')], [`Steal it: ${b.steal} stars`, go('steal')], ['Leave it', go('')]]); return; } if (!this.wings && !v.mission && !open && !v.free && !(G.missions.now && G.missions.now.def.anywings)) return no(R.say.nowings); if (S.cash < n) return no(R.say.poor.replace('%s', ST.money(n)));
+      if (n) { G.pay(-n); G.sound.play('till'); G.ui.toast(pick(R.say.rent), 5); } if (open) v.free = 1; if (b && b.steal && !v.took && !n && !this.owned(v.id)) { G.ui.toast(b.free ? R.say.steal.free : R.say.steal[v.spec.mood] || R.say.steal.any, 5); G.police.last = { x: v.pos.x, z: v.pos.z }; G.police.atLeast(b.steal); } v.took = true; G.strays.add(v); v.keep = !!v.mission; if (!S.flags.flew) { S.flags.flew = 1; setTimeout(() => G.player.car === v && G.tip(v.spec.air.heli ? 'heli' : 'plane', 12), 900); } G.player.enter(v);
     }
 
     // ---------------------------------------------------------------- getting out, higher up

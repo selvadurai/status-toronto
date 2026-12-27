@@ -4,6 +4,9 @@
  "lesson": 400,
  "chute": 500,
  "spots": [
+    {"place": "airport", "apron": 0, "type": "prop", "rent": 400, "steal": 2, "free": 1, "needs": 1},
+    {"place": "airport", "apron": 1, "type": "stunt", "rent": 700, "steal": 3, "free": 1, "needs": 1},
+    {"place": "airport", "apron": 2, "type": "cargo", "rent": 900, "steal": 3, "free": 1, "needs": 1},
   {"place": "islandair", "apron": 0, "type": "prop", "rent": 400},
   {"place": "islandair", "apron": 1, "type": "stunt", "rent": 700},
   {"place": "islandair", "apron": 2, "type": "heli", "own": 1},
@@ -49,7 +52,7 @@
   "nowings": "There are four hundred buttons in here. Take the lessons at the Island Airport first.",
   "poor": "That is %s. The plane can smell your bank balance.",
   "rent": ["Bring it back with both wings. They count.", "The fuel gauge is broken. It says “maybe”.", "Seat belts are optional. Gravity is not."],
-  "steal": {"news": "The pilot was getting coffee. He is now live, on the ground.", "cop": "You just took the police’s helicopter. They would like it back.", "mil": "The army has noticed.", "any": "Somebody will miss that."},
+  "free": ["Rent it, or take it?", "It is %p for the day. Or nothing, and %s. The man in the hangar is asleep."], "notnow": "One crime at a time. Finish what you are doing first.", "shut": "%d is not open yet. Fly over it if you like. It opens with %o.", "escort": ["Wrong place, wrong time", "%d opens with %o. Somebody in a yellow vest puts you on a bus back to Pearson."], "steal": {"free": "You do not have a licence. You do have the keys. Pearson has a new favourite problem.", "news": "The pilot was getting coffee. He is now live, on the ground.", "cop": "You just took the police’s helicopter. They would like it back.", "mil": "The army has noticed.", "any": "Somebody will miss that."},
   "nochute": "That is %h metres. You do not have a parachute. Buy one at the Island Airport.",
   "gotchute": "A parachute. It opens by itself if you forget. Steve thinks of everything.",
   "dead": "The engine has retired. Press E to leave the building.",

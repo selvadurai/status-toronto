@@ -15,8 +15,12 @@
 - **Jane and Finch, at the west end of Finch Avenue:** two towers, a plaza with a patty shop, a court, a community garden, and the grey house with four rooms. After "Rake's Chain" it is a community kitchen.
 - **Gunshots and police** (`js/heard.js`, `shots` in `data/police.json`): if nobody hears it, nothing happens. If people hear it, some of them phone, and how many depends on the area. One call sends one car to look around. They only chase you if they see you. Three calls in 75 seconds, shooting in front of police, or hitting somebody still means a chase.
 
+- **Planes at Pearson:** a hangar called Loonie Rentals with a prop plane, a stunt plane and a cargo plane, and a real runway. With your wings you can rent or steal. Without them you can only steal (2 or 3 stars). You can fly over places the story has not opened, but not land there.
+- **Jetpack** (`js/jetpack.js`): type `jetpack`. Hold Jump to rise, Duck to come down, Run for speed. Guns work in the air. Keyboard, touch and gamepad. Type it again to take it off.
+- **Easier cheat words:** `allguns` does the same as `naan`, `ammo` the same as `brampton`.
+
 ### Next in this milestone
-Planes at Pearson, the jetpack, and four extra missions.
+Four extra missions.
 
 ## Milestone 7: city life
 

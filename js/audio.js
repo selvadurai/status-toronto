@@ -116,6 +116,7 @@
         case 'busted': seq(['C3', 'G2', 'C2'], 0.26, 0.9, { type: 'sawtooth', vol: 0.12 }); T(65, 1.4, { to: 40, vol: 0.4 }); break;
         case 'wasted': T(220, 1.8, { to: 55, vol: 0.3, type: 'triangle' }); T(223, 1.8, { to: 52, vol: 0.18, type: 'sawtooth' }); H(1.2, { f: 300, to: 90, vol: 0.2 }); break;
         case 'siren': T(620, 1.05, { to: 1180, bend: 0.5, vol: 0.075, type: 'sawtooth', a: 0.05, hold: 0.8 }); T(624, 1.05, { to: 1186, bend: 0.5, vol: 0.05, type: 'triangle', a: 0.05, hold: 0.8 }); break;
+        case 'jet': T(74, 0.17, { to: 96, type: 'sawtooth', vol: 0.05, a: 0.04 }); T(148, 0.17, { to: 190, type: 'triangle', vol: 0.07, a: 0.04 }); break;
         case 'rotor': H(0.13, { f: 150, to: 70, q: 0.8, vol: 0.5, a: 0.02 }); break;
         case 'star': T(988, 0.1, { type: 'square', vol: 0.08 }); T(1319, 0.2, { type: 'square', vol: 0.08, delay: 0.09 }); break;
         case 'eat': for (let i = 0; i < 3; i++) H(0.09, { f: 1300 - i * 200, q: 1.4, vol: 0.22, delay: i * 0.2 }); break;

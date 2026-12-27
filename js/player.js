@@ -19,7 +19,7 @@
 
     // ---------------------------------------------------------------- on foot
     update(dt, I) {
-      if (this.ridden) { this.faceT -= dt; this.ridden(dt); this.char.update(dt); return; } const G = this.G, P = this.char.pose; this.faceT -= dt; this.calm = Math.max(0, (this.calm || 0) - dt); this.tough = Math.max(0, (this.tough || 0) - dt); this.fuel = Math.max(0, (this.fuel || 0) - dt); { const top = G.data.settings.heal[G.save.difficulty] || 60; if (this.calm <= 0 && this.health < top) this.health = Math.min(top, this.health + dt * 4); }
+      const G = this.G, P = this.char.pose; this.faceT -= dt; this.calm = Math.max(0, (this.calm || 0) - dt); this.tough = Math.max(0, (this.tough || 0) - dt); this.fuel = Math.max(0, (this.fuel || 0) - dt); { const top = G.data.settings.heal[G.save.difficulty] || 60; if (this.calm <= 0 && this.health < top) this.health = Math.min(top, this.health + dt * 4); } if (this.ridden) { this.ridden(dt); this.char.update(dt); return; }
       if (this.faceT <= 0 && !(this.char.talking > 0)) this.char.setFace(this.health < 30 ? 'worry' : G.cold() ? 'cold' : 'calm');
       if (this.car) this.ride(dt, I); else if (this.busy) this.act(dt); else if (this.swim && G.boats.wet) G.boats.paddle(dt, I); else if (this.down > 0) this.tumble(dt); else this.walk(dt, I);
       P.shiver = !this.car && !this.busy && this.down <= 0 && G.cold() && Math.hypot(this.vel.x, this.vel.z) < 0.4 && Math.sin(G.time * 0.9) > 0.1 ? 1 : 0; this.char.update(dt);

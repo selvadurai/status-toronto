@@ -182,7 +182,7 @@
     // ---------------------------------------------------------------- Pearson
     pearson() {
       const m = this.map, P = m.places.arrivals, T1 = m.places.airport, W = 132, D = 34, r = this.rnd; this.take(-355, 34, W + 10, D + 14); P.door = { x: -355, z: 14 }; P.stop = { x: -340, z: 6.6 }; T1.door = P.door; T1.stop = P.stop; P.yaw = PI;
-      this.w.pad([[-600, 14], [-150, 14], [-150, 170], [-600, 170]], 0x8d8b92, 0.55); this.w.pad([[-590, 118], [-160, 118], [-160, 140], [-590, 140]], 0x5d5b60, 0.8, 2);
+      this.w.pad([[-600, 14], [-150, 14], [-150, 170], [-600, 170]], 0x8d8b92, 0.55); this.runway(-590, -160, 129, 24); this.rentals(T1);
       this.add(-355, 36, PI, (k) => {
         k.rbox(0, 0, 0, W, 9, D, 3, 0xd7dde0, { win: [5, 3.2, 4.5] }); k.put(ST.surface((u, v) => { const x = lerp(-W / 2 - 3, W / 2 + 3, u), z = lerp(-D / 2 - 3, D / 2 + 9, v); return [x, 9.2 + Math.sin(v * PI) * 4.4 + Math.sin(v * PI * 0.5) * 1.6, z]; }, 22, 14), 0xf0f2f0); k.put(ST.surface((u, v) => { const x = lerp(-W / 2 - 3, W / 2 + 3, u), z = lerp(-D / 2 - 3, D / 2 + 9, v); return [x, 9.0 + Math.sin(v * PI) * 4.4 + Math.sin(v * PI * 0.5) * 1.6, z]; }, 12, 10, true), 0xc4cace, { ol: 0 });
         k.sign('TORONTO PEARSON', 0, 7.6, D / 2 + 0.1, 30, 2.6, { bg: '#d7dde0', fg: '#1f3a5f', border: 0 }); this.solid(k, 0, 0, W, D, 9.2);
@@ -201,8 +201,13 @@
       // planes
       const plane = (x, z, ry, c, name) => { this.add(x, z, ry, (k) => ST.plane(k, c, name), null); this.w.box(x, z, 4.6, 34, ry, 6.5); this.w.box(x, z, 32, 5, ry, 3.6, 2.4); };
       plane(-440, 84, 0.35, 0x2f7f8f, 'LOONIE AIR'); plane(-392, 86, 0.2, 0xc9302c, 'AIR EH'); plane(-318, 86, -0.15, 0x2f7f8f, 'LOONIE AIR'); plane(-270, 84, -0.3, 0xf0792b, 'BUDGET WING');
-      this.add(-375, 129, 0, null, (k) => { for (let i = -10; i <= 10; i++) k.box(i * 20, 0.02, 0, 9, 0.02, 0.7, 0xf7f2e4, { ol: 0, snow: 0 }); for (let i = -20; i <= 20; i++) for (const z of [-10.6, 10.6]) k.ball(i * 10.4, 0.25, z, 0.16, i % 2 ? 0xffd24a : 0x7fb4ff, { glow: 2, lo: 1, ol: 0.4 }); });
-      const fence = (x0, z0, x1, z1) => this.fence(x0, z0, x1, z1, 0x9aa4ad, 2.6); fence(-600, 16, -425, 16); fence(-285, 16, -150, 16); fence(-150, 16, -150, 168); fence(-600, 16, -600, 168); fence(-600, 168, -150, 168);
+      const fence = (x0, z0, x1, z1) => this.fence(x0, z0, x1, z1, 0x9aa4ad, 2.6); fence(-600, 16, -489, 16); fence(-477, 16, -425, 16); fence(-285, 16, -150, 16); fence(-150, 16, -150, 168); fence(-600, 16, -600, 168); fence(-600, 168, -150, 168);
+    }
+    /** small planes, small print. The gate has been broken since the spring */
+    rentals(p) {
+      p.strip = { x: -570, z: 129, yaw: HALF, x1: -160 }; p.apron = [[-505, 72], [-530, 74], [-566, 82]].map(([x, z]) => ({ x, z, yaw: 0 })); this.hangar(-540, 36, 0, 34, 'LOONIE RENTALS', 0xf0792b);
+      this.w.pad([[-488, 17], [-478, 17], [-444, -26], [-450, -36]], 0x8d8b92, 0.5, 1); this.add(-483, 16.4, PI, (k) => { for (const s of [-1, 1]) { k.box(s * 6.4, 0, 0, 0.5, 3.2, 0.5, 0xf0792b); this.post(k, s * 6.4, 0, 0.4); } k.at(-6.2, 1.1, 0.3, 0, (q) => q.box(0.9, 0, 0, 1.8, 0.16, 0.12, 0xd3323a, { r: [0, 0, 1.2] })); }, (k) => { k.sign('LOONIE RENTALS\nPilots only. The gate is broken', -11.6, 1.7, 0.7, 9, 1.9, { bg: '#24406b', fg: '#ffd24a', edge: '#ffd24a' }); });
+      this.add(-517, 56, 0, null, (k) => { for (const s of [-1, 1]) k.box(s * 1.6, 0, 0, 0.14, 2.4, 0.14, 0x4a4f57); k.sign('KEYS ARE IN THE PLANES\nDo not tell anybody', 0, 1.9, 0.12, 4.2, 1.5, { bg: '#fbf1d8', fg: '#8f2c3a' }); this.post(k, 0, 0, 0.3); });
     }
     /** a fence between two points, cut into chunks so far bits can be skipped */
     fence(x0, z0, x1, z1, color, h, sign) {
