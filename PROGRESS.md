@@ -1,8 +1,54 @@
 # Progress
 
+## Milestone 4: Act 2, part 2
+
+Status: finished, waiting for feedback. Next up is Milestone 5 (the road south: QEW towns, boats, bikes, Missions 22 to 26).
+
+### What is new
+- **Missions 15 to 21:** Drive-Thru Rush, Landlord Special, Flower City, Viral or Die, Release Party, Scarborough Welcome, Processing Times May Vary. All have checkpoints and can be replayed from the phone. Mission 15 asks who keeps the till money, Mission 21 asks how you get in and who gets approved, and people remember.
+- **Scarborough** (opens at Mission 20) with towers, plazas, bungalows and the Ministry line, and **the rest of Caledon** with farms and a tiger pen. The Ministry of Status is a room of its own, with three small puzzles: the queue, the stamps and the printer.
+- **Property:** the Mortgage Drive house in Brampton (after Mission 16) and the Harbourfront condo (after Mission 20). Pay it all or 20% down. The house has a basement to rent: fairly, or not. Miss three payments and the bank changes the locks. Two parking spots remember your cars. Flower City sometimes comes to the door. Ree's safehouse in Scarborough has a bed for you.
+- **Your cousin stops answering** after Mission 17. Bunty's hatchback takes over, and Bunty brings it when you call.
+- **Rocky's custom shop** at his garage (after Mission 19): paint, spoiler, engine, tires, bumpers, neon, horns. It works on any car. Bunty's hatchback and cars in your driveway keep it.
+- **Odd jobs** on the phone (after Mission 19): five from Rocky, once a day each. A tiger, a rich car, three fake Rockys, a cake that is his head, more views.
+- **Bars FM** starts after Mission 19. **The dhol** from Mission 19 is a weapon.
+- **Van Man** (after Mission 20) sells weapons in Scarborough, on a different street each day. Now and then the man near the van is a police officer.
+- **A drone** (after Mission 21, $2,500 at the gun sellers): fly it for 45 seconds and it puts everyone who dislikes you on the small map.
+- **Car wash** at three gas stations. It takes off the police if they are not looking.
+- **The Last Bus Crew** in Scarborough. Flower City is angry for good after Mission 17, on three corners.
+- **The conveyor belt** at The Beer Depot is not a ride.
+- **Police escapes in missions** can be won by hiding or by outrunning them.
+
+### Milestone codes
+Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.
+
+| Code | Starts at |
+|---|---|
+| `milestone1` | A new game, from the airport |
+| `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
+| `milestone3` | Mission 7, with Missions 1 to 6 done and $1,864 |
+| `milestone4` | Mission 15, with Missions 1 to 14 done and $16,070 |
+| `milestone5` | Missions 1 to 21 done and $66,070. Mission 22 is not built yet, so roam, buy, or replay |
+
+The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
+
+### Known limits
+- Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Difficulty is a guess until people play it. The parts to watch: the escape in Mission 17, the million views in Mission 18, the three waves in Mission 20 and the way out in Mission 21.
+- Computer drivers sometimes bunch up at busy lights, and on the 401 on purpose.
+- Flower City's visits to your house only happen while the game runs with a tenant in the basement.
+- The sheet that holds the city's signs is almost full (4,072 of 4,096 rows). Milestone 5 needs a second sheet, the way rooms already have their own.
+
+### Left out of this milestone
+- Vaughan. Selling things on the street, street races and taking over crew areas. Inside the malls. Dirt bikes and sport bikes (they come with Milestone 5).
+- From Milestone 2: gas scooter and police motorcycle, the LCB-No back room and safe, tire repair, being known at a store you robbed twice.
+
+### How it is put together
+Missions 15 to 21 use steps from `js/act2b.js` (robbers, landlord, chase, views, waves) and `js/ministry.js` (the Ministry and its puzzles, words in `data/ministry.json`). Places you own are in `js/property.js` and `data/properties.json`. What the story opens up is in `js/unlocks.js` and `data/unlocks.json`, Rocky's jobs in `data/odd.json`. New buildings are in `js/scarborough.js`, new rooms in `js/sets3.js`.
+
 ## Milestone 3: Act 2, part 1
 
-Status: finished, waiting for feedback. Next up is Milestone 4 (Act 2, part 2: Scarborough, Caledon, property, Missions 15 to 21).
+Status: finished.
 
 ### What is new
 - **Spring:** Mission 7 ends winter. Snow melts to patches, rain, puddles, potholes, closed lanes with barrels you can knock over. Pankaj gets a new look and a new name, PJ.
@@ -18,18 +64,6 @@ Status: finished, waiting for feedback. Next up is Milestone 4 (Act 2, part 2: S
 - **Leave the mission** is now a button in the pause menu. The mission waits for you.
 - Cars you walk away from are towed once you are far away. The newest three stay.
 - If a mission car is wrecked, the next one is a little tougher. Each retry after a wreck or an arrest also starts with one police star fewer (never below one). Police bullets now hurt mission cars less, as crashes already did.
-
-### Milestone codes
-Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.
-
-| Code | Starts at |
-|---|---|
-| `milestone1` | A new game, from the airport |
-| `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
-| `milestone3` | Mission 7, with Missions 1 to 6 done and $1,864 |
-| `milestone4` | Missions 1 to 14 done, spring, a pistol and $16,070. Mission 15 is not built yet, so roam or replay |
-
-The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
 
 ### Known limits
 - Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
@@ -119,5 +153,5 @@ Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/cl
 - `js/game.js`: the main loop. `js/missions.js` runs the steps written in `data/missions.json`.
 - `reference/` is ignored by git on purpose: the repo is public and that game is private.
 
-## Next: Milestone 4
+## Next: Milestone 5
 See section 10 of `docs/game-brief.md`.
