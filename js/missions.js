@@ -4,7 +4,7 @@
   'use strict';
   const T = THREE, ST = window.ST, { clamp } = ST, PI = Math.PI, STOP = { stop: true };
   class Missions {
-    constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
+    constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs, ...ST.raceDefs(G.data.streets)].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
     // ---------------------------------------------------------------- before a mission
     get next() { const s = this.G.save; return Object.values(this.defs).find((m) => m.number === s.mission && !s.missions.includes(m.id)) || null; }
     /** the mission standing on a corner somewhere, waiting for you */
@@ -25,7 +25,7 @@
 
     // ---------------------------------------------------------------- running
     async start(id, replay) {
-      const G = this.G, def = this.defs[id]; if (this.now) this.stop(); if (G.tower.up) G.tower.clear(); if (G.jobs.list.length || G.jobs.online) G.jobs.clear(); this.now = { id, def, replay, i: 0, t: 0 }; this.cp = null; if (!def.auto && !def.odd) this.valet(def); G.maps.way = G.save.way = null; const intro = !def.auto || replay; if (intro) { G.ui.banner(def.odd ? 'Odd job' : `Mission ${def.number}`, def.title, def.sub); G.sound.play('goal'); } return this.play(0);
+      const G = this.G, def = this.defs[id]; if (this.now) this.stop(); if (G.tower.up) G.tower.clear(); if (G.jobs.list.length || G.jobs.online) G.jobs.clear(); this.now = { id, def, replay, i: 0, t: 0 }; this.cp = null; if (!def.auto && !def.odd) this.valet(def); G.maps.way = G.save.way = null; const intro = !def.auto || replay; if (intro) { G.ui.banner(def.odd ? def.tag || 'Odd job' : `Mission ${def.number}`, def.title, def.sub); G.sound.play('goal'); } return this.play(0);
     }
     /** whatever you came in gets put in a real parking spot, so it cannot block the mission or the street */
     valet(def) { const G = this.G, p = this.pos(def.start), took = new Set(); for (const k of ['car', 'bike', 'moto']) { const v = G.rides[k]; if (!v || v.gone || v === G.player.car || Math.hypot(v.pos.x - p.x, v.pos.z - p.z) > 55) continue; const home = G.data.settings.rides[k].at; if (Math.hypot(v.pos.x - home[0], v.pos.z - home[1]) < 6) continue; const s = G.city.parking.filter((q) => { const d = Math.hypot(q.x - p.x, q.z - p.z); return d > 13 && d < 95 && !took.has(q); }).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (!s) return; took.add(s); G.clearSpot(s.x, s.z, 0.6); v.place(s.x, s.z, s.yaw); } }

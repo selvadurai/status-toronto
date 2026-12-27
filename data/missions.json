@@ -880,7 +880,7 @@
       "giver": "rocky",
       "stand": [-958.4, -276.4, 3.1416],
       "ask": "Rocky is hiding from a prince. Go to his garage in Brampton",
-      "after": {"toasts": [[4.8, "Prince Raja's guards open the gate for you now. The hole in the wall stays. He likes it.", 7], [13, "Bars FM is playing the battle every hour. Rocky says he was featured.", 6]], "texts": [["Prince Raja", "What rhymes with “cheque”. Do not say neck"], ["Dot, Lost and Found", "Niagara. The boat dock. After ten at night. Bring a stomach."]]},
+      "after": {"toasts": [[4.8, "Prince Raja had the hole in the wall framed. The guards call you sir now. It sounds painful.", 7], [13, "Bars FM is playing the battle every hour. Rocky says he was featured.", 6]], "texts": [["Prince Raja", "What rhymes with “cheque”. Do not say neck"], ["Dot, Lost and Found", "Niagara. The boat dock. After ten at night. Bring a stomach."]]},
       "steps": [
         {"do": "world", "from": 12, "to": 18, "hour": 17, "weather": "clear"},
         {"do": "check", "player": [-958.4, -279.4, 0], "hour": 17, "weather": "clear", "cast": [["rocky", "rocky", -958.4, -276.4, 3.1416]], "cars": [["hatch", "compact", -972, -283.4, 1.5708], ["gold", "luxury", -931, -297.2, 1.5708]]},

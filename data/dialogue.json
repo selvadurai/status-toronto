@@ -969,6 +969,11 @@
     "m26_mom_32": ["mom", "Wear a sweater near water. And eat.", "calm"]
   },
   "street": {
+    "dealbribe": ["I saw nothing. I saw a tree.", "My phone is dead. It died just now.", "You know what, everybody has a job."],
+    "dealwitness": ["Oh my GOD. In front of the DAYCARE?", "I am calling somebody. I am calling everybody!", "I have a phone and a sense of duty!"],
+    "dealno": ["No thanks. I have a mortgage.", "I am trying to quit everything.", "I have work tomorrow. I have work today.", "I get my headaches for free."],
+    "dealpsst": ["Psst. You have the thing?", "Are you the guy? You look like the guy.", "My friend said you know a guy. Are you the guy?"],
+    "cornermine": ["Quiet night, boss.", "Somebody asked for directions. I gave them directions.", "I named the pigeon.", "My mother thinks this is security."],
     "shiftmad": ["We are on overtime!", "You are not on the schedule!", "Clock OUT!"],
     "river": ["This is the river patrol. Turn off the boat. And the poncho.", "You! With the boat! The big one!", "Tours end at DUSK!", "We have a lamp and we are not afraid to use it!"],
     "grapemad": ["That is OUR soup!", "Pull over! We have a tasting at six!", "You are not on the guest list!", "My truck! My CLEAN truck!"],

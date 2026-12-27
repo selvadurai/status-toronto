@@ -24,7 +24,7 @@
   "ak_rifle":         { "slot": "assault", "damage": 30, "fireRate": 0.1, "range": 60, "clip": 30, "price": 4000, "unlock": "act3" },
   "service_rifle":    { "slot": "assault", "damage": 28, "fireRate": 0.09, "range": 75, "clip": 30, "price": 6500, "unlock": "hamilton_docks_shipment" },
 
-  "sniper_rifle":     { "slot": "sniper", "damage": 150, "fireRate": 1.8, "range": 250, "clip": 1, "unlock": "act3_mission_reward", "scope": true },
+  "sniper_rifle":     { "slot": "sniper", "damage": 150, "fireRate": 1.8, "range": 250, "clip": 1, "price": 8000, "unlock": "act3_mission_reward", "scope": true },
 
   "rocket_launcher":  { "slot": "heavy", "damage": 500, "fireRate": 2.5, "range": 150, "clip": 1, "price": 25000, "unlock": "act3_late", "wantedOnUse": 4 },
   "flamethrower":     { "slot": "heavy", "damage": 8, "fireRate": 0.05, "range": 10, "clip": 200, "price": 18000, "unlock": "act3", "special": "ignite" },

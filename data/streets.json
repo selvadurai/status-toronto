@@ -1,0 +1,53 @@
+{
+  "_about": "What the streets are for: races, corners and bags. races: at is [x, z, yaw] in metres on the road where the grid is, path is the way round, pace is metres a second for the slowest rival, skill makes the others quicker. need: the mission that opens it. corners: what it costs and earns to take over a crew's corner. sales: what a bag costs and fetches; odds are [buyer, not interested, law-abiding, undercover] by day and by night. Fentanyl is not on the list and never will be.",
+  "races": {
+    "entryNote": "Entry %s. First place takes %s.", "refund": "Second. You get your entry back, and a nod.", "nothing": "They keep the entry. One of them pats your hood.",
+    "again": 0.25, "lost": "You left the race. The race did not notice.", "wrecked": "The car is a sculpture now.",
+    "all": { "cash": 20000, "banner": ["EVERY ROAD", "+$20,000", "Eight races, eight wins. The 401 sent a fruit basket. It is stuck in traffic."] },
+    "go": ["3", "2", "1", "GO"], "bring": "Bring something with a motor", "slow": "This is a race. That is a bicycle.", "stars": "Lose the police first. They are not invited.",
+    "starter": "starter", "says": ["Clean race. Whatever that means.", "No shortcuts. There are no shortcuts. It is the 401.", "First one there is first.", "If a cruiser asks, this is a parade."],
+    "list": [
+      { "id": "race1", "title": "The Crawl", "sub": "The 401, but moving.", "at": [-660, -62, 3.1416], "need": "m10", "entry": 300, "prize": 2500, "pace": 21, "path": [[-660, -140], [-320, -140], [0, -140], [300, -140], [560, -140]], "rivals": [["Low Battery", "compact"], ["The Intern", "sedan"], ["Aunty Overtake", "minivan"]] },
+      { "id": "race2", "title": "Drop-off Lane", "sub": "He is not late for a flight. He just drives like that.", "at": [440, -60, 3.1416], "need": "m12", "entry": 500, "prize": 4000, "pace": 22, "path": [[440, -140], [90, -140], [-320, -140], [-450, -140], [-450, -300]], "rivals": [["Terminal Three", "taxi"], ["Low Battery", "compact"], ["No Signal", "suv"]] },
+      { "id": "race3", "title": "Gardiner at Night", "sub": "Lake on the left. Concrete everywhere.", "at": [305, 510, 0], "need": "m13", "entry": 600, "prize": 5000, "pace": 22, "stars": 1, "path": [[305, 577], [0, 575], [-250, 572], [-486, 566]], "rivals": [["The Intern", "sedan"], ["Condo Craig", "luxury"], ["No Signal", "suv"]] },
+      { "id": "race4", "title": "The Whole 401", "sub": "Scarborough to Mississauga. People have aged on this road.", "at": [1390, -60, 3.1416], "need": "m20", "entry": 1000, "prize": 9000, "pace": 25, "path": [[1390, -140], [945, -140], [440, -140], [0, -140], [-450, -140], [-630, -140]], "rivals": [["Aunty Overtake", "minivan"], ["Condo Craig", "luxury"], ["Last Exit", "sports"]] },
+      { "id": "race5", "title": "Parkway, Not Parked", "sub": "Lakeshore to the 401, all uphill.", "at": [-640, 627, 1.5708], "need": "m21", "entry": 1000, "prize": 8500, "pace": 25, "path": [[-575, 627], [-500, 565], [0, 575], [440, 578], [710, 576], [945, -140], [1100, -140]], "rivals": [["Low Battery", "luxury"], ["Last Exit", "sports"], ["No Signal", "suv"]] },
+      { "id": "race6", "title": "The Commute", "sub": "Burlington to Downtown. Nobody has ever made it by nine.", "at": [-770, 1060, 1.5708], "need": "m22", "entry": 1200, "prize": 9000, "pace": 25, "stars": 1, "path": [[-707, 1060], [-712, 860], [-665, 730], [-575, 627], [-500, 565], [-125, 574]], "rivals": [["Terminal Three", "taxi"], ["Condo Craig", "luxury"], ["Last Exit", "sports"]] },
+      { "id": "race7", "title": "Steel City Loop", "sub": "Two laps around the mill. Hold your breath.", "at": [-810, 1281, -1.5708], "need": "m23", "entry": 1500, "prize": 11000, "pace": 18.5, "path": [[-980, 1280], [-1200, 1280], [-1200, 1350], [-980, 1350], [-750, 1350], [-750, 1282], [-980, 1280], [-1200, 1280], [-1200, 1350], [-980, 1350], [-750, 1350], [-750, 1300]], "rivals": [["Second Shift", "pickup"], ["Rust Belt Rita", "sedan"], ["Last Exit", "sports"]] },
+      { "id": "race8", "title": "Skyway", "sub": "Over the harbour and down to the falls. It is windy up there.", "at": [-712, 1286, 1.5708], "need": "m24", "entry": 2500, "prize": 18000, "pace": 27, "stars": 1, "path": [[-655, 1290], [-603, 1432], [-515, 1580], [-375, 1677], [-150, 1775], [140, 1828]], "rivals": [["Rust Belt Rita", "luxury"], ["Last Exit", "sports"], ["Nobody", "sports"]] }
+    ]
+  },
+  "corners": {
+    "need": "m21", "open": 75, "reach": 9, "hold": 60, "gap": 5, "waves": [3, 4], "hp": 44, "power": 6.5, "clubs": ["stick", null, "cricket_bat", "hockey_stick"], "late": "pistol_9mm",
+    "pay": 350, "days": 3, "odds": 0.14, "time": 260, "respect": 4, "rep": -14, "color": "#e0a92e", "guards": ["bro", "gurnoor", "bunty"],
+    "take": "Take this corner", "empty": "The corner is empty. Stand on it, and say it is yours.", "hold_": "Hold the corner", "won": ["YOURS NOW", "It comes with a bench, a puddle and %s a day."], "lost": "You left. They stayed. That is how corners work.",
+    "again": "%s want the corner at %p back.", "gone": "The corner at %p is theirs again. They put up a little flag.", "kept": ["STILL YOURS", "The bench has a new dent."], "collect": "Collect %s", "full": "The jar on your corner is full. People are guessing how many coins.",
+    "from": "Gurnoor", "all": ["EVERY CORNER", "+$25,000", "Twelve corners. You own more benches than the city."], "allcash": 25000
+  },
+  "sales": {
+    "need": "m15", "room": 20, "pack": 5, "kinds": {
+      "weed": { "name": "Weed", "about": "The legal store has a loyalty card. This has Gary.", "cost": 40, "sell": 75 },
+      "coke": { "name": "Cocaine", "about": "Popular with people who say “circle back”.", "cost": 220, "sell": 390 },
+      "crack": { "name": "Crack", "about": "You feel worse just holding it.", "cost": 130, "sell": 240 }
+    },
+    "areas": {
+      "downtown": { "name": "King Street", "day": [15, 40, 38, 7], "night": [48, 30, 12, 10], "mul": [1, 1.3] },
+      "northyork": { "day": [32, 42, 20, 6], "night": [20, 66, 8, 6], "mul": [1, 1] },
+      "scarborough": { "day": [30, 44, 20, 6], "night": [36, 46, 10, 8], "mul": [1, 1.05] },
+      "brampton": { "day": [16, 30, 48, 6], "night": [24, 60, 12, 4], "mul": [1.1, 1] },
+      "hamilton": { "day": [36, 42, 16, 6], "night": [44, 40, 8, 8], "mul": [0.9, 0.95] },
+      "niagara": { "day": [8, 18, 68, 6], "night": [52, 24, 14, 10], "mul": [1.3, 1.5] },
+      "": { "day": [22, 44, 28, 6], "night": [30, 48, 14, 8], "mul": [1, 1] }
+    },
+    "heat": { "each": 0.09, "fade": 0.3, "law": 26, "cop": 14 }, "bribe": 80, "call": 5, "see": 25, "come": 9,
+    "offer": "Offer a bag", "pay": "Bribe them: %s", "bought": "Five bags of %n. It looks like a very small pillow.", "full": "Your jacket has pockets for twenty. That is all the pockets.",
+    "sold": ["+%s. They said “namaste”. They are from Oshawa.", "+%s. No small talk. The best kind of customer.", "+%s. They asked if you take cards.", "+%s. They tipped. Who tips?"],
+    "cop": ["“Toronto Police.” The stroller was empty the whole time.", "“Police. Nice bag.” The dog was also a constable.", "“I am a yoga teacher.” The yoga teacher had handcuffs."],
+    "first": "Buyers walk up to you if you stand still. Some people phone the police after five seconds. Some people ARE the police.",
+    "never": "Someone asked for the other thing. The one that kills people. No. Never that one."
+  },
+  "income": {
+    "barns": { "flag": "barns", "place": "barns", "day": 600, "days": 3, "label": "Collect your half: %s", "from": "Chad Merlot", "texts": ["sold 11 bottles today. a man cried. good tears", "Someone asked if it is organic. I said it is Hamilton-adjacent", "I put wine in the wine. sales are up. who knew"] },
+    "raja": { "flag": "royalty", "every": 5, "pay": 1500, "from": "Prince Raja", "texts": ["Cheque sent. $1,500. The crown is my signature", "They sang your line in Ottawa. OTTAWA. $1,500", "I rhymed “status” with “lettuce”. Be proud. $1,500"] }
+  }
+}

@@ -17,6 +17,7 @@
     wrench: w('<path d="M20.4 6.2 16.8 9.8 14.2 7.2 17.8 3.600a5.8 5.8 0 0 0-7.4 7.600L3 18.6 5.4 21l7.4-7.400a5.8 5.8 0 0 0 7.6-7.400Z" fill="#b9c0c4"/>'),
     note: w('<path d="M8.6 17V5l10.8-2.400v12" /><ellipse cx="6" cy="17.6" rx="3.4" ry="2.8" fill="#e58aa5"/><ellipse cx="16.8" cy="15.2" rx="3.4" ry="2.8" fill="#e58aa5"/>'),
     dice: w('<rect x="3" y="3" width="18" height="18" rx="4" fill="#fbf1d8"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01" stroke-width="3.2"/>'),
+    race: w('<path d="M5 22V3h15v10H5" fill="#fbf1d8"/><path d="M5 3h5v5H5zM15 3h5v5h-5zM10 8h5v5h-5z" fill="#2a170c"/>'),
     train: w('<rect x="4.4" y="2" width="15.2" height="16" rx="4" fill="#5fa88a"/><path d="M4.4 11h15.200M8 14.600h.01M16 14.600h.01M7 21.6 9 18M17 21.6 15 18"/>'),
     flag: w('<path d="M5 22V3h14l-3 5 3 5H5" fill="#fbf1d8"/><path d="M9 3v5h5v5M9 8H5M14 3v5"/>'),
     pistol: w('<path d="M2.4 6h18.800v5h-9.600l-1 3.600H8.400L7 20.600H3L4.6 11H2.400Z" fill="#7d838c"/>'),
