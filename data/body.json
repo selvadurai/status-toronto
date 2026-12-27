@@ -1,0 +1,34 @@
+{
+ "_about": "What eating, not eating and lifting do to you. kg is weight, mus is strength (0 to 100), food is what is in your stomach (0 to 100). bands: from thin to big, with the step of body shape each one gets. shapes: what a step adds to the body, in metres. food fills the stomach; anything over the top turns into kilograms. An empty stomach takes kilograms away. Nobody gets hungry in the middle of a mission.",
+ "start": {"kg": 72, "mus": 8, "food": 62}, "min": 50, "max": 128, "fill": 0.95, "over": 0.062, "empty": 19, "starve": 0.42, "soft": 0.35, "low": 22, "nap": 7,
+ "bands": [
+  {"to": 57, "step": -2, "name": "Skin and bones", "say": "Your belt is on its last hole. You made that hole.", "from": "Mom", "text": "You sent a photo and I called the wrong son. EAT. I am putting parathas in an envelope."},
+  {"to": 64.5, "step": -1, "name": "Skinny", "say": "Your clothes have started to look borrowed. Eat something.", "from": "Mom", "text": "You are thin. I can hear it in your typing. What did you eat today? Tea is not a food."},
+  {"to": 80, "step": 0, "name": "Regular", "say": "Your jeans and you are talking again.", "from": "", "text": ""},
+  {"to": 90, "step": 1, "name": "Soft", "say": "Your sweater has started to tell people things.", "from": "Cousin", "text": "Bro you look like you found a landlord with a full fridge. Introduce me."},
+  {"to": 102, "step": 2, "name": "Chubby", "say": "The bathroom scale said “one at a time, please.”", "from": "Mom", "text": "Finally. You look like somebody is feeding you. Now a little walk also, beta."},
+  {"to": 115, "step": 3, "name": "Big", "say": "Your bicycle has asked for a raise.", "from": "Bunty", "text": "The third stair asked about you. By name. There is a gym on Queen Street, brother. No pressure. The stair has pressure."},
+  {"to": 999, "step": 4, "name": "Very big", "say": "You sat down and the couch signed a new lease.", "from": "Cousin", "text": "The buffet on Steeles put your photo on the wall. It is not the good wall."}],
+ "shapes": {
+  "-2": {"r": [-0.03, -0.054, -0.044, -0.024], "limb": -0.0135, "shoulder": -0.02, "hip": -0.01, "cheek": -0.11, "flat": -0.05},
+  "-1": {"r": [-0.016, -0.03, -0.023, -0.013], "limb": -0.0075, "shoulder": -0.011, "hip": -0.005, "cheek": -0.055, "flat": -0.025},
+  "0": {"r": [0, 0, 0, 0], "limb": 0, "shoulder": 0, "hip": 0, "cheek": 0, "flat": 0},
+  "1": {"r": [0.022, 0.05, 0.017, 0.005], "limb": 0.004, "shoulder": 0.004, "hip": 0.004, "cheek": 0.045, "flat": 0.06},
+  "2": {"r": [0.048, 0.105, 0.038, 0.012], "limb": 0.009, "shoulder": 0.012, "hip": 0.01, "cheek": 0.09, "flat": 0.11},
+  "3": {"r": [0.078, 0.165, 0.066, 0.022], "limb": 0.015, "shoulder": 0.026, "hip": 0.018, "cheek": 0.135, "flat": 0.14},
+  "4": {"r": [0.112, 0.235, 0.1, 0.036], "limb": 0.022, "shoulder": 0.046, "hip": 0.028, "cheek": 0.18, "flat": 0.16}},
+ "muscle": {"steps": [22, 48, 76], "names": ["Noodles", "Some arms", "Strong", "Jacked"], "r": [0.001, -0.004, 0.013, 0.012], "limb": 0.0062, "shoulder": 0.013},
+ "say": {
+  "over": ["You were full. You kept going. +%k kg.", "The food had nowhere to go. It found somewhere. +%k kg.", "That one went straight to the coat. +%k kg."],
+  "hungry": "You are hungry. Keep this up and you will get skinny.",
+  "empty": "Your stomach is empty. You are losing weight.",
+  "stuffed": "Full. From here on, every bite is a decision.",
+  "weak": "You are too hungry to lift anything. Eat first.",
+  "best": "New personal best: you can see your own arms."
+ },
+ "app": {
+  "title": "Body", "lead": "A free app. It knows too much.",
+  "tips": {"thin": "Eat more. Anything counts. A gym without food is just a warm room.", "ok": "You are fine. The app would like you to feel otherwise.", "fat": "Run on a treadmill, or skip a snack. The gyms are on your map.", "hungry": "Your stomach is empty. You lose weight until you eat.", "full": "You are full. More food now turns into kilograms."},
+  "effects": {"fast": "Fast feet", "slow": "Slower feet", "hard": "Hits harder", "weak": "Hits softer", "tough": "Hurts less", "frail": "Hurts more", "none": "No effect. Statistically average."}
+ }
+}

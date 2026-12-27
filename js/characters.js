@@ -309,11 +309,11 @@
       const z = -rChest * flat - 0.2; add('spine', G.box(0.42, 0.44, 0.34), 0xf0792b, { p: [0, tH * 0.52, z] }); add('spine', G.box(0.435, 0.05, 0.355), 0xc95f1a, { p: [0, tH * 0.52 + 0.17, z], ol: 0.4 }); add('spine', G.box(0.43, 0.03, 0.35), 0xf7f2e4, { p: [0, tH * 0.52 - 0.15, z], ol: 0 });
       for (const t of [-1, 1]) { add('spine', G.box(0.036, tH * 0.34, 0.02), 0xc95f1a, { p: [t * rChest * 0.72, tH * 0.71, rChest * flat * 0.78], r: [-0.1, t * 0.55, 0], ol: 0.7 }); add('spine', G.ring(0.08, 0.018, 6, 12, PI), 0xc95f1a, { p: [t * rChest * 0.68, tH * 0.87, 0], r: [0, PI / 2, 0], s: [1.45, 1.1, 1.2], ol: 0.6 }); }
     }
-    if (X.lanyard) { const z = rChest * flat; for (const t of [-1, 1]) { const a = new V3(t * 0.072, tH * 0.95, z * 0.66), b = new V3(t * 0.014, tH * 0.54, z + 0.03), d = b.clone().sub(a); add('spine', G.pill(0.0085, d.length(), 3, 6), X.lanyard, { m: new T.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), new T.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.clone().normalize()), new V3(1, 1, 1)), ol: 0.45 }); } add('spine', G.box(0.112, 0.138, 0.01), 0xfff6dc, { p: [0, tH * 0.415, z + 0.034], ol: 0.6 }); }
+    if (X.lanyard) { const z = Math.max(rChest, prof(tH * 0.36)) * flat; for (const t of [-1, 1]) { const a = new V3(t * 0.072, tH * 0.95, z * 0.66), b = new V3(t * 0.014, tH * 0.54, z + 0.03), d = b.clone().sub(a); add('spine', G.pill(0.0085, d.length(), 3, 6), X.lanyard, { m: new T.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), new T.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.clone().normalize()), new V3(1, 1, 1)), ol: 0.45 }); } add('spine', G.box(0.112, 0.138, 0.01), 0xfff6dc, { p: [0, tH * 0.415, z + 0.034], ol: 0.6 }); }
 
     const geo = ST.merge(parts, true);
     const faceGeo = ST.surface((u, v) => { const p = headPoint(H, (u * 2 - 1) * 0.95, lerp(0.62, -0.86, v), S.beard && S.beard.full ? 0.02 : 0.014); return [p[0] * hs, p[1] * hs + hy, p[2] * hs]; }, 20, 16);
-    return (built[S.key] = { geo, at, faceGeo, hipY, headY: hipY + tH + hy, top: hipY + tH + hy + H.ry * hs, tags: [X.lanyard && ['id', 0, tH * 0.415, rChest * flat + 0.0405, 0.106, 0.132, 0], X.rydr && ['rydr', 0, tH * 0.52, -rChest * flat - 0.372, 0.36, 0.2, PI]].filter(Boolean) });
+    return (built[S.key] = { geo, at, faceGeo, hipY, headY: hipY + tH + hy, top: hipY + tH + hy + H.ry * hs, tags: [X.lanyard && ['id', 0, tH * 0.415, Math.max(rChest, prof(tH * 0.36)) * flat + 0.0405, 0.106, 0.132, 0], X.rydr && ['rydr', 0, tH * 0.52, -rChest * flat - 0.372, 0.36, 0.2, PI]].filter(Boolean) });
   };
   const TAGS = {
     id: () => ST.canvas(212, 264, (g) => {
@@ -399,7 +399,7 @@
       // hands
       const L = d4, R = d5, sh = S.shoulder, reach = S.armU + S.armF, t = this.t; let rate = 16;
       this.poleL.set(0.5, -0.3, -0.85); this.poleR.set(-0.5, -0.3, -0.85);
-      const rest = (H, sg) => H.set(sg * (sh + 0.055), tH - 0.085 - reach * 0.965, 0.03);
+      const rest = (H, sg) => H.set(sg * Math.max(sh + 0.055, S.torsoR[1] + S.limb * 1.2), tH - 0.085 - reach * 0.965, 0.03);
       rest(L, 1); rest(R, -1);
       switch (cw > 0.5 ? 'crawl' : dn > 0.5 ? 'down' : P.arms) {
         case 'swing': case 'bagR': case 'bagL': {
@@ -451,6 +451,11 @@
         case 'throw1': R.set(-0.02, tH * 0.8, reach * 0.93); L.set(sh + 0.05, tH * 0.4, -0.08); rate = 40; break;
         case 'cuffed': R.set(-0.05, tH * 0.2, -0.24); L.set(0.05, tH * 0.2, -0.24); this.poleL.set(1, 0, -0.6); this.poleR.set(-1, 0, -0.6); break;
         case 'up': L.set(sh + 0.1, tH + 0.2, 0.06); R.set(-sh - 0.1, tH + 0.2, 0.06); this.poleL.set(1, -0.3, 0); this.poleR.set(-1, -0.3, 0); break;
+        case 'flex': L.set(sh + 0.13, tH + 0.17 + Math.sin(t * 2.2) * 0.012, 0.07); R.set(-sh - 0.13, tH + 0.17 + Math.sin(t * 2.2) * 0.012, 0.07); this.poleL.set(1, 0.12, 0); this.poleR.set(-1, 0.12, 0); break;
+        case 'jaw': R.set(-0.07, tH + 0.07 + Math.sin(t * 1.6) * 0.025, 0.2); this.poleR.set(-1, -0.5, 0.2); L.set(sh + 0.01, 0.08, 0.05); this.poleL.set(1, 0, -0.4); break;
+        case 'collar': L.set(0.09, tH * 0.86, 0.22); R.set(-0.09, tH * 0.86, 0.22); this.poleL.set(1, -0.2, 0.2); this.poleR.set(-1, -0.2, 0.2); break;
+        case 'curl': { const l = P.lift || 0; for (const [H, g] of [[L, 1], [R, -1]]) H.set(g * (sh + 0.045), lerp(tH - 0.085 - reach * 0.93, tH - 0.13, l), 0.08 + Math.sin(l * PI) * 0.2 + l * 0.08); this.poleL.set(0.3, -1, -0.5); this.poleR.set(-0.3, -1, -0.5); rate = 30; break; }
+        case 'press': { const l = P.lift || 0, y = tH - 0.05; for (const [H, g] of [[L, 1], [R, -1]]) H.set(g * (sh + 0.09), y, lerp(0.12, reach * 0.9, l)); this.poleL.set(1, -0.5, -0.4); this.poleR.set(-1, -0.5, -0.4); rate = 30; break; }
         case 'dance': L.set(sh + 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.sin(t * 9)) * 0.14, 0.1); R.set(-sh - 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.cos(t * 9)) * 0.14, 0.1); this.poleL.set(1, 0, 0.1); this.poleR.set(-1, 0, 0.1); rate = 26; break;
       }
       if (P.air > 0.5 && P.arms === 'swing') { L.set(sh + 0.24, tH * 0.72, 0.06); R.set(-sh - 0.24, tH * 0.72, 0.06); }
