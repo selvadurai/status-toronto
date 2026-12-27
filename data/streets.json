@@ -4,7 +4,7 @@
     { "id": "races", "need": "m10", "from": "Rocky", "text": "yo there is a race by the 401. checkered mark on your map. bring a car. or a horse. just win" },
     { "id": "bags", "need": "m15", "from": "Ree", "text": "The man with the trunk in North York has small bags now. Buyers find you if you stand still. So do the police." },
     { "id": "corners", "need": "m21", "from": "Gurnoor", "text": "boss if you clear out a crew corner we can KEEP it. it pays. it has a bench" },
-    { "id": "diwali", "need": "m21", "season": "fall", "from": "Mom", "text": "Diwali stall is open at the Driving School plaza. Buy diyas. NOT rockets. I know you" },
+    { "id": "diwali", "need": "m21", "season": "summer", "from": "Mom", "text": "Diwali stall is open at the Driving School plaza. Months early! Buy diyas. NOT rockets. I know you" },
     { "id": "south", "need": "m23", "from": "Rocky", "text": "Hamilton guys race around the steel mill at night. and in the day. they do not sleep" }
   ],
   "races": {

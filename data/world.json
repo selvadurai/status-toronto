@@ -5,7 +5,7 @@
   "size": [680, 640],
 
   "lake": [[192, 312], [205, 303.4], [240, 301], [300, 301], [350, 302], [378, 304], [400, 304.5], [440, 304.5], [478, 304], [492, 300], [520, 294], [560, 283], [600, 274], [640, 267], [700, 262], [700, 470], [600, 476], [520, 472], [430, 475], [419.5, 476], [418, 500], [417, 530], [418.4, 554], [421, 566], [421, 588], [403.4, 588], [403.4, 566], [402.4, 554], [402.4, 530], [404, 500], [403.5, 476], [330, 476], [290, 471], [240, 470.5], [190, 470], [152, 470], [152, 475], [100, 475], [100, 460], [152, 460], [152, 463], [190, 463], [196, 463], [195, 454], [179, 430], [172, 408], [168.5, 380], [173, 345], [181, 322]],
-  "island": { "at": [425, 334], "size": [48, 10.4] },
+  "island": { "at": [425, 334], "size": [48, 10.4], "flat": 0.72 },
 
   "districts": [
     { "id": "pearson", "name": "Pearson", "sub": "airport", "rect": [188, 163, 74, 47], "build": true, "act": 0 },
@@ -23,7 +23,9 @@
     { "id": "hamilton", "name": "Hamilton", "sub": "steel docks", "rect": [48, 420, 112, 44], "act": 3, "opens": "Mission 23", "needs": 23, "build": true, "gate": [[159.6, 399, 6, 24]] },
     { "id": "stcatharines", "name": "St. Catharines", "sub": "wine country", "rect": [92, 512, 128, 54], "act": 3, "opens": "Mission 24", "needs": 24, "build": true, "gate": [[171, 444, 15, 24]] },
     { "id": "niagara", "name": "Niagara Falls", "sub": "casino, border", "rect": [270, 495, 133, 95], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "gate": [[216.6, 510, 52, 24]] },
-    { "id": "buffalo", "name": "Buffalo", "sub": "US side", "rect": [470, 525, 140, 65], "act": 4, "opens": "Mission 27" }
+    { "id": "nyfalls", "name": "Niagara Falls, NY", "sub": "US side", "rect": [423, 497, 43, 66], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1, "roads": ["Rainbow Bridge"], "gate": [[393, 508, 90, 24]] },
+    { "id": "buffalo", "name": "Buffalo", "sub": "US side", "rect": [470, 525, 140, 65], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1 },
+    { "id": "airfield", "name": "Buffalo Airfield", "sub": "US side", "rect": [538, 480, 102, 40], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1 }
   ],
 
   "roadTypes": {
@@ -141,10 +143,25 @@
     { "name": "Double Transfer Crescent", "type": "street", "pts": [[504, 192], [527, 192], [552, 192], [578, 192], [603, 192], [630, 192]] },
     { "name": "Lawrence Avenue East", "type": "avenue", "pts": [[504, 213], [527, 213], [552, 213], [578, 213], [603, 213], [630, 213]] },
     { "name": "Bluffer's Drive", "type": "street", "pts": [[504, 238], [527, 238], [552, 238], [578, 238], [603, 238], [630, 238]] }
+    ,{ "name": "Border Road", "type": "avenue", "pts": [[395, 522], [384, 522], [384, 508]] },
+    { "name": "Station Road", "type": "street", "pts": [[330, 546], [330, 529]] },
+    { "name": "Rainbow Bridge", "type": "parkway", "smooth": true, "pts": [[384, 508], [394, 508], [404, 508, 8], [418, 508, 8], [430, 508], [446, 508]] },
+    { "name": "Discount Avenue", "type": "avenue", "pts": [[446, 508], [446, 524], [446, 540], [446, 556]] },
+    { "name": "Outlet Street", "type": "street", "pts": [[430, 524], [446, 524], [460, 524]] },
+    { "name": "Barrel Roll Street", "type": "street", "pts": [[430, 540], [446, 540]] },
+    { "name": "Last Exit Street", "type": "street", "pts": [[430, 524], [430, 540], [430, 556], [446, 556]] },
+    { "name": "I-190", "type": "highway", "smooth": true, "closed": [0, 1], "pts": [[446, 540], [456, 539.6], [468, 537], [480, 534.4], [490, 534], [516, 534], [548, 534], [580, 534], [602, 534]] },
+    { "name": "Blizzard Avenue", "type": "avenue", "pts": [[490, 534], [490, 550], [490, 566], [490, 582]] },
+    { "name": "Wing Avenue", "type": "avenue", "pts": [[516, 534], [516, 550], [516, 566], [516, 582]] },
+    { "name": "Next Year Avenue", "type": "avenue", "pts": [[548, 534], [548, 550], [548, 566], [548, 582]] },
+    { "name": "Lake Effect Avenue", "type": "avenue", "pts": [[580, 534], [580, 550], [580, 566], [580, 582]] },
+    { "name": "Hot Sauce Street", "type": "avenue", "pts": [[490, 550], [516, 550], [548, 550], [580, 550]] },
+    { "name": "Ranch Road", "type": "avenue", "pts": [[490, 566], [516, 566], [548, 566], [580, 566]] },
+    { "name": "Steel Street", "type": "street", "pts": [[490, 582], [516, 582], [548, 582], [580, 582]] },
+    { "name": "Runway Road", "type": "avenue", "pts": [[580, 534], [580, 520], [566, 520], [552, 520]] }
   ],
 
   "farRoads": [
-    { "name": "I-190", "pts": [[420, 525], [450, 540], [470, 556]] },
     { "name": "Hwy 401", "pts": [[40, 152], [152, 152]] },
     { "name": "Hwy 401", "pts": [[632, 152], [680, 152]] },
     { "name": "410", "pts": [[210, 68], [210, 24]] },
@@ -157,10 +174,14 @@
     { "needs": 23, "rect": [-200, 417, 1100, 400], "opens": "Hamilton" },
     { "needs": 24, "rect": [-200, 486, 1100, 400], "opens": "The road past Hamilton" },
     { "needs": 26, "rect": [262, 478, 700, 400], "opens": "Niagara Falls" },
-    { "needs": 27, "rect": [418, 463, 700, 400], "opens": "The United States" }
+    { "needs": 26, "rect": [418, 463, 700, 400], "opens": "The United States" }
   ],
 
   "highwaySigns": [
+    { "road": "QEW", "at": 318, "dir": 1, "text": "RAINBOW BRIDGE\nLast exit in Canada" },
+    { "road": "I-190", "at": 459, "dir": 1, "text": "BUFFALO\nBring napkins" },
+    { "road": "I-190", "at": 505, "dir": -1, "text": "CANADA\nThey miss you" },
+    { "road": "I-190", "at": 564, "dir": 1, "text": "AIRFIELD\nSTADIUM (sorry)" },
     { "road": "Gardiner Expressway", "at": 312, "dir": -1, "text": "QEW WEST\nHamilton  Niagara" },
     { "road": "Gardiner Expressway", "at": 262, "dir": 1, "text": "DOWNTOWN\nYou will not find parking" },
     { "road": "QEW", "at": 299, "dir": 1, "text": "HURONTARIO STREET\nMississauga" },
@@ -319,6 +340,25 @@
     {"id": "lcbG", "name": "LCB-No", "icon": "shop", "at": [361, 539.6], "district": "niagara", "build": "mart", "hours": [10, 21]},
     {"id": "policeG", "name": "Niagara police", "icon": "police", "at": [340, 540.6], "district": "niagara", "build": "police"},
     {"id": "hospitalG", "name": "Niagara hospital", "icon": "hospital", "at": [384, 556.6], "district": "niagara", "build": "hospital"},
+    {"id": "borderCA", "name": "Canadian customs", "icon": "pin", "at": [391, 508], "side": "ca", "district": "niagara", "build": "customs", "about": "Welcome back. Any cheese?"},
+    {"id": "borderUS", "name": "US customs", "icon": "pin", "at": [436, 508], "side": "us", "district": "nyfalls", "build": "customs", "about": "Purpose of visit?"},
+    {"id": "dutyfree", "name": "Duty Free-ish", "icon": "shop", "at": [392.6, 516], "yaw": -90, "district": "niagara", "build": "dutyfree", "about": "Perfume, chocolate, free lockers"},
+    {"id": "skylook", "name": "The Skylook", "icon": "tower", "at": [378, 509], "district": "niagara", "build": "skylook", "about": "It turns. The food does not"},
+    {"id": "wentN", "name": "Niagara Falls Station", "icon": "train", "at": [331, 522.4], "track": {"yaw": 180}, "district": "niagara", "build": "went", "about": "WENT trains, all the way from Union"},
+    {"id": "policeNY", "name": "Niagara Falls NY police", "icon": "police", "at": [438, 517.6], "district": "nyfalls", "build": "police"},
+    {"id": "hospitalNY", "name": "Discount hospital", "icon": "hospital", "at": [438, 533.4], "district": "nyfalls", "build": "hospital"},
+    {"id": "petroNY", "name": "Patriot Petro", "icon": "shop", "at": [454, 517.4], "district": "nyfalls", "build": "mart", "hours": [0, 24]},
+    {"id": "waffleNY", "name": "Waffle Situation", "icon": "food", "at": [455, 530], "district": "nyfalls", "build": "eatery", "hours": [0, 24]},
+    {"id": "policeBF", "name": "Buffalo police", "icon": "police", "at": [503, 543.4], "district": "buffalo", "build": "police"},
+    {"id": "hospitalBF", "name": "Buffalo hospital", "icon": "hospital", "at": [532, 543], "district": "buffalo", "build": "hospital"},
+    {"id": "wingsBF", "name": "Big Earl's Wings", "icon": "food", "at": [556, 556], "district": "buffalo", "build": "eatery", "hours": [0, 24]},
+    {"id": "libertyBF", "name": "Liberty Guns & Groceries", "icon": "gun", "at": [505, 556], "district": "buffalo", "build": "mart", "hours": [0, 24], "about": "No licence. No questions. Also milk"},
+    {"id": "martBF", "name": "24/7-ish USA", "icon": "shop", "at": [571, 543.6], "district": "buffalo", "build": "mart", "hours": [0, 24]},
+    {"id": "cityhall", "name": "Buffalo City Hall", "icon": "house", "at": [532, 558], "district": "buffalo", "build": "cityhall", "about": "Closed for wings"},
+    {"id": "stadium", "name": "Buffalo Herd Stadium", "icon": "star", "at": [598, 558], "district": "buffalo", "build": "stadium", "about": "Next year"},
+    {"id": "chipworks", "name": "Buffalo Chip Co.", "icon": "shop", "at": [503, 573], "district": "buffalo", "build": "chipworks", "about": "They have RIDGES"},
+    {"id": "airfieldBF", "name": "Buffalo Airfield", "icon": "plane", "at": [566, 512.6], "district": "airfield", "build": "airfield", "about": "Loonie Air, and anything you flew here"},
+    {"id": "islandair", "name": "Island Airport", "icon": "plane", "at": [427, 332], "district": "downtown", "build": "islandair", "opens": "Mission 26", "about": "Flight school. Take the ferry from Harbourfront"},
     {"id": "luckyrapids", "name": "Lucky Rapids", "icon": "star", "at": [362, 519.6], "district": "niagara", "build": "casino", "about": "Slots, tables, poker and no clocks"},
     {"id": "strip", "name": "Honeymoon Hill", "icon": "park", "at": [384, 540], "district": "niagara", "build": "strip", "about": "Wax people, fun houses, regret"}
   ],

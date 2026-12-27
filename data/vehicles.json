@@ -5,7 +5,7 @@
     "_about": "rent: dollars for a boat at its berth. cold: seconds you last in the water, by season. berths: at is [across, out, turn] from the place; act and needs say when it is there.",
     "rent": { "jetski": 60, "speedboat": 250, "fishboat": 120 },
     "says": ["Life jackets are under the seat. The seat does not open.", "Bring it back with the same number of holes.", "The fish are winning this year. Good luck.", "Stay on this side of the lake. The other side has paperwork."],
-    "cold": { "winter": 10, "spring": 30, "fall": 26, "summer": 90 },
+    "cold": { "winter": 10, "spring": 30, "summer": 90 },
     "berths": [
       { "place": "marinaD", "at": [-3.6, 9, 0], "type": "jetski", "act": 2 }, { "place": "marinaD", "at": [4.2, 10, 0], "type": "speedboat", "act": 2 }, { "place": "marinaD", "at": [-4.4, 17.5, 0], "type": "fishboat", "act": 2 }, { "place": "marinaD", "at": [3.6, 18.6, 0], "type": "jetski", "act": 2 },
       { "place": "marinaO", "at": [-3.6, 9, 0], "type": "jetski", "act": 3 }, { "place": "marinaO", "at": [4.2, 10, 0], "type": "speedboat", "act": 3 },
@@ -28,6 +28,7 @@
     "pickup": { "name": "Loonie 150", "size": [5.5, 2.02, 1.88], "mass": 2200, "top": 160, "accel": 6.6, "grip": 6.2, "traffic": 5, "body": "pickup", "hood": 1.35, "trunk": 1.9, "lift": 0.16 },
     "taxi": { "name": "Beige Taxi", "size": [4.7, 1.84, 1.48], "mass": 1400, "top": 155, "accel": 6.8, "grip": 7.2, "traffic": 3, "body": "car", "hood": 1.2, "trunk": 1, "paint": ["#e8a13a"], "extra": "taxi" },
     "police": { "name": "Police cruiser", "size": [4.8, 1.88, 1.5], "mass": 1700, "top": 205, "accel": 9, "grip": 8.4, "traffic": 1, "body": "car", "hood": 1.25, "trunk": 1, "paint": ["#f3f1ea"], "extra": "police" },
+    "policeus": { "name": "Trooper car", "size": [5, 1.92, 1.48], "mass": 1850, "top": 232, "accel": 11.5, "grip": 9.4, "traffic": 0, "body": "car", "hood": 1.45, "trunk": 1, "paint": ["#26262b"], "extra": "police" },
     "van": { "name": "Cargo van", "size": [5.4, 2, 2.3], "mass": 2100, "top": 140, "accel": 5.2, "grip": 6, "traffic": 4, "body": "van", "paint": ["#f3f1ea", "#8d9299"] },
     "truck": { "name": "Transport truck", "size": [12.5, 2.5, 3.7], "mass": 9000, "top": 115, "accel": 3, "grip": 5.6, "traffic": 3, "body": "truck", "highway": 1 },
     "bus": { "name": "City bus", "size": [11, 2.5, 3], "mass": 9500, "top": 90, "accel": 3.2, "grip": 5.6, "traffic": 2, "body": "bus", "paint": ["#c9302c"] },

@@ -211,7 +211,7 @@
     add('hips', G.ball(1, 18, 10), B.color, { s: [rHem * 0.97, 0.1, rHem * flat * 0.98], p: [0, -0.015, 0] });
     if (B.belt) add('hips', G.ring(1, 0.06, 6, 24), B.belt, { p: [0, 0.03, 0], r: [PI / 2, 0, 0], s: [rHem * 1.02, rHem * 1.02 * flat, 0.35], ol: 0.3 });
     for (const s of ['L', 'R']) {
-      const sx = s === 'L' ? 1 : -1, dress = B.kind === 'dress', col = dress ? B.legs || S.skin : B.color;
+      const sx = s === 'L' ? 1 : -1, dress = B.kind === 'dress' || !!B.short, col = B.short ? S.skin : dress ? B.legs || S.skin : B.color; if (B.short) add('leg' + s, G.cyl(w * 0.92 * wide, w * 0.98 * wide, thigh * 0.92, 14), B.color, { p: [sx * 0.003, -thigh * 0.46 + 0.03, 0] });
       add('leg' + s, G.cyl(w * 0.86 * (dress ? 0.7 : wide), w * 0.8 * (dress ? 0.7 : wide), thigh + 0.03, 14), col, { p: [sx * 0.003, -thigh / 2 + 0.03, 0] });
       add('shin' + s, G.ball(w * 0.8 * (dress ? 0.7 : wide), 12, 8), col, { ol: 0.15 });
       add('shin' + s, G.cyl(w * 0.8 * (dress ? 0.7 : wide), w * 0.72 * (dress ? 0.7 : wide), shin - 0.07, 14), col, { p: [0, -(shin - 0.07) / 2, 0] });

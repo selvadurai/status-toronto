@@ -34,7 +34,7 @@
   "rubber_chicken":   { "slot": "melee", "damage": 1, "speed": 0.4, "price": null, "unlock": "all_50_student_ids", "special": "cops_laugh_no_arrest" },
 
   "chappal":          { "slot": "throwable", "damage": 2, "range": 15, "clip": 2, "price": 0, "unlock": "act1_start", "special": "stun_1s", "reusable": true },
-  "diwali_rockets":   { "slot": "throwable", "damage": 15, "range": 30, "clip": 10, "price": 50, "unlock": "act3_brampton_diwali_stalls", "special": "distract_ai_8s", "seasonal": "fall" },
+  "diwali_rockets":   { "slot": "throwable", "damage": 15, "range": 30, "clip": 10, "price": 50, "unlock": "act3_brampton_diwali_stalls", "special": "distract_ai_8s", "seasonal": "summer" },
   "snowball":         { "slot": "throwable", "damage": 1, "range": 20, "clip": 10, "price": 0, "unlock": "winter_anywhere", "special": "stun_0.5s", "seasonal": "winter" },
   "molotov":          { "slot": "throwable", "damage": 40, "range": 25, "clip": 5, "price": 300, "unlock": "act2", "special": "fire_area" },
   "grenade":          { "slot": "throwable", "damage": 120, "range": 30, "clip": 5, "price": 800, "unlock": "act3" },

@@ -67,7 +67,7 @@
     setSeason(name) {
       this.season = name; const S = (this.S = this.seasons[name]);
       this.keys = S.hours.map((k) => ({ ...k, top: new T.Color(k.top), low: new T.Color(k.low), sun: new T.Color(k.sun), hs: new T.Color(k.hs), hg: new T.Color(k.hg) }));
-      ST.snow.value = S.snow; ST.leaves.value = S.leaves || 0; this.grip = S.grip; this.scatter.dress(name); for (const f of this.onSeason || []) f(name, S); if (this.skyU) this.setHour(this.hour);
+      ST.snow.value = S.snow; this.grip = S.grip; this.scatter.dress(name); for (const f of this.onSeason || []) f(name, S); if (this.skyU) this.setHour(this.hour);
     }
     /** clear, flurries or storm */
     setWeather(w, now) { this.weather = w; this.greyTo = { clear: 0, flurries: 0.55, storm: 1 }[w]; if (now) { this.grey = this.greyTo; this.wetNow = true; } this.setFog(); }
@@ -221,7 +221,7 @@
       this.sunDir.set(-Math.sin(az), el, 0.66).normalize(); U.sun.value.copy(this.sunDir);
       this.tint.value.setRGB(1, 1, 1).lerp(_c.setRGB(0.24, 0.33, 0.62), n * 0.85).lerp(_c2.copy(U.low.value), 0.16);
       this.cloudMat.color.setRGB(1, 1, 1).lerp(_c.setRGB(0.24, 0.3, 0.55), n * 0.9).lerp(_c2.copy(U.low.value), 0.25 + 0.6 * this.grey); this.cloudInk.color.set(0x55809f).lerp(_c.set(0x141d3c), n);
-      ST.atlas.mat.emissiveIntensity = ST.atlasE.mat.emissiveIntensity = ST.atlasS.mat.emissiveIntensity = 0.12 + 0.75 * ST.night.value; ST.fill.value = this.inside ? 0.1 : 0.36 * ST.night.value;
+      ST.atlas.mat.emissiveIntensity = ST.atlasE.mat.emissiveIntensity = ST.atlasU.mat.emissiveIntensity = ST.atlasS.mat.emissiveIntensity = 0.12 + 0.75 * ST.night.value; ST.fill.value = this.inside ? 0.1 : 0.36 * ST.night.value;
       if (this.inside) { // lamps, not sky
         ST.night.value = 0.3; this.sun.color.setRGB(...this.inside); this.sun.intensity = 1.15; this.hemi.color.setRGB(...this.inside); this.hemi.groundColor.setRGB(0.62, 0.5, 0.4); this.hemi.intensity = 1.9; this.sunDir.set(0.35, 1, 0.42).normalize(); this.scene.fog.color.set(0x1a1512); ST.atlas.mat.emissiveIntensity = 0.3;
       }
@@ -231,19 +231,19 @@
     buildSnowfall() {
       const N = 6500, L = 46, p = new Float32Array(N * 3), r = seeded(5); for (let i = 0; i < N * 3; i++) p[i] = r() * L;
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-      this.snowU = { uT: ST.time, uCam: { value: new V3() }, uAmt: { value: 0 }, uH: { value: 800 }, uRain: { value: 0 }, uTint: { value: new T.Color(1, 1, 1) }, uWind: { value: 0 }, uBig: { value: 1 }, uLeaf: { value: 0 } };
+      this.snowU = { uT: ST.time, uCam: { value: new V3() }, uAmt: { value: 0 }, uH: { value: 800 }, uRain: { value: 0 }, uTint: { value: new T.Color(1, 1, 1) }, uWind: { value: 0 }, uBig: { value: 1 } };
       this.flakes = new T.Points(g, new T.ShaderMaterial({
         transparent: true, depthWrite: false, uniforms: this.snowU,
-        vertexShader: `uniform float uT, uAmt, uH, uWind, uBig, uRain, uLeaf; uniform vec3 uCam; varying float vA, vI;
+        vertexShader: `uniform float uT, uAmt, uH, uWind, uBig, uRain; uniform vec3 uCam; varying float vA;
           void main() {
-            float id = fract(position.x * 7.13 + position.z * 3.7); vI = fract(id * 17.) * 6.28 + uT * (1. + id * 2.);
+            float id = fract(position.x * 7.13 + position.z * 3.7);
             vec3 q = position + vec3(uWind + sin(uT * .8 + position.y) * .7, -uT * mix(2.2 + id * 1.8, 17. + id * 5., uRain), uT * .5 + cos(uT * .7 + position.x) * .5);
             q = mod(q - uCam, ${L}.) - ${L / 2}. + uCam;
             vA = step(id, uAmt); vec4 mv = viewMatrix * vec4(q, 1.); gl_Position = projectionMatrix * mv;
             float d = -mv.z; vA *= smoothstep(1., 3., d) * smoothstep(${L / 2}., ${L / 2 - 6}., d);
-            gl_PointSize = uRain > .5 ? clamp(.62 * uH / max(d, .5), 6., uH * .2) : clamp((.055 + .075 * fract(id * 9.) + .13 * uLeaf) * uBig * uH / max(d, .5), 1.5, uH * (.02 + .03 * uLeaf));
+            gl_PointSize = uRain > .5 ? clamp(.62 * uH / max(d, .5), 6., uH * .2) : clamp((.055 + .075 * fract(id * 9.)) * uBig * uH / max(d, .5), 1.5, uH * .02);
           }`,
-        fragmentShader: 'varying float vA, vI; uniform vec3 uTint; uniform float uRain, uLeaf; void main() { if (vA < .02) discard; if (uLeaf > .5) { vec2 q = gl_PointCoord - .5; float c = cos(vI), s = sin(vI); q = mat2(c, -s, s, c) * q; if (abs(q.x) * (1.5 + abs(sin(vI * .7)) * 3.) + abs(q.y) * 1.05 > .46) discard; gl_FragColor = vec4(uTint * mix(vec3(.62, .2, .05), vec3(.85, .52, .1), step(.5, fract(vI * .37))), vA * .95); return; } if (uRain > .5) { vec2 q = gl_PointCoord - .5; if (abs(q.x + q.y * .1) > .016 + .012 * q.y) discard; gl_FragColor = vec4(uTint * vec3(.84, .93, 1.), vA * .62); return; } if (length(gl_PointCoord - .5) > .5) discard; gl_FragColor = vec4(uTint, vA * .95); }',
+        fragmentShader: 'varying float vA; uniform vec3 uTint; uniform float uRain; void main() { if (vA < .02) discard; if (uRain > .5) { vec2 q = gl_PointCoord - .5; if (abs(q.x + q.y * .1) > .016 + .012 * q.y) discard; gl_FragColor = vec4(uTint * vec3(.84, .93, 1.), vA * .62); return; } if (length(gl_PointCoord - .5) > .5) discard; gl_FragColor = vec4(uTint, vA * .95); }',
       }));
       this.flakes.frustumCulled = false; this.flakes.renderOrder = 5; this.scene.add(this.flakes);
     }
@@ -251,8 +251,8 @@
     update(dt, cam, focus, height) {
       ST.time.value += dt; this.sky.position.copy(cam);
       if (Math.abs(this.grey - this.greyTo) > 0.002) { this.grey = ST.damp(this.grey, this.greyTo, 0.35, dt); this.setFog(); }
-      const wetS = this.S.rain, A = wetS ? { clear: 0, flurries: 0.3, storm: 1 } : { clear: 0.05, flurries: 0.4, storm: 1 }; let amt = A[this.weather]; const U = this.snowU, leafy = this.S.leaves && this.weather === 'clear' && this.grey < 0.3; if (leafy) amt = 0.035; U.uLeaf.value = leafy ? 1 : 0; U.uRain.value = wetS && !leafy ? 1 : 0;
-      { const to = wetS ? { clear: this.S.damp || 0.2, flurries: 0.62, storm: 1 }[this.weather] : 0; ST.wet.value = this.wetNow ? to : ST.damp(ST.wet.value, to, to > ST.wet.value ? 0.12 : 0.03, dt); this.wetNow = false; ST.rain.value = wetS && !leafy && !this.inside ? U.uAmt.value : 0; ST.skyC.value.copy(this.fogC).lerp(this.skyU.top.value, 0.25); }
+      const wetS = this.S.rain, A = wetS ? { clear: 0, flurries: 0.3, storm: 1 } : { clear: 0.05, flurries: 0.4, storm: 1 }; const amt = A[this.weather], U = this.snowU; U.uRain.value = wetS ? 1 : 0;
+      { const to = wetS ? { clear: this.S.damp || 0.2, flurries: 0.62, storm: 1 }[this.weather] : 0; ST.wet.value = this.wetNow ? to : ST.damp(ST.wet.value, to, to > ST.wet.value ? 0.12 : 0.03, dt); this.wetNow = false; ST.rain.value = wetS && !this.inside ? U.uAmt.value : 0; ST.skyC.value.copy(this.fogC).lerp(this.skyU.top.value, 0.25); }
       U.uAmt.value = ST.damp(U.uAmt.value, wetS ? amt : amt * this.S.snow, 0.5, dt); const gale = this.weather === 'storm' ? this.grey : 0; U.uWind.value = (U.uWind.value + dt * (0.8 + 2.2 * U.uAmt.value + 6 * gale)) % 4600; U.uBig.value = 1 + 0.75 * gale; this.flakes.geometry.setDrawRange(0, Math.round(this.q.flakes * (1 + (this.q.flakes < 1000 ? 3 : 1.6) * gale))); U.uCam.value.copy(cam); U.uH.value = height; U.uTint.value.setScalar(1 - 0.3 * ST.night.value);
       const r = this.q.shadowRange, st = (r * 2) / this.q.shadowSize * 6, x = Math.round(focus.x / st) * st, z = Math.round(focus.z / st) * st;
       this.sun.target.position.set(x, focus.y, z); this.sun.position.set(x, focus.y, z).addScaledVector(this.sunDir, 130);
@@ -261,6 +261,6 @@
     }
   }
   /** which part of the year an act happens in */
-  ST.seasonOf = (act) => (act > 2 ? 'fall' : act > 1 ? 'spring' : 'winter');
+  ST.seasonOf = (act) => (act > 2 ? 'summer' : act > 1 ? 'spring' : 'winter');
   ST.World = World; ST.Scatter = Scatter;
 })();

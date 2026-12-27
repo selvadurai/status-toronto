@@ -2,6 +2,7 @@
   "_about": "Outfits. look: the cast entry in people.json that shows it. warm: 0 to 1. price: what the shop wants for it; no price means you cannot buy it.",
   "outfits": {
     "student": { "name": "Sweater vest", "look": "pankaj", "warm": 0.1, "about": "Mom ironed it. It is minus twenty-two." },
+    "summer": { "name": "Shorts and a loud shirt", "look": "pankaj_summer", "warm": 0.05, "price": 60, "about": "Mom mailed them. The pineapples were her idea." },
     "hoodie": { "name": "Blue hoodie", "look": "pankaj_hoodie", "warm": 0.35, "about": "One size fits most of the basement." },
     "rydr": { "name": "Hoodie and Rydr bag", "look": "pankaj_rydr", "warm": 0.35, "about": "The bag is warmer than you are." },
     "parka": { "name": "Real winter jacket", "look": "pankaj_parka", "warm": 0.95, "price": 320, "about": "The shivering stops. You forgot what that was like." },

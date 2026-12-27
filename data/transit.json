@@ -13,7 +13,8 @@
       "wentM": { "wall": "#c4c0b4", "prop": "condo", "art": "PROPOSED STATUE\n48 STOREYS", "lot": "PARKING: SOLD AS CONDOS", "tunnel": "TUNNEL\nPENTHOUSES ABOVE", "board": "UNION   ON TIME\n(ERROR)\nHAMILTON   LATER", "rule": "MIND THE GAP\nBETWEEN PRICE\nAND VALUE" },
       "wentO": { "wall": "#8f2c3a", "prop": "yacht", "art": "IN MEMORY OF\nCHEAP PARKING", "lot": "YACHT PARKING IN REAR", "tunnel": "PRIVATE TUNNEL\nMEMBERS ONLY", "board": "UNION   WHEN READY\nFIRST CLASS   NONE\nSORRY, GREGORY", "rule": "PLEASE DO NOT TIP\nTHE CONDUCTOR\nHE HAS A BOAT" },
       "wentU": { "wall": "#a9764a", "prop": "tire", "art": "LOST ON THE QEW\nCLAIM YOURS HERE", "lot": "PARK AND RIDE: FULL SINCE 2003", "tunnel": "TUNNEL\nTRUCKS: NO. STOP.", "board": "UNION   55 MIN\nQEW   55 MIN\nWALKING   55 MIN", "rule": "STAND BEHIND\nTHE LINE. NOT THAT\nLINE. THE OTHER LINE" },
-      "wentH": { "wall": "#9c5a44", "prop": "steel", "art": "UNTITLED\n(IT FELL OFF)", "lot": "HAMILTON: WE HAVE A MOUNTAIN", "tunnel": "THE MOUNTAIN\n(58 METRES OF IT)", "board": "TORONTO   WHY\nUNION   FINE\nBUFFALO   SOMEDAY", "rule": "HARD HATS\nARE NOT REQUIRED\nJUST ADMIRED" }
+      "wentN": { "wall": "#2f7f8f", "prop": "barrel", "art": "HE WENT OVER\nIN THIS. DO NOT", "lot": "PARKING $40\nFALLS NOT INCLUDED", "tunnel": "HONEYMOON HILL\nWALLETS OUT", "board": "UNION   EVENTUALLY\nBUFFALO   NOT US\nPONCHOS   YES", "rule": "THE MIST IS FREE\nTHE TOWEL IS $30\nENJOY THE MIST" },
+      "wentH": { "wall": "#9c5a44", "prop": "steel", "art": "UNTITLED\n(IT FELL OFF)", "lot": "HAMILTON: WE HAVE A MOUNTAIN", "tunnel": "THE MOUNTAIN\n(58 METRES OF IT)", "board": "TORONTO   WHY\nUNION   FINE\nNIAGARA   DAMP", "rule": "HARD HATS\nARE NOT REQUIRED\nJUST ADMIRED" }
     },
     "talk": [[0.06, "Doors closing. Please stop holding the doors, Brayden."], [0.24, "This is the quiet car. That means you, sir."], [0.42, "We are stopped for a signal problem. The signal is fine. We are the problem."], [0.58, "Thank you for your patience. We did not ask, but we took it."], [0.78, "Next stop: %s. Please collect your bags, your cousin and your dignity."]],
     "inspector": { "title": "Fare inspector", "who": "officer", "says": "Proof of payment, please. A sad face is not proof of payment.", "acts": [["Pay the fine", "pay"], ["“I am new here.”", "new"], ["Pretend to be asleep", "asleep"]], "ok": "“Nine years on this job and nobody has ever stayed asleep that badly. Go on.”", "okay": "“Welcome to Canada. Next time, tap.”", "no": "“Everyone is new here.” Fine: %s.", "paid": "Fine paid: %s. The receipt is longer than the train." }
@@ -27,15 +28,14 @@
     "title": "Transit map", "lead": "Tap a station.", "you": "You are here", "ride": "Ride here", "pin": "Set a pin", "shut": "No service here until %s.", "walk": "Go to a station to ride. A pin will show you the way.", "wrong": "Different system, different card, same delay. Change at Union.",
     "lake": "M300 470H480V640H130Z",
     "lines": [
-      { "name": "WENT train", "color": "#1d8f7a", "d": "M56 92V300Q56 420 170 420H250L96 574", "w": 10 },
-      { "name": "WENT, not running yet", "color": "#1d8f7a", "d": "M96 574L60 610", "w": 8, "dash": "4 12" },
+      { "name": "WENT train", "color": "#1d8f7a", "d": "M56 92V300Q56 420 170 420H250L60 610", "w": 10 },
       { "name": "Line 1", "color": "#ef9f27", "d": "M190 66V330Q190 420 250 420Q310 420 310 330V66", "w": 10 },
       { "name": "Line 2", "color": "#7f77dd", "d": "M110 262H430", "w": 10 },
       { "name": "King streetcar", "color": "#e24b4a", "d": "M150 366H352", "w": 5, "dash": "10 7" }
     ],
     "stations": {
       "wentB": { "name": "Brampton", "net": ["went"], "x": 56, "y": 92, "tx": 18, "ty": 62, "big": 1, "zone": 2, "branch": "north", "say": "The end of the line, the train and several careers." },
-      "niagara": { "name": "Niagara Falls", "net": ["went"], "x": 60, "y": 610, "tx": 80, "ty": 617, "big": 1, "zone": 6, "branch": "lake", "soon": "Milestone 6", "say": "Tracks laid. Train ordered. Mayor smiling." },
+      "wentN": { "name": "Niagara Falls", "net": ["went"], "x": 60, "y": 610, "tx": 80, "ty": 617, "big": 1, "zone": 6, "branch": "lake", "say": "The mayor cut the ribbon. The ribbon is also late." },
       "union": { "name": "Union", "net": ["went", "tts"], "x": 250, "y": 420, "tx": 268, "ty": 446, "big": 1, "say": "Under construction since before you were born." },
       "wentM": { "name": "Mississauga", "net": ["went"], "x": 204, "y": 466, "tx": 224, "ty": 473, "zone": 1, "branch": "lake", "say": "A city. It would like you to stop calling it a suburb." },
       "wentO": { "name": "Oakville", "net": ["went"], "x": 168, "y": 502, "tx": 188, "ty": 509, "zone": 2, "branch": "lake", "say": "Everybody here owns the car they are not using." },

@@ -1,7 +1,7 @@
 /* Saving: three slots in this browser, codes to carry a game elsewhere, and upgrades so old saves keep working. */
 (function () {
   'use strict';
-  const ST = window.ST, KEY = 'status-save-', OPT = 'status-options', VERSION = 2, mem = {};
+  const ST = window.ST, KEY = 'status-save-', OPT = 'status-options', VERSION = 3, mem = {};
   const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } }, put = (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del = (k) => { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} };
   const fresh = () => ({
     version: VERSION, act: 1, mission: 1, cash: 20, health: 100, respect: 0, season: 'winter', outfit: 'student', wardrobe: ['student'], equipped: { throwable: 'chappal' }, armoury: [], ammo: {}, hand: 'fists', armour: 0, garage: [], properties: { basement: true }, items: { mask: 0, achaar: 0 }, mask: false, robbed: {}, palBan: 0, relations: { priya: 0, cousin: 0, mom: 0 }, gangs: { northside: 0, flower_city: 0, scarborough: 0 },
@@ -10,8 +10,10 @@
   });
   /** upgrade[n] turns a version n save into version n + 1. Never remove one. */
   const upgrade = {
-    // fall arrived with Mission 22: anyone who finished Act 2 before that wakes up in October
-    1: (s) => { s.version = 2; if (s.mission > 21 && s.act < 3) { s.act = 3; s.season = 'fall'; } return s; },
+    // Act 3 starts with Mission 22: anyone who finished Act 2 before that wakes up in summer
+    1: (s) => { s.version = 2; if (s.mission > 21 && s.act < 3) { s.act = 3; s.season = 'summer'; } return s; },
+    // there is no fall: the year is winter, spring, summer
+    2: (s) => { s.version = 3; if (s.season === 'fall') s.season = 'summer'; if (s.check && s.check.season === 'fall') s.check.season = 'summer'; return s; },
   };
   const mend = (s) => { if (!s || typeof s !== 'object' || !s.version) return null; while (s.version < VERSION && upgrade[s.version]) s = upgrade[s.version](s); if (s.version > VERSION) return null; const f = fresh(), out = { ...f, ...s }; if (s.hand === undefined) out.equipped = { throwable: 'chappal', ...s.equipped }; for (const k of ['relations', 'gangs', 'rydr', 'properties', 'items']) out[k] = { ...f[k], ...s[k] }; return out; };
   const sum = (t) => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h.toString(36); };

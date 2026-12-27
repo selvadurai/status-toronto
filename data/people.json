@@ -70,6 +70,7 @@
     "pankaj_poncho": { "like": "pankaj_street", "top": { "color": "#5fb3e0", "sleeves": "#5fb3e0", "cuff": "#5fb3e0" }, "bottom": { "kind": "dress", "color": "#5fb3e0", "len": 0.5, "legs": "#2f3440" }, "extras": { "glasses": "#1b1513", "thick": 1, "hood": 1, "toque": "#26262b" }, "mood": "calm" },
     "pankaj_puffer": { "like": "pankaj", "top": { "color": "#f0792b", "puffer": 1, "zip": "#fbf1d8", "cuff": "#c95c1c" }, "bottom": { "color": "#2f3440" }, "feet": { "kind": "boots", "color": "#5b3520", "sole": "#2a1a12" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1, "toque": "#24487c" } },
     "pankaj_plaid": { "like": "pankaj", "top": { "color": "#b9242c", "sleeves": "#8f1c26", "collar": "#b9242c", "cuff": "#6d131b", "trim": "#2a1a1c" }, "bottom": { "color": "#34435c" }, "feet": { "kind": "boots", "color": "#a9764a", "sole": "#5a3722" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1, "toque": "#2f5a3f" } },
+    "pankaj_summer": { "like": "pankaj", "top": { "color": "#f0792b", "short": 1, "zip": "#f5c518", "collar": "#f5c518" }, "bottom": { "color": "#24587c", "short": 1 }, "feet": { "color": "#8a5a34", "sole": "#4a2f1c" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1 } },
     "pankaj_track": { "like": "pankaj", "top": { "color": "#8d9299", "sleeves": "#8d9299", "cuff": "#5d6269", "zip": "#f3f1ea", "collar": "#8d9299" }, "bottom": { "color": "#8d9299" }, "feet": { "color": "#f3f1ea", "sock": "#fbf5e6" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1 } },
     "pankaj_night": { "like": "pankaj", "top": { "color": "#26262b", "sleeves": "#26262b", "cuff": "#f3b429", "zip": "#f3b429", "collar": "#26262b" }, "bottom": { "color": "#26262b" }, "feet": { "color": "#f3f1ea", "sock": "#fbf5e6" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1 } },
     "pankaj_vest": { "like": "pankaj_hoodie", "top": { "color": "#24487c", "sleeves": "#e9e6dc", "puffer": 1, "zip": "#f3b429", "cuff": "#cfcabd" }, "extras": { "glasses": "#1b1513", "thick": 1, "kada": 1, "toque": "#26262b" } },
@@ -160,6 +161,9 @@
     "officer": {
       "build": "woman", "skin": "#e3a062", "hair": { "style": "bun", "color": "#2a1c18" }, "top": { "color": "#1f3a5f", "collar": "#1f3a5f", "hivis": 1 }, "bottom": { "color": "#24262e" }, "feet": { "kind": "boots", "color": "#2b2b30", "sole": "#1f1c1b" }, "extras": { "cap": "#1f3a5f", "badge": "#f5c518" }, "mood": "tired"
     },
+    "trooper": { "like": "cop1", "stache": "#3a2618", "top": { "color": "#8f7a56", "short": 1, "collar": "#6d5a3c", "zip": "#26262b" }, "bottom": { "color": "#4a4034" }, "extras": { "cap": "#6d5a3c", "badge": "#f5c518", "glasses": "#1b1b1f" }, "mood": "mean" },
+    "duane": { "build": "big", "skin": "#efc096", "hair": { "style": "side", "color": "#8f8378" }, "stache": "#8f8378", "top": { "color": "#24406b", "short": 1, "collar": "#1b2f50", "zip": "#f5c518" }, "bottom": { "color": "#1b2233" }, "feet": { "kind": "boots", "color": "#26262b", "sole": "#1f1c1b" }, "extras": { "badge": "#f5c518", "glasses": "#3a2c22" }, "mood": "tired" },
+    "tremblay": { "build": "woman2", "skin": "#e3a062", "hair": { "style": "bob", "color": "#5a3722" }, "top": { "color": "#3b4a3f", "collar": "#2c3830", "zip": "#d9d3c4" }, "bottom": { "color": "#26262b" }, "feet": { "kind": "boots", "color": "#26262b", "sole": "#1f1c1b" }, "extras": { "badge": "#f5c518", "cap": "#2c3830" }, "mood": "happy" },
     "cop1": {
       "build": "big", "skin": "#e3b08a", "hair": { "style": "fade", "color": "#7a4a26" }, "stache": "#7a4a26", "top": { "color": "#1f2c45", "collar": "#1f2c45", "zip": "#0f1826" }, "bottom": { "color": "#1b2233" }, "feet": { "kind": "boots", "color": "#26262b", "sole": "#1f1c1b" }, "extras": { "cap": "#1f2c45", "badge": "#f5c518", "gloves": "#26262b" }, "mood": "tired"
     },
@@ -184,10 +188,11 @@
     "feet": [{ "kind": "boots", "color": "#5a3f2c", "sole": "#3a2a20" }, { "kind": "boots", "color": "#2b2b30", "sole": "#1f1c1b" }, { "color": "#f3f1ea" }],
     "extras": [{ "toque": "#b9242c" }, { "scarf": "#f3b429" }, { "toque": "#2b5a80", "pom": 0, "scarf": "#d9d3c4" }, { "furhood": "#cbb08a" }, { "toque": "#3b3a3d", "pom": 0 }, { "headphones": "#f7f2e4" }, { "scarf": "#8f2c3a", "glasses": "#3a2c22" }, { "toque": "#f3b429" }],
     "seasons": {
-      "fall": {
-        "tops": [{"color": "#b0563c", "zip": "#7a3a24"}, {"color": "#c9803a", "coat": 0.32, "zip": "#7c4522"}, {"color": "#4d5a3f", "coat": 0.36, "zip": "#2f3a28"}, {"color": "#8f2c3a", "zip": "#5a1f28"}, {"color": "#d9c39a"}, {"color": "#5a4a3c", "coat": 0.42, "zip": "#3a2c20"}, {"color": "#2f4a5c", "zip": "#1f3240"}, {"color": "#e0a13a"}],
-        "feet": [{"kind": "boots", "color": "#6b4226", "sole": "#3a2a20"}, {"color": "#f3f1ea"}, {"color": "#26262b"}],
-        "extras": [{"scarf": "#c9803a"}, {}, {"scarf": "#8f2c3a"}, {"cap": "#7c4522"}, {"glasses": "#3a2c22", "scarf": "#4d5a3f"}, {"headphones": "#f7f2e4"}, {"toque": "#c0502a", "pom": 0}]
+      "summer": {
+        "tops": [{"color": "#f3f1ea", "short": 1}, {"color": "#e0332b", "short": 1}, {"color": "#f3b429", "short": 1}, {"color": "#2f9bb0", "short": 1}, {"color": "#4d9a55", "short": 1}, {"color": "#e58aa5", "short": 1}, {"color": "#26262b", "short": 1}, {"color": "#f0792b", "short": 1}, {"color": "#7a5ab0", "short": 1}],
+        "bottoms": [{"color": "#c9b58a", "short": 1}, {"color": "#3b5a86", "short": 1}, {"color": "#26262b", "short": 1}, {"color": "#4a6a8a"}, {"color": "#b9542c", "short": 1}],
+        "feet": [{"color": "#f3f1ea"}, {"color": "#8a5a34", "sole": "#4a2f1c"}, {"color": "#e0332b"}, {"color": "#2f9bb0"}],
+        "extras": [{"cap": "#e0332b"}, {"glasses": "#1b1b1f"}, {}, {"headphones": "#f7f2e4"}, {"glasses": "#1b1b1f", "cap": "#f3f1ea"}, {"cap": "#24587c"}, {}]
       },
       "spring": {
         "tops": [
@@ -237,7 +242,7 @@
     "concierge": { "name": "Concierge", "rate": 4.6 },
     "bro": { "name": "Condo bro", "rate": 5.4 },
     "officer": { "name": "Curb officer", "rate": 6.4 },
-    "cop": { "name": "Police officer", "rate": 5.6 }, "priya": { "name": "Priya", "rate": 7 }, "registrar": { "name": "Institute of Excellence", "rate": 6 }, "plowman": { "name": "Plow driver", "rate": 5 }, "bobby": { "name": "Uncle Bobby", "rate": 4.6 }, "contact": { "name": "Bobby's nephew", "rate": 6.4 }, "examiner": { "name": "Examiner", "rate": 4.8 }, "ree": { "name": "Ree", "rate": 5.6 }, "grey": { "name": "Grey Tracksuit", "rate": 6 }, "olive": { "name": "Olive Parka", "rate": 6 }, "redvest": { "name": "Red Vest", "rate": 6 }, "stranger": { "name": "Friendly stranger", "rate": 6.4 }, "clerk1": { "name": "Clerk", "rate": 6 }, "clerk2": { "name": "Clerk", "rate": 6 }, "clerk3": { "name": "Clerk", "rate": 5.4 }, "clerk4": { "name": "Owner", "rate": 5.2 }, "guard": { "name": "Guard", "rate": 5 }, "cop1": { "name": "Police officer", "rate": 5.4 }, "cop2": { "name": "Police officer", "rate": 6 },
+    "cop": { "name": "Police officer", "rate": 5.6 }, "priya": { "name": "Priya", "rate": 7 }, "registrar": { "name": "Institute of Excellence", "rate": 6 }, "plowman": { "name": "Plow driver", "rate": 5 }, "bobby": { "name": "Uncle Bobby", "rate": 4.6 }, "contact": { "name": "Bobby's nephew", "rate": 6.4 }, "examiner": { "name": "Examiner", "rate": 4.8 }, "ree": { "name": "Ree", "rate": 5.6 }, "grey": { "name": "Grey Tracksuit", "rate": 6 }, "olive": { "name": "Olive Parka", "rate": 6 }, "redvest": { "name": "Red Vest", "rate": 6 }, "stranger": { "name": "Friendly stranger", "rate": 6.4 }, "clerk1": { "name": "Clerk", "rate": 6 }, "clerk2": { "name": "Clerk", "rate": 6 }, "clerk3": { "name": "Clerk", "rate": 5.4 }, "clerk4": { "name": "Owner", "rate": 5.2 }, "guard": { "name": "Guard", "rate": 5 }, "trooper": { "name": "State trooper", "rate": 5.2 }, "cop1": { "name": "Police officer", "rate": 5.4 }, "cop2": { "name": "Police officer", "rate": 6 },
     "app": { "name": "Rydr app", "rate": 9 },
     "pa": { "name": "Airport speaker", "rate": 5.2 },
     "customer1": { "name": "Customer", "rate": 5.8 },

@@ -1,0 +1,58 @@
+{
+  "_about": "The border. open: the mission from which the bridge can be used. fake: the odds that a fake card is turned over, stolen and armed: how much worse a car that is not yours or a weapon makes it. calm, joke, bad, slow: what an answer to a question adds to the risk. bribe: price, how much more each time, and how often it fails. stars: how many come after you. Money is in-game money. Papers are the Permanent Residence card, earned the long way.",
+  "bridge": { "z": 508, "mid": 411, "us": 419.5, "ca": 403, "top": 466 },
+  "fake": 0.25, "stolen": 0.3, "armed": 0.3, "calm": -0.04, "joke": 0.06, "bad": 0.16, "slow": 0.1, "wait": 8,
+  "bribe": { "price": 5000, "more": 1000, "fail": 0.12 },
+  "stars": { "crash": 4, "walk": 3, "caught": 3, "real": 2 }, "fine": 750, "speed": 8,
+  "us": {
+    "title": "US customs", "who": "Officer Duane", "talk": "Talk to the officer",
+    "hello": ["Papers. And turn the music down. It is good, but turn it down.", "Welcome to the United States of Paperwork. Papers.", "Engine off. Hat off. Is that hair? Papers.", "Purpose of papers?"],
+    "real": ["Buddy, Canadian PR doesn't work for the US.", "He holds it up to the light. It is a very good light.", "“...But my wife is from Mississauga, and this is the nicest thing anybody has shown me all week. Go. GO.”"],
+    "again": ["“You again. With the card that does not work here.” He waves you through.", "“Still Canadian? Still permanent? Still wrong country. Go ahead.”", "“Bring me a double-double next time.” The arm goes up."],
+    "pass": ["He looks at the card. He looks at you. He looks at his lunch. The arm goes up.", "“Have a blessed day and do not litter.”", "“Fine. FINE. Next.”"],
+    "caught": ["He turns the card over. The back says SAMPLE.", "He scratches the corner. The maple leaf comes off.", "“This says you were born in Ontario, the lake.”"],
+    "bribed": ["He looks at the envelope. He looks at his snowblower brochure. The arm goes up.", "“I did not see that. I did not see you. I saw a snowblower.”"],
+    "unbribed": ["“Is this CANADIAN money?” He is reaching for the radio.", "“Sir, there is a camera. It is above my head. It is waving.”"],
+    "nothing": "“No papers? Then no bridge, buddy. It is right there in the word.”",
+    "crash": "YOU BROKE THE UNITED STATES", "crashsub": "The arm, mostly. They have more arms.", "walk": "You walked around the border. The border noticed.",
+    "in": ["WELCOME TO THE USA", "Everything is bigger here, including the bill"]
+  },
+  "ca": {
+    "title": "Canadian customs", "who": "Officer Tremblay", "talk": "Talk to the officer",
+    "hello": ["Hi there, sorry, hello. Papers, please. Sorry.", "Bonjour hello. Anything to declare? Cheese counts.", "Welcome home, or welcome. Which one is it?", "Sorry for the wait. It is going to continue."],
+    "real": ["Officer Tremblay reads the card. Twice.", "“Permanent. Resident.” Something is in the officer's eye.", "“Welcome home. Sorry it took so long. Officially, it was the printer.”"],
+    "again": ["“Welcome home.” You will never get tired of that.", "“Welcome back. Any cheese? No? Any cheese at ALL?”", "“Go on through. Drive safe. The 406 is closed. All of it.”"],
+    "pass": ["“That seems... yep. That is a card. Sorry to bother you.”", "“Okay. Okay! Enjoy the construction.”", "“You are good. We think. Sorry.”"],
+    "caught": ["“Sorry, this expired. Before you were born. Sorry.”", "The card is laminated. The officer peels it. There is a library card underneath.", "“The photo is winking. Sorry, but the photo is winking.”"],
+    "bribed": ["“I cannot take this. I can, however, hold it for a very long time.”", "“Is this for the hockey team? Let us say it is for the hockey team.”"],
+    "unbribed": ["“Oh no. Oh, sorry, no. Now I have to fill in the PINK form.”", "“That is very kind, and also a crime. Sorry.”"],
+    "nothing": "“No papers? Oh. Oh no. Could you, sorry, could you turn around?”",
+    "crash": "YOU BROKE CANADA A LITTLE", "crashsub": "The arm said sorry as it broke.", "walk": "You walked around the booth. Somebody blew a very polite whistle.",
+    "in": ["WELCOME TO CANADA", "Current wait: you"]
+  },
+  "ways": {
+    "real": ["Show your PR card", "The real one. It has a hologram and everything."],
+    "fake": ["Flash the status card", "Quickly. Do not let them turn it over."],
+    "bribe": ["Hand over an envelope", "%s. For the snowblower fund."],
+    "back": ["Reverse, slowly, whistling", "Nobody has ever looked less suspicious."],
+    "nope": ["No papers yet", "Find the lost student cards, pass the exams, apply, wait."]
+  },
+  "search": {
+    "title": "Secondary inspection", "say": "Your papers are fine. Your trunk is having a different day. “Pull over there, please.”", "armed": "They found the weapons.", "stolen": "They ran the plate. It is not your plate.",
+    "pay": ["Hand it over and pay the fine", "%s, and whatever is in the trunk stays here."], "run": ["Drive", "Two stars. Your papers stay real. Your evening does not."]
+  },
+  "locker": { "title": "Duty Free-ish", "say": "Lockers are free. Perfume is $90. We make it back on the perfume.", "in": "Put your weapons in a locker", "inn": "They will be here when you come back. Nobody asks.", "out": "Get your weapons back", "outn": "%s, exactly as you left them. A bit perfumed.", "none": "Nothing on you that a locker would want.", "shop": "Look around", "shopn": "Syrup, chocolate, the other perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"], "done": "Locker 43. The key smells of lavender.", "back": "You feel heavier. In a good way." },
+  "sneak": { "us": "You are in the United States. Nobody stamped anything.", "ca": "Back in Canada. The geese saw you. Only the geese." },
+  "deport": ["DEPORTED", "They walked you back across the bridge. It took nine minutes. Nobody spoke."],
+  "mid": "You are now in neither country. Rent here is still $900.",
+  "ask": [
+    { "q": "Purpose of visit?", "calm": ["Visiting a friend.", "Shopping. Just shopping.", "Wings."], "joke": ["Your warm personality.", "I was told there would be cheese in a can."], "bad": ["Business. Definitely legal business. Why?", "I would rather not say, officer friend."] },
+    { "q": "How long are you staying?", "calm": ["One night.", "A few hours.", "Until dinner."], "joke": ["Until the parking runs out.", "Depends. How long is this line?"], "bad": ["Forever. I mean Tuesday.", "Who told you I was staying?"] },
+    { "q": "Anything in the trunk?", "calm": ["A spare tire.", "Groceries.", "No, officer."], "joke": ["My ex's playlist.", "Seven cousins. Kidding. Six."], "bad": ["What trunk?", "Define “anything”."] },
+    { "q": "Is this your vehicle?", "calm": ["Yes.", "My cousin's. He knows."], "joke": ["Technically it is the bank's.", "It is more of a friend."], "bad": ["It is now.", "I found it like this."] },
+    { "q": "Any fruit, plants or cheese?", "calm": ["No.", "One banana. I will eat it."], "joke": ["Only emotional cheese.", "I am a plant person, not a person with plants."], "bad": ["How much cheese is too much cheese?", "Not in the FRONT seat."] },
+    { "q": "What do you do for work?", "calm": ["Deliveries.", "I drive for an app."], "joke": ["I am a chair moderator. Long story.", "I bring noodles to people who are awake."], "bad": ["A bit of this. Mostly that.", "Are you asking as a cop or a friend?"] },
+    { "q": "Where were you born?", "calm": ["Punjab.", "Ludhiana. It is on the card."], "joke": ["In a hospital. My mother insists on this.", "In a year with better rent."], "bad": ["Hamilton, Ontario, eh? Eh.", "Where do you WANT me to be born?"] },
+    { "q": "Have you ever been arrested?", "calm": ["No.", "No, officer."], "joke": ["Only by a sunset.", "Not today."], "bad": ["In which country?", "Not successfully."] }
+  ]
+}

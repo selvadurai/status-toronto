@@ -156,7 +156,7 @@
 
     // ---------------------------------------------------------------- places
     /** height of the island at a point, or null when you are not on it */
-    isle(x, z) { const I = this.data.island; if (!I) return null; const u = (x - this.X(I.at[0])) / 120, v = (z - this.Z(I.at[1])) / 26, q = u * u + v * v; return q < 0.895 ? -2.2 + 3.4 * Math.sqrt(1 - q) : null; }
+    isle(x, z) { const I = this.data.island; if (!I) return null; const u = (x - this.X(I.at[0])) / 120, v = (z - this.Z(I.at[1])) / 26, q = u * u + v * v; return q < 0.895 ? Math.min(I.flat || 9, -2.2 + 3.4 * Math.sqrt(1 - q)) : null; }
     inLake(x, z) {
       let c = false; const L = this.lake;
       for (let i = 0, j = L.length - 1; i < L.length; j = i++) if (L[i][1] > z !== L[j][1] > z && x < ((L[j][0] - L[i][0]) * (z - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) c = !c;

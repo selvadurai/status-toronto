@@ -1,6 +1,7 @@
 {
   "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
   "goods": {
+    "maple": { "name": "Maple syrup, travel size", "price": 24, "health": 20, "about": "Allowed on the bridge. Not allowed on the plane." }, "perfume": { "name": "Perfume, Eau de 401", "price": 90, "keep": "perfume", "about": "Notes of brake light and regret. Dates notice." }, "choco": { "name": "Giant triangle chocolate", "price": 14, "health": 30, "about": "Only exists in airports and at borders." },
     "helmet": { "name": "Motorcycle helmet", "price": 180, "keep": "helmet", "wear": 1, "about": "You fall off for much less money." },
     "chips": { "name": "Ketchup chips", "price": 3, "health": 10, "about": "The national vegetable." },
     "jerky": { "name": "Gas station jerky", "price": 6, "health": 15, "about": "Best before: yes." },
@@ -16,10 +17,12 @@
     "nobeer": { "name": "Zero percent beer", "price": 5, "health": 5, "about": "All of the shame, none of the fun." }
   },
   "eat": {
+    "wings": { "title": "Big Earl's Wings", "says": ["Hot, medium, or 'my lawyer will call'?", "Ranch? Out. Get OUT.", "Napkins are a dollar. You will pay it."], "save": true, "menu": [{ "name": "Ten wings, medium", "price": 14, "health": 40, "tough": 90, "about": "Medium here is a medical term." }, { "name": "Fifty wings, Earl's own", "price": 48, "health": 100, "tough": 200, "about": "You will hurt less, because you will feel nothing." }, { "name": "Beef on a weird bun", "price": 11, "health": 30, "about": "It is a local thing. Do not ask. Do agree." }] },
+    "waffle": { "title": "Waffle Situation", "says": ["Sit anywhere. Not there.", "We have been open since 1974. In a row.", "Somebody fought here an hour ago. He won. He is the cook."], "save": true, "menu": [{ "name": "A waffle", "price": 6, "health": 30, "about": "Round, warm, legal." }, { "name": "Waffle with everything", "price": 13, "health": 60, "tough": 60, "about": "Everything includes a second waffle." }, { "name": "Bottomless coffee", "price": 3, "health": 10, "fuel": 120, "about": "They keep pouring. Nobody has ever said when." }] },
     "qcpoutine": { "title": "Poutine Economics", "says": ["Supply is fries. Demand is you.", "The curds squeak. That is the dividend."], "menu": [{ "name": "Regular poutine", "price": 9, "health": 30, "tough": 60, "about": "Fries, gravy, cheese, silence." }, { "name": "Butter chicken poutine", "price": 14, "health": 50, "tough": 60, "about": "Multiculturalism, in a bowl, at last." }] },
     "qcpretzel": { "title": "Pretzel Logic", "says": ["Salt or cinnamon? There is no wrong answer. There is a right one.", "They are fresh. They are all fresh. Stop asking."], "menu": [{ "name": "Hot pretzel", "price": 6, "health": 20, "about": "Bread that took a wrong turn." }, { "name": "Cinnamon pretzel", "price": 7, "health": 22, "fuel": 60, "about": "You can smell it from the parking lot. In Barrie." }] },
     "qcboba": { "title": "Boba Fret", "says": ["Sugar level? Half? Nobody has ever meant half.", "The straw is sharp. So is the price."], "menu": [{ "name": "Brown sugar bubble tea", "price": 8, "health": 15, "fuel": 120, "about": "A drink you have to chew." }, { "name": "Mango slush", "price": 7, "health": 18, "about": "Not as good as Mom's. Do not tell the mango." }] },
-    "fruit": { "title": "Peach Please", "says": ["Pick a basket. No squeezing.", "They were peaches. Now they are seasonal.", "It is October. Do not ask where they are from."], "menu": [{ "name": "A basket of peaches", "price": 11, "health": 30, "about": "One of them is perfect. Good luck." }, { "name": "Butter tart", "price": 4, "health": 18, "fuel": 60, "about": "Runny. The correct way." }, { "name": "Peach pie, whole", "price": 19, "health": 70, "tough": 60, "about": "A family of six would like a word." }] },
+    "fruit": { "title": "Peach Please", "says": ["Pick a basket. No squeezing.", "They were peaches. Now they are seasonal.", "This one is from the tree. That one is from a truck. Do not ask which."], "menu": [{ "name": "A basket of peaches", "price": 11, "health": 30, "about": "One of them is perfect. Good luck." }, { "name": "Butter tart", "price": 4, "health": 18, "fuel": 60, "about": "Runny. The correct way." }, { "name": "Peach pie, whole", "price": 19, "health": 70, "tough": 60, "about": "A family of six would like a word." }] },
     "roast": {
       "title": "Northern Roast", "says": ["Next.", "Double-double? Next.", "We are out of everything except honesty. Next.", "The oven has been warming up since 2011."], "save": true, "lines": [2, 5],
       "menu": [
@@ -45,17 +48,21 @@
       "menu": [ { "name": "Box of sweets", "price": 25, "health": 100, "about": "Nine colours. One flavour. Sugar." } ]
     }
   },
-  "eats": { "qcpoutine": "qcpoutine", "qcpretzel": "qcpretzel", "qcboba": "qcboba", "roastB": "roast", "roastD": "roast", "roastY": "roast", "rootbun": "root", "birdB": "bird", "birdD": "bird", "dhaba": "dhaba", "mithai": "mithai",
+  "eats": {"wingsBF": "wings", "waffleNY": "waffle",  "qcpoutine": "qcpoutine", "qcpretzel": "qcpretzel", "qcboba": "qcboba", "roastB": "roast", "roastD": "roast", "roastY": "roast", "rootbun": "root", "birdB": "bird", "birdD": "bird", "dhaba": "dhaba", "mithai": "mithai",
     "roastN": "roast",
     "dhabaM": "dhaba", "roastS": "roast", "pattyS": "patty", "roastU": "roast", "roastH": "roast", "roastG": "roast", "fruit": "fruit"
   },
   "counters": {
+    "libertyBF": { "says": "Welcome! Milk on the left, everything else on the right. Do you have ID? For the milk.", "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:hunting_rifle", "ammo:hunting_rifle", "goods:chips", "goods:helmet"] },
+    "dutyfree": { "says": "Lockers are free. Perfume is $90. We make it back on the perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"] },
     "bikesO": { "says": "Nobody NEEDS a motorcycle. That is the whole business model.", "sells": ["goods:helmet", "ride:scooter", "ride:dirtbike", "ride:sportbike"] },
     "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
     "outfitters": { "says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true },
     "styleY": { "says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"] }
   },
   "inside": {
+    "petroNY": { "clerk": "clerk2", "sells": ["chips", "jerky", "coffee", "energy", "mask"], "rob": { "cash": [1200, 2200], "cams": 3, "fight": 0.4, "alarm": 0.3, "stars": 3 } },
+    "martBF": { "clerk": "clerk1", "sells": ["chips", "jerky", "coffee", "energy", "mask"], "rob": { "cash": [1200, 2400], "cams": 3, "fight": 0.4, "alarm": 0.3, "stars": 3 } },
     "petroB": { "clerk": "clerk1", "sells": ["chips", "jerky", "coffee", "energy", "mask", "ticket"], "rob": { "cash": [800, 1500], "cams": 3, "fight": 0.1, "alarm": 0.3, "stars": 2 } },
     "estoY": { "clerk": "clerk2", "sells": ["chips", "jerky", "coffee", "energy", "ice", "ticket"], "rob": { "cash": [600, 1200], "cams": 1, "fight": 0.2, "alarm": 0.2, "stars": 2 } },
     "mart247D": { "clerk": "clerk3", "sells": ["chips", "milk", "samosa", "coffee", "energy", "mask"], "rob": { "cash": [400, 900], "cams": 2, "fight": 0.1, "alarm": 0.4, "stars": 2 } },

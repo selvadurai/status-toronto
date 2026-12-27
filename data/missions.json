@@ -678,7 +678,7 @@
       ]
     },
     {
-      "id": "m21", "number": 21, "title": "Processing Times May Vary", "sub": "One guard. One computer. 1,284,553 people.", "act": 2, "reward": 10000, "stars": 5, "cool": 0.4, "tough": 0.4, "start": [640.8, 383.6], "giver": "priya", "stand": [642.8, 381.6, -0.9], "ask": "Priya took the train downtown to ask about her file. In person", "sets": {"act": 3, "season": "fall"}, "after": {"toasts": [[4.8, "The road south is open. The QEW starts where the Gardiner gives up.", 7], [13, "Your card says APPROVED on one side and PROCESSING ERROR on the other. At one star, an officer on foot may take one quick glance. Once a day.", 9], [24, "New at the gun sellers: a small drone.", 5]], "texts": [["Ministry of Status", "Thank you for your patience. Your estimated wait is: yes."], ["Unknown number", "You drive? Burlington. One truck. Do not scratch it. Do not ask what is in it. It is soup."]]},
+      "id": "m21", "number": 21, "title": "Processing Times May Vary", "sub": "One guard. One computer. 1,284,553 people.", "act": 2, "reward": 10000, "stars": 5, "cool": 0.4, "tough": 0.4, "start": [640.8, 383.6], "giver": "priya", "stand": [642.8, 381.6, -0.9], "ask": "Priya took the train downtown to ask about her file. In person", "sets": {"act": 3, "season": "summer"}, "after": {"toasts": [[4.8, "The road south is open. The QEW starts where the Gardiner gives up.", 7], [13, "Your card says APPROVED on one side and PROCESSING ERROR on the other. At one star, an officer on foot may take one quick glance. Once a day.", 9], [24, "New at the gun sellers: a small drone.", 5]], "texts": [["Ministry of Status", "Thank you for your patience. Your estimated wait is: yes."], ["Unknown number", "You drive? Burlington. One truck. Do not scratch it. Do not ask what is in it. It is soup."]]},
       "steps": [
         {"do": "world", "from": 15, "to": 19, "hour": 17.2, "weather": "clear"},
         {"do": "check", "player": [640.8, 383.6, 0.9], "hour": 17.2, "weather": "clear", "cast": [["priya", "priya", 642.8, 381.6, -0.9]], "cars": [["hatch", "compact", 622, 389, 1.5708]]},
@@ -737,7 +737,7 @@
         {"do": "give", "flags": {"card": 1}, "banner": ["STATUS CARD", "Good for one quick glance. Do not let them turn it over"]},
         {"do": "call", "who": "priya", "name": "Priya", "lines": ["m21_pri_50", "m21_pan_51", "m21_pri_52", "m21_pri_53"], "when": ["m21", "self"]},
         {"do": "call", "who": "priya", "name": "Priya", "lines": ["m21_pri_54", "m21_pan_55", "m21_pri_56", "m21_pan_57", "m21_pri_58"], "when": ["m21", "all"]},
-        {"do": "wipe", "title": "October", "sub": "Act Three. The leaves turned. You drive with one hand now.", "season": "fall", "hour": 16.6, "weather": "clear"}
+        {"do": "wipe", "title": "July", "sub": "Act Three. Thirty-one degrees. You drive with one hand now. The other is on the vent.", "season": "summer", "outfit": "summer", "hour": 16.6, "weather": "clear"}
       ]
     },
     {

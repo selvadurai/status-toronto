@@ -982,7 +982,7 @@
     "ministryguard": ["Is somebody there? Do you have a number?", "This floor is by appointment.", "Hello? The washroom is on eight.", "Doug? Is that you, Doug?"],
     "buswarm": ["PJ! Sit! There is a couch!", "If it comes, we will save you a seat.", "You are the first person who ever gave us furniture."],
     "spring": ["Is that grass? Is that REAL grass?", "The potholes are back. So is my mechanic.", "I wore shorts. I regret the shorts.", "Eleven degrees! Patio weather!", "The snowbank is still there. It will be there in July.", "Two seasons: winter and construction.", "I found a glove. It is not my glove.", "Something is thawing. I do not want to know what."],
-    "fall": ["I raked. Then it was Tuesday again.", "Everything tastes like pumpkin. I had fish.", "Look at the colours! Now look at my gutters.", "Sweater weather! Then T-shirt weather! Then sweater!", "I am handing out full-size chocolate bars this year. Tell nobody.", "New students are in the food court. They still have hope. It is beautiful.", "The furnace goes on in November. Not before. NOT BEFORE.", "I slipped on a leaf. One leaf."],
+    "summer": ["It is too hot. In January I will say it is too cold. I contain seasons.", "The air conditioner is for guests. You are not a guest.", "I have been in line for ice cream since noon. It is soup now.", "Patio! PATIO! There is a TABLE!", "Who is setting off fireworks? It is a TUESDAY.", "New students are in the food court. They still have hope. It is beautiful.", "Somebody has a cottage. Somebody always has a cottage.", "I am wearing sunscreen and regret."],
     "north": ["You lost?", "This corner is taken.", "Nice shoes. Keep walking.", "You here for the patties?", "We are just standing. Is standing illegal?", "The bus comes in nine minutes. It never comes."],
     "northmad": ["That is him! That is the guy!", "You have a lot of nerve and no van.", "Wrong plaza, PJ."],
     "northwarm": ["PJ! My guy!", "Grandma says you are too thin.", "Need anything? No? Good. I have nothing.", "You did good with those boxes."],
@@ -1018,9 +1018,11 @@
     "witness": ["Hello, police? Yes. I'll hold.", "I am calling somebody!", "Nine one one? It's happening again.", "Officer, he is wearing a very ironed shirt."],
     "nothing": ["Not my business.", "I saw nothing. I see nothing. I have a bus.", "Toronto, eh?", "I am not missing my train for this."],
     "scold": ["That is for ROTIS, Pankaj.", "I did not send it for this.", "Wash it after.", "Hit softer. It is wood."],
-    "stopcop": ["Stop! Police! Please!", "Hey! Bud! STOP!", "Do not make me run in these boots!", "Hands where I can see 'em!", "You are only making it colder!"],
+    "usstop": ["FREEZE! Please! Actually no please! FREEZE!", "On the GROUND! The CLEAN ground!", "This is a FREE country! STOP!", "I ran track, son!", "You picked the wrong time zone!"],
+    "usgun": ["He is ARMED! We are MORE armed!", "Weapons free! They were on sale!", "Get DOWN!", "Send everybody! Send the helicopter! Send lunch!"],
+    "stopcop": ["Stop! Police! Please!", "Hey! Bud! STOP!", "Do not make me run in these boots!", "Hands where I can see 'em!", "You are only making it longer!"],
     "copgun": ["Drop it! DROP it!", "Shots fired! Send everybody!", "Get DOWN!", "Last warning! Second last!"],
-    "lostcop": ["Where'd he go?", "Check the snowbanks.", "He was right THERE.", "Lost him. Donuts?"],
+    "lostcop": ["Where'd he go?", "Check behind the bins.", "He was right THERE.", "Lost him. Donuts?"],
     "copfun": ["Not in the uniform!", "That is assault with a snowball!", "I'm on DUTY!"],
     "blocked": ["MOVE IT!", "Green means GO!", "Any day now!", "I have been here since Tuesday!", "Buddy! The gas is on the right!", "Honk if you can hear me honking!"],
     "stolen": ["That is MY car!", "Hey! I am still paying for that!", "There is a baby raccoon in the back! Be CAREFUL!", "My playlist is in there!", "Take the ticket on the dash too!", "Joke's on you, it has no brakes!"],
@@ -1033,7 +1035,7 @@
     "staff": ["Order for... Pan-cake?", "Number forty. It was ready ten minutes ago. So was I.", "Extra napkins. No reason.", "The machine is broken. The other machine is me.", "If it leaks, that is the sauce being generous.", "They changed the order four times. I have changed too."],
     "good": ["Still hot! You are a wizard.", "Five stars! Get inside, it is freezing!", "Perfect. Here, take a tip.", "Wow. Did you FLY?", "Pan-cake, you legend."],
     "ok": ["Warm-ish. Like the weather is not.", "Fine. It is fine. Thanks.", "Four stars. I never give five.", "It moved around a bit in there, eh?"],
-    "bad": ["This is soup now. It was a burger.", "I ordered this in the fall.", "Is this... frozen?", "Two stars. One for each chicken nugget that survived."],
+    "bad": ["This is soup now. It was a burger.", "I ordered this last season.", "Is this... frozen?", "Two stars. One for each chicken nugget that survived."],
     "crushed": ["Did you DROP this? From a PLANE?", "Everything is one thing now."]
   }
 }

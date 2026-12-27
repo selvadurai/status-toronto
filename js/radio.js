@@ -12,7 +12,7 @@
     ok(i) { const s = this.R.stations[i]; return !!s && (!s.since || this.G.save.missions.includes(s.since)); }
     any() { const L = this.R.stations.map((s, i) => i).filter((i) => this.ok(i)); return pick(L); }
     /** every car remembers where it was left */
-    enter(v) { if (v.bike || v.spec.ski) { this.at = -1; return; } if (v.station === undefined) v.station = v.mine === 'car' ? (this.G.save.station === undefined ? 0 : this.G.save.station) : v.id === 'police' ? -1 : v.id === 'rockycar' ? this.R.stations.findIndex((s) => s.id === 'bars') : this.any(); if (v.station >= 0 && !this.ok(v.station) && v.id !== 'rockycar') v.station = 0; this.tune(v.station, true); }
+    enter(v) { if (v.bike || v.spec.ski) { this.at = -1; return; } if (v.station === undefined) v.station = v.mine === 'car' ? (this.G.save.station === undefined ? 0 : this.G.save.station) : v.id.startsWith('police') ? -1 : v.id === 'rockycar' ? this.R.stations.findIndex((s) => s.id === 'bars') : this.any(); if (v.station >= 0 && !this.ok(v.station) && v.id !== 'rockycar') v.station = 0; this.tune(v.station, true); }
     leave() { this.at = -1; $('radio').hidden = true; }
     /** T: the next station, and after the last one, silence */
     turn() { const v = this.G.player.car; if (!v || v.bike || v.spec.ski) return; let n = this.at + 1; while (n < this.R.stations.length && !this.ok(n)) n++; if (n >= this.R.stations.length) n = -1; v.station = n; if (v.mine === 'car') this.G.save.station = n; this.tune(n); this.G.sound.play('static'); this.G.event('radio'); }
