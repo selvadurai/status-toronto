@@ -113,7 +113,7 @@
         if (I.gas < 0.1 && I.brake < 0.1 && Math.abs(a) < 0.9 && Math.abs(gap) < 170) { const to = L.v + clamp(gap * 0.45, -5, 9), d = to - v.speed; if (d > 0.25) I.gas = clamp(d * 0.5 + 0.35, 0, 1); else if (d < -1) I.brake = clamp(-d * 0.16, 0, 0.7); }
         if (Math.abs(I.steer) > 0.12) lane = null; else if (Math.abs(a) < 1 && Math.abs(n.w) < 34 && v.speed > 4) { if (lane === null) lane = clamp(n.w, 5.6, 15); I.steer = clamp(-(a - clamp((lane - n.w) * 0.05, -0.32, 0.32)) * 2.4, -0.75, 0.75); } return false;
       }; G.ticks.push(drive);
-      G.fight.wide = 3.2; const done = this.later(() => { over = true; G.fight.wide = G.fight.loose = 0; G.rig.lead = 0; this.meter(); G.setGoal(null); if (this.pal) { this.pal.want = 0; this.pal.arms = 'hold'; } if (!s.keep) for (const l of L.leaves) if (l) l.to = 0; });
+      G.fight.wide = 3.2; P.steady = 10; const done = this.later(() => { over = true; P.steady = 0; G.fight.wide = G.fight.loose = 0; G.rig.lead = 0; this.meter(); G.setGoal(null); if (this.pal) { this.pal.want = 0; this.pal.arms = 'hold'; } if (!s.keep) for (const l of L.leaves) if (l) l.to = 0; });
       const flash = (from, to, d, q) => { F.bang(from, d, 0.8); F.streak(from, to); G.sound.play('bolt', { v: q, x: from.x, z: from.z }); };
       try {
         if (s.lines) G.chat(s.lines); if (s.tip) G.tip(s.tip, 14); await this.until((dt) => {

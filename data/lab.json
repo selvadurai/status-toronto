@@ -1,0 +1,49 @@
+{
+ "_about": "Sudsy's Coin Laundry in Hamilton, the kettle behind the big dryer, and the Rust Belts. The kettle game is colours and moods only: it is a cartoon, and there is no recipe in it.",
+ "name": "Sudsy’s Coin Laundry",
+ "sign": "SUDSY’S COIN LAUNDRY",
+ "window": ["WE DO NOT KNOW WHERE\nYOUR SOCK IS", "OPEN 24 HOURS\n(CLOSED 2 TO 4 TO CRY)"],
+ "backsign": "NO WASHING\nBACK HERE",
+ "vending": "SOAP · CHIPS · SOAP CHIPS",
+ "posters": [["WASH 1: WARM.  WASH 2: WARMER.\nWASH 3: ASK SKIP.", "#1f6f7a", "#ffffff"], ["LOST: ONE SOCK.\nFOUND: 611 SOCKS.", "#fbf1d8", "#c9302c"], ["NO DYEING.\nNO DYING.", "#c9302c", "#ffffff"], ["PLEASE EMPTY YOUR POCKETS.\nWE FOUND A PHONE. IT IS MAD.", "#fbf1d8", "#1f6f7a"]],
+ "goo": [{"sign": "GLORP"}, {"sign": "BLORP"}, {"sign": "PLORP"}],
+ "board": "THE PLAN\n1. Do not touch your face\n2. Do not touch MY face\n3. Listen to the kettle\n4. Sell nothing in Rust Belt streets\n    (we forgot number 4)",
+ "rule": "IF IT SMILES,\nSTOP POURING",
+ "gang": {
+  "flag": "THE RUST BELTS M.C.\nHamilton. We were here first.",
+  "rules": "HOUSE RULES\n1. Helmets on the hook\n2. Colours cold, blacks separate\n3. Gord picks the music",
+  "agenda": "TONIGHT’S MEETING\n1. Minutes of the last meeting\n2. The new kettle: who can work it?\n3. The new kettle: who CAN’T?\n4. Meat raffle"
+ },
+ "stars": "Not with THEM behind you. Soap has limits.",
+ "dryer": ["Out of order. Really. There is a warm draught, and it smells like a bad idea.", "The dryer has hinges. Dryers do not have hinges like that."],
+ "wash": {"label": "Wash what you are wearing · $6", "price": 6, "say": ["Warm. Soft. Forty minutes in a borrowed towel. Health full.", "One sock did not come back. The rest of you feels brand new. Health full."], "again": "Once a day. The shirt is asking for mercy."},
+ "folks": [
+  {"id": "f1", "look": "tenantj", "at": "a3", "arms": "hold", "say": ["My building has a laundry room. It has one machine and eleven grudges.", "I have been waiting for that dryer since 1994. My jeans came back in style twice."]},
+  {"id": "f2", "look": "pattyaunt", "at": "a0", "arms": "cross", "say": ["Four dollars for a wash. For four dollars it should also listen to me.", "Somebody left a rent receipt in this one. Look at that number. It did not come out clean."]}
+ ],
+ "skip": {"id": "skip", "look": "skip", "at": "skipvat", "arms": "talk", "say": ["One tray a day. The kettle has a union now. It is just me and the kettle.", "The Rust Belts bring their vests on Tuesdays. Cold wash. They say please.", "I used to fix hot tubs. People are ruder in a hot tub.", "Take the money from the green machine. It has been through twice."]},
+ "pay": {"day": 700, "most": 4200, "ready": "The green machine at the back is full. That is your money, and it is very clean.", "took": "%n, still warm. It smells like a mountain breeze.", "empty": ["Empty. Come back when a day has gone by.", "One sock. Not even a good one."], "tired": "The kettle is asleep. One tray a day, or it sulks.", "tray": 1800, "miss": 120, "low": 700, "sold": "The tray is gone before it is cold: %n.", "perfect": "A perfect tray. The kettle hummed. %n."},
+ "kettle": {
+  "title": "Keep the kettle happy", "need": 12, "mood": "MOOD",
+  "help": "The kettle thinks of a colour. Give it that one before the bubble runs out. Keys: ← ↑ → and ↓, or A W D and S. A sad kettle burps.",
+  "touch": "The kettle thinks of a colour. Tap that one before the bubble runs out. A sad kettle burps.",
+  "start": "Nobody knows what is in it. Skip says that is the safest way.",
+  "asks": [
+   {"word": "GLORP", "color": "#ff7ab0", "key": "←", "yes": "Glorp. It likes glorp.", "no": "That was not glorp."},
+   {"word": "BLORP", "color": "#f5d23a", "key": "↑", "yes": "Blorp. Lovely blorp.", "no": "No! It is allergic to that!"},
+   {"word": "PLORP", "color": "#4fb0e8", "key": "→", "yes": "Plorp. It is purring.", "no": "It wanted something else. It is telling its friends."},
+   {"word": "FAN", "color": "#dfe9ea", "key": "↓", "yes": "Fresh air. It needed that.", "no": "You fanned it. It did not ask to be fanned."}
+  ],
+  "good": ["Four in a row. It is humming a wedding song.", "Skip is crying. The good kind."],
+  "slow": ["Too slow. It has feelings, you know.", "It asked nicely. Once."],
+  "burp": ["IT BURPED. Three of the little ones ran away.", "The kettle has left you a review. One star."],
+  "done": "A full tray. They are green, they are angry, and they are ready."
+ },
+ "chase": {
+  "meter": "Rust Belts behind you",
+  "clip": "Skip passes you another clip. It was in the fabric softener.",
+  "fell": ["My GOOD vest!", "Tell Gord I tried!", "Not the paint! NOT THE PAINT!", "I just got my licence back!"],
+  "lost": ["One of them stopped to ask for directions. He would not, so he is gone.", "One of them turned back. He left the oven on."],
+  "soap": ["Skip throws a box of soap. The road is very clean now.", "Extra strength. It takes out stains and motorcycles.", "SOAP! It has a lemon on it."]
+ }
+}

@@ -45,7 +45,7 @@
     /** a door that is about to have a bad day */
     async do_opens(s) {
       const G = this.G, P = G.player, D = ST.SETS[G.indoors.id || 'trap'] || ST.SETS.trap, q = (D.doors || ST.SETS.trap.doors)[s.n], p = G.rooms.spot(s.at); if (s.cast) this.putCast(s.cast); let went = false; G.offerAct = () => (!P.busy && hop(P.pos, p) < 1.9 ? { label: s.label || 'Kick it open', run: () => (went = true) } : null);
-      try { await this.until(() => { G.setGoal({ x: p.x, z: p.z, y: 0, r: 1.2, text: s.text }); return went; }); } finally { G.offerAct = null; G.setGoal(null); } P.head = P.yaw = p.yaw; G.sound.play('snap'); G.sound.play('boom', { v: 0.35 }); G.shake = 0.5; q.to = 1; q.box.off = true; G.fx.burst(p.x + Math.sin(p.yaw) * 1.4, 1.2, p.z + Math.cos(p.yaw) * 1.4, 16, { speed: 3.4, size: 0.12, up: 2, color: 0x8a6a4a }); await this.sleep(0.25);
+      try { await this.until(() => { G.setGoal({ x: p.x, z: p.z, y: 0, r: 1.2, text: s.text }); return went; }); } finally { G.offerAct = null; G.setGoal(null); } P.head = P.yaw = p.yaw; if (s.soft) { G.sound.play('door'); q.to = 1; q.box.off = true; if (s.toast) G.ui.toast(s.toast, 5); await this.sleep(0.5); return; } G.sound.play('snap'); G.sound.play('boom', { v: 0.35 }); G.shake = 0.5; q.to = 1; q.box.off = true; G.fx.burst(p.x + Math.sin(p.yaw) * 1.4, 1.2, p.z + Math.cos(p.yaw) * 1.4, 16, { speed: 3.4, size: 0.12, up: 2, color: 0x8a6a4a }); await this.sleep(0.25);
     },
     /** the thing you came for */
     async do_loot(s) {

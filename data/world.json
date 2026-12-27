@@ -360,6 +360,7 @@
     {"id": "hospitalH", "name": "Hamilton hospital", "icon": "hospital", "at": [96.4, 430.4], "district": "hamilton", "build": "hospital"},
     {"id": "roastH", "name": "Northern Roast, Store No. 1", "icon": "food", "at": [115, 442.8], "district": "hamilton", "build": "eatery", "hours": [0, 24], "about": "The first one. The line is also original"},
     {"id": "petroH", "name": "Esto Gas", "icon": "shop", "at": [138, 428.6], "district": "hamilton", "build": "mart", "hours": [0, 24]},
+    {"id": "lab", "name": "Sudsy’s Coin Laundry", "icon": "shop", "at": [88, 455.2], "district": "hamilton", "build": "lab", "about": "Four dollars a wash. One of the dryers is out of order"},
     {"id": "mill", "name": "Dominion-ish Steel", "icon": "shop", "at": [118, 493], "district": "hamilton", "build": "mill", "about": "It glows at night. That is normal"},
     {"id": "barns", "name": "Rival wine barns", "icon": "park", "at": [210, 556], "district": "stcatharines", "build": "barns", "about": "Not your grapes. Not yet"},
     {"id": "winery", "name": "Chateau Overtime", "icon": "park", "at": [126, 546], "district": "stcatharines", "build": "winery", "about": "Tastings by appointment. The appointment is no"},

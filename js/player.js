@@ -77,7 +77,7 @@
     board(v) {
       const P = this.char.pose; this.car = v; v.on = true; v.driver = this; v.hold = true; v.roads = this.G.roads; this.G.strays.add(v); this.vel.set(0, 0, 0); P.speed = 0; P.air = 0; P.crouch = P.crawl = 0; P.lean = 0; this.arms = null;
       this.swim = false; if (v.open) { v.chassis.add(this.root); const [sy, sz] = this.G.bikes.seat(v); this.root.position.set(v.spec.place || 0, sy, sz); this.root.rotation.set(0, 0, 0); this.G.bikes.sit(P, v); this.char.sit = 1; this.G.bikes.lid(true); } else this.root.visible = false;
-      v.onBump = (q, what, other) => { this.G.onCrash(v, q, what, other); if ((v.bike || v.spec.ski) && q > 6.5 && !this.G.locked) { const vx = v.vel.x, vz = v.vel.z; this.leave(true); this.fall(vx * 0.9 + Math.sin(v.yaw) * q * 0.35, vz * 0.9 + Math.cos(v.yaw) * q * 0.35, 1.5); this.hurt(this.G.bikes.soft(q * 1.6)); this.G.people.startle(this.pos.x, this.pos.z, 'laugh'); } };
+      v.onBump = (q, what, other) => { this.G.onCrash(v, q, what, other); if ((v.bike || v.spec.ski) && q > (this.steady || 6.5) && !this.G.locked) { const vx = v.vel.x, vz = v.vel.z; this.leave(true); this.fall(vx * 0.9 + Math.sin(v.yaw) * q * 0.35, vz * 0.9 + Math.cos(v.yaw) * q * 0.35, 1.5); this.hurt(this.G.bikes.soft(q * 1.6)); this.G.people.startle(this.pos.x, this.pos.z, 'laugh'); } };
     }
     /** get out, on whichever side has room */
     leave(now) {
