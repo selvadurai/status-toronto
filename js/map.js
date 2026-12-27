@@ -22,7 +22,7 @@
       this.districts = data.districts.map((d) => ({ ...d, x0: this.X(d.rect[0]), z0: this.Z(d.rect[1]), x1: this.X(d.rect[0] + d.rect[2]), z1: this.Z(d.rect[1] + d.rect[3]) }));
       this.places = {};
       for (const p of data.places) this.places[p.id] = { ...p, x: this.X(p.at[0]), z: this.Z(p.at[1]) };
-      this.buildRoads();
+      this.foot = -1e9; this.buildRoads();
     }
 
     // ---------------------------------------------------------------- roads
@@ -165,6 +165,7 @@
     districtAt(x, z, pad = 0) { return this.districts.find((d) => x > d.x0 - pad && x < d.x1 + pad && z > d.z0 - pad && z < d.z1 + pad) || (!pad && this.districts.find((d) => d.also && d.also.some((r) => x > this.X(r[0]) && x < this.X(r[0] + r[2]) && z > this.Z(r[1]) && z < this.Z(r[1] + r[3])))) || null; }
     /** what to call this spot on screen */
     nameAt(x, z) {
+      if (z < this.foot && this.peak.in(x, z)) { const w = this.peak.where(x, z); return [w && Math.abs(w.d) < w.r.half + 8 ? w.r.D.name : 'Chad Mountain', 'Chad Mountain']; }
       const B = this.places.wentB; if (B && Math.abs(x - B.x) < 48 && z > B.z - 12 && z < B.z + 18) return [B.name, 'Brampton']; for (const id of ['beach', 'festival']) { const q = this.places[id]; if (q && Math.abs(x - q.x) < 63 && Math.abs(z - q.z) < 15) return [q.name, 'Downtown']; } const d = this.districtAt(x, z), n = this.nearest(x, z);
       if (this.isle(x, z) !== null) return ['The island', 'The lake']; if (!d && this.inLake(x, z)) return x > 450 && z > 1440 ? ['The river', 'Niagara'] : ['The lake', 'Ontario']; const us = ST.game && ST.game.border && ST.game.border.abroad(x, z), road = n && n.d < n.e.half + n.e.walk + 6 ? n.e.name : '';
       return [road || (d ? d.name : us ? 'Somewhere in New York' : 'Somewhere in Ontario'), d ? d.name : us ? 'New York' : 'Ontario'];

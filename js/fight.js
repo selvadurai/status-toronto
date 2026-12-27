@@ -54,7 +54,7 @@
     }
 
     // ---------------------------------------------------------------- the buttons
-    press() { this.wantHit = 0.18; }
+    press() { if (this.G.chad && this.G.chad.run) return; this.wantHit = 0.18; }
     reload() { const a = this.ammo(this.id), d = this.now; if (this.reloadT > 0) return; if (this.id === 'snowball') { this.scoop(); return; } if (!a || d.slot === 'throwable' || a[0] >= d.clip || a[1] <= 0) return; this.reloadT = d.slot === 'heavy' ? 2 : 1.15; this.G.sound.play('reload'); }
     scoop() { const G = this.G, P = G.player, a = this.ammo('snowball'); if (a[0] >= 10) return; if (G.indoors || G.world.S.snow < 0.5) { G.ui.toast('No snow here.'); return; } this.reloadT = 0.7; P.char.squash = 0.8; G.sound.play('step', { snow: true }); G.fx.burst(P.pos.x + Math.sin(P.yaw) * 0.4, P.pos.y + 0.2, P.pos.z + Math.cos(P.yaw) * 0.4, 6, { size: 0.08, speed: 1.2 }); }
 

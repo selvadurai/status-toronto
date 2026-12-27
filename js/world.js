@@ -121,12 +121,12 @@
     }
     /** what you would stand on here: ground, road deck, or the top of something low. y: your feet now. */
     ground(x, z, y = 0) {
-      const isle = this.map.isle(x, z); let h = this.map.inLake(x, z) ? -3.2 : isle === null ? 0 : isle; const d = this.map.deck(x, z, y); if (d !== null && d > h) h = d;
+      const isle = this.map.isle(x, z); let h = this.map.inLake(x, z) ? -3.2 : isle === null ? 0 : isle; const d = this.map.deck(x, z, y); if (d !== null && d > h) h = d; if (z < this.map.foot) { const q = this.map.peak.height(x, z); if (q !== null && q > h) h = q; }
       for (const o of this.near(x, z)) { if (o.off) continue; const t = o.top === 99 ? (o.r === undefined ? 13 : 8) : o.top; if (t > h && t <= y + 0.45 && World.inside(o, x, z, 0.12)) h = t; }
       return h;
     }
     /** ground height for the camera: roads and land only */
-    floorAt(x, z, y) { const d = this.map.deck(x, z, y); return Math.max(d === null ? -1.1 : d, this.map.inLake(x, z) ? -1.1 : Math.max(0, this.map.isle(x, z) || 0)); }
+    floorAt(x, z, y) { if (z < this.map.foot) return this.map.peak.height(x, z) || 0; const d = this.map.deck(x, z, y); return Math.max(d === null ? -1.1 : d, this.map.inLake(x, z) ? -1.1 : Math.max(0, this.map.isle(x, z) || 0)); }
     /** lowest thing over your head */
     ceiling(x, z, y, r = 0.25) { let h = 99; for (const o of this.near(x, z)) if (!o.off && o.base > y + 0.3 && o.base < h && World.inside(o, x, z, r)) h = o.base; return h; }
     /** push a circle out of anything solid. Returns the last collider touched, or null. */
@@ -221,7 +221,7 @@
       this.sunDir.set(-Math.sin(az), el, 0.66).normalize(); U.sun.value.copy(this.sunDir);
       this.tint.value.setRGB(1, 1, 1).lerp(_c.setRGB(0.24, 0.33, 0.62), n * 0.85).lerp(_c2.copy(U.low.value), 0.16);
       this.cloudMat.color.setRGB(1, 1, 1).lerp(_c.setRGB(0.24, 0.3, 0.55), n * 0.9).lerp(_c2.copy(U.low.value), 0.25 + 0.6 * this.grey); this.cloudInk.color.set(0x55809f).lerp(_c.set(0x141d3c), n);
-      ST.atlas.mat.emissiveIntensity = ST.atlasE.mat.emissiveIntensity = ST.atlasU.mat.emissiveIntensity = ST.atlasV.mat.emissiveIntensity = ST.atlasS.mat.emissiveIntensity = ST.atlasD.mat.emissiveIntensity = 0.12 + 0.75 * ST.night.value; ST.fill.value = this.inside ? 0.1 : 0.36 * ST.night.value;
+      ST.atlas.mat.emissiveIntensity = ST.atlasE.mat.emissiveIntensity = ST.atlasU.mat.emissiveIntensity = ST.atlasV.mat.emissiveIntensity = ST.atlasS.mat.emissiveIntensity = ST.atlasD.mat.emissiveIntensity = ST.atlasP.mat.emissiveIntensity = 0.12 + 0.75 * ST.night.value; ST.fill.value = this.inside ? 0.1 : 0.36 * ST.night.value;
       if (this.inside) { // lamps, not sky
         ST.night.value = 0.3; this.sun.color.setRGB(...this.inside); this.sun.intensity = 1.15; this.hemi.color.setRGB(...this.inside); this.hemi.groundColor.setRGB(0.62, 0.5, 0.4); this.hemi.intensity = 1.9; this.sunDir.set(0.35, 1, 0.42).normalize(); this.scene.fog.color.set(0x1a1512); ST.atlas.mat.emissiveIntensity = 0.3;
       }
@@ -256,7 +256,7 @@
       U.uAmt.value = ST.damp(U.uAmt.value, wetS ? amt : amt * this.S.snow, 0.5, dt); const gale = this.weather === 'storm' ? this.grey : 0; U.uWind.value = (U.uWind.value + dt * (0.8 + 2.2 * U.uAmt.value + 6 * gale)) % 4600; U.uBig.value = 1 + 0.75 * gale; this.flakes.geometry.setDrawRange(0, Math.round(this.q.flakes * (1 + (this.q.flakes < 1000 ? 3 : 1.6) * gale))); U.uCam.value.copy(cam); U.uH.value = height; U.uTint.value.setScalar(1 - 0.3 * ST.night.value);
       const r = this.q.shadowRange, st = (r * 2) / this.q.shadowSize * 6, x = Math.round(focus.x / st) * st, z = Math.round(focus.z / st) * st;
       this.sun.target.position.set(x, focus.y, z); this.sun.position.set(x, focus.y, z).addScaledVector(this.sunDir, 130);
-      for (const c of this.clouds) { const d = c.userData; d.a += d.v * dt; c.position.set(cam.x + Math.cos(d.a) * d.r, d.y, cam.z + Math.sin(d.a) * d.r); c.rotation.y = -d.a + PI / 2; }
+      for (const c of this.clouds) { const d = c.userData; d.a += d.v * dt; c.position.set(cam.x + Math.cos(d.a) * d.r, d.y + (cam.z < this.map.foot ? Math.max(0, cam.y - 30) : 0), cam.z + Math.sin(d.a) * d.r); c.rotation.y = -d.a + PI / 2; }
       this.scatter.update(cam, this.q.detail);
     }
   }

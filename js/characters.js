@@ -381,7 +381,7 @@
       const free = (1 - this.sit) * (1 - this.air) * (1 - this.down), r = this.run * free, s = Math.sin(this.ph), c = Math.cos(this.ph), idle = 1 - this.run, A = this.amp * free, cr = this.crouch * (1 - this.crawl), cw = this.crawl, dn = this.down;
       const breathe = Math.sin(this.t * 2.4) * 0.5 + 0.5, hop = P.bounce ? Math.abs(Math.sin(this.t * 6.5)) * P.bounce : 0, shk = this.shiver * Math.sin(this.t * 52) * 0.012;
       b.root.position.y = hop * 0.22; b.root.position.x = shk;
-      let py = D.hipY - S.leg * (1 - Math.cos(A * 0.8)) * 0.55 * Math.abs(s) + r * Math.abs(c) * 0.035 - idle * breathe * 0.006 - cr * S.leg * 0.33;
+      let py = D.hipY - S.leg * (1 - Math.cos(A * 0.8)) * 0.55 * Math.abs(s) + r * Math.abs(c) * 0.035 - idle * breathe * 0.006 - cr * S.leg * 0.33 + (P.up || 0);
       py = lerp(py, 0.2, cw); py = lerp(py, 0.12, this.sit); py = lerp(py, 0.17, dn); b.pelvis.position.y = py;
       b.pelvis.rotation.set(cw * 1.34 - dn * 1.5, 0, r * s * 0.04 + this.tilt); b.hips.rotation.y = ST.dampAngle(b.hips.rotation.y, P.legYaw, 12, dt) + 0;
       const K = 0.35 * r + this.amp * 0.95 * free, kick = P.climb * Math.sin(this.t * 9);
@@ -389,7 +389,7 @@
         const sg = side === 'L' ? 1 : -1, L = b['leg' + side], N = b['shin' + side];
         let hx = -q * A * 0.92 + 0.08 * r - cr * 0.92 - P.climb * (0.7 + sg * kick * 0.6), kx = Math.max(0, -qc) * K + 0.05 * r + cr * 1.75 + P.climb * (1.2 + sg * kick * 0.5);
         hx = lerp(hx, sg > 0 ? -0.95 : 0.3, this.air); kx = lerp(kx, sg > 0 ? 1.25 : 0.8, this.air); hx = lerp(hx, 0.08 - q * 0.18 * this.run, cw); kx = lerp(kx, 0.12 + Math.max(0, q) * 0.5 * this.run, cw); { const ped = P.pedal === undefined ? 0 : 1, a = (P.pedal || 0) + (sg > 0 ? 0 : PI); hx = lerp(hx, (P.hip === undefined ? -1.42 : P.hip) - ped * Math.sin(a) * 0.3, this.sit); kx = lerp(kx, P.knee + ped * (Math.sin(a) * 0.25 + Math.cos(a) * 0.22), this.sit); } hx = lerp(hx, -0.12 * sg, dn); kx = lerp(kx, 0.25 + 0.2 * sg, dn);
-        L.rotation.set(hx, sg * (0.06 + this.sit * (P.spread === undefined ? 0.16 : P.spread) + cr * 0.25 + cw * 0.2), sg * dn * 0.2); N.rotation.x = kx;
+        L.rotation.set(hx, sg * (0.06 + this.sit * (P.spread === undefined ? 0.16 : P.spread) + cr * 0.25 + cw * 0.2), sg * (dn * 0.2 + (P.wide || 0))); N.rotation.x = kx;
       };
       legs('L', s, -c); legs('R', -s, c);
       b.spine.rotation.set(this.lean + clamp(v - 2, 0, 5) * 0.045 * free + idle * breathe * 0.012 + cr * 0.5 - cw * 0.12 + this.shiver * 0.16, this.twist + (P.arms === 'swing' ? r * s * 0.16 : 0), 0);
@@ -411,6 +411,7 @@
         case 'down': L.set(sh + 0.3, tH * 0.75, -0.02); R.set(-sh - 0.26, tH * 1.05, -0.02); this.poleL.set(0, -1, -0.2); this.poleR.set(0, -1, -0.2); break;
         case 'wheel': L.set(0.15, tH * 0.56 + (P.steer || 0) * 0.07, 0.36); R.set(-0.15, tH * 0.56 - (P.steer || 0) * 0.07, 0.36); this.poleL.set(0.8, -0.9, 0); this.poleR.set(-0.8, -0.9, 0); break;
         case 'bars': L.set(0.26, tH * 0.5, 0.36 - (P.steer || 0) * 0.08); R.set(-0.26, tH * 0.5, 0.36 + (P.steer || 0) * 0.08); this.poleL.set(1, -0.6, -0.2); this.poleR.set(-1, -0.6, -0.2); break;
+        case 'grip': q1.copy(b.spine.quaternion).invert(); L.set(P.grip[0], P.grip[1] - py, P.grip[2]).applyQuaternion(q1); R.set(-P.grip[0], P.grip[1] - py, P.grip[2]).applyQuaternion(q1); this.poleL.set(1, -0.4, -0.4); this.poleR.set(-1, -0.4, -0.4); rate = 30; break;
         case 'lap': L.set(sh * 0.5, 0.1, 0.24); R.set(-sh * 0.5, 0.1, 0.24); break;
         case 'phone': R.set(-0.1, tH * 0.72, 0.3); this.poleR.set(-0.7, -1, 0); break;
         case 'call': R.set(-0.17, tH + 0.17, 0.07); this.poleR.set(-1, -0.7, 0.2); break;
@@ -421,6 +422,9 @@
         case 'climb': L.set(0.15, tH + 0.3 + kick * 0.12, 0.24); R.set(-0.15, tH + 0.3 - kick * 0.12, 0.24); this.poleL.set(1, -0.4, 0); this.poleR.set(-1, -0.4, 0); rate = 26; break;
         case 'slam': R.set(-0.2, -0.02, 0.36); L.set(0.2, -0.02, 0.36); rate = 30; break;
         case 'talk': R.set(-0.2 - Math.sin(t * 2.7) * 0.07, tH * 0.55 + Math.sin(t * 4.1) * 0.06, 0.3); this.poleR.set(-1, -0.6, -0.3); if (Math.sin(t * 0.9) > 0.2) { L.set(0.22 + Math.sin(t * 3.3) * 0.06, tH * 0.5 + Math.cos(t * 3.7) * 0.06, 0.28); this.poleL.set(1, -0.6, -0.3); } break;
+        case 'tuck': L.set(0.1, tH * 0.72, 0.3); R.set(-0.1, tH * 0.72, 0.3); this.poleL.set(1, -0.7, 0); this.poleR.set(-1, -0.7, 0); break;
+        case 'grabR': R.set(-0.24, -0.3, 0.2); L.set(sh + 0.34, tH * 1.08, -0.04); this.poleL.set(0.4, -1, 0); this.poleR.set(-1, -0.2, 0); break;
+        case 'grabL': L.set(0.24, -0.3, 0.2); R.set(-sh - 0.34, tH * 1.08, -0.04); this.poleL.set(1, -0.2, 0); this.poleR.set(-0.4, -1, 0); break;
         case 'wide': L.set(sh + 0.3, tH * 0.8, 0.2); R.set(-sh - 0.3, tH * 0.8, 0.2); this.poleL.set(0.4, -1, 0); this.poleR.set(-0.4, -1, 0); break;
         case 'point': R.set(-sh - 0.22, tH * 0.92, 0.38); break;
         case 'hipsy': R.set(-sh - 0.01, 0.08, 0.05); L.set(sh + 0.01, 0.08, 0.05); this.poleL.set(1, 0, -0.4); this.poleR.set(-1, 0, -0.4); break;

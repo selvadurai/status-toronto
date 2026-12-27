@@ -33,6 +33,7 @@
       const m = this.map, k = V.k, X = (x) => (x - V.x) * k + W / 2, Z = (z) => (z - V.z) * k + H / 2, near = (x0, x1, z0, z1) => X(x1) > -20 && X(x0) < W + 20 && Z(z1) > -20 && Z(z0) < H + 20;
       c.fillStyle = big ? COL.out : COL.land; c.fillRect(0, 0, W, H); if (big) for (const d of m.districts) if (near(d.x0, d.x1, d.z0, d.z1)) { c.fillStyle = !this.closed(d) ? COL.land : '#d9ccb2'; c.beginPath(); c.roundRect(X(d.x0), Z(d.z0), (d.x1 - d.x0) * k, (d.z1 - d.z0) * k, 26 * k); c.fill(); }
       c.fillStyle = COL.water; c.strokeStyle = '#4d8fae'; c.lineWidth = Math.max(1.5, 3 * k); c.beginPath(); m.lake.forEach(([x, z], i) => c[i ? 'lineTo' : 'moveTo'](X(x), Z(z))); c.closePath(); c.fill(); c.stroke(); const I = m.data.island; if (I) { c.fillStyle = COL.land; c.beginPath(); c.ellipse(X(m.X(I.at[0])), Z(m.Z(I.at[1])), (I.size[0] / 2) * 5 * k, (I.size[1] / 2) * 5 * k, 0, 0, 7); c.fill(); }
+      if (m.peak && near(m.peak.box.x0, m.peak.box.x1, m.peak.box.z0 - 200, m.peak.box.z1)) m.peak.paint(c, X, Z, k);
       if (k > 0.22) { c.fillStyle = COL.build; for (const o of this.G.city.occ) if (near(o[0], o[1], o[2], o[3])) c.fillRect(X(o[0] + 1), Z(o[2] + 1), (o[1] - o[0] - 2) * k, (o[3] - o[2] - 2) * k); }
       const E = m.edges.filter((e) => near(Math.min(e.a.x, e.b.x) - 40, Math.max(e.a.x, e.b.x) + 40, Math.min(e.a.z, e.b.z) - 40, Math.max(e.a.z, e.b.z) + 40)).sort((a, b) => (a.barrier ? 1 : 0) - (b.barrier ? 1 : 0)), line = (e) => { c.beginPath(); e.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](X(p[0]), Z(p[1]))); c.stroke(); }; c.lineCap = c.lineJoin = 'round'; const wide = (e) => Math.max(e.barrier ? 3.4 : e.type === 'avenue' ? 2.4 : 1.4, e.half * 2 * k * (big ? 1.2 : 1));
       c.strokeStyle = big ? '#8a7a63' : '#a8987e'; for (const e of E) { c.lineWidth = wide(e) + (big ? 2 : 3); line(e); } for (const e of E) { c.strokeStyle = e.barrier ? COL.hwy : COL.road; c.lineWidth = wide(e); line(e); } if (this.G.crews) this.G.crews.tint(c, X, Z, k);
@@ -67,6 +68,8 @@
       G.police.rim(c, R, q, rim); const r = el.clientWidth / 2 - 8; this.north.style.transform = `translate(${Math.sin(th) * r}px, ${-Math.cos(th) * r}px)`;
     }
     /** clear the clouds around you */
+    /** a whole area, at once */
+    show(x0, z0, x1, z1) { const S = this.G.save, has = new Set(S.seen); for (let x = x0; x <= x1; x += CELL) for (let z = z0; z <= z1; z += CELL) has.add(Math.round(x / CELL) + ',' + Math.round(z / CELL)); S.seen = [...has]; this.G.dirty(); }
     /** clear the clouds along the roads between these places, one after the other */
     know(ids) {
       const G = this.G, S = G.save, has = new Set(S.seen), L = ids.map((id) => G.map.places[id]).filter(Boolean), mark = (x, z) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) has.add(Math.round(x / CELL + a) + ',' + Math.round(z / CELL + b)); };

@@ -103,13 +103,14 @@
     shot(o) { this.op.copy(this.cam.position); this.ol.copy(this.look); this.shotData = { t: 0, sec: 4, fov: 46, ...o }; if (o.cut !== false) this.cut = true; else this.blend = 0; return new Promise((r) => (this.shotData.done = r)); }
     release(cut) { const s = this.shotData; this.shotData = null; if (s && s.done) { const d = s.done; s.done = null; d(); } this.cut = !!cut; }
     behind(cut) { const P = this.G.player; this.yaw = P.car ? P.car.yaw : P.yaw; this.pitch = 0.16; this.cut = !!cut; }
-    get kind() { return this.shotData ? 'shot' : this.G.player.car ? 'car' : 'walk'; }
+    get kind() { return this.shotData ? 'shot' : this.own ? 'own' : this.G.player.car ? 'car' : 'walk'; }
     update(dt) {
       const G = this.G, P = G.player, c = this.cam, W = G.world, tall = c.aspect < 0.8, p = this.p, l = this.l, mode = this.kind; this.free = Math.max(0, this.free - dt);
       if (mode !== this.mode) { this.op.copy(c.position); this.ol.copy(this.look); this.blend = this.cut || !this.mode ? 1 : 0; this.mode = mode; if (mode === 'car' && this.cut) this.yaw = P.car.yaw; } let fov = tall ? 70 : 58; const at = (q, out) => (typeof q === 'function' ? out.copy(q(this.shotData.t)) : out.fromArray(q));
       if (mode === 'shot') {
         const s = this.shotData; s.t += dt; const k = s.ease === false ? clamp(s.t / s.sec, 0, 1) : smooth(0, 1, s.t / s.sec); at(s.from, p); if (s.to) p.lerp(at(s.to, _a), k); at(s.look, l); if (s.lookTo) l.lerp(at(s.lookTo, _a), k); fov = tall ? Math.min(84, s.fov * 1.42) : s.fov; if (s.t >= s.sec && s.done) { const d = s.done; s.done = null; d(); }
         if (tall && !s.exact) { _a.copy(p).sub(l); p.copy(l).addScaledVector(_a, 1.12); }
+      } else if (mode === 'own') { fov = this.own(p, l, dt); // somebody else holds the camera
       } else if (mode === 'walk') {
         const v = Math.hypot(P.vel.x, P.vel.z), I = G.I; if (this.free <= 0 && v > 0.8 && !G.locked) this.yaw = wrap(this.yaw - I.x * 1.15 * dt); if (this.free <= 0 && v > 2) this.pitch = damp(this.pitch, 0.17, 0.8, dt);
         this.near = damp(this.near || 0, G.fight && (G.fight.aim || G.fight.show > 0) && ST.Arms.isGun(G.fight.now) ? 1 : 0, 9, dt); fov -= this.near * (G.fight && G.fight.now.scope && G.fight.aim ? 38 : 9); const D = (this.dist * (1 - 0.36 * this.near) + (P.stance ? -0.5 : 0)) * (tall ? 1.12 : 1) * (G.indoors ? 0.72 : 1) * (G.air && G.air.chute ? (G.air.chute.open ? 2.5 : 1.5) : 1), h = P.stance === 2 ? 0.62 : P.stance ? 1.05 : 1.5; this.h = damp(this.h || h, h, 8, dt); l.set(P.pos.x, P.pos.y + this.h, P.pos.z); this.back(l, D, dt);

@@ -73,7 +73,7 @@
 
   class People {
     constructor(G) { this.G = G; this.list = []; this.crowd = []; this.actors = {}; this.scan = 0; this.lastShout = {}; this.puffT = 0; }
-    get want() { const G = this.G, h = G.world.hour, d = G.map.districtAt(G.focus.x, G.focus.z), k = !d || !d.build || d.id === 'caledon' ? 0 : d.id === 'downtown' ? 1 : d.id === 'niagara' && G.fun && G.fun.near ? 1.35 : d.id === 'brampton' || d.id === 'northyork' ? 0.6 : 0.5; return G.indoors ? 0 : Math.round(G.q.people * k * (h < 6 ? 0.25 : h < 8 || h > 22 ? 0.5 : 1) * (G.world.weather === 'storm' ? 0.6 : 1)); }
+    get want() { const G = this.G, h = G.world.hour, d = G.map.districtAt(G.focus.x, G.focus.z), k = !d || !d.build || d.id === 'caledon' || d.id === 'chad' ? 0 : d.id === 'downtown' ? 1 : d.id === 'niagara' && G.fun && G.fun.near ? 1.35 : d.id === 'brampton' || d.id === 'northyork' ? 0.6 : 0.5; return G.indoors ? 0 : Math.round(G.q.people * k * (h < 6 ? 0.25 : h < 8 || h > 22 ? 0.5 : 1) * (G.world.weather === 'storm' ? 0.6 : 1)); }
     /** a named person for a mission */
     actor(id, look, x, z, yaw, o = {}) { this.dismiss(id); const p = new Person(this.G, look, x, z, yaw, { solidGuy: true, actor: id, ...o }); this.actors[id] = p; this.list.push(p); if (ST.CAST[look] && ST.CAST[look].carry) { p.char.hold(ST.makeCoffee(), 'R'); p.char.hold(ST.makeDonuts(), 'L'); p.char.pose.arms = 'cup'; } return p; }
     dismiss(id) { const p = this.actors[id]; if (!p) return; delete this.actors[id]; this.remove(p); }

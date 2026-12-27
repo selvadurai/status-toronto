@@ -25,7 +25,8 @@
     { "id": "niagara", "name": "Niagara Falls", "sub": "casino, border", "rect": [270, 495, 133, 95], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "gate": [[216.6, 510, 52, 24]] },
     { "id": "nyfalls", "name": "Niagara Falls, NY", "sub": "US side", "rect": [423, 497, 43, 66], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1, "roads": ["Rainbow Bridge"], "gate": [[393, 508, 90, 24]] },
     { "id": "buffalo", "name": "Buffalo", "sub": "US side", "rect": [470, 525, 140, 65], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1 },
-    { "id": "airfield", "name": "Buffalo Airfield", "sub": "US side", "rect": [538, 480, 102, 40], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1 }
+    { "id": "airfield", "name": "Buffalo Airfield", "sub": "US side", "rect": [538, 480, 102, 40], "act": 4, "opens": "Mission 26", "needs": 26, "build": true, "usa": 1 },
+    { "id": "chad", "name": "Chad Mountain", "sub": "bring a helmet", "rect": [120, -262, 176, 260], "act": 1, "build": true }
   ],
 
   "roadTypes": {
@@ -165,7 +166,8 @@
     { "name": "Runway Road", "type": "avenue", "pts": [[580, 534], [580, 520], [566, 520], [552, 520]] },
     { "name": "Yonge Street", "type": "street", "pts": [[442, 206], [442, 228]] },
     { "name": "Bloor Street", "type": "street", "pts": [[383, 206], [442, 206]] },
-    { "name": "Spadina Road", "type": "street", "pts": [[383, 206], [383, 228]] }
+    { "name": "Spadina Road", "type": "street", "pts": [[383, 206], [383, 228]] },
+    { "name": "Chad Mountain Road", "type": "country", "smooth": true, "pts": [[211, 28], [208.6, 18], [207.4, 8], [208, 0], [208, -6]] }
   ],
 
   "farRoads": [
@@ -439,7 +441,8 @@
     {"id": "mooseround", "name": "Moose-Go-Round", "icon": "park", "at": [334.4, 550.6], "yaw": 0, "district": "niagara", "build": "ride", "about": "Adults only. The moose insists"},
     {"id": "zipline", "name": "The Zip-ish Line", "icon": "park", "at": [399.6, 527], "yaw": -90, "district": "niagara", "build": "ride", "about": "Over the river, towards the falls"},
     {"id": "barrel", "name": "Barrel Ride", "icon": "park", "at": [399.8, 545.6], "yaw": -90, "district": "niagara", "build": "ride", "about": "Over the falls. Mostly legal"},
-    {"id": "railline", "name": "Airport Road Crossing", "at": [232.8, 162.8], "district": "york", "build": "railline", "rail": {"path": [[-590, -98], [333, -98], [333, 455]], "r": 80, "bend": [838, 972], "cross": [{"at": [-320, -98], "half": 7.4, "sign": "NO TRAINS\nfor now"}, {"at": [90, -98], "half": 7.4, "sign": "LOOK BOTH WAYS\nthen check the app"}], "tunnels": ["TUNNEL\nEverybody hold their breath", "UNION\n4 minutes, or 40"], "slow": [[520, 640, 8.5, "Signal problems. The train slows down. This never happens when you want it to."], [990, 1110, 8.5, "The train slows down. There is a goose at Union. The goose has rights."]], "mess": [[128, 8, "mud"], [196, 10.5, "cones"], [338, 7.5, "hump"], [405, 10, "mud"], [470, 7, "cones"], [560, 9, "hump"], [612, 11.5, "mud"], [764, 8, "mud"], [832, 10, "cones"], [905, 8.5, "hump"], [1000, 7, "mud"], [1064, 10, "cones"], [1132, 8.5, "mud"], [1212, 11, "hump"], [1292, 7.5, "cones"], [1352, 9.5, "mud"]], "off": ["Mind the gap!", "This is not my stop!", "My slippers!", "I had a transfer!", "Quiet cooooach!"], "shoo": ["The train has the right of way. It also has the weight.", "That was a train. It was on time. Nobody was ready."], "clip": "Your cousin passes you another clip. He had it in his sock.", "bumped": ["xt_b1", "xt_b2", "xt_b3"], "hold": ["xt_h1", "xt_h2", "xt_h3"]}}
+    {"id": "railline", "name": "Airport Road Crossing", "at": [232.8, 162.8], "district": "york", "build": "railline", "rail": {"path": [[-590, -98], [333, -98], [333, 455]], "r": 80, "bend": [838, 972], "cross": [{"at": [-320, -98], "half": 7.4, "sign": "NO TRAINS\nfor now"}, {"at": [90, -98], "half": 7.4, "sign": "LOOK BOTH WAYS\nthen check the app"}], "tunnels": ["TUNNEL\nEverybody hold their breath", "UNION\n4 minutes, or 40"], "slow": [[520, 640, 8.5, "Signal problems. The train slows down. This never happens when you want it to."], [990, 1110, 8.5, "The train slows down. There is a goose at Union. The goose has rights."]], "mess": [[128, 8, "mud"], [196, 10.5, "cones"], [338, 7.5, "hump"], [405, 10, "mud"], [470, 7, "cones"], [560, 9, "hump"], [612, 11.5, "mud"], [764, 8, "mud"], [832, 10, "cones"], [905, 8.5, "hump"], [1000, 7, "mud"], [1064, 10, "cones"], [1132, 8.5, "mud"], [1212, 11, "hump"], [1292, 7.5, "cones"], [1352, 9.5, "mud"]], "off": ["Mind the gap!", "This is not my stop!", "My slippers!", "I had a transfer!", "Quiet cooooach!"], "shoo": ["The train has the right of way. It also has the weight.", "That was a train. It was on time. Nobody was ready."], "clip": "Your cousin passes you another clip. He had it in his sock.", "bumped": ["xt_b1", "xt_b2", "xt_b3"], "hold": ["xt_h1", "xt_h2", "xt_h3"]}},
+    {"id": "chad", "name": "Chad Mountain", "icon": "peak", "at": [210.4, -12.8], "district": "chad", "build": "chalet", "about": "Skis and snowboards in winter, dirt bikes in summer. Lift pass $10"}
   ],
 
   "_works": "Lanes the road crews close when a season has works: k = how far along the road, dir = which side, len in metres.",
