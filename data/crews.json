@@ -6,13 +6,13 @@
       "turf": [
         { "place": "northside", "r": 95, "spots": [[-14, 9, 0.4], [-12.4, 9.8, -1.2], [-15.2, 10.6, 1.8]] },
         { "place": "plazaF", "r": 85, "spots": [[15, 9, -0.4], [16.6, 10, -1.6]] },
-        { "place": "garageN", "r": 70, "spots": [[21, 21, -0.6], [22.6, 20, -1.4]] }
+        { "place": "garageN", "r": 70, "spots": [[8, 4.6, 0.4], [9.6, 5.4, -1.4]] }
       ],
       "say": { "calm": "north", "mad": "northmad", "warm": "northwarm" }
     },
     "flower_city": {
       "name": "Flower City Crew", "color": "#d8577a", "since": "m13", "mad": -10, "warm": 20, "members": ["flower1", "flower2", "flower3"], "clubs": ["hockey_stick", null, "stick"],
-      "turf": [{ "place": "flowermall", "r": 90, "spots": [[-9, 25, 0.5], [-7.4, 26, -1.2], [-10.4, 26.6, 1.8]] }],
+      "turf": [{ "place": "flowermall", "r": 90, "spots": [[-13, 3.4, 0.5], [-11.4, 4.2, -1.2], [-14.2, 5, 1.8]] }],
       "say": { "calm": "flower", "mad": "flowermad", "warm": "flower" }
     }
   },

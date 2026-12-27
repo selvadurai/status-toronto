@@ -17,6 +17,9 @@
   /** the hole it leaves */
   const gone = (v, part) => { const k = new Kit(), w = v.hw, l = v.hl, y = 0.3 + (v.spec.lift || 0); if (part === 'wheels') { v.wheels = []; for (const a of [-0.7, 0.7]) for (const b of [-0.55, 0.55]) k.box(a * w, -0.02, b * l, 0.34, 0.26, 0.26, 0xa8745c, { ol: 0.6 }); } else if (part === 'door') { k.box(-w - 0.005, y, 0.1, 0.05, 0.56, 1.1, 0x26232c, { ol: 0.3 }); k.box(-w + 0.02, y + 0.1, -0.1, 0.06, 0.3, 0.6, 0x6b5a48, { ol: 0 }); } else if (part === 'seat') k.box(w + 0.005, y, 0.1, 0.05, 0.56, 1.1, 0x26232c, { ol: 0.3 }); else if (part === 'horn') k.box(0, y + 0.02, l + 0.005, w * 1.3, 0.34, 0.05, 0x26232c, { ol: 0.3 }); else { k.box(0, y + 0.45, l * 0.46, 1.1, 0.06, 0.7, 0x26232c, { ol: 0.3 }); k.bar([0.1, y + 0.5, l * 0.46], [0.3, y + 0.75, l * 0.5], 0.015, 0xb9242c, { ol: 0.2 }); } const g = k.build(); v.chassis.add(g); (v.bits = v.bits || []).push(g); };
 
+  /** walk out of a mission from the pause menu: you are put back where it starts, and it waits */
+  M.drop = async function () { const G = this.G, P = G.player, d = this.now && this.now.def; if (!d || G.busy) return; const p = this.pos(d.start); G.busy = true; await G.ui.wipe('Never mind', 'Nobody needs to know.', () => { this.stop(); G.police.clear(); G.fight.clear(); if (G.indoors) { G.stores.gone(); G.rooms.leave(); } if (P.car) P.leave(true); P.warp(p.x, p.z, p.yaw || 0); G.rig.behind(true); G.settle(); }); G.busy = false; G.store(true); };
+
   // ------------------------------------------------------------------ small changes to old verbs
   wrapV('done', function (old) { const G = this.G, { def, replay } = this.now, S = G.save; if (def.sets && !replay) for (const k in def.sets) S[k] = def.sets[k]; old.call(this); G.season(S.season); G.dress(); this.eye(0); });
   wrapV('stop', function (old, keep) { const was = this.now; old.call(this, keep); this.eye(0); if (was) { this.G.season(this.G.save.season); this.G.dress(); } });

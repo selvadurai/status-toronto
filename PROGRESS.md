@@ -1,8 +1,50 @@
 # Progress
 
+## Milestone 3: Act 2, part 1
+
+Status: finished, waiting for feedback. Next up is Milestone 4 (Act 2, part 2: Scarborough, Caledon, property, Missions 15 to 21).
+
+### What is new
+- **Spring:** Mission 7 ends winter. Snow melts to patches, rain, puddles, potholes, closed lanes with barrels you can knock over. Pankaj gets a new look and a new name, PJ.
+- **Missions 7 to 14:** The Announcement, Cash Only, Exposure, Plaza Politics, Sangeet Heist, 401 Express, Truce or Consequences, Ghostwriter. All have checkpoints and can be replayed from the phone.
+- **New places:** Mississauga (opens at Mission 8), North York (Mission 10), and Prince Raja's mansion in Caledon (Mission 14). Four new rooms: Rocky's garage studio, the banquet hall, parking level B2, the inside of the mansion.
+- **New things to do in missions:** strip cars against the clock, be boring at a police check, take pictures, carry speakers while a DJ is not looking, get chased by an uncle, fight from behind cars, sneak past guards and toss a loonie to distract them.
+- **Your cousin's Rydr account:** yours is closed. His rating starts at 4.88, and he texts you if it drops under 4.5.
+- **Crews:** Northside in North York and Flower City in Brampton stand on their corners. What they think of you changes with what you do. If a crew is angry it will chase you off. Their areas are shaded on the map.
+- **Second Chance Auto:** sell any stolen car in the middle bay. Dolly has a list of twenty special cars to find for more money.
+- **Two sellers:** the Trunk Guy at Permit Road parking after 10 pm (from Mission 13), and the mop closet at Second Chance Auto (from Mission 8, closed every fifth day).
+- **Phone:** Ree (sealed boxes to deliver) and Rocky (raps at you) are in Contacts.
+- **Radio:** new spring lines and news about the missions, as text only.
+
+### Milestone codes
+Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.
+
+| Code | Starts at |
+|---|---|
+| `milestone1` | A new game, from the airport |
+| `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
+| `milestone3` | Mission 7, with Missions 1 to 6 done and $1,864 |
+| `milestone4` | Missions 1 to 14 done, spring, a pistol and $16,070. Mission 15 is not built yet, so roam or replay |
+
+The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
+
+### Known limits
+- Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Difficulty is a guess until people play it. In Mission 14 the way out of the mansion is the part to watch, then the police in Missions 8 and 12.
+- Computer drivers sometimes bunch up at busy lights, and on the 401 on purpose.
+- The malls have signs but you cannot go inside yet.
+
+### Left out of this milestone
+- Selling things on the street, street races and taking over crew areas. The crews and their reputation are ready for them.
+- Inside the malls. Dirt bikes and sport bikes. The rest of Caledon, and Vaughan.
+- From Milestone 2: gas scooter and police motorcycle, the LCB-No back room and safe, tire repair and the car wash, being known at a store you robbed twice.
+
+### How the missions are written
+Each mission is a list of steps in `data/missions.json`. `js/missions.js` holds the basic steps, `js/verbs.js` those of Act 1 and `js/act2.js` those of Act 2 (strip, spot, photos, heist, baraat, tail, sneak, take). `"when": ["m04", "buy"]` makes a step belong to one side of a choice. `"sets"` on a mission changes the save when it is passed, such as the season. Crews, sellers, the list of twenty cars and the account rules are in `data/crews.json`.
+
 ## Milestone 2: trouble
 
-Status: finished, waiting for feedback. Next up is Milestone 3 (Act 2 systems, Mission 7 onwards).
+Status: finished.
 
 ### What is new
 - **Missions 3 to 6:** Tuition Due, Guaranteed Pass (buy a fake licence or drive the real test), Bike Gone, Borrowed Not Stolen. All of them have checkpoints, and you can replay them from the phone.
@@ -16,17 +58,6 @@ Status: finished, waiting for feedback. Next up is Milestone 3 (Act 2 systems, M
 
 ### Extra keys
 Left click or F: hit, fire, throw. Right click or V: block, aim. Hold Tab: weapon wheel. Q: last weapon. R: reload. T: radio. Z: mask. X: achaar. On a phone there are buttons for each.
-
-### Milestone codes
-Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.
-
-| Code | Starts at |
-|---|---|
-| `milestone1` | A new game, from the airport |
-| `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
-| `milestone3` | Missions 1 to 6 done, $1,864 and a real licence. Mission 7 is not built yet, so roam or replay |
-
-The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
 
 ### Known limits
 - Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
@@ -84,5 +115,5 @@ Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/cl
 - `js/game.js`: the main loop. `js/missions.js` runs the steps written in `data/missions.json`.
 - `reference/` is ignored by git on purpose: the repo is public and that game is private.
 
-## Next: Milestone 3
+## Next: Milestone 4
 See section 10 of `docs/game-brief.md`.

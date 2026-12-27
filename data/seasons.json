@@ -1,7 +1,7 @@
 {
   "_about": "Light for each season by hour of the day. top/low: sky. sun/si: sunlight and its strength. hs/hg/hi: light from sky and ground. n: how much windows and signs glow. snow: how much lies about (0 to 1). rain: it rains instead of snowing, and damp = how wet the ground stays when it is dry. works: road crews are out. odds: the weather. storm: what the phone says when it turns bad. Later milestones add fall and summer.",
   "winter": {
-    "snow": 1, "grip": 0.72, "up": [7.2, 17.3], "temperature": [-9, -23], "trees": "bare", "storm": "Snowstorm. Rydr pays double. The road does not care.",
+    "back": "Back to the cold", "snow": 1, "grip": 0.72, "up": [7.2, 17.3], "temperature": [-9, -23], "trees": "bare", "storm": "Snowstorm. Rydr pays double. The road does not care.",
     "hours": [
       {"h": 0, "top": "#0d1a42", "low": "#3a4f86", "sun": "#93aceb", "si": 0.95, "hs": "#7389cb", "hg": "#454c78", "hi": 1.35, "n": 1},
       {"h": 6.3, "top": "#1a2a58", "low": "#5a5f92", "sun": "#9fb0e8", "si": 0.85, "hs": "#7f90c8", "hg": "#4a4a70", "hi": 1.35, "n": 0.95},
@@ -15,7 +15,7 @@
     ]
   },
   "spring": {
-    "snow": 0.24, "grip": 0.92, "up": [6.4, 19.6], "temperature": [11, 2], "rain": true, "damp": 0.2, "works": true, "odds": {"clear": 0.5, "flurries": 0.28, "storm": 0.22}, "storm": "Heavy rain. The potholes are now ponds.",
+    "back": "Back to the mud", "snow": 0.24, "grip": 0.92, "up": [6.4, 19.6], "temperature": [11, 2], "rain": true, "damp": 0.2, "works": true, "odds": {"clear": 0.5, "flurries": 0.28, "storm": 0.22}, "storm": "Heavy rain. The potholes are now ponds.",
     "hours": [
       {"h": 0, "top": "#0e1c40", "low": "#34497a", "sun": "#8fa8e4", "si": 0.95, "hs": "#6d84c4", "hg": "#3f4a68", "hi": 1.35, "n": 1},
       {"h": 5.4, "top": "#1c2f5c", "low": "#6a6a98", "sun": "#9fb0e8", "si": 0.85, "hs": "#7f90c8", "hg": "#4a4c68", "hi": 1.35, "n": 0.95},
