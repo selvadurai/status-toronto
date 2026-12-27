@@ -164,7 +164,7 @@
         if (id === 'moon') { this.actor('wait', D.waiter, ...at('wait'), 'cross').act = { say: D.wait }; this.actor('cook', D.cook, ...at('cook'), 'hold'); } else if (id === 'spareroom') { this.actor('keep', D.keep, ...at('keep'), 'offer'); this.actor('host', D.host, ...at('host'), 'talk').pos.y = 0.2; } else { this.actor('keep', D.keep, ...at('keep'), 'offer'); this.actor('usher', D.usher, ...at('usher'), 'cross').act = { say: ['Court is in session. Phones away. Loonies out.', 'I used to work the door at a bank. Fewer sequins. Same people.'] }; G.radio.stage = D.music; }
       }, 200); G.busy = false; if (id === 'sequin' && !this.on) G.ui.toast(R.court.early, 6); G.event('quarter', id);
     }
-    async leave() { const G = this.G, Q = this.here; if (!Q || G.busy) return; const q = G.map.places[Q.id], drunk = G.club.tipsy > 0; G.busy = true; G.sound.play('door'); await G.ui.wipe('', '', () => { this.clear(); G.rooms.leave(); G.player.warp(q.door.x + Math.sin(q.yaw) * 1.2, q.door.z + Math.cos(q.yaw) * 1.2, q.yaw); G.rig.behind(true); G.settle(); }, 200); G.busy = false; G.store(true); if (drunk) G.club.taxi(); }
+    async leave() { const G = this.G, Q = this.here; if (!Q || G.busy) return; const q = G.map.places[Q.id], drunk = G.club.tipsy > 0; G.busy = true; G.sound.play('door'); await G.ui.wipe('', '', () => { this.clear(); G.rooms.leave(); G.player.warp(q.door.x + Math.sin(q.yaw) * 1.2, q.door.z + Math.cos(q.yaw) * 1.2, q.yaw + 1.2); G.rig.behind(true); G.settle(); }, 200); G.busy = false; G.store(true); if (drunk) G.club.taxi(); }
 
     // ---------------------------------------------------------------- inside
     get on() { const h = this.G.world.hour; return h >= 21 || h < 2; }

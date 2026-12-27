@@ -72,6 +72,13 @@
   }
  },
  "visits": [
+    {"codes": ["chinatown", "spadina"], "at": "chinagate", "back": 2, "hour": 17, "title": "Chinatown", "text": "The gate, the market, the bakery and the dumpling house. Bring cash. Bring appetite."},
+    {"codes": ["dumplings", "moongate"], "at": "moon", "back": 2, "hour": 18, "title": "Moon Gate Dumplings", "text": "Sit and eat, or try The Fifty."},
+    {"codes": ["village", "thevillage", "church"], "at": "rainbow", "back": 2, "hour": 18, "title": "The Village", "text": "Rainbow crosswalks, a cafe with outlets, a pub with trivia and a court with sequins."},
+    {"codes": ["sequin", "dragshow", "sequincourt"], "at": "sequin", "back": 2, "hour": 21.5, "title": "Sequin Court", "text": "The show runs from 9 pm to 2 am. All rise."},
+    {"codes": ["heat", "heatadvisory"], "at": "heat", "back": 2, "hour": 22.5, "title": "Heat Advisory", "text": "Soca and afrobeats at 35 degrees. No coats. Shorts go in free."},
+    {"codes": ["cold", "coldstorage"], "at": "cold", "back": 2, "hour": 22.5, "needs": 8, "from": "milestone4", "title": "Cold Storage", "text": "Techno in a fish freezer. Black clothes only."},
+    {"codes": ["landlord", "thelandlord"], "at": "lord", "back": 2, "hour": 22.5, "needs": 15, "from": "milestone4", "title": "The Landlord", "text": "Suits only. Everything costs three times more, and that is the point."},
  {"codes": ["beach", "eastsidebeach", "volleyball"], "at": "beach", "back": 2, "turn": -1, "hour": 12, "needs": 22, "from": "milestone5", "title": "Eastside Beach", "text": "Sun, sand, volleyball, a nine dollar scoop. The lake is behind the towels."},
  {"codes": ["parade", "carnival", "featherparade"], "at": "patioH", "back": 9, "hour": 13, "needs": 22, "from": "milestone5", "title": "The Big Feather Parade", "text": "It goes round Queens Quay from noon to eight. Stand in the middle of the road and join in."},
  {"codes": ["festival", "tasteofeverything", "samosa"], "at": "festival", "back": 0, "turn": 1, "hour": 17, "needs": 22, "from": "milestone5", "title": "Taste of Everything", "text": "Eight stalls, one band, and a contest that ends in regret."},

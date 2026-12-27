@@ -217,6 +217,9 @@
   ],
 
   "places": [
+    {"id": "heat", "name": "Heat Advisory", "icon": "note", "at": [396, 262.2], "yaw": 180, "district": "downtown", "build": "club3", "hours": [22, 27], "about": "Nightclub: soca and afrobeats, 35 degrees"},
+    {"id": "cold", "name": "Cold Storage", "icon": "note", "at": [409.6, 257.8], "district": "downtown", "build": "club3", "hours": [22, 27], "about": "Nightclub: techno in a fish freezer"},
+    {"id": "lord", "name": "The Landlord", "icon": "note", "at": [451.4, 262.2], "yaw": 180, "district": "downtown", "build": "club3", "hours": [22, 27], "about": "Nightclub: suits only, very expensive"},
     {"id": "chinagate", "name": "Chinatown", "icon": "star", "at": [383, 230.4], "district": "downtown", "build": "chinatown", "about": "Gate, lanterns, market, bakery, dumplings"},
     {"id": "moon", "room": "moon", "name": "Moon Gate Dumplings", "icon": "food", "at": [385.4, 239.1], "district": "downtown", "build": "none", "hours": [10, 26], "about": "Dumplings. Sit where you are told"},
     {"id": "lucky8", "name": "Lucky 8 Market", "icon": "shop", "at": [385.4, 231.7], "district": "downtown", "build": "none", "hours": [7, 23], "about": "Fruit, fish and opinions"},
