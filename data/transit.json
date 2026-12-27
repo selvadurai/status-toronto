@@ -1,0 +1,50 @@
+{
+  "_about": "Trains and subways. stations: at is where the place is (its id in world.json, or union), x and y are on the transit map (480 by 520). lines: how to draw them. went is the commuter train, tts the subway. Every name is made up on purpose.",
+  "went": {
+    "name": "WENT Transit", "motto": "You just missed it.", "price": 9, "minutes": 42, "ride": 42, "hold": 45, "fine": 120, "caught": 0.4,
+    "buy": "Single, one way", "buyabout": "Good until it is cancelled.", "jump": "Step over the gate", "jumpabout": "Free. Inspectors ride too.", "pass": "Tap your pass", "passabout": "It beeps like it respects you.",
+    "says": ["The 4:47 will arrive at 5:12. This is on time.", "Please stand behind the yellow line. The yellow line is under the snow.", "Tap on. Tap off. Tap again, it did not hear you.", "Next train: soon. Previous train: also soon."],
+    "coming": "The train to %s is coming. Stay behind the yellow line.", "here": "The train to %s is here. It will not wait. It has never waited.", "left": "It left. Your ticket is still good. Call the next one at the machine.",
+    "stars": "The doors do not open for people with police lights behind them.", "busy": "Finish what you are doing first.", "need": "You need a ticket. The machine takes cards, coins and patience.",
+    "board": "Board the train to %s", "sleep": "Sleep until %s", "arrive": "%s",
+    "arrived": ["Only eleven minutes late. A record.", "You are here. So is everyone else.", "Please take your things. Someone will."],
+    "stops": { "wentB": "Brampton", "union": "Union" },
+    "talk": [[0.06, "Doors closing. Please stop holding the doors, Brayden."], [0.24, "This is the quiet car. That means you, sir."], [0.42, "We are stopped for a signal problem. The signal is fine. We are the problem."], [0.58, "Thank you for your patience. We did not ask, but we took it."], [0.78, "Next stop: %s. Please collect your bags, your kids and your dignity."]],
+    "inspector": { "title": "Fare inspector", "who": "officer", "says": "Proof of payment, please. A sad face is not proof of payment.", "acts": [["Pay the fine", "pay"], ["“I am new here.”", "new"], ["Pretend to be asleep", "asleep"]], "ok": "“Nine years on this job and nobody has ever stayed asleep that badly. Go on.”", "okay": "“Welcome to Canada. Next time, tap.”", "no": "“Everyone is new here.” Fine: %s.", "paid": "Fine paid: %s. The receipt is longer than the train." }
+  },
+  "tts": {
+    "name": "Toronto Transit, Sometimes", "motto": "Sometimes.", "price": 3.35, "minutes": 24, "fine": 60, "caught": 0.25, "buy": "One fare", "jump": "Jump the turnstile", "enter": "Subway: %s", "same": "You are here. That was quick.",
+    "wipes": ["Shuttle buses are not running. There are no shuttle buses.", "Someone is eating a whole roast chicken. Nobody says anything.", "Delayed for reasons that are above ground.", "A man is playing the pan flute. All four songs.", "You got a seat. You did not ask why it was empty."],
+    "caughtsay": "Fare inspectors. Six of them, for one turnstile. Fine: %s."
+  },
+  "map": {
+    "title": "Transit map", "lead": "Tap a station.", "you": "You are here", "ride": "Ride here", "pin": "Set a pin", "shut": "No service here until %s.", "walk": "Go to a station to ride. A pin will show you the way.", "wrong": "Different system, different card, same delay. Change at Union.",
+    "lines": [
+      { "name": "WENT train", "color": "#1d8f7a", "d": "M56 92V300Q56 420 170 420H250", "w": 10 },
+      { "name": "WENT, not running yet", "color": "#1d8f7a", "d": "M250 420V488H40", "w": 8, "dash": "4 12" },
+      { "name": "Line 1", "color": "#ef9f27", "d": "M190 66V330Q190 420 250 420Q310 420 310 330V66", "w": 10 },
+      { "name": "Line 2", "color": "#7f77dd", "d": "M110 262H430", "w": 10 },
+      { "name": "King streetcar", "color": "#e24b4a", "d": "M150 366H352", "w": 5, "dash": "10 7" }
+    ],
+    "stations": {
+      "wentB": { "name": "Brampton", "net": ["went"], "x": 56, "y": 92, "tx": 18, "ty": 62, "big": 1, "say": "The end of the line, the train and several careers." },
+      "niagara": { "name": "Niagara Falls", "net": ["went"], "x": 40, "y": 488, "tx": 60, "ty": 517, "big": 1, "soon": "Milestone 6", "say": "Tracks laid. Train ordered. Mayor smiling." },
+      "union": { "name": "Union", "net": ["went", "tts"], "x": 250, "y": 420, "tx": 268, "ty": 446, "big": 1, "say": "Under construction since before you were born." },
+      "ttsU": { "name": "York U", "net": ["tts"], "x": 190, "y": 66, "tx": 206, "ty": 73, "say": "Forty minutes from the city it is in." },
+      "ttsG": { "name": "St George", "net": ["tts"], "x": 190, "y": 262, "tx": 178, "ty": 242, "end": 1, "big": 1, "say": "Change here. Everyone else is, at once." },
+      "ttsY": { "name": "Bloor-Yonge", "net": ["tts"], "x": 310, "y": 262, "tx": 322, "ty": 242, "big": 1, "say": "You will be carried by the crowd. Relax your legs." },
+      "ttsN": { "name": "North York", "net": ["tts"], "x": 310, "y": 158, "tx": 326, "ty": 165, "say": "Condos on top. Condos beside. A Condo Street." },
+      "ttsF": { "name": "Finch", "net": ["tts"], "x": 310, "y": 66, "tx": 326, "ty": 73, "say": "Last stop. The bus from here is also the last stop." },
+      "ttsK": { "name": "Kipling", "net": ["tts"], "x": 110, "y": 262, "tx": 110, "ty": 298, "mid": 1, "say": "Technically still Toronto." },
+      "ttsS": { "name": "Scarborough", "net": ["tts"], "x": 430, "y": 262, "tx": 470, "ty": 298, "end": 1, "say": "Promised in 1985. Opened under protest." }
+    }
+  },
+  "hall": {
+    "board": "DEPARTURES\nBRAMPTON   DELAYED\nHAMILTON   A RUMOUR\nNIAGARA   ASK IN SPRING\nAIRPORT   BY TAXI, SADLY",
+    "desk": "INFORMATION\nBack in 5 minutes (2019)", "exit": "Front Street", "subway": "Down to the subway",
+    "crowd": [["customer1", -4, 5.4, 1.2, "phone"], ["aunty", 6.6, 6.2, -2.4, ""], ["bus2", -8.2, 0.4, 2.4, "cross"], ["student", 11.6, 4.6, -1.7, "phone"]],
+    "walkers": [["worker2", [[-12, 6.5], [12, 7.2]]], ["bro", [[9, -2.6], [-9, -2.4], [-9, 3.4], [9, 2.6]]], ["customer3", [[2.4, 7.6], [12.2, -1.6]]]]
+  },
+  "wait": [["customer2", -872, -170.6, 3.4, "phone"], ["bus3", -893.5, -171, 2.6, "cross"], ["student", -866.4, -170.2, 3.1, ""]],
+  "riders": [["aunty", 0, ""], ["customer1", 3, "phone"], ["bus1", 6, "cross"], ["worker3", 9, "phone"], ["bro", 12, ""], ["customer4", 15, ""]]
+}

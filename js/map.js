@@ -161,7 +161,7 @@
     districtAt(x, z, pad = 0) { return this.districts.find((d) => x > d.x0 - pad && x < d.x1 + pad && z > d.z0 - pad && z < d.z1 + pad) || null; }
     /** what to call this spot on screen */
     nameAt(x, z) {
-      const d = this.districtAt(x, z), n = this.nearest(x, z);
+      const B = this.places.wentB; if (B && Math.abs(x - B.x) < 48 && z > B.z - 12 && z < B.z + 18) return [B.name, 'Brampton']; const d = this.districtAt(x, z), n = this.nearest(x, z);
       const road = n && n.d < n.e.half + n.e.walk + 6 ? n.e.name : '';
       return [road || (d ? d.name : 'Somewhere snowy'), d ? d.name : 'Ontario'];
     }

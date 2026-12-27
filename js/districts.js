@@ -22,15 +22,17 @@
     take(x, z, w, d, ry = 0) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; this.occ.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); }
     free(x, z, w, d, ry = 0, pad = 1) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; const a = x - w / 2 - pad, b = x + w / 2 + pad, c = z - d / 2 - pad, e = z + d / 2 + pad; return !this.occ.some((o) => a < o[1] && b > o[0] && c < o[3] && e > o[2]); }
     offRoad(x, z, w, d, ry = 0, pad = 0.5) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; for (let i = -1; i <= 1; i += 0.5) for (let j = -1; j <= 1; j += 0.5) if (this.map.onRoad(x + (i * w) / 2, z + (j * d) / 2, pad)) return false; return true; }
+    /** two sheets of signs, one for each half of the map, because one was full. on(c, f): do f with the right sheet for that chunk */
+    on(c, f) { const a = ST.atlas; ST.atlas = c.x < 100 ? a : ST.atlasE; try { return f(); } finally { ST.atlas = a; } }
     prepare() {
-      for (const c of this.chunks.values()) {
+      for (const c of this.chunks.values()) this.on(c, () => {
         const dry = new Kit(true); for (const L of [c.base, c.detail]) for (const [x, z, ry, f] of L) dry.at(x, 0, z, ry, f);
         const k = new Kit(); for (const [x, z, ry, f] of c.base) k.at(x, 0, z, ry, f);
         c.g = k.build(); c.g.traverse((m) => { if (m.isMesh) { m.matrixAutoUpdate = false; m.updateMatrix(); } }); c.ink = c.g.children[0] && c.g.children[0].children[0]; this.scene.add(c.g);
-      }
+      });
     }
     dispose(c) { if (!c.built) return; c.built.removeFromParent(); c.built.traverse((m) => m.isMesh && m.geometry.dispose()); c.built = null; }
-    load(c) { const k = new Kit(); for (const [x, z, ry, f] of c.detail) k.at(x, 0, z, ry, f); c.built = k.build(); c.built.traverse((m) => { if (m.isMesh) { m.matrixAutoUpdate = false; m.updateMatrix(); } }); this.scene.add(c.built); }
+    load(c) { this.on(c, () => { const k = new Kit(); for (const [x, z, ry, f] of c.detail) k.at(x, 0, z, ry, f); c.built = k.build(); }); c.built.traverse((m) => { if (m.isMesh) { m.matrixAutoUpdate = false; m.updateMatrix(); } }); this.scene.add(c.built); }
     static gap(c, x, z) { return Math.hypot(Math.max(0, Math.abs(x - c.x) - CH / 2), Math.max(0, Math.abs(z - c.z) - CH / 2)); }
     /** load what is close. now: load it all at once, behind a black screen. */
     update(cam, x, z, now) {
@@ -71,7 +73,7 @@
 
     // ---------------------------------------------------------------- named places
     places() {
-      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace', mallS: 'centre', bungalow: 'bungalow', homestead: 'homestead', estate: 'estate', exotic: 'exotic', bluffs: 'bluffs' };
+      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace', mallS: 'centre', bungalow: 'bungalow', homestead: 'homestead', estate: 'estate', exotic: 'exotic', bluffs: 'bluffs', went: 'wentstop', tts: 'ttsstop' };
       for (const id in P) { const f = B[P[id].build]; if (f) this[f](P[id], id); }
     }
     eatery(p, id) {
@@ -230,7 +232,7 @@
     }
     union(p, id) {
       const W = 76, D = 30; this.take(p.x, p.z, 80, 38); this.door(id, p.x, p.z, 0, D / 2 + 3);
-      this.add(p.x, p.z - 2, 0, (k) => { k.box(0, 0, 0, W, 11, D, 0xcfc2a6, { win: [2, 3.4, 5.5] }); k.box(0, 11, 0, W + 1, 1, D + 1, 0xe0d5bb); k.rbox(0, 0, 2, 26, 15, D, 0.6, 0xd8cbb0); k.roof(0, 15, 2, 27, 0.1, D, 0xd8cbb0); k.put(ST.g.cyl(1, 1, 1, 20), 0x8fb3a4, { p: [0, 14.8, 0], r: [0, 0, HALF], s: [6, 60, 11] }); k.sign('UNION STATION', 0, 12.7, D / 2 + 2.05, 22, 2, { bg: '#d8cbb0', fg: '#3a2c1a', border: 0 }); this.solid(k, 0, 0, W, D, 12); this.solid(k, 0, 2, 26, D, 16); }, (k) => { for (let i = -5; i <= 5; i++) k.cyl(i * 2.3, 0, D / 2 + 3.4, 0.42, 0.5, 10.6, 0xe9dec6, { n: 12 }); k.box(0, 10.5, D / 2 + 3, 26, 1, 3, 0xe0d5bb); this.solid(k, 0, D / 2 + 3.4, 24, 1.2); k.cyl(0, 14.2, D / 2 + 2.05, 0, 0, 0.1, 0xf7f2e4); k.sign('TRAINS\nYes. Eventually.', 26, 4, D / 2 + 0.1, 8, 2, { bg: '#1f3a5f', fg: '#ffffff', edge: '#ffffff' }); k.sign('CONSTRUCTION\nYear 14', -26, 4, D / 2 + 0.1, 8, 2, { bg: '#f0792b', fg: '#232126' }); });
+      this.add(p.x, p.z - 2, 0, (k) => { k.box(0, 0, 0, W, 11, D, 0xcfc2a6, { win: [2, 3.4, 5.5] }); k.box(0, 11, 0, W + 1, 1, D + 1, 0xe0d5bb); k.rbox(0, 0, 2, 26, 15, D, 0.6, 0xd8cbb0); k.roof(0, 15, 2, 27, 0.1, D, 0xd8cbb0); k.put(ST.g.cyl(1, 1, 1, 20), 0x8fb3a4, { p: [0, 14.8, 0], r: [0, 0, HALF], s: [6, 60, 11] }); k.sign('UNION STATION', 0, 12.7, D / 2 + 2.05, 22, 2, { bg: '#d8cbb0', fg: '#3a2c1a', border: 0 }); this.solid(k, 0, 0, W, D, 12); this.solid(k, 0, 2, 26, D, 16); }, (k) => { for (let i = -5; i <= 5; i++) k.cyl(i * 2.3, 0, D / 2 + 3.4, 0.42, 0.5, 10.6, 0xe9dec6, { n: 12 }); k.box(0, 10.5, D / 2 + 3, 26, 1, 3, 0xe0d5bb); this.solid(k, 0, D / 2 + 3.4, 24, 1.2); k.cyl(0, 14.2, D / 2 + 2.05, 0, 0, 0.1, 0xf7f2e4); k.sign('TRAINS\nYes. Eventually came.', 26, 4, D / 2 + 0.1, 8, 2, { bg: '#1f3a5f', fg: '#ffffff', edge: '#ffffff' }); k.sign('CONSTRUCTION\nYear 14', -26, 4, D / 2 + 0.1, 8, 2, { bg: '#f0792b', fg: '#232126' }); });
     }
     arena(p, id) {
       this.take(p.x, p.z, 72, 46); this.door(id, p.x, p.z, 0, 21); this.add(p.x, p.z, 0, (k) => { k.rbox(0, 0, 0, 70, 14, 38, 9, 0xb9c0c4, { win: [3, 4, 4.6] }); k.put(G.ball(1, 30, 12), 0xe6eaec, { p: [0, 13.6, 0], s: [34, 6, 18] }); k.box(0, 6, 19, 26, 6, 0.8, 0x2a2a30); k.sign('BANK ARENA\nTALONS: ASK US NEXT YEAR', 0, 9, 19.45, 25, 5.4, { bg: '#5a2f86', fg: '#ffffff', edge: '#ffd24a' }); this.solid(k, 0, 0, 70, 38, 18); });

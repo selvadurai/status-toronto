@@ -126,7 +126,7 @@
       if (take) { G.pay(take); G.sound.play('coin'); G.stats.robbed = (G.stats.robbed || 0) + take; } S.robbed[N.id] = S.day; G.ui.banner('', take ? '+' + ST.money(take) : 'NOTHING', take ? pick(['The clerk will be telling this story for years.', 'You said thank you on the way out.', 'In small bills. Very small.']) : 'A robbery in theory only.', take ? 'done' : '', 3); G.police.last.x = d.x; G.police.last.z = d.z; G.police.atLeast(n); G.police.sendT = 0; if (N.alarm) for (let i = 0; i < 2; i++) G.police.sendT = Math.min(G.police.sendT, 0); G.event('robbed', N.id); G.dirty();
     }
     /** tidy up without leaving, for police, hospital and quitting */
-    gone() { const G = this.G; G.people.dismiss('clerk'); G.people.dismiss('guard'); G.fight.targets = []; this.now = null; $('till').hidden = true; }
+    gone() { const G = this.G; for (const e of G.extras) e.clear(); G.people.dismiss('clerk'); G.people.dismiss('guard'); G.fight.targets = []; this.now = null; $('till').hidden = true; }
   }
 
   /** the shooting range behind the coats */

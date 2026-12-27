@@ -1,11 +1,17 @@
 {
-  "_about": "Codes for the Codes box on the title screen and in the pause menu. Capitals and spaces do not matter. Each milestone code starts a new game at the first mission of that milestone: save is laid over a fresh save, been lists the places already driven between, so the map has no clouds there. When a milestone is built, add its code here. built is the number of milestones a code can reach, all is how many there will be.",
+  "_about": "Codes for the Codes box on the title screen and in the pause menu. Capitals and spaces do not matter. visits are codes for places: at is the place, back is how far from its door you stand, flag is something to switch on in the save (pass: free trains and subways). Each milestone code starts a new game at the first mission of that milestone: save is laid over a fresh save, been lists the places already driven between, so the map has no clouds there. When a milestone is built, add its code here. built is the number of milestones a code can reach, all is how many there will be.",
   "built": 5, "all": 8,
   "say": {
     "wrong": "No such code. Check the spelling.",
     "later": "Milestone %d is not built yet. The furthest code is milestone%b.",
+    "after": "Finish what you are doing first. Then use the code again to be taken there.",
     "full": "All three slots are full. Pick one to replace. The game saved there will be gone."
   },
+  "visits": [
+    { "codes": ["gotrain", "train", "went", "wenttrain"], "at": "wentB", "back": 3, "flag": "pass", "title": "WENT train", "text": "You have a transit pass now. Every train and subway is free. The platform is through the arch." },
+    { "codes": ["ttc", "subway", "tts"], "at": "ttsG", "back": 2.5, "flag": "pass", "title": "The subway", "text": "You have a transit pass now. Every train and subway is free. The stairs are right here." },
+    { "codes": ["union", "unionstation"], "at": "union", "back": 2, "title": "Union Station", "text": "Trains, a subway and a very confident board." }
+  ],
   "milestones": [
     { "code": "milestone1", "title": "Milestone 1", "text": "A new game, from the airport." },
     {

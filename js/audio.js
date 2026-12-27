@@ -55,6 +55,9 @@
         case 'step': if (o.snow) { H(0.09, { f: 2400, to: 1500, q: 0.9, vol: 0.1 }); H(0.05, { f: 700, q: 1.2, vol: 0.06, delay: 0.03 }); } else H(0.055, { f: 620, q: 1.4, vol: 0.08 }); break;
         case 'jump': H(0.13, { f: 500, to: 1300, vol: 0.09 }); T(230, 0.13, { to: 420, vol: 0.06, type: 'triangle' }); break;
         case 'land': H(0.12, { f: 420, vol: 0.2 }); break;
+        case 'trainhorn': for (const [f, v] of [[311, 0.16], [370, 0.13], [466, 0.12]]) { T(f, 0.9, { vol: v, type: 'sawtooth', a: 0.05, to: f * 0.985 }); } break;
+        case 'bell': T(1180, 0.5, { vol: 0.12, type: 'triangle' }); T(1770, 0.3, { vol: 0.05 }); break;
+        case 'clack': T(150, 0.05, { to: 80, vol: 0.22 }); T(140, 0.05, { to: 75, vol: 0.2, delay: 0.13 }); break;
         case 'thud': T(130, 0.2, { to: 50, vol: 0.4 }); H(0.14, { f: 500, vol: 0.24 }); break;
         case 'crash': { const s = clamp((o.power || 6) / 16, 0.25, 1); T(105, 0.26, { to: 38, vol: 0.5 * s }); H(0.4, { f: 900, to: 300, q: 0.6, vol: 0.5 * s }); H(0.2, { f: 3600, q: 1.4, vol: 0.2 * s, delay: 0.02 }); if (s > 0.55) for (let i = 0; i < 7; i++) T(2300 + Math.random() * 3200, 0.1, { delay: 0.05 + Math.random() * 0.35, vol: 0.035 }); break; }
         case 'skid': H(0.2, { f: 1500, to: 1150, q: 3, vol: 0.11, a: 0.03 }); break;

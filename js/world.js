@@ -221,7 +221,7 @@
       this.sunDir.set(-Math.sin(az), el, 0.66).normalize(); U.sun.value.copy(this.sunDir);
       this.tint.value.setRGB(1, 1, 1).lerp(_c.setRGB(0.24, 0.33, 0.62), n * 0.85).lerp(_c2.copy(U.low.value), 0.16);
       this.cloudMat.color.setRGB(1, 1, 1).lerp(_c.setRGB(0.24, 0.3, 0.55), n * 0.9).lerp(_c2.copy(U.low.value), 0.25 + 0.6 * this.grey); this.cloudInk.color.set(0x55809f).lerp(_c.set(0x141d3c), n);
-      ST.atlas.mat.emissiveIntensity = 0.12 + 0.75 * ST.night.value; ST.fill.value = this.inside ? 0.1 : 0.36 * ST.night.value;
+      ST.atlas.mat.emissiveIntensity = ST.atlasE.mat.emissiveIntensity = 0.12 + 0.75 * ST.night.value; ST.fill.value = this.inside ? 0.1 : 0.36 * ST.night.value;
       if (this.inside) { // lamps, not sky
         ST.night.value = 0.3; this.sun.color.setRGB(...this.inside); this.sun.intensity = 1.15; this.hemi.color.setRGB(...this.inside); this.hemi.groundColor.setRGB(0.62, 0.5, 0.4); this.hemi.intensity = 1.9; this.sunDir.set(0.35, 1, 0.42).normalize(); this.scene.fog.color.set(0x1a1512); ST.atlas.mat.emissiveIntensity = 0.3;
       }
