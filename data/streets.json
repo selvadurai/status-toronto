@@ -48,6 +48,6 @@
   },
   "income": {
     "barns": { "flag": "barns", "place": "barns", "day": 600, "days": 3, "label": "Collect your half: %s", "from": "Chad Merlot", "texts": ["sold 11 bottles today. a man cried. good tears", "Someone asked if it is organic. I said it is Hamilton-adjacent", "I put wine in the wine. sales are up. who knew"] },
-    "raja": { "flag": "royalty", "every": 5, "pay": 1500, "from": "Prince Raja", "texts": ["Cheque sent. $1,500. The crown is my signature", "They sang your line in Ottawa. OTTAWA. $1,500", "I rhymed “status” with “lettuce”. Be proud. $1,500"] }
+    "raja": { "flag": "royalty", "every": 7, "pay": 1500, "from": "Prince Raja", "texts": ["Cheque sent. $1,500. The crown is my signature", "They sang your line in Ottawa. OTTAWA. $1,500", "I rhymed “status” with “lettuce”. Be proud. $1,500"] }
   }
 }

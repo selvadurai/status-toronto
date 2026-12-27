@@ -1,5 +1,36 @@
 # Progress
 
+## Milestone 5: the road south
+
+Status: finished, waiting for feedback. Next up is Milestone 6 (Niagara and Buffalo: border, casino, aircraft, Missions 27 to 33, endings).
+
+### What is new
+- **October.** Act 3 is fall: orange trees, leaves on wet roads, fog, pumpkins on the lawns. Winter snowmen are gone until winter.
+- **The QEW** from Downtown to Niagara, with a high bridge at Hamilton. **Burlington** opens at Mission 22, **Hamilton** at Mission 23, **St. Catharines** at Mission 24, a small **Niagara Falls** at Mission 26.
+- **Missions 22 to 26:** Big Rig, Steel and Smoke, Grape Escape, Royalty Check, Into the Mist. All have checkpoints and can be replayed. Mission 24 has three endings: burn the barns, take the wine, or own half. The owner's half pays every day at the barn door.
+- **Boats:** jet ski, speedboat, fishing boat and tour boat at three marinas and in Niagara. You can swim, briefly.
+- **Bikes:** dirt bike, sport bike, gas scooter and police motorcycle, with wheelies and a helmet.
+- **Train stops** at Mississauga, Oakville, Burlington and Hamilton. Each opens with its town.
+- **Eight street races** on the 401, the Gardiner, the DVP, the QEW and around Hamilton. Look for the checkered marks on the map. Bring any car or motorbike. First place pays the prize, second gives your entry back.
+- **Taking over corners** (after Mission 21): knock out everyone on a crew's corner, say it is yours, and hold it against two waves. It pays $350 a day in a jar you collect, your own people stand there, and sometimes the crew wants it back. Two new crews: the Night Shift in Hamilton and Bitter Grapes in St. Catharines.
+- **Selling on the street** (after Mission 15): the Trunk Guy sells bags. Buyers walk up if you stand still. Others ignore you, phone the police after five seconds, or are the police. Selling a lot in one area makes it hot, shown red on the map, and it cools over days. Fentanyl is not on the list and never will be.
+- **Lost and Found**, the seller at the Hamilton docks (after Mission 23, 8 pm to 4 am), and a **Diwali stall** with rockets in the Driving School plaza in Brampton.
+- **Prince Raja's cheque:** $1,500 every week after Mission 25.
+
+### Known limits
+- Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Difficulty is a guess until people play it. The parts to watch: catching the gold car in Mission 25, the patrol lights in Mission 26, and whether the race rivals are fast enough for you.
+- The Niagara boat dock sits on the river, as the detailed Niagara map shows, not where the big map's number is.
+- `service_rifle` and `sniper_rifle` had no price in `data/weapons.json`. They now cost $6,500 and $8,000 before the dock's markup.
+
+### Left out of this milestone
+- Vaughan and its amusement park, and the inside of the other malls (Milestone 7). The big Niagara with the casino and the Niagara train stop (Milestone 6).
+- Halloween and Thanksgiving have no events of their own, only the pumpkins.
+- Riding the streetcar, tire repair, the LCB-No back room and safe.
+
+### How it is put together
+Missions 22 to 26 use steps from `js/act3.js`. Races, corners, street sales and the weekly money are in `js/streets.js`, with every road, price and joke in `data/streets.json`. The new towns are in `js/south.js`, boats in `js/boats.js`, bikes in `js/bikes.js`.
+
 ## Added on request: trains, Queen Centre and The 6 Tower
 
 All of this is open from the start of the game, as soon as Mission 1 is done. It was planned for later milestones.
@@ -27,7 +58,7 @@ Files: `js/train.js`, `js/transit.js`, `js/mall.js`, `js/tower.js`, with words a
 
 ## Milestone 4: Act 2, part 2
 
-Status: finished, waiting for feedback. Next up is Milestone 5 (the road south: QEW towns, boats, bikes, Missions 22 to 26).
+Status: finished.
 
 ### What is new
 - **Missions 15 to 21:** Drive-Thru Rush, Landlord Special, Flower City, Viral or Die, Release Party, Scarborough Welcome, Processing Times May Vary. All have checkpoints and can be replayed from the phone. Mission 15 asks who keeps the till money, Mission 21 asks how you get in and who gets approved, and people remember.
@@ -53,7 +84,8 @@ Open **Codes** on the title screen or in the pause menu and type one. It starts 
 | `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
 | `milestone3` | Mission 7, with Missions 1 to 6 done and $1,864 |
 | `milestone4` | Mission 15, with Missions 1 to 14 done and $16,070 |
-| `milestone5` | Missions 1 to 21 done and $66,070. Mission 22 is not built yet, so roam, buy, or replay |
+| `milestone5` | Mission 22, in October, with Missions 1 to 21 done and $66,070 |
+| `milestone6` | Missions 1 to 26 done and $171,070. Mission 27 is not built yet, so roam, race, or replay |
 
 The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
 
@@ -62,11 +94,11 @@ The codes live in `data/codes.json`. When a milestone is finished, add the next 
 - Difficulty is a guess until people play it. The parts to watch: the escape in Mission 17, the million views in Mission 18, the three waves in Mission 20 and the way out in Mission 21.
 - Computer drivers sometimes bunch up at busy lights, and on the 401 on purpose.
 - Flower City's visits to your house only happen while the game runs with a tenant in the basement.
-- The city's signs are now on two sheets (about 2,400 of 3,072 rows used on each), so there is room for Milestone 5.
+- The city's signs are on two sheets.
 
 ### Left out of this milestone
-- Vaughan. Selling things on the street, street races and taking over crew areas. Inside the malls. Dirt bikes and sport bikes (they come with Milestone 5).
-- From Milestone 2: gas scooter and police motorcycle, the LCB-No back room and safe, tire repair, being known at a store you robbed twice.
+- Vaughan. Inside the malls. (Street sales, races, crew areas and bikes came with Milestone 5.)
+- From Milestone 2: the LCB-No back room and safe, tire repair, being known at a store you robbed twice.
 
 ### How it is put together
 Missions 15 to 21 use steps from `js/act2b.js` (robbers, landlord, chase, views, waves) and `js/ministry.js` (the Ministry and its puzzles, words in `data/ministry.json`). Places you own are in `js/property.js` and `data/properties.json`. What the story opens up is in `js/unlocks.js` and `data/unlocks.json`, Rocky's jobs in `data/odd.json`. New buildings are in `js/scarborough.js`, new rooms in `js/sets3.js`.
@@ -178,5 +210,5 @@ Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/cl
 - `js/game.js`: the main loop. `js/missions.js` runs the steps written in `data/missions.json`.
 - `reference/` is ignored by git on purpose: the repo is public and that game is private.
 
-## Next: Milestone 5
-See section 10 of `docs/game-brief.md`.
+## Next: Milestone 6
+Niagara and Buffalo: the border, the casino, aircraft, Missions 27 to 33 and the endings. See section 10 of `docs/game-brief.md`.
