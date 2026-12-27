@@ -1,0 +1,49 @@
+{
+ "_about": "CFB Northwood outside of missions: what the loudspeaker says, and what is on the shelves once a week.",
+ "crate": 4000,
+ "alarm": [
+  "Halt. Sorry. Halt",
+  "That is not a visitor",
+  "Attention. A man is here"
+ ],
+ "alarm2": "Four stars. You waved. They did not wave back.",
+ "door": "Try the armoury door",
+ "raid": "Raid the armoury",
+ "empty": "The shelves are empty. The new soup comes in %n days.",
+ "wipe": "1. 9. 6. 7.",
+ "wipe2": "They changed the lock. They did not change the code.",
+ "out": "Leave. Quickly",
+ "take": [
+  "Take rifles and a vest",
+  "Take the loud one",
+  "Open the crate that says SOUP"
+ ],
+ "took": [
+  "Rifle rounds and a vest. It says GOVERNMENT on the inside. Do not turn it inside out.",
+  "Four rockets. They are heavier than soup.",
+  "It was not soup. Somebody will pay $4,000 for not-soup."
+ ],
+ "keypad": {
+  "title": "The armoury door",
+  "help": "Four digits. The note beside the door says: the last time the Blades won it all.",
+  "code": "1967",
+  "start": "The keypad smells like soup.",
+  "right": "Click. Fifty-something years of hope, and it opens a door.",
+  "near": {
+   "1969": "Close. That was the moon.",
+   "1993": "That was the other team that cannot win any more.",
+   "2024": "The keypad laughed at you.",
+   "2025": "The keypad laughed at you.",
+   "2026": "The keypad laughed at you.",
+   "1234": "That is the code for the soup.",
+   "0000": "That is what they scored.",
+   "1984": "The keypad is watching you."
+  },
+  "miss": [
+   "No. It was longer ago than that.",
+   "Rocky, by text: “bro my DAD was not born”",
+   "Ree, by text: “Nineteen sixty something. Everybody in this city can tell you. They cry.”",
+   "Ree, by text: “Sixty-SEVEN, Pankaj. One, nine, six, seven.”"
+  ]
+ }
+}
