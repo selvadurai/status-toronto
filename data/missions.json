@@ -445,7 +445,7 @@
       ]
     },
     {
-      "id": "m12", "number": 12, "title": "401 Express", "sub": "Pearson by seven. Highway 401 at five.", "act": 2, "reward": 2500, "stars": 3, "cool": 1.5, "tough": 0.35, "start": [506, -262], "giver": "redvest", "stand": [508.4, -264.2, -0.8], "ask": "Red Vest needs a driver at Yorkgate mall", "after": {"toasts": [[4.8, "Red Vest is going to Winnipeg. Nobody will ever know why.", 5]], "texts": [["Ree", "Truce meeting tonight. Flower City says they want to talk. Permit Road parking, 10 pm. You are there to look normal."]]},
+      "id": "m12", "number": 12, "title": "401 Express", "sub": "Pearson by seven. Highway 401 at five.", "act": 2, "reward": 2500, "stars": 3, "cool": 1.5, "tough": 0.2, "start": [506, -262], "giver": "redvest", "stand": [508.4, -264.2, -0.8], "ask": "Red Vest needs a driver at Yorkgate mall", "after": {"toasts": [[4.8, "Red Vest is going to Winnipeg. Nobody will ever know why.", 5]], "texts": [["Ree", "Truce meeting tonight. Flower City says they want to talk. Permit Road parking, 10 pm. You are there to look normal."]]},
       "steps": [
         {"do": "world", "from": 16.2, "to": 17.6, "hour": 16.8, "weather": "clear"},
         {"do": "check", "player": [506, -262, 2.2], "hour": 16.8, "outfit": "street", "cast": [["redvest", "redvest", 508.4, -264.2, -0.8]], "cars": [["ride", "sedan", "yorkgate.stop"]]},
