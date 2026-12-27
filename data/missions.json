@@ -313,7 +313,7 @@
         {"do": "deliver", "stars": 5, "tip": 20},
         {"do": "give", "suspend": true, "banner": ["", "ACCOUNT CLOSED", "Rydr thanks you for being your own boss."]},
         {"do": "call", "who": "priya", "name": "Priya", "lines": ["m07_pri_01", "m07_pan_07", "m07_pri_02", "m07_pan_08", "m07_pri_03"]},
-        {"do": "check", "player": {"house": [-985, -480], "part": "curb"}, "season": "spring", "hour": 16.4, "weather": "clear", "cars": [["bike", "ebike", {"house": [-985, -480], "part": "curb"}]], "dismiss": ["customer3"], "cast": [["landlord", "landlord", -1084.6, -259.4, -1.5708]]},
+        {"do": "check", "player": {"house": [-985, -480], "part": "curb"}, "season": "spring", "off": true, "hour": 16.4, "weather": "clear", "cars": [["bike", "ebike", {"house": [-985, -480], "part": "curb"}]], "dismiss": ["customer3"], "cast": [["landlord", "landlord", -1084.6, -259.4, -1.5708]]},
         {"do": "goto", "at": [-1086.4, -259.6], "r": 3.2, "text": "Go home. Somebody is at the door", "keep": "bike", "foot": true, "along": [{"t": 3, "lines": ["m07_pan_09"]}]},
         {"do": "talk", "lines": ["m07_lan_01", "m07_pan_10", "m07_lan_02", "m07_pan_11", "m07_lan_03"]},
         {"do": "bill", "amount": 900, "text": "Rent, cash. The receipt was a nod", "flag": "rent"},
@@ -448,7 +448,7 @@
       "id": "m12", "number": 12, "title": "401 Express", "sub": "Pearson by seven. Highway 401 at five.", "act": 2, "reward": 2500, "stars": 3, "cool": 1.5, "tough": 0.35, "start": [506, -262], "giver": "redvest", "stand": [508.4, -264.2, -0.8], "ask": "Red Vest needs a driver at Yorkgate mall", "after": {"toasts": [[4.8, "Red Vest is going to Winnipeg. Nobody will ever know why.", 5]], "texts": [["Ree", "Truce meeting tonight. Flower City says they want to talk. Permit Road parking, 10 pm. You are there to look normal."]]},
       "steps": [
         {"do": "world", "from": 16.2, "to": 17.6, "hour": 16.8, "weather": "clear"},
-        {"do": "check", "player": [506, -262, 2.2], "hour": 16.8, "cast": [["redvest", "redvest", 508.4, -264.2, -0.8]], "cars": [["ride", "sedan", "yorkgate.stop"]]},
+        {"do": "check", "player": [506, -262, 2.2], "hour": 16.8, "outfit": "street", "cast": [["redvest", "redvest", 508.4, -264.2, -0.8]], "cars": [["ride", "sedan", "yorkgate.stop"]]},
         {"do": "talk", "lines": ["m12_red_01", "m12_pan_01", "m12_red_02", "m12_pan_02", "m12_red_03"]},
         {"do": "enter", "car": "ride", "text": "Get in", "with": "redvest"},
         {"do": "wanted", "stars": 3},
@@ -463,10 +463,10 @@
       ]
     },
     {
-      "id": "m13", "number": 13, "title": "Truce or Consequences", "sub": "Level B2. Bring nothing. Bring someone boring.", "act": 2, "reward": 3000, "stars": 2, "cool": 1.5, "tough": 0.6, "start": [637, -254.6], "giver": "ree", "stand": [639, -256.4, -0.6], "ask": "Ree wants you at Permit Road parking", "after": {"toasts": [[4.8, "The pistol is yours. A man at Permit Road parking sells more, from a trunk, after 10 pm.", 7], [13, "Flower City knows your face now. Stay off their corner at Flower City Centre. Or do not.", 6]], "texts": [["Rocky Bars", "MANAGER. Prince Raja is home. His lyric book is home. My CAREER is in that book. Caledon. Wear black."]]},
+      "id": "m13", "number": 13, "title": "Truce or Consequences", "sub": "Level B2. Bring nothing. Bring someone boring.", "act": 2, "reward": 3000, "stars": 2, "cool": 1.5, "tough": 0.6, "start": [640.4, -253.6], "giver": "ree", "stand": [642, -256.4, -0.6], "ask": "Ree wants you at Permit Road parking", "after": {"toasts": [[4.8, "The pistol is yours. A man at Permit Road parking sells more, from a trunk, after 10 pm.", 7], [13, "Flower City knows your face now. Stay off their corner at Flower City Centre. Or do not.", 6]], "texts": [["Rocky Bars", "MANAGER. Prince Raja is home. His lyric book is home. My CAREER is in that book. Caledon. Wear black."]]},
       "steps": [
         {"do": "world", "from": 20.5, "to": 23.5, "hour": 22, "weather": "clear"},
-        {"do": "check", "player": [637, -254.6, 2.4], "hour": 22, "cast": [["ree", "ree", 639, -256.4, -0.6]]},
+        {"do": "check", "player": [640.4, -253.6, 2.6], "hour": 22, "outfit": "street", "cast": [["ree", "ree", 642, -256.4, -0.6]]},
         {"do": "talk", "lines": ["m13_ree_01", "m13_pan_01", "m13_ree_02"]},
         {"do": "use", "at": "garageN.stairs", "r": 3, "label": "Go down to B2", "text": "Take the stairs down", "foot": true, "sound": "door"},
         {"do": "room", "id": "underground", "at": "meet", "cast": [["ree", "ree", "ree"], ["olive", "olive", "olive"], ["f1", "flower2", "a0"], ["f2", "flower1", "a1"], ["f3", "flower3", "a2"]]},

@@ -18,7 +18,7 @@
     },
     /** four levels of parking and one person who sells from a trunk */
     parkade(p, id) {
-      const W = 58, D = 34, f = D / 2, at = local(p, 0); this.take(p.x, p.z, W + 6, D + 12); this.door(id, p.x + 12, p.z, 0, f - 2.4, 9); p.trunk = at(-15, f - 4.6); p.stairs = at(12, f - 7.6); this.padAt(p.x, p.z + f + 5, 0, W + 4, 16, 0x6b6970, 0.7); this.drive(at, 0, -15, f + 12, f + 24.5); this.drive(at, 0, 8, f + 12, f + 24.5);
+      const W = 58, D = 34, f = D / 2, at = local(p, 0); this.take(p.x, p.z, W + 6, D + 12); this.door(id, p.x + 12, p.z, 0, f - 2.4, 9); p.trunk = at(-15, f - 4.6); p.stairs = at(12, f - 7.6); this.padAt(p.x, p.z + f + 2.4, 0, W + 4, 21.2, 0x6b6970, 0.7); this.drive(at, 0, -15, f + 12, f + 24.5); this.drive(at, 0, 8, f + 12, f + 24.5);
       this.add(p.x, p.z, 0, (k) => {
         k.box(0, 0, -4, W, 3.2, D - 8, 0x55525a, { ol: 0.7 }); for (let i = 0; i < 4; i++) { k.box(0, 3.2 + i * 3, 0, W, 0.5, D, 0xb7b3ab); if (i < 3) k.box(0, 3.7 + i * 3, 0, W - 5, 2.5, D - 5, 0x3a3840, { ol: 0 }); k.box(0, 3.7 + i * 3, f - 0.15, W, 0.95, 0.3, 0xcfcabf, { ol: 0.6 }); for (const s of [-1, 1]) k.box(s * (W / 2 - 0.15), 3.7 + i * 3, 0, 0.3, 0.95, D, 0xcfcabf, { ol: 0.6 }); k.box(0, 3.7 + i * 3, -f + 0.15, W, 0.95, 0.3, 0xcfcabf, { ol: 0.6 }); }
         for (let x = -W / 2 + 1; x <= W / 2; x += 8) for (const z of [-f + 0.6, f - 0.6]) k.box(x, 0, z, 0.8, 12.6, 0.8, 0xa7a39a, { ol: 0.6 }); k.box(W / 2 - 5, 0, 2, 7, 16, 8, 0xa8745c); k.sign('P', W / 2 - 5, 14, 6.05, 4, 3.2, { bg: '#24587c', fg: '#ffffff', edge: '#ffffff', size: 0.9 }); k.sign('PERMIT ROAD PARKING\n$4 per hour. $40 per ticket.', -8, 4.18, f + 0.02, 26, 0.86, { bg: '#24587c', fg: '#ffffff', border: 0 });

@@ -48,6 +48,8 @@
     streetcar() { if (this.off || this.cars.some((v) => v.id === 'streetcar')) return; const P = this.G.focus, E = this.map.edges.filter((e) => e.tracks), e = pick(E); this.map.at(e, e.len / 2, 0, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (d > 420 || d < 60) return; this.put('streetcar', this.lane(e, 1, 0, e.a.gap.get(e), e.len - e.b.gap.get(e) - 4), 6); }
     leave(v) { const i = this.cars.indexOf(v); if (i >= 0) this.cars.splice(i, 1); v.ai = null; }
     drop(v) { this.leave(v); this.fleet.remove(v); }
+    /** cars you got out of: the newest three wait for you, the rest are towed once you are far away */
+    forget() { const G = this.G, P = G.focus, L = [...G.strays].reverse(); let n = 0; for (const v of L) { if (v.gone) { G.strays.delete(v); continue; } if (v === G.player.car || v.keep || v.mine) continue; const d = Math.hypot(v.pos.x - P.x, v.pos.z - P.z); if (d > 130 && (++n > 3 || d > 500 || G.missions.now) && (d > 260 || !G.sees(v.pos.x, 1, v.pos.z))) { G.strays.delete(v); this.fleet.remove(v); } } }
     clear(r = 1e9) { const P = this.G.focus; for (const v of this.cars.slice()) if (Math.hypot(v.pos.x - P.x, v.pos.z - P.z) < r) this.drop(v); }
     park(now) { // parked cars come and go with distance
       const G = this.G, P = G.focus, spots = G.city.parking, near = []; spots.forEach((s, i) => { const d = Math.hypot(s.x - P.x, s.z - P.z); if (d < 120) near.push([d, i]); }); near.sort((a, b) => a[0] - b[0]); const keep = new Set(G.indoors ? [] : near.slice(0, G.q.parked).map((q) => q[1]));
@@ -60,7 +62,7 @@
       const G = this.G, P = G.focus; this.t += dt; this.scan -= dt;
       if (this.scan <= 0) {
         this.scan = 0.35; for (const v of this.cars.slice()) { const d = Math.hypot(v.pos.x - P.x, v.pos.z - P.z), lim = G.player.car && Math.abs(G.player.car.speed) > 14 ? 330 : 230; if ((d > lim && v.id !== 'streetcar') || d > 480 || v.ai.lost > 9) if (d > 60 || v.ai.lost > 9) this.drop(v); }
-        if (this.cars.length > this.want) { const v = this.cars.find((c) => !G.sees(c.pos.x, 1, c.pos.z)); if (v) this.drop(v); } else if (this.cars.length < this.want) for (let i = 0; i < 2; i++) this.spawn(); if (Math.random() < 0.2) this.streetcar(); this.park();
+        if (this.cars.length > this.want) { const v = this.cars.find((c) => !G.sees(c.pos.x, 1, c.pos.z)); if (v) this.drop(v); } else if (this.cars.length < this.want) for (let i = 0; i < 2; i++) this.spawn(); if (Math.random() < 0.2) this.streetcar(); this.park(); this.forget();
       }
       for (const v of this.cars) { v.ai.mode === 'rail' ? this.rail(v, dt) : this.loose(v, dt); if (v.hurt > 0) { if (v.hurt > 2.5 && v.voice) G.people.shout(v, v.hurt > 9 ? 'crash' : 'dent'); v.hurt = 0; } }
       // cars against cars: only the ones that are being driven by you or have come off their lane
