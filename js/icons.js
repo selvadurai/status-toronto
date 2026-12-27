@@ -15,6 +15,7 @@
     food: disc('#f3d08a', '<path d="M8 5v4.4M6 5v3.4a2 2 0 0 0 4 0V5M8 10.6V19M15.4 19v-5.6c-2-.6-2.6-2.4-2.2-4.6C13.5 6.6 14.4 5 15.4 5Z" stroke-width="2.2"/>'),
     shirt: w('<path d="M8.4 3 2 6.600l2 4.6 2.4-1V21h11.200V10.200l2.4 1 2-4.600L15.6 3a3.7 3.7 0 0 1-7.2 0Z" fill="#c79be0"/>'),
     wrench: w('<path d="M20.4 6.2 16.8 9.8 14.2 7.2 17.8 3.600a5.8 5.8 0 0 0-7.4 7.600L3 18.6 5.4 21l7.4-7.400a5.8 5.8 0 0 0 7.6-7.400Z" fill="#b9c0c4"/>'),
+    idcard: w('<path d="M9 5V2h6v3"/><rect x="4" y="5" width="16" height="17" rx="2.4" fill="#fbf1d8"/><path d="M4 9.500h16V7.400A2.400 2.400 0 0 0 17.600 5H6.400A2.400 2.400 0 0 0 4 7.400Z" fill="#8f2c3a"/><circle cx="9.400" cy="13.800" r="2.100" fill="#c98a55"/><path d="M14 13h3M14 16h3M7 19h10"/>'),
     note: w('<path d="M8.6 17V5l10.8-2.400v12" /><ellipse cx="6" cy="17.6" rx="3.4" ry="2.8" fill="#e58aa5"/><ellipse cx="16.8" cy="15.2" rx="3.4" ry="2.8" fill="#e58aa5"/>'),
     dice: w('<rect x="3" y="3" width="18" height="18" rx="4" fill="#fbf1d8"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01" stroke-width="3.2"/>'),
     race: w('<path d="M5 22V3h15v10H5" fill="#fbf1d8"/><path d="M5 3h5v5H5zM15 3h5v5h-5zM10 8h5v5h-5z" fill="#2a170c"/>'),

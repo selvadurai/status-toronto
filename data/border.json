@@ -38,7 +38,7 @@
     "nope": ["No papers yet", "Find the lost student cards, pass the exams, apply, wait."]
   },
   "search": {
-    "title": "Secondary inspection", "say": "Your papers are fine. Your trunk is having a different day. “Pull over there, please.”", "armed": "They found the weapons.", "stolen": "They ran the plate. It is not your plate.",
+    "title": "Secondary inspection", "say": "Your papers are fine. Your trunk is having a different day. “Pull over there, please.”", "armed": "They found the weapons. The lockers at Duty Free-ish are free, by the way.", "stolen": "They ran the plate. It is not your plate.",
     "pay": ["Hand it over and pay the fine", "%s, and whatever is in the trunk stays here."], "run": ["Drive", "Two stars. Your papers stay real. Your evening does not."]
   },
   "locker": { "title": "Duty Free-ish", "say": "Lockers are free. Perfume is $90. We make it back on the perfume.", "in": "Put your weapons in a locker", "inn": "They will be here when you come back. Nobody asks.", "out": "Get your weapons back", "outn": "%s, exactly as you left them. A bit perfumed.", "none": "Nothing on you that a locker would want.", "shop": "Look around", "shopn": "Syrup, chocolate, the other perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"], "done": "Locker 43. The key smells of lavender.", "back": "You feel heavier. In a good way." },

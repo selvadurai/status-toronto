@@ -1,0 +1,983 @@
+{
+ "_about": "Real papers. cards: 50 lost student ID cards (at = metres). exams: one more opens every `every` cards; in every question the first answer is the right one and the game shuffles them. wait: game hours the application takes. Everything the ministry says is in here too.",
+ "school": "institute",
+ "office": "ministry",
+ "every": 10,
+ "wait": 72,
+ "fee": 1365,
+ "since": "m02",
+ "app": {
+  "name": "Status",
+  "lead": "The long way. The real way. The way with a line.",
+  "none": "The Institute of Excellence closed, and its students dropped their cards all over Ontario. Pick one up.",
+  "found": "%n of 50 student cards",
+  "hint": "Nearby cards show up on the small map.",
+  "left": "%n left",
+  "steps": [
+   "Find 50 lost student cards",
+   "Pass 5 exams at the Institute",
+   "Apply at the Ministry of Status",
+   "Wait",
+   "Open the letter"
+  ]
+ },
+ "pick": "Student card %n of 50",
+ "ten": [
+  "Institute of Excellence",
+  "Ten more cards came back to us. We are legally a school again for one day. Exam %n is open. Bring a pen. Sell us the pen."
+ ],
+ "all": [
+  "Institute of Excellence",
+  "All fifty. Nobody has ever found all fifty. There is a gown here in your size. There is also a snack."
+ ],
+ "door": {
+  "exam": "Sit exam %n: %t",
+  "shut": "Institute of Excellence",
+  "shuttext": "CLOSED FOR EXCELLENCE. A sign on the door says it opens for %n more lost student cards.",
+  "done": "All five exams passed. The Dean has framed your answers and sold the frame.",
+  "gown": "Go to your graduation"
+ },
+ "apply": {
+  "label": "Apply for permanent status",
+  "title": "Form 5669-B (Rev. 41)",
+  "lead": "“Next. Form? Photos? Both sides? The sides must be the same side. Fee is %f.”",
+  "ask": [
+   "Purpose of your stay?",
+   [
+    "Staying",
+    "It started as business",
+    "I was told there would be a hotel"
+   ]
+  ],
+  "yes": "Pay %f and hand it in",
+  "poor": "“The fee is %f. We take cards, cash and hope. Not hope.”",
+  "sent": "Application received. Processing time: 72 hours. Or 900 days. The clock only shows two digits.",
+  "early": "“Your file is in progress. Progress is also in progress.” Come back in %h hours."
+ },
+ "news": [
+  [
+   14,
+   "Ministry of Status",
+   "Your application has been RECEIVED. Please do not contact us to ask what received means."
+  ],
+  [
+   30,
+   "Ministry of Status",
+   "Your status has changed from IN PROGRESS to IN PROGRESS."
+  ],
+  [
+   48,
+   "Ministry of Status",
+   "We need one more document. Never mind. It was under the coffee."
+  ],
+  [
+   62,
+   "Ministry of Status",
+   "A human being has looked at your file. They smiled. This is not a decision."
+  ]
+ ],
+ "ready": [
+  "Ministry of Status",
+  "A decision has been made. Open the Status app. Sit down first."
+ ],
+ "letter": {
+  "title": "Ministry of Status",
+  "to": "Dear DAHIYA, PANKAJ (No. 1 of 1),",
+  "text": [
+   "You came with a suitcase, a vest and an offer letter from a school that was a phone repair shop.",
+   "You passed Small Talk. You waited. You kept both sides the same.",
+   "After careful review by one person named Janet, you are a PERMANENT RESIDENT of Canada."
+  ],
+  "sign": "You may now stop checking the website.",
+  "ps": "P.S. Janet cried a little. Do not tell the others.",
+  "go": "Fold it. Unfold it. Read it again.",
+  "open": "Open the letter"
+ },
+ "won": [
+  "Permanent resident",
+  "STATUS: PERMANENT",
+  "The border is open to you, both ways, with a clean car and nothing in the trunk."
+ ],
+ "mom": [
+  "Mom",
+  "I told your father. I told the neighbours. I told the man who sells milk. He knew. Everybody knew. I am so proud I sat down on the floor."
+ ],
+ "cousin": [
+  "Bunty",
+  "PERMANENT??? bro you can be SICK now. for FREE. in only nine hours of waiting"
+ ],
+ "exams": [
+  {
+   "id": "bus",
+   "kind": "quiz",
+   "title": "BUS 101: Business",
+   "lead": "Five questions, four to pass. The answer key was sold in 2019.",
+   "sec": 15,
+   "pass": 4,
+   "questions": [
+    {
+     "q": "What is a business?",
+     "a": [
+      "Whatever is left after rent",
+      "A building with a logo",
+      "A man with two phones"
+     ]
+    },
+    {
+     "q": "Your landlord raises the rent by 40%. This is called:",
+     "a": [
+      "Growth",
+      "A crime",
+      "Tuesday"
+     ]
+    },
+    {
+     "q": "You sell a coffee for $5. The cup costs $4.90. What do you earn?",
+     "a": [
+      "Exposure",
+      "Ten cents",
+      "A second job"
+     ]
+    },
+    {
+     "q": "Complete the sentence: “Let's circle back and touch...”",
+     "a": [
+      "Base",
+      "The ceiling",
+      "My laptop again and see what happens"
+     ]
+    },
+    {
+     "q": "What is a refund?",
+     "a": [
+      "A story students tell",
+      "Money, returning",
+      "Form 88-C"
+     ]
+    },
+    {
+     "q": "A college closes while you are inside it. You are now:",
+     "a": [
+      "A graduate",
+      "A tenant",
+      "The Dean"
+     ]
+    },
+    {
+     "q": "Which of these is an asset?",
+     "a": [
+      "A parking spot downtown",
+      "A degree",
+      "A cousin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eng",
+   "kind": "order",
+   "title": "ENG 099: English for Ordering",
+   "lead": "The customer speaks once. Fast. Repeat the order exactly, in order. Miss twice and you fail English.",
+   "rounds": [
+    3,
+    4,
+    5
+   ],
+   "lives": 2,
+   "show": 0.85,
+   "say": [
+    "Can I get uhhh...",
+    "Yeah lemme do a...",
+    "Sorry, one sec... okay..."
+   ],
+   "items": [
+    "Double-double",
+    "Honey dip",
+    "Bagel, toasted",
+    "Bagel, not toasted",
+    "Iced capp",
+    "Hash brown",
+    "Tea, steeped",
+    "Box of holes"
+   ],
+   "again": "“No no no. Were you even listening? One more time.”"
+  },
+  {
+   "id": "ngt",
+   "kind": "awake",
+   "title": "NGT 200: Staying Awake",
+   "lead": "You drove until 6 a.m. The lecture is at 8. Tap to stay awake. Not too much, or you answer a question nobody asked.",
+   "sec": 34,
+   "grace": 4.5,
+   "slides": [
+    "SLIDE 1 of 214: Agenda",
+    "SLIDE 2: What is an agenda?",
+    "SLIDE 19: Synergy (cont.)",
+    "SLIDE 47: Synergy 2",
+    "SLIDE 88: This slide was left blank on purpose",
+    "SLIDE 89: So was this one",
+    "SLIDE 131: Recap of the agenda",
+    "SLIDE 214: Any questions? Please no"
+   ],
+   "low": "zzz",
+   "high": "“YES! MITOCHONDRIA!”"
+  },
+  {
+   "id": "grp",
+   "kind": "group",
+   "title": "GRP 300: The Group Project",
+   "lead": "Four people. One mark. Do the jobs before they run out of time. The others are typing...",
+   "sec": 36,
+   "need": 18,
+   "miss": 5,
+   "team": [
+    [
+     "Kyle",
+     "is typing..."
+    ],
+    [
+     "Megan",
+     "has a shift"
+    ],
+    [
+     "Gurpreet (No. 3)",
+     "is asleep. At work."
+    ],
+    [
+     "“Dave”",
+     "has never been seen"
+    ]
+   ],
+   "jobs": [
+    "Make the slides",
+    "Fix Kyle's slides",
+    "Find Dave",
+    "Write the ending",
+    "Print it",
+    "Print it again",
+    "Cite something",
+    "Do Megan's part",
+    "Do Kyle's part",
+    "Do Dave's part",
+    "Bring snacks",
+    "Spell the title right",
+    "Rename final_FINAL2",
+    "Book the room",
+    "Unbook the room"
+   ]
+  },
+  {
+   "id": "sml",
+   "kind": "quiz",
+   "title": "SML 400: Small Talk (Advanced)",
+   "lead": "The final. A stranger in an elevator says something about the weather. Reply like you were born here. Six of eight to pass.",
+   "sec": 8,
+   "pass": 6,
+   "count": 8,
+   "questions": [
+    {
+     "q": "“Cold enough for ya?”",
+     "a": [
+      "“Ohhh, it's the wind that gets you.”",
+      "“No. It should be colder.”",
+      "“I have a medical condition.”"
+     ]
+    },
+    {
+     "q": "“Sorry.”",
+     "a": [
+      "“Sorry.”",
+      "“For what?”",
+      "“I accept.”"
+     ]
+    },
+    {
+     "q": "“At least it's a dry cold.”",
+     "a": [
+      "“Yeah no, for sure.”",
+      "“That is not a thing.”",
+      "“I am wet.”"
+     ]
+    },
+    {
+     "q": "“Working hard or hardly working?”",
+     "a": [
+      "“Ha ha. Living the dream.”",
+      "“Three jobs, sir.”",
+      "“Hardly.”"
+     ]
+    },
+    {
+     "q": "“Some game last night, eh?”",
+     "a": [
+      "“Don't get me started.”",
+      "“Which one?”",
+      "“I was asleep.”"
+     ]
+    },
+    {
+     "q": "“Can't complain.”",
+     "a": [
+      "“Wouldn't help if you did, eh?”",
+      "“I have a list.”",
+      "“Why not?”"
+     ]
+    },
+    {
+     "q": "“Hot today, eh?”",
+     "a": [
+      "“It's not the heat, it's the humidity.”",
+      "“It is the sun.”",
+      "“This is winter in Punjab.”"
+     ]
+    },
+    {
+     "q": "“We're going up to the cottage.”",
+     "a": [
+      "“Oh nice! Beat the traffic.”",
+      "“What did you do?”",
+      "“Which cottage? Whose?”"
+     ]
+    },
+    {
+     "q": "“How are you?”",
+     "a": [
+      "“Good, you?”",
+      "“Lonely, and my knee hurts.”",
+      "“Compared to what?”"
+     ]
+    },
+    {
+     "q": "Someone holds the door. You are forty metres away.",
+     "a": [
+      "Do the little jog",
+      "Walk normally",
+      "Hide until they leave"
+     ]
+    }
+   ]
+  }
+ ],
+ "grade": {
+  "pass": [
+   "PASSED",
+   "The Dean gave you a B. He was going to sell you an A."
+  ],
+  "fail": [
+   "NOT PASSED",
+   "You can sit it again. The fee is waived because nobody remembers setting one."
+  ]
+ },
+ "thumbs": [
+  "Correct. Sadly.",
+  "Correct.",
+  "That is the one."
+ ],
+ "wrong": [
+  "No. Interesting, but no.",
+  "The Dean winces.",
+  "That is an answer, yes."
+ ],
+ "cards": [
+  {
+   "id": 1,
+   "name": "SINGH, GURPREET (No. 1)",
+   "program": "Hotel Management",
+   "line": "Has never seen a hotel.",
+   "at": [
+    -339.8,
+    14
+   ],
+   "near": "arrivals",
+   "area": "pearson"
+  },
+  {
+   "id": 2,
+   "name": "KAUR, SIMRANJEET",
+   "program": "Global Business",
+   "line": "The globe was on the brochure.",
+   "at": [
+    -369.8,
+    13.5
+   ],
+   "near": "airport",
+   "area": "pearson"
+  },
+  {
+   "id": 3,
+   "name": "DAHIYA, PANKAJ",
+   "program": "Business Excellence",
+   "line": "It is yours. You threw it in a dumpster. It came back.",
+   "at": [
+    -1083.2,
+    -266.3
+   ],
+   "near": "basement",
+   "area": "brampton"
+  },
+  {
+   "id": 4,
+   "name": "OKAFOR, CHINEDU",
+   "program": "Supply Chain",
+   "line": "Lost in the supply chain.",
+   "at": [
+    -827.6,
+    -270.3
+   ],
+   "near": "bobby",
+   "area": "brampton"
+  },
+  {
+   "id": 5,
+   "name": "PATEL, HARSH",
+   "program": "Web Design",
+   "line": "The website was a photo of a website.",
+   "at": [
+    -695.9,
+    -281.8
+   ],
+   "near": "outfitters",
+   "area": "brampton"
+  },
+  {
+   "id": 6,
+   "name": "SINGH, GURPREET (No. 2)",
+   "program": "Hotel Management",
+   "line": "Not the same one. They get each other's mail.",
+   "at": [
+    -566.1,
+    -268.3
+   ],
+   "near": "flowermall",
+   "area": "brampton"
+  },
+  {
+   "id": 7,
+   "name": "NGUYEN, LINH",
+   "program": "Accounting",
+   "line": "Did the math. Left.",
+   "at": [
+    -941.1,
+    -342.4
+   ],
+   "near": "hospitalB",
+   "area": "brampton"
+  },
+  {
+   "id": 8,
+   "name": "SHARMA, ADITI",
+   "program": "Early Leadership",
+   "line": "Class started at 7. Nobody led it.",
+   "at": [
+    -691.8,
+    -450.2
+   ],
+   "near": "park",
+   "area": "brampton"
+  },
+  {
+   "id": 9,
+   "name": "REYES, MARCO",
+   "program": "Culinary Arts",
+   "line": "The kitchen was a microwave. Shared.",
+   "at": [
+    -797.2,
+    -275.5
+   ],
+   "near": "institute",
+   "area": "brampton"
+  },
+  {
+   "id": 10,
+   "name": "SINGH, JASKARAN",
+   "program": "Truck Logistics",
+   "line": "Now has a truck. Now has logistics.",
+   "at": [
+    -663.7,
+    -332.5
+   ],
+   "near": "roastB",
+   "area": "brampton"
+  },
+  {
+   "id": 11,
+   "name": "DOE, JOHN",
+   "program": "Being John Doe",
+   "line": "Nobody has ever come to ask for this one.",
+   "at": [
+    -786.5,
+    -321.9
+   ],
+   "near": "dhaba",
+   "area": "brampton"
+  },
+  {
+   "id": 12,
+   "name": "ADEYEMI, TOLU",
+   "program": "Project Management",
+   "line": "Managed the project. The project was finding parking.",
+   "at": [
+    469.3,
+    467.8
+   ],
+   "near": "tower6",
+   "area": "downtown"
+  },
+  {
+   "id": 13,
+   "name": "KAUR, HARLEEN",
+   "program": "Business English",
+   "line": "Speaks four languages. The test was about bus schedules.",
+   "at": [
+    493.3,
+    455.7
+   ],
+   "near": "aquarium",
+   "area": "downtown"
+  },
+  {
+   "id": 14,
+   "name": "SILVA, RAFAEL",
+   "program": "Hospitality",
+   "line": "The hospital was full.",
+   "at": [
+    552.3,
+    493.3
+   ],
+   "near": "union",
+   "area": "downtown"
+  },
+  {
+   "id": 15,
+   "name": "BAJWA, ARSH",
+   "program": "Film Studies",
+   "line": "One film. No projector.",
+   "at": [
+    566.2,
+    563.7
+   ],
+   "near": "arena",
+   "area": "downtown"
+  },
+  {
+   "id": 16,
+   "name": "CHEN, YUXIN",
+   "program": "Data Analytics",
+   "line": "Predicted this.",
+   "at": [
+    661.8,
+    413.1
+   ],
+   "near": "vault",
+   "area": "downtown"
+  },
+  {
+   "id": 17,
+   "name": "SINGH, GURPREET (No. 3)",
+   "program": "Night Security",
+   "line": "There are eleven. You will meet them all.",
+   "at": [
+    765.5,
+    483.7
+   ],
+   "near": "ministry",
+   "area": "downtown"
+  },
+  {
+   "id": 18,
+   "name": "MEHTA, ROHAN",
+   "program": "Real Estate Dreams",
+   "line": "Sunny Dhillon taught one class. It was a pitch.",
+   "at": [
+    473.6,
+    329.5
+   ],
+   "near": "rootbun",
+   "area": "downtown"
+  },
+  {
+   "id": 19,
+   "name": "RAHMAN, NADIA",
+   "program": "Pharmacy Assistant",
+   "line": "Assisted. Never met the pharmacy.",
+   "at": [
+    644.8,
+    305.1
+   ],
+   "near": "queencentre",
+   "area": "downtown"
+  },
+  {
+   "id": 20,
+   "name": "PEREZ, LUCIA",
+   "program": "Event Planning",
+   "line": "Planned her exit. Flawless event.",
+   "at": [
+    156.5,
+    76.8
+   ],
+   "near": "plazaY",
+   "area": "york"
+  },
+  {
+   "id": 21,
+   "name": "DHALIWAL, MANI",
+   "program": "Beard Science",
+   "line": "Not on the official list of programs.",
+   "at": [
+    181,
+    93
+   ],
+   "near": "styleY",
+   "area": "york"
+  },
+  {
+   "id": 22,
+   "name": "KIM, JISOO",
+   "program": "Music Business",
+   "line": "The business was selling the piano.",
+   "at": [
+    44.4,
+    32
+   ],
+   "near": "estoY",
+   "area": "york"
+  },
+  {
+   "id": 23,
+   "name": "OSEI, KWAME",
+   "program": "Cyber Security",
+   "line": "The password was PASSWORD. He told them. They kept it.",
+   "at": [
+    376.4,
+    -316.5
+   ],
+   "near": "northside",
+   "area": "northyork"
+  },
+  {
+   "id": 24,
+   "name": "GILL, NAVNEET",
+   "program": "Winter Operations",
+   "line": "A course about shovels. An honest one.",
+   "at": [
+    501.5,
+    -258.7
+   ],
+   "near": "yorkgate",
+   "area": "northyork"
+  },
+  {
+   "id": 25,
+   "name": "SINGH, GURPREET (No. 4)",
+   "program": "General Studies",
+   "line": "Studied, generally.",
+   "at": [
+    651.3,
+    -256.1
+   ],
+   "near": "garageN",
+   "area": "northyork"
+  },
+  {
+   "id": 26,
+   "name": "FERNANDO, DINUKA",
+   "program": "Marine Tourism",
+   "line": "The marina was a painting.",
+   "at": [
+    519.6,
+    -446.6
+   ],
+   "near": "plazaF",
+   "area": "northyork"
+  },
+  {
+   "id": 27,
+   "name": "KHAN, BILAL",
+   "program": "Fitness Leadership",
+   "line": "The gym was the stairs.",
+   "at": [
+    750.2,
+    -370.1
+   ],
+   "near": "petroN",
+   "area": "northyork"
+  },
+  {
+   "id": 28,
+   "name": "ALVAREZ, SOFIA",
+   "program": "Fashion",
+   "line": "Correct about your vest.",
+   "at": [
+    -612.9,
+    356.1
+   ],
+   "near": "chop",
+   "area": "mississauga"
+  },
+  {
+   "id": 29,
+   "name": "VERMA, KARAN",
+   "program": "Entrepreneurship",
+   "line": "Sold his textbook on day one. Best mark in class.",
+   "at": [
+    -706.8,
+    323.1
+   ],
+   "near": "plazaone",
+   "area": "mississauga"
+  },
+  {
+   "id": 30,
+   "name": "TRAN, MINH",
+   "program": "Baking",
+   "line": "Bakes at 3 a.m. now, for money. Win.",
+   "at": [
+    -935,
+    378
+   ],
+   "near": "lcbM",
+   "area": "mississauga"
+  },
+  {
+   "id": 31,
+   "name": "KAUR, PRABHJOT",
+   "program": "Office Administration",
+   "line": "Ran the whole office. Paid them to do it.",
+   "at": [
+    -937.3,
+    342.3
+   ],
+   "near": "dhabaM",
+   "area": "mississauga"
+  },
+  {
+   "id": 32,
+   "name": "MWANGI, FAITH",
+   "program": "International Trade",
+   "line": "Traded this for a bus pass.",
+   "at": [
+    -769.8,
+    -760.7
+   ],
+   "near": "estate",
+   "area": "caledon"
+  },
+  {
+   "id": 33,
+   "name": "SINGH, GURPREET (No. 5)",
+   "program": "Hotel Management (Advanced)",
+   "line": "A hotel was mentioned.",
+   "at": [
+    -1025.5,
+    -758.8
+   ],
+   "near": "exotic",
+   "area": "caledon"
+  },
+  {
+   "id": 34,
+   "name": "BROWN, STEVE",
+   "program": "Canadian Studies",
+   "line": "Born here. Enrolled by accident. Owes $16,000.",
+   "at": [
+    -885.8,
+    737.6
+   ],
+   "near": "golfO",
+   "area": "oakville"
+  },
+  {
+   "id": 35,
+   "name": "JOSHI, TANVI",
+   "program": "Animation",
+   "line": "This photo blinks if you look away.",
+   "at": [
+    -623.7,
+    753.5
+   ],
+   "near": "marinaO",
+   "area": "oakville"
+  },
+  {
+   "id": 36,
+   "name": "PETROV, IVAN",
+   "program": "Welding",
+   "line": "Came to weld. They gave him a group project.",
+   "at": [
+    1201.2,
+    255.9
+   ],
+   "near": "eastgate",
+   "area": "scarborough"
+  },
+  {
+   "id": 37,
+   "name": "SIDHU, AMRIT",
+   "program": "Agriculture",
+   "line": "From a farm. Paid $18,000 to look at a photo of one.",
+   "at": [
+    1335.4,
+    186.6
+   ],
+   "near": "plazaS",
+   "area": "scarborough"
+  },
+  {
+   "id": 38,
+   "name": "HAILE, SELAM",
+   "program": "Nursing Prep",
+   "line": "A nurse already. For nine years.",
+   "at": [
+    1469.4,
+    -10.7
+   ],
+   "near": "plazaL",
+   "area": "scarborough"
+  },
+  {
+   "id": 39,
+   "name": "LOPEZ, DIEGO",
+   "program": "Construction Safety",
+   "line": "The ceiling fell during the lecture.",
+   "at": [
+    1462.4,
+    329.8
+   ],
+   "near": "bluffs",
+   "area": "scarborough"
+  },
+  {
+   "id": 40,
+   "name": "SINGH, GURPREET (No. 6)",
+   "program": "Leadership",
+   "line": "Leader of the Gurpreets.",
+   "at": [
+    -852.1,
+    1106.1
+   ],
+   "near": "truckstop",
+   "area": "burlington"
+  },
+  {
+   "id": 41,
+   "name": "WONG, KA LAI",
+   "program": "Tourism",
+   "line": "Toured the campus in forty seconds.",
+   "at": [
+    -661.2,
+    1067.2
+   ],
+   "near": "marinaU",
+   "area": "burlington"
+  },
+  {
+   "id": 42,
+   "name": "BHATT, ISHAAN",
+   "program": "Philosophy of Business",
+   "line": "If a college closes and nobody refunds you, was there a college?",
+   "at": [
+    -764.7,
+    1368.5
+   ],
+   "near": "docks",
+   "area": "hamilton"
+  },
+  {
+   "id": 43,
+   "name": "SANTOS, BEA",
+   "program": "Caregiving",
+   "line": "Sent money home. Sent this to the lake.",
+   "at": [
+    -927,
+    1262.3
+   ],
+   "near": "beerH",
+   "area": "hamilton"
+  },
+  {
+   "id": 44,
+   "name": "GREWAL, SUKHI",
+   "program": "Aviation Management",
+   "line": "Can manage a plane. Emotionally.",
+   "at": [
+    -872.9,
+    1807.5
+   ],
+   "near": "winery",
+   "area": "stcatharines"
+  },
+  {
+   "id": 45,
+   "name": "SINGH, GURPREET (No. 7)",
+   "program": "Wine Appreciation",
+   "line": "Appreciated it.",
+   "at": [
+    -596.2,
+    1733.9
+   ],
+   "near": "fruit",
+   "area": "stcatharines"
+  },
+  {
+   "id": 46,
+   "name": "IDRIS, YUSUF",
+   "program": "Photography",
+   "line": "Took his own card photo. It is very good.",
+   "at": [
+    393.7,
+    1661.9
+   ],
+   "near": "skylook",
+   "area": "niagara"
+  },
+  {
+   "id": 47,
+   "name": "CHAUDHARY, NEHA",
+   "program": "Law Clerk",
+   "line": "Read the refund policy. Laughed for one minute.",
+   "at": [
+    494,
+    1868.1
+   ],
+   "near": "boatdock",
+   "area": "niagara"
+  },
+  {
+   "id": 48,
+   "name": "SINGH, GURPREET (No. 8)",
+   "program": "Border Studies",
+   "line": "Dropped here on the way to a field trip.",
+   "at": [
+    447.6,
+    1674.5
+   ],
+   "near": "dutyfree",
+   "area": "niagara"
+  },
+  {
+   "id": 49,
+   "name": "MULLER, ANNA",
+   "program": "Exchange Student",
+   "line": "Exchanged. For what, nobody can say.",
+   "at": [
+    1149.4,
+    1908.3
+   ],
+   "near": "cityhall",
+   "area": "buffalo"
+  },
+  {
+   "id": 50,
+   "name": "SINGH, GURPREET (No. 11)",
+   "program": "Hotel Management",
+   "line": "No. 9 and No. 10 have hotels now. Real ones.",
+   "at": [
+    1499,
+    1925.3
+   ],
+   "near": "stadium",
+   "area": "buffalo"
+  }
+ ]
+}
