@@ -17,7 +17,7 @@ Status: finished, waiting for feedback. Next up is Milestone 4 (Act 2, part 2: S
 - **Radio:** new spring lines and news about the missions, as text only.
 - **Leave the mission** is now a button in the pause menu. The mission waits for you.
 - Cars you walk away from are towed once you are far away. The newest three stay.
-- If a mission car is wrecked, the next one is a little tougher. Police bullets now hurt mission cars less, as crashes already did.
+- If a mission car is wrecked, the next one is a little tougher. Each retry after a wreck or an arrest also starts with one police star fewer (never below one). Police bullets now hurt mission cars less, as crashes already did.
 
 ### Milestone codes
 Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.

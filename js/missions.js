@@ -42,7 +42,7 @@
     /** keep: leave the checkpoint in the save, for quitting to the title */
     stop(keep) { this.halt(); this.clean(); this.now = null; if (!keep) this.G.save.check = null; }
     /** each wreck makes the next car a little tougher */
-    wreck(why) { if (this.now.dead) return; this.now.soft = Math.max(0.3, (this.now.soft || 1) * 0.75); this.fail(why); }
+    wreck(why) { if (this.now.dead) return; this.now.soft = Math.max(0.3, (this.now.soft || 1) * 0.75); const P = this.G.police; P.soft = { id: this.now.id, n: P.mercy() + 1 }; this.fail(why); }
     async fail(why) { if (!this.now || this.now.dead) return; const G = this.G; this.halt(); G.sound.play('failed'); G.ui.banner('Mission failed', why, 'Try again from the last checkpoint', 'fail', 2.8); G.busy = true; await G.sleep(2300); G.busy = false; if (this.now) this.retry(); }
     async retry(arms) { const G = this.G; G.police.clear(); if (!this.now) return; if (!this.now.dead) this.halt(); const c = this.cp || { i: 0 }; G.busy = true; await G.ui.wipe('Again', G.save.difficulty === 'hard' ? 'You chose this' : 'Nobody saw that', () => { this.clean(); G.fight.clear(); if (this.cp && this.cp.kit) G.fight.back(this.cp.kit); if (this.cp) this.restore(c.step, true); }); G.busy = false; this.play(this.cp ? c.i + 1 : 0); }
     done() {
