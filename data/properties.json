@@ -1,4 +1,226 @@
 {
-  "_about": "Places you can live. The basement comes free, at nine hundred a month. More to buy from Milestone 4.",
-  "basement": { "name": "The basement", "place": "basement", "rent": 900, "room": "basement", "sleep": true, "wardrobe": true, "about": "Seven guys, nineteen pairs of shoes, one window that opens on a wall." }
+  "_about": "Places you can live. since: the mission after which it opens. price: what it costs; pay: what the bank takes each game day (about 25 minutes) after a 20% deposit. rent.modes: who lives in the basement. raid: a crew that visits if it does not like you. Rooms are drawn in js/rooms.js and js/sets3.js.",
+  "terms": {
+    "down": 0.2,
+    "locks": 3,
+    "from": "Loon Bank",
+    "late": [
+      "Friendly reminder: your payment did not arrive. We love you.",
+      "Reminder: two payments did not arrive. We like you.",
+      "A man is on his way with a drill. We knew you."
+    ]
+  },
+  "homes": {
+    "basement": {
+      "name": "The basement",
+      "place": "basement",
+      "room": "basement",
+      "wipe": "$900 a month",
+      "about": "Seven guys, nineteen pairs of shoes, one window that opens on a wall.",
+      "cast": [
+        [
+          "bunty",
+          "bunty",
+          "bunty"
+        ],
+        [
+          "gurnoor",
+          "gurnoor",
+          "gurnoor"
+        ],
+        [
+          "harpreet",
+          "harpreet",
+          "harpreet"
+        ]
+      ],
+      "sleep": "Six other people are also asleep. Loudly."
+    },
+    "safehouse": {
+      "name": "The Scarborough safehouse",
+      "place": "safehouse",
+      "room": "safehouse",
+      "since": "m20",
+      "wipe": "Ree's couch, your bed",
+      "about": "One couch inside. One couch outside. Nobody will say why.",
+      "cast": [
+        [
+          "ree",
+          "ree",
+          "ree"
+        ],
+        [
+          "grey",
+          "grey",
+          "grey"
+        ]
+      ],
+      "sleep": "Ree sleeps with one eye open. It is looking at you."
+    },
+    "house": {
+      "name": "Mortgage Drive house",
+      "place": "house",
+      "room": "house",
+      "since": "m16",
+      "price": 120000,
+      "pay": 600,
+      "wipe": "Four bedrooms, one basement",
+      "about": "Your name is not on it. Your feet are.",
+      "sign": {
+        "sale": "FOR SALE\nSUNNY DHILLON\nAsk me how!\nAsk me anything!",
+        "sold": "SOLD!\nI CRIED!\nSunny Dhillon"
+      },
+      "pitch": [
+        "Four beds, one bath, and a basement with POTENTIAL. Potential for eight people!",
+        "You wrecked that man's cars. I respect that. Do you know what else is wrecked? RENTING.",
+        "The furnace is original! So is the smell! Heritage!"
+      ],
+      "gives": [
+        [
+          "Sleep and save",
+          "In a bed. With a frame."
+        ],
+        [
+          "Driveway for two cars",
+          "Park any car there and it is still there tomorrow."
+        ],
+        [
+          "A basement to rent",
+          "Be a good landlord, or be the other kind."
+        ]
+      ],
+      "after": "CONGRATULATIONS!!! You are a HOMEOWNER! The deed is in your cousin's name because of your STATUS. Is he talking to you? No? BEAUTIFUL house though!",
+      "rent": {
+        "modes": {
+          "none": {
+            "name": "Empty",
+            "about": "Just you, the furnace and an echo.",
+            "door": [
+              "Nobody answers. It is empty. You knocked on your own basement."
+            ]
+          },
+          "fair": {
+            "name": "Three students",
+            "day": 900,
+            "respect": 1,
+            "about": "Fair rent, real heat, a window that opens.",
+            "toast": "Three students move in. One of them cries at the thermostat.",
+            "door": [
+              "“Come in! We made chai! There is a chair for you!”",
+              "“The heat is ON. We keep checking. It keeps being on.”"
+            ],
+            "texts": [
+              [
+                "Your tenants",
+                "We fixed the tap ourselves and we left you samosas."
+              ],
+              [
+                "Your tenants",
+                "Rent is in the box, plus $40. It is a tip. Is that weird?",
+                40
+              ],
+              [
+                "Your tenants",
+                "Harman passed her road test!! We told her about the bingo zone."
+              ],
+              [
+                "Your tenants",
+                "Twenty-one degrees. We took a photo of it for our moms."
+              ]
+            ]
+          },
+          "slum": {
+            "name": "Eight students, bunk beds",
+            "day": 2700,
+            "respect": -2,
+            "feel": {
+              "priya": -1
+            },
+            "about": "Triple the money. You know exactly what this is.",
+            "toast": "Eight people move in. You remember all of their faces. They are your face.",
+            "door": [
+              "“Sir, there are eight of us and one kettle.”",
+              "“It is eleven degrees, sir. The furnace says ‘no’. It is written on it.”"
+            ],
+            "texts": [
+              [
+                "Your tenants",
+                "Sir the heat. Sir. The heat, sir."
+              ],
+              [
+                "Your tenants",
+                "Two of us sleep in shifts now. Is there a discount for shifts?"
+              ],
+              [
+                "Priya",
+                "Eight people, Pankaj? You counted mattresses once. You CRIED."
+              ],
+              [
+                "Your tenants",
+                "Someone put a coin in the washing machine and it gave us advice instead."
+              ]
+            ]
+          }
+        }
+      },
+      "raid": {
+        "crew": "flower_city",
+        "odds": 0.3,
+        "time": 210,
+        "from": "Bunty",
+        "texts": [
+          "Bro. There are three pink jackets on your lawn. They are not here for the lawn.",
+          "People at your house. Not the tenants. Meaner. Better shoes."
+        ],
+        "toast": "Flower City is at your house.",
+        "lost": "They emptied the rent box and rang the bell on the way out.",
+        "crewlooks": [
+          "flower1",
+          "flower2",
+          "flower3"
+        ],
+        "clubs": [
+          "hockey_stick",
+          null,
+          "stick"
+        ]
+      },
+      "sleep": "Eleven hours. In a bed. With a frame."
+    },
+    "condo": {
+      "name": "Harbourfront condo",
+      "place": "condo",
+      "room": "condo",
+      "since": "m20",
+      "price": 350000,
+      "pay": 1750,
+      "wipe": "450 square feet, all of them",
+      "about": "You used to deliver here. Now they deliver to you.",
+      "sign": {
+        "sale": "UNIT FOR SALE\nSUNNY DHILLON\n450 sq ft*\n*with door open",
+        "sold": "SOLD!\nI CRIED AGAIN!\nSunny Dhillon"
+      },
+      "pitch": [
+        "Lake view! You have to imagine the lake! There is a TOWER in front of it!",
+        "Four hundred and fifty square feet! That is almost FIVE hundred! Which is nearly a THOUSAND!",
+        "The bedroom is also the den, the closet and the hallway. OPEN CONCEPT!"
+      ],
+      "gives": [
+        [
+          "Sleep and save",
+          "Thirty-three floors above the slush."
+        ],
+        [
+          "A view",
+          "Of the other tower. A man there waves."
+        ],
+        [
+          "A boat slip",
+          "Empty until boats arrive, in the next milestone."
+        ]
+      ],
+      "after": "DOWNTOWN! You did it! The concierge asked if you were the delivery guy. I said NO, he is the RESIDENT. Then I cried again!",
+      "sleep": "The man in the other tower turned off his light too."
+    }
+  }
 }
