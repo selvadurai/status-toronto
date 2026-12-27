@@ -57,7 +57,7 @@
   "lift": ["The view is free. The parking was not.", "You can see your basement from here. It cannot see you.", "Somebody carved a phone number into this chair.", "India did not have this. India did not need this."],
   "teach": {
    "key": ["[{left}] and [{right}] turn. Hold [{up}] to tuck and go faster, [{down}] to brake.", "Hold [{jump}] to crouch. Let go at the very edge of a jump to fly.", "In the air: [{left}] [{right}] spin, [{up}] [{down}] flip, hold [{hit}] to grab. Let go of everything to land straight."],
-   "touch": ["Stick: left and right turn, push up to tuck and go faster, pull down to brake.", "Hold [Jump] to crouch. Let go at the very edge of a jump to fly.", "In the air: stick sideways spins, up or down flips, hold [Hit] to grab. Let go of everything to land straight."],
+   "touch": ["Stick: left and right turn, push up to tuck and go faster, pull down to brake.", "Hold [Jump] to crouch. Let go at the very edge of a jump to fly.", "In the air: stick sideways spins, up or down flips, hold [Grab]. Let go of everything to land straight."],
    "pad": ["Stick: left and right turn, up to tuck, down to brake.", "Hold [A] to crouch. Let go at the very edge of a jump to fly.", "In the air: stick sideways spins, up or down flips, hold [RT] to grab. Let go of everything to land straight."],
    "bike": "The bike goes by itself downhill. Push up for gas. The rest is the same: crouch, let go at the edge, fly."
   },
