@@ -1,5 +1,17 @@
 # Progress
 
+## Added after Milestone 8, on request
+
+Status: finished, waiting for feedback.
+
+- **No stars for stealing a plane or a helicopter.**
+- **Your body changes** (`js/body.js`, `data/body.json`). Food fills you up, and hours, running and fighting empty you. Eat on a full stomach and you gain weight; stay empty and you lose it. There are seven sizes, from Skin and bones to Extra large, and each one shows on the body, changes your running, punches and stamina, and gets you a message from Mom or Cousin. The phone has a page for it. Codes: `skinny`, `bulk`, `jacked`.
+- **Two gyms** (`js/gym.js`, `data/gym.json`): Iron Paratha on Queen Street in Brampton and The Sweat Lease on King Street. $15 a day, or $89 once for both. Treadmill (left, right, left, right), dumbbells and bench press (press on the green), and a ring with three partners in each gym. Strength makes your arms bigger, your punches harder and your frame wider. No police and no knockouts in the ring. Codes: `gym`, `gymtoronto`.
+- **Mog-offs** (`js/mog.js`, `data/mog.json`): on King Street, from 8 p.m. to 3 a.m. only. By day there is a sign. Five looksmaxxers wait there, one after another. The street makes a circle around you. Win by posing (your jaw, frame, eyes and clothes come from your weight, your strength, the face audit, your health and what you wear) or win with your fists. No police. When you win, a woman from the crowd walks over, and for the rest of the night she walks and drives with you and takes a selfie. Bianca, who runs a hair salon, also gives you her number, and can be called for dates from the next day. Code: `mogoff`.
+- **Vaanga Vaanga** (`js/vaanga.js`, `data/vaanga.json`): a Tamil restaurant beside the Scarborough subway station. Masala dosa, kothu roti, mutton rolls and filter coffee. Order at the counter or sit down, and what you ordered lands on your table. Scarborough opens at Mission 20; the code `dosa` takes you there in a second game. The signs are in Tamil and English, or only in English on a device without Tamil letters.
+
+Known limits: a full circle on King Street is heavy for a slow computer without a graphics card.
+
 ## Milestone 8: new streets, new enemies
 
 Status: finished, waiting for feedback. New things are spread over the whole game, from Milestone 1 to the last. Polish moved to Milestone 9.
