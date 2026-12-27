@@ -1,0 +1,190 @@
+{
+ "_about": "Everything that flies. needs: the mission that opens it. spots: where aircraft are parked, at is [across, out, turn] from the place, or apron for a numbered stand at an airport; rent is dollars, steal is stars, own means only if you bought it. jobs: the six flying lessons, made of the same steps as missions; places in them are metres. radar: how low you must fly over there without papers, and for how long they squint. air: Loonie Air.",
+ "needs": 26,
+ "lesson": 400,
+ "chute": 500,
+ "spots": [
+  {"place": "islandair", "apron": 0, "type": "prop", "rent": 400},
+  {"place": "islandair", "apron": 1, "type": "stunt", "rent": 700},
+  {"place": "islandair", "apron": 2, "type": "heli", "own": 1},
+  {"place": "airfieldBF", "apron": 0, "type": "cargo", "rent": 900},
+  {"place": "airfieldBF", "apron": 2, "type": "prop", "rent": 400},
+  {"place": "airfieldBF", "apron": 1, "type": "heli", "own": 1},
+  {"place": "padnews", "at": [0, 0, 0], "type": "newsheli", "steal": 2},
+  {"place": "padpolice", "at": [0, 0, 0], "type": "copheli", "steal": 3},
+  {"place": "padcasino", "at": [0, 0, 0], "type": "heli", "rent": 1500}
+ ],
+ "buy": [
+  {"type": "prop", "price": 95000, "about": "Yours forever. It waits at the island and in Buffalo.", "say": "You own a plane. The plane has questions."},
+  {"type": "stunt", "price": 160000, "about": "Rolls, loops, regret.", "say": "A stunt plane. Your insurance company just felt something."},
+  {"type": "heli", "price": 420000, "about": "Lands anywhere. Leaves faster.", "say": "A helicopter. Traffic is now something that happens to other people."}
+ ],
+ "radar": {
+  "low": 45,
+  "sec": 6,
+  "warn": "That is another country down there. Stay under 45 metres and their radar thinks you are a goose.",
+  "legal": "“Loonie one-two, welcome to the United States. Anything to declare?” You say no. It is true.",
+  "seen": ["They can see you", "Get low, get lost, or get home"]
+ },
+ "ferry": {
+  "title": "The ferry",
+  "lines": ["Ninety seconds. There is a snack bar. There is a line for the snack bar.", "A man took his bicycle, his kayak and his dog. For ninety seconds.", "The captain waved at the shore. It was close enough to shake hands."],
+  "wanted": "The ferry does not take people with that much police."
+ },
+ "desk": {
+  "title": "Island Airport",
+  "hello": "Captain Lorraine looks at you for a long time. “Six lessons. Four hundred each. If you die, no refunds. It is on the form.”",
+  "back": "“Still here. Good. So am I.”",
+  "done": "“You have your wings. Try to bring the rest back too.”",
+  "later": "One at a time.",
+  "shop": "The shop",
+  "chute": "Packed by a man called Steve. He is very careful.",
+  "haschute": "You have one. Jump out of anything with E.",
+  "owned": "Yours. Parked outside."
+ },
+ "won": ["WINGS", "PILOT", "Six lessons, one licence, almost no witnesses"],
+ "wonText": ["Captain Lorraine", "You can rent planes now. They come with a parachute. Read into that what you like."],
+ "say": {
+  "closed": "The ferry to the island starts after Mission 25. The captain is finding himself.",
+  "nowings": "There are four hundred buttons in here. Take the lessons at the Island Airport first.",
+  "poor": "That is %s. The plane can smell your bank balance.",
+  "rent": ["Bring it back with both wings. They count.", "The fuel gauge is broken. It says “maybe”.", "Seat belts are optional. Gravity is not."],
+  "steal": {"news": "The pilot was getting coffee. He is now live, on the ground.", "cop": "You just took the police’s helicopter. They would like it back.", "mil": "The army has noticed.", "any": "Somebody will miss that."},
+  "nochute": "That is %h metres. You do not have a parachute. Buy one at the Island Airport.",
+  "gotchute": "A parachute. It opens by itself if you forget. Steve thinks of everything.",
+  "dead": "The engine has retired. Press E to leave the building.",
+  "dead2": "The engine has retired. Aim for something soft.",
+  "wet": "The lake is not a runway",
+  "edge": ["Air traffic control says no. You turn around.", "That way is just more Ontario. You turn around."],
+  "crash": ["The insurance form asks “how”. There is not enough room.", "Technically, that was a landing."],
+  "roll": ["A roll. Somebody below spilled a coffee.", "Upside down, the city makes more sense."],
+  "loop": ["A loop. Your lunch did a smaller one.", "You met your own exhaust. It says hi."]
+ },
+ "jobs": [
+  {
+   "id": "fs1",
+   "odd": true,
+   "school": 1,
+   "noplanes": 1,
+   "tag": "Flight school",
+   "title": "The Ground",
+   "sub": "Most of the plane lives here",
+   "about": "Drive it. Do not fly it.",
+   "reward": 0,
+   "steps": [{"do": "plane", "id": "trainer", "type": "prop", "at": [545, 775, 1.5708]}, {"do": "check", "player": [545, 772, 1.5708]}, {"do": "plane", "id": "trainer", "type": "prop", "at": [545, 775, 1.5708], "wipe": false}, {"do": "chat", "lines": ["fs1_01", "fs1_02", "fs1_03"]}, {"do": "tip", "id": "plane", "sec": 9}, {"do": "gates", "car": "trainer", "r": 6, "text": "Roll through the rings. Slowly. Stay on the ground", "list": [[580, 1.8, 775], [620, 1.8, 775], [662, 1.8, 775], [700, 1.8, 775]]}, {"do": "touch", "car": "trainer", "at": [702, 775, 1.5708], "size": [14, 34], "text": "Now stop before the lake"}, {"do": "talk", "lines": ["fs1_04"]}]
+  },
+  {
+   "id": "fs2",
+   "odd": true,
+   "school": 1,
+   "noplanes": 1,
+   "tag": "Flight school",
+   "title": "Up",
+   "sub": "The other direction",
+   "about": "Take off, climb, keep breathing.",
+   "reward": 0,
+   "steps": [{"do": "plane", "id": "trainer", "type": "prop", "at": [545, 775, 1.5708]}, {"do": "check", "player": [545, 772, 1.5708]}, {"do": "plane", "id": "trainer", "type": "prop", "at": [545, 775, 1.5708], "wipe": false}, {"do": "tip", "id": "plane", "sec": 12}, {"do": "climb", "car": "trainer", "y": 25, "text": "Get fast, then climb", "lines": ["fs2_01"]}, {"do": "climb", "car": "trainer", "y": 80, "hold": 2, "text": "Climb to 80 metres and stay up there", "lines": ["fs2_02", "fs2_03"]}]
+  },
+  {
+   "id": "fs3",
+   "odd": true,
+   "school": 1,
+   "noplanes": 1,
+   "tag": "Flight school",
+   "title": "Seven Rings",
+   "sub": "She put them up herself",
+   "about": "Around the harbour and past the Tower.",
+   "reward": 0,
+   "steps": [{"do": "plane", "id": "trainer", "type": "prop", "at": [545, 775, 1.5708]}, {"do": "check", "player": [545, 772, 1.5708]}, {"do": "plane", "id": "trainer", "type": "prop", "at": [545, 775, 1.5708], "wipe": false}, {"do": "gates", "car": "trainer", "r": 17, "text": "Fly through the rings", "lines": ["fs3_01"], "mid": ["fs3_02"], "list": [[800, 45, 775], [960, 65, 705], [1010, 85, 560], [930, 100, 425], [760, 110, 365], [580, 115, 345], [390, 105, 385]]}, {"do": "talk", "lines": ["fs3_03"]}]
+  },
+  {
+   "id": "fs4",
+   "odd": true,
+   "school": 1,
+   "noplanes": 1,
+   "tag": "Flight school",
+   "title": "Down",
+   "sub": "The part people remember",
+   "about": "Land on the short runway with the long lake.",
+   "reward": 0,
+   "steps": [{"do": "plane", "id": "trainer", "type": "prop", "at": [60, 775, 1.5708], "y": 85, "speed": 36}, {"do": "check", "player": [545, 772, 1.5708]}, {"do": "plane", "id": "trainer", "type": "prop", "at": [60, 775, 1.5708], "y": 85, "speed": 36, "wipe": false}, {"do": "touch", "car": "trainer", "at": [629, 775, 1.5708], "size": [20, 196], "text": "Slow down, come down, and stop on the runway", "lines": ["fs4_01", "fs4_02"], "miss": "That was not the runway. It was near the runway."}, {"do": "talk", "lines": ["fs4_03"]}]
+  },
+  {
+   "id": "fs5",
+   "odd": true,
+   "school": 1,
+   "noplanes": 1,
+   "tag": "Flight school",
+   "title": "The Other Kind",
+   "sub": "No wings. No problem. Some problem",
+   "about": "A helicopter. Hover, then land on a mark.",
+   "reward": 0,
+   "steps": [{"do": "plane", "id": "trainer", "type": "heli", "at": [640, 775, 1.5708]}, {"do": "check", "player": [640, 772, 1.5708]}, {"do": "plane", "id": "trainer", "type": "heli", "at": [640, 775, 1.5708], "wipe": false}, {"do": "tip", "id": "heli", "sec": 12}, {"do": "hover", "car": "trainer", "at": [690, 775], "y": [12, 26], "r": 9, "sec": 6, "text": "Hover between the two rings", "lines": ["fs5_01", "fs5_02"]}, {"do": "gates", "car": "trainer", "r": 14, "text": "Once around the harbour", "list": [[800, 40, 740], [760, 45, 650], [600, 45, 660]]}, {"do": "touch", "car": "trainer", "at": [592, 775, 1.5708], "size": [16, 22], "text": "Land in the middle of the island runway"}, {"do": "talk", "lines": ["fs5_03"]}]
+  },
+  {
+   "id": "fs6",
+   "odd": true,
+   "school": 1,
+   "noplanes": 1,
+   "tag": "Flight school",
+   "title": "The Exam",
+   "sub": "Two rolls, one loop, one landing",
+   "about": "The stunt plane. She has eaten.",
+   "reward": 0,
+   "steps": [{"do": "plane", "id": "trainer", "type": "stunt", "at": [545, 775, 1.5708]}, {"do": "check", "player": [545, 772, 1.5708]}, {"do": "plane", "id": "trainer", "type": "stunt", "at": [545, 775, 1.5708], "wipe": false}, {"do": "climb", "car": "trainer", "y": 60, "text": "Climb to 60 metres", "lines": ["fs6_01", "fs6_02"]}, {"do": "tip", "id": "trick", "sec": 14}, {"do": "tricks", "car": "trainer", "roll": 2, "loop": 1, "text": "Two rolls and one loop"}, {"do": "gates", "car": "trainer", "r": 18, "time": 75, "text": "Three rings, quickly", "fail": "She has started a crossword", "list": [[250, 70, 760], [60, 60, 775], [-120, 55, 780]]}, {"do": "touch", "car": "trainer", "at": [629, 775, 1.5708], "size": [20, 196], "text": "Turn around and land on the runway"}, {"do": "talk", "lines": ["fs6_03"]}]
+  }
+ ],
+ "air": {
+  "since": "m28",
+  "us": ["airfieldBF"],
+  "ports": ["airport", "islandair", "airfieldBF"],
+  "times": [7, 11, 15, 19],
+  "delay": 0.18,
+  "names": {"airport": "Pearson", "islandair": "the island", "airfieldBF": "Buffalo"},
+  "routes": {"airport": ["airfieldBF", "islandair"], "islandair": ["airfieldBF", "airport"], "airfieldBF": ["airport", "islandair"]},
+  "title": "Loonie Air",
+  "slogan": "We land most days.",
+  "closed": "Loonie Air starts flying to Buffalo after Mission 28. They are still painting the plane. It is still flying.",
+  "wanted": "The computer says you are wanted. By everyone. No boarding pass.",
+  "nopapers": "No papers, no boarding pass. They gave you your money back. Then they apologized. Then they called someone.",
+  "hello": ["It is a domestic flight. Please stop asking.", "Window, aisle or wing?", "Your bag is fine. Your bag is judging us.", "The pilot has slept. Mostly."],
+  "tickets": [
+   {"name": "Basic", "price": 180, "about": "Middle seat. No bag. The pretzel is $9.", "board": "You are in the middle. Both elbows are taken."},
+   {"name": "Regular", "price": 320, "about": "A window, with the Falls in it.", "board": "Window seat. Somebody else’s nose print is on it."},
+   {"name": "First class", "price": 1200, "about": "The same seat. With a curtain.", "board": "They closed the curtain. You can hear the pretzels."}
+  ],
+  "sec": {
+   "title": "Security",
+   "say": "Anything sharp, loud or explosive in there, sir?",
+   "lock": ["Leave them in a free locker", "They wait for you at Duty Free-ish and at every desk. Nobody asks."],
+   "walk": ["Walk through anyway", "It is a metal detector. You are mostly metal."],
+   "locked": "Locked up. Your weapons wait in the locker at Duty Free-ish by the bridge.",
+   "caught": ["That is not a hair dryer", "They kept everything. They would like to keep you"]
+  },
+  "weather": ["Snow, fog, or a goose. They are still deciding.", "The runway is wet. The runway is in a lake."],
+  "crew": ["Crew shortage. The pilot is also the crew. He is at lunch.", "Someone lost the stairs."],
+  "landed": ["You have landed. Please pretend that was normal.", "Local time is the same time. That is how close it is."],
+  "pretzel": "The pretzel cart. Nine dollars. You look at the pretzel. The pretzel looks away.",
+  "curtain": "Behind the curtain: the same pretzel, on a plate.",
+  "pa": [
+   ["“Welcome to Loonie Air flight one. There is only one.”", "“Please turn off your phones, or do not, I am not your mother.”"],
+   ["“On your left, a lake. On your right, also that.”", "“We have reached our cruising height. It is not very high.”"],
+   ["“Those are the Falls. We are going to go around them.”", "“Please fasten your seat belts. This country is about to become another one.”"]
+  ]
+ },
+ "bag": {
+  "who": "nervous",
+  "title": "Carry-On",
+  "text": "“Friend. You look honest. Could you take this bag to the other side? My cousin will meet you. Do not shake it. Do not listen to it.”",
+  "yes": "Take the bag",
+  "tell": "Report the bag",
+  "no": "Walk away",
+  "took": "You have a bag now. It is warm. Fly somewhere across the border with it.",
+  "reward": 500,
+  "told": ["It was forty-one jars of achaar. They gave you $500 and one jar. The man is fine. The achaar is not.", "It was a live lobster in a small coat. You did the right thing. The lobster disagrees."],
+  "risk": 0.25,
+  "pay": 4500,
+  "safe": ["It was cheese curds. All of it. The cousin cried.", "The cousin opened it, nodded and drove away. You will never know."],
+  "caught": [["Forty kilos of undeclared cheese", "It has its own dog now"], ["It was ticking. It was a clock", "A very illegal clock"]]
+ }
+}

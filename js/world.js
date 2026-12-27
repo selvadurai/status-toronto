@@ -122,7 +122,7 @@
     /** what you would stand on here: ground, road deck, or the top of something low. y: your feet now. */
     ground(x, z, y = 0) {
       const isle = this.map.isle(x, z); let h = this.map.inLake(x, z) ? -3.2 : isle === null ? 0 : isle; const d = this.map.deck(x, z, y); if (d !== null && d > h) h = d;
-      for (const o of this.near(x, z)) if (!o.off && o.top < 50 && o.top > h && o.top <= y + 0.45 && World.inside(o, x, z, 0.12)) h = o.top;
+      for (const o of this.near(x, z)) { if (o.off) continue; const t = o.top === 99 ? (o.r === undefined ? 13 : 8) : o.top; if (t > h && t <= y + 0.45 && World.inside(o, x, z, 0.12)) h = t; }
       return h;
     }
     /** ground height for the camera: roads and land only */

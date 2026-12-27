@@ -4,7 +4,7 @@
   'use strict';
   const T = THREE, ST = window.ST, { clamp } = ST, PI = Math.PI, STOP = { stop: true };
   class Missions {
-    constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs, ...ST.raceDefs(G.data.streets)].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
+    constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs, ...G.data.air.jobs, ...ST.raceDefs(G.data.streets)].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
     // ---------------------------------------------------------------- before a mission
     get next() { const s = this.G.save; return Object.values(this.defs).find((m) => m.number === s.mission && !s.missions.includes(m.id)) || null; }
     /** the mission standing on a corner somewhere, waiting for you */
@@ -51,7 +51,7 @@
     update(dt) {
       if (!this.now) return; for (const w of this.waits.slice()) { if (!this.waits.includes(w)) continue; let r = false; r = w.test(dt); if (r) { const i = this.waits.indexOf(w); if (i >= 0) this.waits.splice(i, 1); w.ok(r); } }
       this.marking(dt); if (!this.now) return; const G = this.G, o = G.jobs.list.find((q) => !q.free); if (o && o.time && !(G.dlg && G.dlg.lock)) { o.time -= dt; if (o.time <= 0) { o.time = 0; this.fail('Out of time'); return; } } if (this.lessonT) { this.lessonT -= dt; if (this.lessonT <= 0) this.unlesson(); }
-      if (this.lessonDone && this.heard[this.lessonDone]) { this.lessonDone = null; G.ui.taught(); this.lessonOn = null; } const car = G.player.car, mine = car && Object.values(this.cars).includes(car); if (mine && car.hp <= 0) this.wreck(car.bike ? 'You broke the bike' : 'You broke the car'); else if (mine && car.sunk && !car.bike) this.fail('The lake is not a shortcut');
+      if (this.lessonDone && this.heard[this.lessonDone]) { this.lessonDone = null; G.ui.taught(); this.lessonOn = null; } const car = G.player.car, mine = car && Object.values(this.cars).includes(car); if (mine && car.hp <= 0) this.wreck(car.bike ? 'You broke the bike' : car.spec.air ? 'You broke the aircraft. It is several aircraft now' : 'You broke the car'); else if (mine && car.sunk && !car.bike) this.fail('The lake is not a shortcut');
     }
     lesson(id) { const G = this.G, t = G.controls.lesson(id), L = G.data.lessons[id]; if (!t) return; G.ui.teach(t); this.lessonOn = id; this.lessonDone = L.done; this.lessonT = L.sec || 0; }
     unlesson() { if (this.lessonOn) this.G.ui.teach(null); this.lessonOn = this.lessonDone = null; this.lessonT = 0; }

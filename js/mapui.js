@@ -14,7 +14,7 @@
     /** where the mission or job wants you: { x, z, y, kind } or null */
     get target() { return this.G.goal || (this.way ? { ...this.way, kind: 'way' } : null); }
     replan(force) {
-      const g = this.target, P = this.G.focus; if (!g || this.G.indoors) { this.nav = null; this.ribbon.visible = false; return; } if (this.G.player.car && this.G.player.car.spec.boat) { this.nav = { x: g.x, z: g.z, kind: g.kind, sea: 1, pts: [[P.x, P.z], [g.x, g.z]], from: 1 }; this.ribbon.visible = false; return; } if (this.nav && this.nav.sea) this.nav = null; const same = this.nav && Math.hypot(this.nav.x - g.x, this.nav.z - g.z) < 2 && this.nav.kind === g.kind; if (same && !force) { const o = this.offRoute(P); if (o < 26) { this.trim(P); return; } }
+      const g = this.target, P = this.G.focus; if (!g || this.G.indoors) { this.nav = null; this.ribbon.visible = false; return; } if (this.G.player.car && (this.G.player.car.spec.boat || this.G.player.car.spec.air)) { this.nav = { x: g.x, z: g.z, kind: g.kind, sea: 1, pts: [[P.x, P.z], [g.x, g.z]], from: 1 }; this.ribbon.visible = false; return; } if (this.nav && this.nav.sea) this.nav = null; const same = this.nav && Math.hypot(this.nav.x - g.x, this.nav.z - g.z) < 2 && this.nav.kind === g.kind; if (same && !force) { const o = this.offRoute(P); if (o < 26) { this.trim(P); return; } }
       const pts = this.map.route(P.x, P.z, g.x, g.z); this.nav = { x: g.x, z: g.z, kind: g.kind, pts }; this.weave(); this.trim(P);
     }
     offRoute(P) { let b = 1e9; const L = this.nav.pts; for (let i = 1; i < L.length; i++) b = Math.min(b, ST.segDist(L[i - 1][0], L[i - 1][1], L[i][0], L[i][1], P.x, P.z)[0]); return b; }

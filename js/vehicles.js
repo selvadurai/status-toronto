@@ -16,6 +16,7 @@
     const f = v * (S.length - 1), i = Math.min(S.length - 2, Math.floor(f)), t = f - i, a = S[i], b = S[i + 1], q = (k) => lerp(a[k], b[k], t), ang = u * PI * 2;
     return [q(1) * soft(Math.cos(ang), sq), q(0), (q(2) + q(3)) / 2 + ((q(3) - q(2)) / 2) * soft(Math.sin(ang), sq)];
   }, n, S.length - 1, false);
+  ST.loft = loft;
   const box = (x, y, z, w, h, d, c, o = {}) => part(G.box(1, 1, 1), c, { p: [x, y, z], s: [w, h, d], ...o });
   const lamp = (x, y, z, w, h, c, glow) => part(G.ball(1, 10, 8), c, { p: [x, y, z], s: [w, h, 0.05], glow, ol: 0.5 });
 
@@ -101,8 +102,8 @@
       for (const v of this.list) {
         const d = Math.hypot(v.pos.x - cam.x, v.pos.z - cam.z); const inIt = d < 9 && cam.y < v.pos.y + v.spec.size[2] + 0.2 && v.gap(cam.x, cam.z) < 0.25; /* a bus drove through the camera */ v.mesh.visible = d < 420 && !inIt; v.line.visible = d < 120 && !inIt; if (d > 260) continue; v.root.updateMatrixWorld();
         const M = v.bike ? this.thin : this.tyres, max = v.bike ? 40 : MAX * 5; for (const [x, z, R, st] of v.wheels) { const i = v.bike ? k : n; if (i >= max) break; m.makeRotationX(v.spin / R); if (st) m.premultiply(q.makeRotationY(-v.steer * 0.5)); m.scale(_p.set(v.bike ? R * (v.spec.fat || 1) : R * (R > 0.4 ? 0.62 : 0.58), R, R)); m.setPosition(x, R, z); m.premultiply(v.chassis.matrixWorld); M.setMatrixAt(i, m); if (v.bike) k++; else n++; }
-        const lit = (night > 0.2 || this.w.grey > 0.6) && (v.driver || v.on); if (lit && d < 140) { const L = v.spec.size[0] / 2, f = v.bike ? 6 : 11; m.makeScale(v.bike ? 2.6 : v.spec.size[1] * 2.6, 1, f); m.setPosition(0, 0.1, L + f / 2 - 0.1); m.premultiply(v.root.matrixWorld); this.beam.setMatrixAt(b++, m); }
-        if (v.braking && !v.bike && d < 160) { const [L, W, H] = v.spec.size, big = H > 2.6; for (const s of [-1, 1]) { m.makeScale(0.17, 0.11, 0.05); m.setPosition(s * W * 0.38, big ? 0.95 : 0.26 + (v.spec.lift || 0) + 0.42, -L / 2 - 0.03); m.premultiply(v.chassis.matrixWorld); this.brake.setMatrixAt(r++, m); } }
+        const lit = (night > 0.2 || this.w.grey > 0.6) && (v.driver || v.on) && !v.spec.air; if (lit && d < 140) { const L = v.spec.size[0] / 2, f = v.bike ? 6 : 11; m.makeScale(v.bike ? 2.6 : v.spec.size[1] * 2.6, 1, f); m.setPosition(0, 0.1, L + f / 2 - 0.1); m.premultiply(v.root.matrixWorld); this.beam.setMatrixAt(b++, m); }
+        if (v.braking && !v.bike && !v.spec.air && d < 160) { const [L, W, H] = v.spec.size, big = H > 2.6; for (const s of [-1, 1]) { m.makeScale(0.17, 0.11, 0.05); m.setPosition(s * W * 0.38, big ? 0.95 : 0.26 + (v.spec.lift || 0) + 0.42, -L / 2 - 0.03); m.premultiply(v.chassis.matrixWorld); this.brake.setMatrixAt(r++, m); } }
       }
       for (const [i, c] of [[this.tyres, n], [this.thin, k], [this.beam, b], [this.brake, r]]) { i.count = c; i.instanceMatrix.needsUpdate = true; if (i.line) i.line.count = c; } this.beam.material.opacity = clamp(night + this.w.grey * 0.4, 0, 0.85);
     }
@@ -112,7 +113,7 @@
     constructor(fleet, id, o) {
       const S = (this.spec = fleet.data.types[id]), paints = S.paint || fleet.data.paint; this.fleet = fleet; this.w = fleet.w; this.id = id; this.bike = !!S.bike; this.open = !!(S.bike || S.boat); this.color = o.color !== undefined ? o.color : hex(paints[(Math.random() * paints.length) | 0]);
       this.root = new T.Group(); this.chassis = new T.Group(); this.root.add(this.chassis); this.geo = bodyGeo(id, S, this.color); this.mesh = new T.Mesh(this.geo, ST.mat.car); this.line = new T.Mesh(this.geo, this.bike ? ST.mat.inkThin : ST.mat.inkCar); this.mesh.castShadow = this.mesh.receiveShadow = true; this.chassis.add(this.mesh, this.line);
-      if (!this.open) { const s = new T.Mesh(G.box(1, 0.02, 1), Vehicle.shadowMat || (Vehicle.shadowMat = new T.MeshBasicMaterial({ color: 0x1a1420, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -40 }))); s.scale.set(S.size[1] * 0.95, 1, S.size[0] * 0.95); s.position.y = 0.03; s.renderOrder = 1; this.root.add(s); }
+      if (!this.open) { const s = new T.Mesh(G.box(1, 0.02, 1), Vehicle.shadowMat || (Vehicle.shadowMat = new T.MeshBasicMaterial({ color: 0x1a1420, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -40 }))); s.scale.set(S.size[1] * 0.95, 1, S.size[0] * 0.95); s.position.y = 0.03; s.renderOrder = 1; this.root.add(s); this.shade = s; } if (S.air) ST.airframe(this);
       this.wheels = WHEELS(S); this.pos = new V3(); this.yaw = 0; this.vel = new V3(); this.spin = 0; this.steer = 0; this.vy = 0; this.hp = 100; this.lean = 0; this.pitch = 0; this.roll = 0; this.av = 0; this.top = S.top / 3.6; this.driver = null; this.on = false; this.hurt = 0; this.hw = S.size[1] / 2; this.hl = S.size[0] / 2;
       const n = Math.max(2, Math.ceil(S.size[0] / S.size[1])); this.circles = Array.from({ length: this.bike ? 1 : n }, (_, i) => (this.bike ? 0 : lerp(-this.hl + this.hw * 0.92, this.hl - this.hw * 0.92, i / (n - 1)))); fleet.scene.add(this.root); if (o.x !== undefined) this.place(o.x, o.z, o.yaw || 0, o.y);
     }

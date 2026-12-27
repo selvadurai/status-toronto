@@ -8,6 +8,8 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "lorraine": {"build": "woman2", "skin": "#e8b48c", "hair": {"style": "bob", "color": "#e6e1d6"}, "top": {"color": "#6b4a2f", "collar": "#e9dcc0", "zip": "#d9d3c4"}, "bottom": {"color": "#3a3f36"}, "feet": {"kind": "boots", "color": "#3a2418", "sole": "#1f1c1b"}, "extras": {"headset": "#2b2b30", "shades": "#232126", "scarf": "#d3323a"}, "mood": "calm"},
+    "nervous": {"build": "man", "skin": "#f0c8a0", "hair": {"style": "bald", "color": "#3a2c22"}, "top": {"color": "#c9b58a", "collar": "#f3f1ea", "tie": "#7a2f3a"}, "bottom": {"color": "#5a5046"}, "feet": {"kind": "boots", "color": "#2b2523", "sole": "#1a1715"}, "extras": {"glasses": "#3a2c22"}, "mood": "worry"},
     "robe1": {"build": "big", "skin": "#c98a5e", "hair": {"style": "slick", "color": "#1d1512"}, "top": {"color": "#f3b8c8", "coat": 0.95, "vneck": "#fffaf0", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {"shades": 1}, "mood": "mean", "beard": {"color": "#1d1512", "full": 1}},
     "robe2": {"build": "slim", "skin": "#e8b894", "hair": {"style": "curly", "color": "#5a3a1c"}, "top": {"color": "#8fc2cf", "coat": 0.95, "vneck": "#e8b894", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {}, "mood": "mean"},
     "robe3": {"build": "man", "skin": "#7a4a2c", "hair": {"style": "bald", "color": "#1d1512"}, "top": {"color": "#fbf1d8", "coat": 0.95, "vneck": "#fffaf0", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {}, "mood": "mean", "beard": {"color": "#1d1512"}},
@@ -218,6 +220,8 @@
     }
   },
   "voices": {
+    "lorraine": {"name": "Captain Lorraine", "rate": 5},
+    "nervous": {"name": "A nervous man", "rate": 9},
     "robe1": {"name": "Man in a bathrobe", "rate": 6},
     "dot": {"name": "Dot", "rate": 5},
     "moose": {"name": "Moose", "rate": 5},

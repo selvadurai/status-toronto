@@ -11,6 +11,8 @@
   "full": "You need Mission %n for that, and all three save slots are full. Try it from a game that is far enough."
  },
  "visits": [
+    {"codes": ["fly", "flying", "pilot", "wings", "plane", "helicopter", "island"], "gift": "air", "at": "islandair", "back": 3, "needs": 27, "from": "milestone6", "title": "Pilot", "text": "Wings, a parachute, two planes and a helicopter. They are parked outside. Nobody taught you to land."},
+    {"codes": ["loonieair", "flights", "airplane"], "at": "airport", "back": 3, "needs": 27, "from": "milestone6", "flag": "flights", "title": "Loonie Air", "text": "The desk is inside the doors. Buffalo is fifteen seconds away. The snack costs $9."},
   {
    "codes": ["gotrain", "train", "went", "wenttrain"],
    "at": "wentB",
