@@ -75,6 +75,7 @@
   }
  },
  "visits": [
+  {"codes": ["casaloma", "castleloma", "castle", "loma"], "at": "casaloma", "back": 2, "hour": 13, "title": "Casa Loma", "text": "A real castle. The front door is ahead. In the library, do not pull the book that says NOT A LEVER."},
     {"codes": ["chinatown", "spadina"], "at": "chinagate", "back": 2, "hour": 17, "title": "Chinatown", "text": "The gate, the market, the bakery and the dumpling house. Bring cash. Bring appetite."},
     {"codes": ["dumplings", "moongate"], "at": "moon", "back": 2, "hour": 18, "title": "Moon Gate Dumplings", "text": "Sit and eat, or try The Fifty."},
     {"codes": ["village", "thevillage", "church"], "at": "rainbow", "back": 2, "hour": 18, "title": "The Village", "text": "Rainbow crosswalks, a cafe with outlets, a pub with trivia and a court with sequins."},

@@ -1,0 +1,100 @@
+{
+ "_about": "Casa Loma. Words for the outside, the ticket, the four rooms and the tower. cast: who stands in a room (at: a spot in js/castle.js, when: 'night' or 'day' if only then).",
+ "name": "CASA LOMA",
+ "gate": "ONE CASTLE\nONE OWNER\nZERO DOLLARS LEFT\nEst. 1914 · Lost 1923",
+ "crest": "MORE ROOMS THAN FRIENDS",
+ "stable": "THE GLASS HOUSE",
+ "statue": "SIR REGINALD OVERSPENT, WITH LUGGAGE",
+ "garden": "ROSE GARDEN\nPlease do not propose.\nWe have a wedding inside.",
+ "ticket": {
+  "label": "Go into the castle",
+  "title": "Casa Loma",
+  "lead": ["“Ninety-eight rooms. The man who built it could pay the heating in four of them.”", "“Welcome to the castle. It is the only house in Toronto that got cheaper.”", "“Adults forty dollars. Knights forty dollars. Kings pay the property tax.”"],
+  "price": 40,
+  "pay": "Buy a ticket: %s",
+  "bluff": "“I am the groom's cousin”",
+  "no": "Not today",
+  "poor": "“Forty dollars. The last man who could not pay also lost his castle.”",
+  "stars": "“We do not hide people with sirens. That is what the tunnel is for. What tunnel?”",
+  "lucky": "“Which groom?” You point at everybody. It works. It always works.",
+  "caught": "“The groom has no cousin.” You were doing so well.",
+  "again": "“You again. Which groom is it now?” Try tomorrow, or forty dollars."
+ },
+ "hall": {
+  "lib": "LIBRARY",
+  "glassdoor": "GLASS HOUSE",
+  "desk": "TICKETS $40\nREGRET: free",
+  "glass": "“HE COULD NOT AFFORD THIS WINDOW”",
+  "stairs": "TOWER: 204 STEPS\nThe lift is on the 98-year plan",
+  "knight": "SIR GARY\nDo not shake hands",
+  "fire": "SIR REGINALD OVERSPENT\nBuilt a castle: 1914\nGot the tax bill: 1914",
+  "golib": "Library",
+  "goglass": "Glass House",
+  "climb": "Climb the tower",
+  "organ": "Play the organ",
+  "organsay": ["One note. Dust. Somewhere, a bat resigns.", "You play the only song you know. The knights stand for it. They were standing.", "Forty pipes, and it still sounds like the subway."],
+  "throne": "Sit on the throne",
+  "thronesay": ["It is hard, cold, and it makes you feel taxed. So this is power.", "You sit. Nobody bows. A man asks if you work here.", "PJ the First. Ruler of one chair. For nine seconds."],
+  "shake": "Shake hands with the knight",
+  "shakesay": ["Clank. The hand comes off. You put it back. You leave fast, but slowly.", "Firm grip. No eye contact. He would do well on King Street.", "There is a coupon in the glove. It expired in 1931."],
+  "cast": [
+   {"id": "ticket", "look": "castleclerk", "at": "ticket", "arms": "hold", "say": ["Ninety-eight rooms and one key. Guess who lost it.", "He lived here nine years. Then the city raised the property tax. People cry at that part. Homeowners.", "The gift shop is closed. We sold it. To pay for the castle."]},
+   {"id": "guide", "look": "castleguide", "at": "guide", "arms": "point", "say": ["On your left, wood. On your right, more wood. Under your feet, the debt.", "The horses had marble stalls. The staff had one bathroom. The horses signed no petition.", "Is there a secret passage? No. And please do not pull the books in the library.", "The tower has the best view in the city. It is 204 steps. I have never seen it."]},
+   {"id": "va", "look": "castletourist", "at": "a", "arms": "phone", "say": ["I came from Hamilton to see a castle. We have steel mills. They are bigger. And warmer.", "Which one is the bathroom? I opened six doors. Five were closets. One was a wedding."]},
+   {"id": "vb", "look": "castlevisitor", "at": "b", "arms": "point", "say": ["Seventeen fireplaces and I still have my coat on.", "My landlord calls my unit “castle style.” Now I understand. No heat.", "Imagine the rent. No. Do not imagine the rent."]},
+   {"id": "vc", "look": "castlestudent", "at": "c", "arms": "talk", "when": "day", "say": ["I am writing my thesis on this staircase. Four years. It is a good staircase.", "They film everything here. Last week I was a dead monk. It paid better than teaching."]},
+   {"id": "ghost", "look": "castleghost", "at": "ghost", "arms": "up", "when": "night", "say": ["Oooooh. I am the ghost of Sir Reginald. Two shows a night, dental included.", "Do I look dead? Thank you. I also drive for RYDR.", "I haunt from ten to five. Then the REAL one starts. Joke. Mostly.", "He walks the halls, looking for one thing: a lower interest rate."]}
+  ]
+ },
+ "library": {
+  "pull": "Pull",
+  "go": "Go behind the shelf",
+  "bill": "PROPERTY TAX\n1923\nNO",
+  "slate": "“VAMPIRE LANDLORD 4”\nSCENE 9 TAKE 61",
+  "books": [
+   {"title": "HOW TO BE HUMBLE", "say": "It is not a book. It is a box with a mirror in it."},
+   {"title": "NOT A LEVER", "door": 1, "say": "Click. Something heavy moves. A wall of books swings open. He really did not want to meet the bank."},
+   {"title": "TAX LAW\n(NEVER OPENED)", "say": "The pages are still stuck together. That explains everything."}
+  ],
+  "cast": [
+   {"id": "director", "look": "castledirector", "at": "director", "arms": "point", "say": ["Quiet! We are shooting “Vampire Landlord 4.” He only comes in if you sign the lease.", "Take sixty-one. More hunger! You want his blood AND his deposit!", "This castle has played a school, a bank, a prison and Boston. It has never played Toronto."]},
+   {"id": "star", "look": "castlevampire", "at": "star", "arms": "cross", "say": ["I do not drink blood. I take first and last month. It is worse.", "The cape is rented. The teeth are mine.", "In part five I move to Vancouver. It was too scary for the studio."]},
+   {"id": "reader", "look": "castlereader", "at": "reader", "arms": "hold", "say": ["Ten thousand books. They were bought by the metre.", "He ran out of money in the middle of a shelf. You can see it. It goes from Shakespeare to phone books.", "That one is not a lever. It says so. I trust signs."]}
+  ]
+ },
+ "tunnel": {
+  "wall": "TO WHOM IT MAY CONCERN:\nI was never here.\nTell the bank I moved.\n— Reg",
+  "read": ["Day 40. The tax man is still upstairs. He has started using my bath.", "Under it, in fresh pen: “Same. — Unit 1404”"],
+  "up": "UP: FLOWERS",
+  "climb": "Climb up",
+  "chest": "Open the chest",
+  "gold": 2500,
+  "respect": 10,
+  "found": "Rainy day money",
+  "foundsub": "+%s",
+  "foundtext": "It rained in 1923. He forgot where he put it."
+ },
+ "glass": {
+  "sign": "PRIYA & GREG · FOREVER (UNTIL 6 PM)",
+  "table": "GUESTS ONLY. WE COUNTED THE SAMOSAS",
+  "pot": "DO NOT MOVE\nTHIS POT",
+  "look": "Move the pot",
+  "eat": "Eat like a guest",
+  "full": "The woman with the clipboard is watching the samosas. And you. Tomorrow.",
+  "eaten": ["Two samosas, one cake, one speech. You cried at the speech. Health up.", "You take three. You nod at an uncle. The uncle nods back. You are family now. Health up.", "The cake cost nine thousand dollars. It tastes like eleven. Health up."],
+  "cast": [
+   {"id": "bride", "look": "castlebride", "at": "bride", "arms": "hold", "say": ["Forty-five minutes. That is what a castle costs. Forty-five minutes of it.", "Are you from his side? You look like his side.", "I said I wanted something small. My mother heard “castle.”"]},
+   {"id": "groom", "look": "castlegroom", "at": "groom", "arms": "hold", "say": ["I just met four hundred cousins. Are you new?", "We could have had a down payment. We have a swan made of ice. It is melting. So am I.", "I do not know the steps. Nobody told me there were steps."]},
+   {"id": "priest", "look": "castleofficiant", "at": "priest", "arms": "talk", "say": ["Do you take this parking ticket? Sorry. Wrong paper.", "I do nine a day here. I know the word “forever” in fourteen languages."]},
+   {"id": "planner", "look": "castleplanner", "at": "planner", "arms": "phone", "say": ["You are standing in the 4:15. The 5:00 is already in the bushes.", "If the uncle dances now we lose the cake. If we lose the cake we lose the castle.", "Smile, move, smile, move. That is love."]},
+   {"id": "uncle", "look": "castleuncle", "at": "uncle", "arms": "wide", "say": ["Beta! Whose son are you? Never mind. Eat.", "In my day the wedding was seven days. Now it is one invoice.", "I will make a speech. They said no. I will make a speech."]},
+   {"id": "aunt", "look": "castleaunt", "at": "aunt", "arms": "cup", "say": ["She married a Greg. We checked. He is a good Greg.", "And you? Single? Stand there. Do not move. I have a photo to send."]}
+  ]
+ },
+ "tower": {
+  "title": "204 steps",
+  "steps": ["Step 90: you miss your basement.", "Step 140: a pigeon passes you. It is not even flying.", "Step 200: you can hear your own phone bill."],
+  "down": "Go back down (204 steps)",
+  "view": ["The whole city, all the way to the lake. Every light is somebody's rent.", "From here you can see the tower, the lake, and eleven thousand condos nobody can afford.", "He stood here and owned everything he could see. For nine years. Then it was a view."]
+ }
+}
