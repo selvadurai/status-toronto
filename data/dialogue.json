@@ -969,6 +969,8 @@
     "m26_mom_32": ["mom", "Wear a sweater near water. And eat.", "calm"]
   },
   "street": {
+    "robemad": ["Checkout was at eleven!", "That is OUR ice machine!", "No refunds!", "The pool is for guests!"],
+    "robe": ["We are fully booked. Forever."],
     "dealbribe": ["I saw nothing. I saw a tree.", "My phone is dead. It died just now.", "You know what, everybody has a job."],
     "dealwitness": ["Oh my GOD. In front of the DAYCARE?", "I am calling somebody. I am calling everybody!", "I have a phone and a sense of duty!"],
     "dealno": ["No thanks. I have a mortgage.", "I am trying to quit everything.", "I have work tomorrow. I have work today.", "I get my headaches for free."],

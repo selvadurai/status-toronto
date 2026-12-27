@@ -12,12 +12,7 @@
  },
  "visits": [
   {
-   "codes": [
-    "gotrain",
-    "train",
-    "went",
-    "wenttrain"
-   ],
+   "codes": ["gotrain", "train", "went", "wenttrain"],
    "at": "wentB",
    "back": 3,
    "flag": "pass",
@@ -25,79 +20,37 @@
    "text": "You have a transit pass now. Every train and subway is free. The platform is through the arch."
   },
   {
-   "codes": [
-    "ttc",
-    "subway",
-    "tts"
-   ],
+   "codes": ["ttc", "subway", "tts"],
    "at": "ttsG",
    "back": 2.5,
    "flag": "pass",
    "title": "The subway",
    "text": "You have a transit pass now. Every train and subway is free. The stairs are right here."
   },
+  {"codes": ["union", "unionstation"], "at": "union", "back": 2, "title": "Union Station", "text": "Trains, a subway and a very confident board."},
   {
-   "codes": [
-    "union",
-    "unionstation"
-   ],
-   "at": "union",
-   "back": 2,
-   "title": "Union Station",
-   "text": "Trains, a subway and a very confident board."
-  },
-  {
-   "codes": [
-    "queencentre",
-    "queencenter",
-    "mall"
-   ],
+   "codes": ["queencentre", "queencenter", "mall"],
    "at": "queencentre",
    "back": 1.5,
    "title": "Queen Centre",
    "text": "Clothes, haircuts, jewellery, an arcade and four kinds of lunch. Go through the doors."
   },
   {
-   "codes": [
-    "cntower",
-    "tower",
-    "thetower",
-    "sixtower",
-    "the6tower"
-   ],
+   "codes": ["cntower", "tower", "thetower", "sixtower", "the6tower"],
    "at": "tower6",
    "back": 2,
    "title": "The 6 Tower",
    "text": "The big one. The lift is right in front of you, and the first ride is free."
   },
   {
-   "codes": [
-    "casino",
-    "luckyrapids",
-    "poker",
-    "roulette",
-    "slots"
-   ],
+   "codes": ["casino", "luckyrapids", "poker", "roulette", "slots"],
    "room": "casino",
    "title": "Lucky Rapids",
    "text": "The free casino bus. Slots, roulette, blackjack, poker, craps and five other ways to say goodbye to money."
   },
+  {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The border guards will still look at your trunk."},
   {
-   "codes": [
-    "papers",
-    "pr",
-    "mypapers",
-    "permanent"
-   ],
-   "gift": "papers",
-   "title": "Permanent resident",
-   "text": "Real papers, no waiting. The border guards will still look at your trunk."
-  },
-  {
-   "codes": [
-    "niagara",
-    "niagarafalls"
-   ],
+   "codes": ["niagara", "niagarafalls"],
    "at": "wentN",
    "back": 3,
    "needs": 26,
@@ -107,14 +60,7 @@
    "text": "The end of the train line. Honeymoon Hill is two minutes on foot."
   },
   {
-   "codes": [
-    "cliftonhill",
-    "honeymoonhill",
-    "hill",
-    "hauntedhouse",
-    "houseofrent",
-    "museum"
-   ],
+   "codes": ["cliftonhill", "honeymoonhill", "hill", "hauntedhouse", "houseofrent", "museum"],
    "at": "houserent",
    "back": 3,
    "needs": 26,
@@ -123,11 +69,7 @@
    "text": "Haunted houses, museums, a mirror maze, a wheel, a zip line and a barrel. In that order, or not."
   },
   {
-   "codes": [
-    "border",
-    "bridge",
-    "rainbowbridge"
-   ],
+   "codes": ["border", "bridge", "rainbowbridge"],
    "at": "dutyfree",
    "back": 2,
    "needs": 26,
@@ -137,406 +79,41 @@
   }
  ],
  "milestones": [
-  {
-   "code": "milestone1",
-   "title": "Milestone 1",
-   "text": "A new game, from the airport."
-  },
+  {"code": "milestone1", "title": "Milestone 1", "text": "A new game, from the airport."},
   {
    "code": "milestone2",
    "title": "Milestone 2",
    "text": "Missions 1 and 2 are done. Tuition is due.",
-   "save": {
-    "mission": 3,
-    "missions": [
-     "m01",
-     "m02"
-    ],
-    "cash": 556,
-    "day": 2,
-    "hour": 10,
-    "weather": "flurries",
-    "outfit": "rydr",
-    "wardrobe": [
-     "student",
-     "rydr"
-    ],
-    "flags": {
-     "intro": true,
-     "rydr": true
-    },
-    "relations": {
-     "cousin": 2
-    },
-    "rydr": {
-     "rating": 4.52,
-     "deliveries": 2
-    }
-   },
-   "been": [
-    "arrivals",
-    "basement",
-    "dhaba",
-    "rootbun"
-   ]
+   "save": {"mission": 3, "missions": ["m01", "m02"], "cash": 556, "day": 2, "hour": 10, "weather": "flurries", "outfit": "rydr", "wardrobe": ["student", "rydr"], "flags": {"intro": true, "rydr": true}, "relations": {"cousin": 2}, "rydr": {"rating": 4.52, "deliveries": 2}},
+   "been": ["arrivals", "basement", "dhaba", "rootbun"]
   },
   {
    "code": "milestone3",
    "title": "Milestone 3",
    "text": "Missions 1 to 6 are done. Winter is nearly over.",
-   "save": {
-    "mission": 7,
-    "missions": [
-     "m01",
-     "m02",
-     "m03",
-     "m04",
-     "m05",
-     "m06"
-    ],
-    "cash": 1864,
-    "day": 5,
-    "hour": 10,
-    "weather": "clear",
-    "outfit": "rydr",
-    "wardrobe": [
-     "student",
-     "rydr"
-    ],
-    "licence": "real",
-    "flags": {
-     "intro": true,
-     "rydr": true,
-     "tuition": 400,
-     "m04": "earn",
-     "bobby": 300
-    },
-    "relations": {
-     "priya": 2,
-     "cousin": 6
-    },
-    "gangs": {
-     "northside": -5
-    },
-    "rydr": {
-     "rating": 4.71,
-     "deliveries": 6
-    }
-   },
-   "been": [
-    "arrivals",
-    "basement",
-    "dhaba",
-    "rootbun"
-   ]
+   "save": {"mission": 7, "missions": ["m01", "m02", "m03", "m04", "m05", "m06"], "cash": 1864, "day": 5, "hour": 10, "weather": "clear", "outfit": "rydr", "wardrobe": ["student", "rydr"], "licence": "real", "flags": {"intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300}, "relations": {"priya": 2, "cousin": 6}, "gangs": {"northside": -5}, "rydr": {"rating": 4.71, "deliveries": 6}},
+   "been": ["arrivals", "basement", "dhaba", "rootbun"]
   },
   {
    "code": "milestone4",
    "title": "Milestone 4",
    "text": "Missions 1 to 14 are done. Mission 15 is next, at the coffee shop in York.",
-   "save": {
-    "act": 2,
-    "season": "spring",
-    "mission": 15,
-    "missions": [
-     "m01",
-     "m02",
-     "m03",
-     "m04",
-     "m05",
-     "m06",
-     "m07",
-     "m08",
-     "m09",
-     "m10",
-     "m11",
-     "m12",
-     "m13",
-     "m14"
-    ],
-    "cash": 16070,
-    "day": 9,
-    "hour": 11,
-    "weather": "clear",
-    "outfit": "street",
-    "wardrobe": [
-     "student",
-     "rydr",
-     "street",
-     "wedding",
-     "trackblack"
-    ],
-    "licence": "real",
-    "equipped": {
-     "throwable": "chappal",
-     "pistol": "pistol_9mm"
-    },
-    "ammo": {
-     "pistol_9mm": [
-      15,
-      60
-     ]
-    },
-    "flags": {
-     "intro": true,
-     "rydr": true,
-     "tuition": 400,
-     "m04": "earn",
-     "bobby": 300,
-     "rent": 900
-    },
-    "relations": {
-     "priya": 3,
-     "cousin": 14
-    },
-    "gangs": {
-     "northside": 36,
-     "flower_city": -35
-    },
-    "rydr": {
-     "account": "cousin",
-     "rating": 4.88,
-     "deliveries": 10
-    }
-   },
-   "been": [
-    "arrivals",
-    "basement",
-    "dhaba",
-    "rootbun",
-    "plazaone",
-    "banquet",
-    "northside",
-    "yorkgate"
-   ]
+   "save": {"act": 2, "season": "spring", "mission": 15, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14"], "cash": 16070, "day": 9, "hour": 11, "weather": "clear", "outfit": "street", "wardrobe": ["student", "rydr", "street", "wedding", "trackblack"], "licence": "real", "equipped": {"throwable": "chappal", "pistol": "pistol_9mm"}, "ammo": {"pistol_9mm": [15, 60]}, "flags": {"intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900}, "relations": {"priya": 3, "cousin": 14}, "gangs": {"northside": 36, "flower_city": -35}, "rydr": {"account": "cousin", "rating": 4.88, "deliveries": 10}},
+   "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate"]
   },
   {
    "code": "milestone5",
    "title": "Milestone 5",
    "text": "Missions 1 to 21 are done. It is summer. The road south is open.",
-   "save": {
-    "act": 3,
-    "season": "summer",
-    "mission": 22,
-    "missions": [
-     "m01",
-     "m02",
-     "m03",
-     "m04",
-     "m05",
-     "m06",
-     "m07",
-     "m08",
-     "m09",
-     "m10",
-     "m11",
-     "m12",
-     "m13",
-     "m14",
-     "m15",
-     "m16",
-     "m17",
-     "m18",
-     "m19",
-     "m20",
-     "m21"
-    ],
-    "cash": 66070,
-    "day": 13,
-    "hour": 11,
-    "weather": "clear",
-    "outfit": "summer",
-    "wardrobe": [
-     "summer",
-     "student",
-     "rydr",
-     "street",
-     "wedding",
-     "trackblack"
-    ],
-    "licence": "real",
-    "equipped": {
-     "throwable": "chappal",
-     "melee": "cricket_bat",
-     "pistol": "pistol_9mm",
-     "smg": "micro_smg"
-    },
-    "armoury": [
-     "dhol"
-    ],
-    "ammo": {
-     "pistol_9mm": [
-      15,
-      60
-     ],
-     "micro_smg": [
-      32,
-      96
-     ]
-    },
-    "flags": {
-     "intro": true,
-     "rydr": true,
-     "tuition": 400,
-     "m04": "earn",
-     "bobby": 300,
-     "rent": 900,
-     "m15": "all",
-     "m21": "all",
-     "m21way": "card",
-     "card": 1
-    },
-    "relations": {
-     "priya": 10,
-     "cousin": -10
-    },
-    "gangs": {
-     "northside": 36,
-     "flower_city": -40,
-     "scarborough": 12
-    },
-    "rydr": {
-     "account": "cousin",
-     "rating": 4.88,
-     "deliveries": 10
-    }
-   },
-   "been": [
-    "arrivals",
-    "basement",
-    "dhaba",
-    "rootbun",
-    "plazaone",
-    "banquet",
-    "northside",
-    "yorkgate",
-    "ministry",
-    "safehouse",
-    "exotic"
-   ]
+   "save": {"act": 3, "season": "summer", "mission": 22, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21"], "cash": 66070, "day": 13, "hour": 11, "weather": "clear", "outfit": "summer", "wardrobe": ["summer", "student", "rydr", "street", "wedding", "trackblack"], "licence": "real", "equipped": {"throwable": "chappal", "melee": "cricket_bat", "pistol": "pistol_9mm", "smg": "micro_smg"}, "armoury": ["dhol"], "ammo": {"pistol_9mm": [15, 60], "micro_smg": [32, 96]}, "flags": {"intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900, "m15": "all", "m21": "all", "m21way": "card", "card": 1}, "relations": {"priya": 10, "cousin": -10}, "gangs": {"northside": 36, "flower_city": -40, "scarborough": 12}, "rydr": {"account": "cousin", "rating": 4.88, "deliveries": 10}},
+   "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate", "ministry", "safehouse", "exotic"]
   },
   {
    "code": "milestone6",
    "title": "Milestone 6",
    "text": "Missions 1 to 26 are done. The road south is yours. The border opens in the next milestone.",
-   "save": {
-    "act": 3,
-    "season": "summer",
-    "mission": 27,
-    "missions": [
-     "m01",
-     "m02",
-     "m03",
-     "m04",
-     "m05",
-     "m06",
-     "m07",
-     "m08",
-     "m09",
-     "m10",
-     "m11",
-     "m12",
-     "m13",
-     "m14",
-     "m15",
-     "m16",
-     "m17",
-     "m18",
-     "m19",
-     "m20",
-     "m21",
-     "m22",
-     "m23",
-     "m24",
-     "m25",
-     "m26"
-    ],
-    "cash": 171070,
-    "day": 18,
-    "hour": 11,
-    "weather": "clear",
-    "outfit": "summer",
-    "wardrobe": [
-     "summer",
-     "student",
-     "rydr",
-     "street",
-     "wedding",
-     "trackblack"
-    ],
-    "licence": "real",
-    "equipped": {
-     "throwable": "chappal",
-     "melee": "cricket_bat",
-     "pistol": "pistol_9mm",
-     "smg": "micro_smg",
-     "assault": "service_rifle"
-    },
-    "armoury": [
-     "dhol"
-    ],
-    "ammo": {
-     "pistol_9mm": [
-      15,
-      60
-     ],
-     "micro_smg": [
-      32,
-      96
-     ],
-     "service_rifle": [
-      30,
-      90
-     ]
-    },
-    "flags": {
-     "intro": true,
-     "rydr": true,
-     "tuition": 400,
-     "m04": "earn",
-     "bobby": 300,
-     "rent": 900,
-     "m15": "all",
-     "m21": "all",
-     "m21way": "card",
-     "card": 1,
-     "m24": "own",
-     "barns": 1,
-     "royalty": 1
-    },
-    "relations": {
-     "priya": 10,
-     "cousin": -10,
-     "raja": 6
-    },
-    "gangs": {
-     "northside": 36,
-     "flower_city": -40,
-     "scarborough": 12
-    },
-    "rydr": {
-     "account": "cousin",
-     "rating": 4.88,
-     "deliveries": 10
-    }
-   },
-   "been": [
-    "arrivals",
-    "basement",
-    "dhaba",
-    "rootbun",
-    "plazaone",
-    "banquet",
-    "northside",
-    "yorkgate",
-    "ministry",
-    "safehouse",
-    "exotic",
-    "truckstop",
-    "docks",
-    "gourds2",
-    "boatdock"
-   ]
+   "save": {"act": 3, "season": "summer", "mission": 27, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21", "m22", "m23", "m24", "m25", "m26"], "cash": 171070, "day": 18, "hour": 11, "weather": "clear", "outfit": "summer", "wardrobe": ["summer", "student", "rydr", "street", "wedding", "trackblack"], "licence": "real", "equipped": {"throwable": "chappal", "melee": "cricket_bat", "pistol": "pistol_9mm", "smg": "micro_smg", "assault": "service_rifle"}, "armoury": ["dhol"], "ammo": {"pistol_9mm": [15, 60], "micro_smg": [32, 96], "service_rifle": [30, 90]}, "flags": {"intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900, "m15": "all", "m21": "all", "m21way": "card", "card": 1, "m24": "own", "barns": 1, "royalty": 1}, "relations": {"priya": 10, "cousin": -10, "raja": 6}, "gangs": {"northside": 36, "flower_city": -40, "scarborough": 12}, "rydr": {"account": "cousin", "rating": 4.88, "deliveries": 10}},
+   "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate", "ministry", "safehouse", "exotic", "truckstop", "docks", "gourds2", "boatdock"]
   }
  ]
 }

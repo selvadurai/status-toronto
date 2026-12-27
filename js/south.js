@@ -112,6 +112,7 @@
         k.rbox(0, 5.4, 20.4, 20, 0.9, 7.4, 0.4, 0xf5c518); for (const s of [-8.6, 8.6]) { k.cyl(s, 0, 23.2, 0.34, 0.42, 5.4, 0xf7f2e4, { n: 14 }); this.post(k, s, 23.2, 0.45, 5.4); } for (let i = 0; i < 9; i++) k.ball(-8 + i * 2, 5.3, 23.4, 0.16, 0xffe2a0, { glow: 2.2, lo: 1, ol: 0.3 }); for (const x of [-3, 0, 3]) { k.box(x, 0, 17.1, 2.7, 3.9, 0.3, 0xc49a3a); k.box(x, 0.12, 17.3, 2.3, 3.5, 0.1, 0xffd98a, { glow: 0.9, ol: 0.6 }); } k.rbox(0, 0.01, 20.6, 7, 0.05, 6.6, 0.3, 0xc9302c, { ol: 0.4 }); k.sign('WINNERS WELCOME\nOthers: also welcome', -15, 3.2, 17.2, 7, 1.7, { bg: '#fbf1d8', fg: '#8f1f2c' }); k.sign('FREE PARKING\nThat is the last free thing', 15, 3.2, 17.2, 7, 1.7, { bg: '#fbf1d8', fg: '#24587c' }); });
     },
     /** the cheap beds behind Honeymoon Hill. The hill itself is in js/hill.js. */
+    motel(p, id) { const ry = PI, at = local(p, ry), z = 1.9; this.door(id, at(0, z).x, at(0, z).z, ry, 1.2); p.stop = at(0, 9); p.sign = at(3.4, 5.6); p.sign.yaw = ry; p.bays = [-15, -10.5, 8, 12.4].map((x) => ({ ...at(x, 9.4), yaw: ry })); },
     motels() {
       const m = this.map, U = (x, y) => [m.X(x), m.Z(y)];
       // motels

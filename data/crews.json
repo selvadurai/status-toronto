@@ -1,6 +1,7 @@
 {
   "_about": "Crews and the people who sell things from car trunks. rep runs from -100 to 100. since: the mission after which they stand about. turf: at is in map units, r in metres, spots are [across, out, turn] from the front of a place. mad: at or below this they start on you. warm: at or above this they are friends. sellers: mul is the markup, hours may run past 24. chop.pay: what a stolen car is worth. imports: twenty cars somebody abroad is waiting for; near is where each one is parked.",
   "crews": {
+    "novacancy": {"name": "The No Vacancy Crew", "color": "#e58aa5", "since": "m26", "mad": -5, "warm": 20, "members": ["robe1", "robe2", "robe3"], "clubs": ["stick", null, "crowbar"], "voice": "robe1", "sour": {"since": "m26", "most": -12}, "turf": [{"place": "motel", "r": 70, "spots": [[-9, 5, 0.4], [-7.6, 6, -1.3], [-10, 7, 1.8]]}, {"place": "motelF", "r": 70, "spots": [[8, 5, 0.4], [9.4, 6, -1.3]]}], "say": {"calm": "robemad", "mad": "robemad", "warm": "robemad"}},
     "northside": {
       "name": "Northside Crew", "color": "#5a3f9c", "since": "m05", "mad": -12, "warm": 8, "members": ["north1", "north2", "north3", "north4"], "clubs": [null, "stick", null, "cricket_bat"],
       "turf": [

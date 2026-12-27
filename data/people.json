@@ -8,6 +8,9 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "robe1": {"build": "big", "skin": "#c98a5e", "hair": {"style": "slick", "color": "#1d1512"}, "top": {"color": "#f3b8c8", "coat": 0.95, "vneck": "#fffaf0", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {"shades": 1}, "mood": "mean", "beard": {"color": "#1d1512", "full": 1}},
+    "robe2": {"build": "slim", "skin": "#e8b894", "hair": {"style": "curly", "color": "#5a3a1c"}, "top": {"color": "#8fc2cf", "coat": 0.95, "vneck": "#e8b894", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {}, "mood": "mean"},
+    "robe3": {"build": "man", "skin": "#7a4a2c", "hair": {"style": "bald", "color": "#1d1512"}, "top": {"color": "#fbf1d8", "coat": 0.95, "vneck": "#fffaf0", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {}, "mood": "mean", "beard": {"color": "#1d1512"}},
     "dealer1": {"build": "slim", "skin": "#e3b08a", "hair": {"style": "slick", "color": "#5a3722"}, "stache": "#5a3722", "top": {"color": "#26262b", "sleeves": "#f3f1ea", "collar": "#f3f1ea", "vneck": "#f3f1ea", "cuff": "#f3f1ea", "trim": "#c49a3a"}, "bottom": {"color": "#26262b"}, "feet": {"color": "#1f1c1b", "sole": "#1f1c1b"}, "extras": {"tie": "#c9302c"}, "mood": "calm"},
     "dealer1b": {"build": "man", "skin": "#8a5230", "hair": {"style": "fade", "color": "#1d1512"}, "top": {"color": "#26262b", "sleeves": "#f3f1ea", "collar": "#f3f1ea", "vneck": "#f3f1ea", "cuff": "#f3f1ea", "trim": "#c49a3a"}, "bottom": {"color": "#26262b"}, "feet": {"color": "#1f1c1b", "sole": "#1f1c1b"}, "extras": {"tie": "#f3b429", "glasses": "#26262b"}, "mood": "happy"},
     "dealer2": {"build": "woman", "skin": "#c98a52", "hair": {"style": "bun", "color": "#1d1512"}, "top": {"color": "#26262b", "sleeves": "#f3f1ea", "collar": "#f3f1ea", "vneck": "#f3f1ea", "cuff": "#f3f1ea", "trim": "#c49a3a"}, "bottom": {"color": "#26262b"}, "feet": {"color": "#1f1c1b", "sole": "#1f1c1b"}, "extras": {"tie": "#c9302c", "earrings": "#f5c518"}, "mood": "calm"},
@@ -215,6 +218,7 @@
     }
   },
   "voices": {
+    "robe1": {"name": "Man in a bathrobe", "rate": 6},
     "dot": {"name": "Dot", "rate": 5},
     "moose": {"name": "Moose", "rate": 5},
     "barry": {"name": "Blast Furnace Barry", "rate": 5},

@@ -29,7 +29,7 @@
     "pay": 350, "days": 3, "odds": 0.14, "time": 260, "respect": 4, "rep": -14, "color": "#e0a92e", "guards": ["bro", "gurnoor", "bunty"],
     "take": "Take this corner", "empty": "The corner is empty. Stand on it, and say it is yours.", "hold_": "Hold the corner", "won": ["YOURS NOW", "It comes with a bench, a puddle and %s a day."], "lost": "You left. They stayed. That is how corners work.",
     "again": "%s want the corner at %p back.", "gone": "The corner at %p is theirs again. They put up a little flag.", "kept": ["STILL YOURS", "The bench has a new dent."], "collect": "Collect %s", "full": "The jar on your corner is full. People are guessing how many coins.",
-    "from": "Gurnoor", "all": ["EVERY CORNER", "+$25,000", "Twelve corners. You own more benches than the city."], "allcash": 25000
+    "from": "Gurnoor", "all": ["EVERY CORNER", "+$25,000", "All of them. You own more benches than the city."], "allcash": 25000
   },
   "sales": {
     "need": "m15", "room": 20, "pack": 5, "kinds": {
