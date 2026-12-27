@@ -96,7 +96,7 @@
       }); } finally { end(); } G.setGoal(null); if (out) { this.fail(s.fail); throw STOP; } for (const q of L) { q.b.keep = false; G.fleet.remove(q.b); } G.sound.play('goal'); if (s.lost) G.chat(s.lost);
     },
     /** clothes for one mission: your own come back at the end */
-    async do_dress(s) { const G = this.G, S = G.save; if (!s.id) { const w = S.wore || (S.outfit === 'robe' && S.wardrobe.find((o) => o !== 'robe')); if (w) G.wear(w); delete S.wore; return; } if (S.outfit !== s.id) S.wore = S.outfit; if (!S.wardrobe.includes(s.id)) S.wardrobe.push(s.id); G.wear(s.id); },
+    async do_dress(s) { const G = this.G, S = G.save; if (!s.id) { const w = S.wore || (S.outfit === 'robe' && S.wardrobe.find((o) => o !== 'robe')); if (w) G.wear(w); delete S.wore; return; } if (S.outfit !== s.id) S.wore = S.outfit; if (!S.wardrobe.includes(s.id)) S.wardrobe.push(s.id); G.wear(s.id); if (s.keep) delete S.wore; },
 /** a car pulled over, somebody sitting on the curb beside it, and you standing next to them */
     async do_curb(s) {
       const G = this.G, P = G.player, v = this.cars[s.car], m = G.map; G.busy = true; await G.ui.wipe(s.title || '', s.sub || '', () => {

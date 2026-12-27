@@ -2,6 +2,7 @@
   "_about": "Everything about weapons that weapons.json leaves out: names, what they say on the wheel, where they turn up, and what a refill costs. ammo: price of one clip. reserve: spare rounds you get with a new one. reach: metres, for things you swing. act: the part of the story it can be bought or found in.",
   "fists": { "name": "Fists", "about": "They came with you.", "damage": 9, "speed": 0.42, "reach": 1.15 },
   "slots": { "melee": "Close up", "pistol": "Pistol", "smg": "SMG", "shotgun": "Shotgun", "rifle": "Rifle", "assault": "Assault", "sniper": "Sniper", "heavy": "Heavy", "throwable": "Throw", "gadget": "Gadget" },
+  "props": { "sold_sign": { "name": "SOLD sign", "reach": 1.9, "damage": 12, "speed": 0.6 } },
   "items": {
     "stick": { "name": "A good stick", "about": "Every park has one. This is the one.", "reach": 1.45, "act": 1 },
     "cricket_bat": { "name": "Cricket bat", "about": "Hold the attack for a six.", "reach": 1.55, "act": 1 },

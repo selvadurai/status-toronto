@@ -44,7 +44,7 @@
 
     // ---------------------------------------------------------------- mission 2
     /** thirty floors in an elevator that thinks about it */
-    async lift(s) { const G = this.G, R = G.rooms.now, l = R.def.spots.lift, P = G.player; this.over = false; G.locked = true; P.warp(R.ox + l[0], l[1] + 0.35, 0, 0); G.busy = true; for (const n of ['38', '37', '36', '... 36']) { await G.ui.wipe(n, 'The elevator is thinking', null, 260); } G.busy = false; G.sound.play('ding'); await G.talk(s.lines, { cam: 'face' }); }
+    async lift(s) { const G = this.G, R = G.rooms.now, l = R.def.spots[s.spot || 'lift'], P = G.player; this.over = false; G.locked = true; P.warp(R.ox + l[0], l[1] + 0.35, 0, 0); G.busy = true; for (const n of s.floors || ['38', '37', '36', '... 36']) { await G.ui.wipe(n, s.sub || 'The elevator is thinking', null, 260); } G.busy = false; G.sound.play('ding'); await G.talk(s.lines, { cam: 'face' }); }
     /** unit 3104 */
     async fries(s) {
       const G = this.G, R = G.rooms.now, P = G.player, D = R.def, L = s.lines; this.over = false; let b = G.people.actors.bro; if (!b) { const h = G.rooms.spot('hidden'); b = G.people.actor('bro', 'bro', h.x, h.z, h.yaw, { y: 0, floor: 0 }); } b.ghost = true; const u = G.rooms.spot('unit'), ox = R.ox; G.locked = true; document.body.classList.add('scene'); P.lookAt = { x: ox - 4, z: -3.3 }; const out = { hold: true, cam: 'none', noSkip: true }, stop = () => { if (!G.missions.now || G.missions.now.dead) throw ST.STOP; };

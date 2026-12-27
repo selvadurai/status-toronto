@@ -20,6 +20,7 @@
     belan: () => [r(-0.05, 0.08, 0, 0.013, BROWN), r(0.08, 0.36, 0, 0.034, WOOD, { n: 12 }), r(0.36, 0.46, 0, 0.013, BROWN)],
     snow_shovel: () => [r(-0.2, 0.62, 0, 0.016, WOOD), b(-0.22, 0, 0, 0.03, 0.12, 0.03, DARK), b(0.8, 0, 0.02, 0.34, 0.4, 0.02, 0x2f6fb0), b(0.98, 0, 0.03, 0.03, 0.41, 0.03, STEEL)],
     golf_club: () => [r(-0.16, 0.1, 0, 0.016, DARK), r(0.1, 0.86, 0, 0.008, STEEL), slab(0.89, 0.05, 0.13, 0.06, 0.04, 1.2, STEEL)],
+    sold_sign: () => [r(-0.25, 1.25, 0, 0.022, 0xf7f2e4), b(0.92, 0, 0.03, 0.42, 0.62, 0.03, RED), b(0.92, 0, 0.048, 0.1, 0.5, 0.006, 0xf7f2e4, { ol: 0 }), b(0.92, 0, 0.012, 0.1, 0.5, 0.006, 0xf7f2e4, { ol: 0 }), b(1.16, 0, 0.03, 0.05, 0.62, 0.035, GOLD)],
     crowbar: () => [r(-0.12, 0.44, 0, 0.014, RED), slab(0.47, 0.03, 0.09, 0.028, 0.028, 0.85, RED), slab(0.5, 0.085, 0.07, 0.022, 0.034, 1.9, STEEL)],
     pistol_9mm: () => [b(0.06, 0.035, 0, 0.19, 0.04, 0.03, DARK), b(0.05, 0.008, 0, 0.14, 0.022, 0.024, GREY), grip(-0.005), b(0.15, 0.062, 0, 0.012, 0.014, 0.008, GREY)],
     taser: () => [b(0.05, 0.03, 0, 0.17, 0.055, 0.04, GOLD), b(0.14, 0.03, 0, 0.03, 0.06, 0.045, DARK), grip(-0.005, DARK), b(0.03, 0.03, 0.022, 0.05, 0.03, 0.004, DARK, { ol: 0 })],
@@ -49,7 +50,7 @@
     parachute: () => [b(0, 0, 0, 0.2, 0.26, 0.12, 0x2f6fb0), b(0, 0.05, 0.065, 0.16, 0.04, 0.02, GOLD, { ol: 0.2 }), b(0, -0.05, 0.065, 0.16, 0.04, 0.02, GOLD, { ol: 0.2 }), part(G.ring(0.07, 0.012, 6, 14, Math.PI), DARK, { p: [0, 0.12, 0], ol: 0.4 })],
     night_vision: () => [b(-0.02, 0.04, 0, 0.09, 0.07, 0.17, DARK), ...[0.045, -0.045].flatMap((z) => [r(0.02, 0.13, 0.03, 0.032, GREY, { z, n: 12 }), r(0.13, 0.136, 0.03, 0.026, 0x5fe08a, { z, n: 12, glow: 1.2 })])],
   };
-  const TWO = new Set(['cricket_bat', 'hockey_stick', 'lathi', 'snow_shovel', 'golf_club']), GUN = new Set(['pistol', 'smg', 'shotgun', 'rifle', 'assault', 'sniper', 'heavy']), geo = {}, pics = {};
+  const TWO = new Set(['sold_sign', 'cricket_bat', 'hockey_stick', 'lathi', 'snow_shovel', 'golf_club']), GUN = new Set(['pistol', 'smg', 'shotgun', 'rifle', 'assault', 'sniper', 'heavy']), geo = {}, pics = {};
   // how the author's space sits in the hand: guns point down the forearm, sticks stand up out of the fist
   const basis = (x, y) => { const X = new T.Vector3(...x).normalize(), Z = X.clone().cross(new T.Vector3(...y)).normalize(), Y = Z.clone().cross(X); return new T.Matrix4().makeBasis(X, Y, Z); };
   const HOLD = { gun: basis([0, -1, 0], [0, 0, 1]), melee: basis([0, -0.42, 1], [0, 1, 0.3]), thing: basis([0, -0.2, 1], [0, 1, 0]) };

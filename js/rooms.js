@@ -41,7 +41,7 @@
       },
     },
     lobby: {
-      name: 'Harbourview lobby', w: 16, d: 13, h: 4.6, light: [1, 0.96, 0.88], spots: { door: [0, 5.6, PI], desk: [-4.7, -1.2, 0.9], sign: [-3.3, 0.3], lift: [5.4, -5.3, PI], exit: [0, 5.8] },
+      name: 'Harbourview lobby', w: 16, d: 13, h: 4.6, light: [1, 0.96, 0.88], spots: { door: [0, 5.6, PI], desk: [-4.7, -1.2, 0.9], sign: [-3.3, 0.3], lift: [5.4, -5.3, PI], gold: [1.6, -5.2, PI], a: [-1.4, 1.6, 0], b: [2.2, 0.8, 0], c: [4.4, 3, -0.5], d: [0.4, -2.6, 0], exit: [0, 5.8] },
       build(k, W) {
         shell(k, 16, 13, 4.6, 0xe9e2d2, 0xd9d3c8, { ceil: 0xf7f2e4, skirt: 0xc49a3a }); for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) if ((i + j) % 2) k.box(i * 2.2, 0.002, j * 2.5, 2.2, 0.01, 2.5, 0xc9c0b2, { ol: 0 }); k.rbox(0, 0.012, 2.4, 3, 0.02, 6.6, 0.3, 0x24304a, { ol: 0.4 });
         for (const x of [-5.4, 5.4]) k.box(x, 0.3, 6.46, 4.6, 3.8, 0.1, 0x9fc4da, { glow: 0.35 }); k.box(0, 0, 6.44, 3.4, 3.4, 0.12, 0xc49a3a); for (const s of [-1, 1]) k.box(s * 0.8, 0.06, 6.38, 1.5, 3.2, 0.1, 0x9fc4da, { glow: 0.4 });
@@ -55,7 +55,7 @@
       },
     },
     hall: {
-      name: 'Harbourview, floor 31', w: 2.8, d: 13, h: 2.9, light: [1, 0.93, 0.8], spots: { lift: [0, 5.4, PI], unit: [-0.75, -3.4, -HALF], bro: [-2.9, -3.2, HALF], hidden: [-3.4, -3.2, HALF], exit: [0, 5.8] },
+      name: 'Harbourview, floor 31', w: 2.8, d: 13, h: 2.9, light: [1, 0.93, 0.8], spots: { lift: [0, 5.4, PI], unit: [-0.75, -3.4, -HALF], bro: [-2.9, -3.2, HALF], hidden: [-3.4, -3.2, HALF], a: [0.3, 1.4, 0], b: [-0.3, 0, 0], c: [0.2, -5.4, 0], exit: [0, 5.8] },
       build(k, W, g) {
         shell(k, 2.8, 13, 2.9, 0xd9cdb8, 0x5a4a5c, { open: 'w', ceil: 0xf3ede0, skirt: 0x5a3a26 }); k.box(0, 0.004, 0, 1.7, 0.012, 13, 0x7a5a7c, { ol: 0 }); // the wall with the door that opens
         const wall = (z0, z1, y0 = 0, h = 2.9) => k.box(-1.55, y0, (z0 + z1) / 2, 0.3, h, Math.abs(z1 - z0), 0xd9cdb8, { ol: 0.4 }); wall(-6.5, -3.95); wall(-2.65, 6.5); wall(-3.95, -2.65, 2.25, 0.65);
@@ -90,5 +90,5 @@
     leave() { if (!this.now) return; const G = this.G; for (const r in this.made) this.made[r].g.visible = false; for (const c of this.hidden) if (c.parent) c.visible = true; this.hidden = []; this.now = null; G.indoors = null; ST.snow.value = G.world.S.snow; G.world.inside = null; G.world.setHour(G.world.hour); G.scene.background = null; }
     update(dt) { if (this.now && this.now.def.tick) this.now.def.tick.call(this.now, dt); }
   }
-  ST.Rooms = Rooms; ST.SETS = SETS;
+  ST.Rooms = Rooms; ST.SETS = SETS; ST.skyview = view;
 })();

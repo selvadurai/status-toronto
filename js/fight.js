@@ -6,7 +6,7 @@
 
   class Fight {
     constructor(G) {
-      this.G = G; this.targets = []; this.items = {}; const A = G.data.armoury, W = G.data.weapons; for (const id in W) if (id[0] !== '_') this.items[id] = { id, name: id, ...W[id], ...(A.items[id] || {}) }; this.items.fists = { id: 'fists', slot: 'melee', ...A.fists };
+      this.G = G; this.targets = []; this.items = {}; const A = G.data.armoury, W = G.data.weapons; for (const id in W) if (id[0] !== '_') this.items[id] = { id, name: id, ...W[id], ...(A.items[id] || {}) }; this.items.fists = { id: 'fists', slot: 'melee', ...A.fists }; for (const id in A.props) this.items[id] = { id, slot: 'melee', ...A.props[id] }; // things only other people swing
       this.cool = 0; this.swing = null; this.charge = 0; this.reloadT = 0; this.air = []; this.drops = []; this.clouds = []; this.blasts = []; this.tense = 0; this.flip = 0; this.mark = null; this.last = 'fists'; this.found = {}; this.marker = 0;
       const m = new T.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.9, depthWrite: false }); this.flash = new T.Mesh(ST.g.blob(1, 0), m); this.flash.visible = false; this.flash.userData.keep = true; G.scene.add(this.flash);
       this.lines = Array.from({ length: 10 }, () => { const l = new T.Mesh(ST.g.cyl(1, 1, 1, 5), new T.MeshBasicMaterial({ color: 0xfff6d0, transparent: true, opacity: 0.7, depthWrite: false })); l.visible = false; l.userData.keep = true; l.t = 0; G.scene.add(l); return l; });
