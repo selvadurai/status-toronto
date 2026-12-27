@@ -346,6 +346,7 @@
     { "id": "beerS", "name": "The Beer Depot", "icon": "shop", "at": [565, 180.2], "district": "scarborough", "build": "mart", "hours": [10, 21] },
     { "id": "petroS", "name": "Northern Petro", "icon": "shop", "at": [539.6, 179.6], "district": "scarborough", "build": "mart", "hours": [0, 24] },
     { "id": "roastS", "name": "Northern Roast", "icon": "food", "at": [515.4, 206], "district": "scarborough", "build": "eatery", "hours": [0, 24] },
+    {"id": "vaanga", "room": "vaanga", "name": "Vaanga Vaanga", "icon": "food", "at": [515.4, 220], "district": "scarborough", "build": "tamil", "hours": [7, 25], "about": "Tamil food: dosa, kothu roti, mutton rolls, filter coffee"},
     { "id": "pattyS", "name": "Patty Emergency", "icon": "food", "at": [616.5, 220], "district": "scarborough", "build": "eatery", "hours": [10, 26] },
     { "id": "varietyS", "name": "Corner Variety", "icon": "shop", "at": [515.5, 186.4], "district": "scarborough", "build": "mart", "hours": [7, 23] },
     { "id": "bluffs", "name": "The Bluffs lookout", "icon": "park", "at": [591, 247], "district": "scarborough", "build": "bluffs", "about": "Free view. The only one left" },

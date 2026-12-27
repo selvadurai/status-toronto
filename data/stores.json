@@ -34,6 +34,7 @@
   "nobeer": {"name": "Zero percent beer", "price": 5, "health": 5, "about": "All of the shame, none of the fun."}
  },
  "eat": {
+    "vaanga": {"title": "Vaanga Vaanga", "says": ["Vaanga! Sit, sit. What will you eat? Do not say “a little”.", "The griddle is hot. The coffee is hotter.", "Chutney is free. So is advice.", "Good choice. They are all good choices. I made them."], "save": true, "menu": [{"name": "Masala dosa", "dish": "dosa", "price": 12, "health": 45, "about": "Crisp outside, potato inside, three chutneys, one plan."}, {"name": "Kothu roti", "dish": "kothu", "price": 16, "health": 60, "tough": 90, "about": "Roti, egg, chicken and curry, chopped on the griddle. You heard it from the station."}, {"name": "Mutton rolls, two", "dish": "rolls", "price": 7, "health": 30, "about": "Crumbed, fried, spicy. Two, because one is a mistake."}, {"name": "Filter coffee", "dish": "coffee", "price": 4, "health": 10, "fuel": 180, "about": "Poured from one metre, into steel, into you."}]},
     "moon": {"title": "Moon Gate Dumplings", "says": ["Eat now. Talk later.", "You finished? You are not finished.", "Dip. Do not swim.", "More tea. You did not ask. It is already poured."], "save": true, "menu": [{"name": "Soup dumplings, eight", "price": 14, "health": 45, "tough": 90, "about": "There is a lake inside each one. A very hot lake."}, {"name": "Pork and chive, twelve", "price": 13, "health": 50, "about": "Your next three conversations will be short."}, {"name": "Shrimp dumplings, a small tower", "price": 16, "health": 40, "fuel": 120, "about": "So thin you can see your future through the skin. It is another dumpling."}, {"name": "Cucumber, smashed", "price": 7, "health": 15, "about": "What did it do?"}]},
     "flatwhite": {"title": "Flat White Lies", "says": ["Name for the cup? I will spell it wrong with love.", "The wifi password is a compliment. Give me one.", "Oat, soy, almond, or emotional?", "The table by the outlet is taken. It has been taken since March."], "save": true, "menu": [{"name": "Flat white", "price": 6, "health": 8, "fuel": 150, "about": "It is a small latte that went to theatre school."}, {"name": "Rainbow bagel", "price": 7, "health": 25, "about": "Tastes like bagel. Looks like June."}, {"name": "Breakup brownie", "price": 5, "health": 20, "tough": 60, "about": "You will be fine. Have a second one."}]},
   "wings": {"title": "Big Earl's Wings", "says": ["Hot, medium, or 'my lawyer will call'?", "Ranch? Out. Get OUT.", "Napkins are a dollar. You will pay it."], "save": true, "menu": [{"name": "Ten wings, medium", "price": 14, "health": 40, "tough": 90, "about": "Medium here is a medical term."}, {"name": "Fifty wings, Earl's own", "price": 48, "health": 100, "tough": 200, "about": "You will hurt less, because you will feel nothing."}, {"name": "Beef on a weird bun", "price": 11, "health": 30, "about": "It is a local thing. Do not ask. Do agree."}]},
@@ -64,6 +65,7 @@
  },
  "eats": {
     "flatwhite": "flatwhite",
+    "vaanga": "vaanga",
     "moon": "moon",
   "wingsBF": "wings",
   "waffleNY": "waffle",

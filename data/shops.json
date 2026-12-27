@@ -14,6 +14,7 @@
     "roastH": {"sign": "NORTHERN ROAST", "sub": "Store No. 1. Same line since 1964.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 180, "window": "THE FIRST ONE\nSAME OVEN"},
     "roastG": {"sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 180, "window": "WET FLOOR\nWET EVERYTHING"},
     "roastS": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "drive": true, "window": "NOW HIRING\nNOW LEAVING" },
+    "vaanga": {"sign": "VAANGA VAANGA", "sub": "It means: come in, come in.", "bg": "#8f1f1a", "fg": "#ffd24a", "wall": "#f0d092", "trim": "#2f7f6f", "yaw": 180, "window": "KOTHU ROTI.\nYOU WILL HEAR IT."},
     "pattyS": { "sign": "PATTY EMERGENCY", "sub": "Coco bread is a human right.", "bg": "#f3b429", "fg": "#8f2c3a", "wall": "#e9d3a0", "trim": "#8f2c3a", "yaw": 180, "window": "HOT.\nACTUALLY HOT." },
     "mithai": { "sign": "MITHAI MAHAL", "sub": "Sweets for every apology", "bg": "#a8326e", "fg": "#ffe9a8", "wall": "#f6d9e2", "trim": "#a8326e", "yaw": 180, "window": "LADOO BY THE KILO" },
     "birdD": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 180, "window": "SPICY\nNO REFUNDS" },

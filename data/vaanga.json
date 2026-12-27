@@ -1,0 +1,17 @@
+{
+ "_about": "Vaanga Vaanga, the Tamil restaurant on Lawrence Avenue East in Scarborough. The menu itself is in data/stores.json (eat: vaanga). dish in the menu says what lands on your table. guests: look, seat (which table, which side), arms, lines. ta: what the signs say on a device that can draw Tamil letters.",
+ "name": "Vaanga Vaanga", "ta": {"sign": "வாங்க வாங்க", "sub": "வாங்க வாங்க  ·  come in, come in", "kothu": "கொத்து ரொட்டி", "coffee": "ஃபில்டர் காபி", "dosa": "தோசை"},
+ "order": "Order at the counter", "sit": "Sit and eat", "closed": "Closed. The griddle is resting. It has earned it.",
+ "first": "It smells like curry leaves, ghee and coffee. Somebody waves you to a table before the door is shut.",
+ "leftover": "You asked for the bill. A bag of mutton rolls came with it. You did not order a bag of mutton rolls.",
+ "after": {"dosa": ["You finished the dosa. A second chutney appeared. Nobody saw who did it.", "Crisp at the ends, soft in the middle, and gone."], "kothu": ["You can still hear the griddle. You will hear it in bed.", "Two blades, one roti, no survivors."], "rolls": ["Crunch. Then mutton. Then you look at the other one.", "There were two. That was the plan. The plan was wrong."], "coffee": ["Sweet, strong, and hot enough to have opinions.", "You poured it from one cup to the other, like they do. Most of it landed."]},
+ "owner": {"look": "malar", "name": "Malar", "say": ["Vaanga, vaanga! It means come in. You ARE in. Good. Now sit.", "You look hungry. Everybody who comes in looks hungry. It is the smell. We do it on purpose.", "The coffee is poured from one metre. It is not a show. It is cooling. Fine, it is also a show.", "Your lanyard says STUDENT. Students get extra sambar. Do not tell the other students.", "My landlord asked for more rent. I gave him kothu. He forgot what he came for."]},
+ "cook": {"look": "kumaran", "name": "Kumaran", "say": ["I do not chop the roti. I play it.", "They say it is loud. The bus is loud. This is music.", "A man asked me to do it quietly. I made him a salad."]},
+ "guests": [
+  {"look": "tguest1", "seat": [0, 0], "arms": "cup", "dish": "coffee", "say": ["Twelve hours on the night shift at the hospital. This coffee is the only doctor I trust.", "I drink it here because at home there is no applause."]},
+  {"look": "tguest2", "seat": [0, 1], "arms": "talk", "dish": "dosa", "say": ["I order the paper dosa so that nobody can sit across from me. It did not work.", "My sister is a nurse. I am an accountant. We both see people on their worst day."]},
+  {"look": "tguest3", "seat": [2, 0], "arms": "offer", "dish": "rolls", "say": ["I came for two rolls. That was at noon.", "I drove here from Ottawa. For lunch. It was yesterday’s lunch."]},
+  {"look": "tguest4", "at": [5.85, 2.1, 0], "arms": "hold", "say": ["Carrom. You flick, you do not push. My uncle has said this for thirty years.", "He has not lost since 1994. He has also not left since 1994."]},
+  {"look": "tguest5", "at": [5.85, 4.5, 3.14], "arms": "chin", "say": ["Shh. The queen is about to go in.", "The board is older than you. Lean on the wall, not on the board."]}],
+ "walls": ["KOTHU IS LOUD.\nSO ARE WE.", "NO SHOES ON\nTHE BENCHES", "SAMBAR REFILLS:\nYES. ALWAYS.", "ASK ABOUT YOUR\nCOUSIN. WE KNOW HIM.", "CASH, CARD,\nOR DISHES", "WE DO NOT RUSH.\nTHE DOSA RUSHES."]
+}
