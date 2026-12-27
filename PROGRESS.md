@@ -1,5 +1,43 @@
 # Progress
 
+## Milestone 7: city life
+
+Status: finished. After the story, or in between missions, there is a city to waste money in.
+
+### What is new
+- **Wonderland North in Vaughan** (after Mission 7, spring and summer, closed in winter): two big coasters, a drop tower, swings, spinning cups, a wheel and a log flume. You sit in every one, with several views and a "Hands up" button. Carnival games with prizes, food, a day wristband.
+- **Malls you can walk into:** Flower City Centre (Brampton, gold and wedding wear), Plaza One (Mississauga, food), Yorkgate (North York, luxury), Eastgate Centre (Scarborough, sneakers), next to Queen Centre.
+- **Nightclubs:** The Vault on King Street and Falls After Dark in Niagara, 10 pm to 3 am. The bouncer judges your clothes. Dancing is a small arrow game. Bottle service from $500 to $50,000, with a bill at the end. Drinks never help, and there is always a taxi home.
+- **The King Street loft and The Vault** can be bought for $600,000 after Mission 29. The club pays you every day.
+- **Dating:** Simran, Alexis, Dani and Maya. Three rounds of talking, five places to go, and each of them helps you in a different way.
+- **Betting and basketball:** BetNorth on the phone (in-game money only, the house wins in the end). Talons home games at Bank Arena, a half-time shooting contest, and selling tickets on the sidewalk.
+- **Ripplez Aquarium** with a shark tunnel and an octopus who tips games. **The 6 Tower** now has a turning restaurant, the edge walk, and a jump with a rented parachute (two stars).
+- **Rides on the Rydr app:** seven kinds of passenger, with rewards at 10, 25, 50 and 100 rides.
+- **The King streetcar:** wave at it, tap your card, sneak in at the back, or take the controls. Look out of the front window and get off where you like.
+- **Summer** (from Mission 22): Eastside Beach with volleyball, sunbathing, sandcastles and a $9 scoop. Patios on the harbour, on Yonge Street and in Port Nap. Cricket in Brampton against three bowlers. The Taste of Everything festival with a samosa contest. The Big Feather Parade on Queens Quay from noon to 8, which you can join.
+- **21 bonus missions** in the phone under Side jobs: Rush Hour, Last Train, Off the Rails, Union Station Drop, Harbour Run, Chopper Down, Falls Dare, Under the Radar, Air Rocky, Gardiner Wheelie Run, Lane Splitter, Vineyard Scramble, Biker Bar, The Books, Last Call, Grand Opening, Something Fishy, Smash and Grab, The Kit, Last Call Run, Carry-On.
+- **Eight cheat words** in the Codes box: `brampton` (ammo), `haryana` (you cannot be wasted), `dosa` ($100,000), `naan` (every weapon), `chai` (no police), `doubledouble` (speed), `snowday` (snow) and `401` (empty roads). The ones that stay on turn off when you leave the game.
+
+### Codes for places
+`wonderland`, `flowermall`, `plazaone`, `yorkgate`, `eastgate`, `vault`, `afterdark`, `aquarium`, `arena`, `beach`, `parade`, `festival`, `cricket`, `patio`. The summer ones and `afterdark` need a game that has reached that part. They offer to start one if yours has not.
+
+`milestone8` starts after the story with everything open: the loft, the club, real papers, wings and $1,500,000.
+
+### Known limits
+- Tested in Chromium at desktop and phone size, by scripted players. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Saves written by the Milestone 6 version were loaded in this one, before, between and in the middle of missions. Nothing was lost.
+- Difficulty and prices are guesses until people play. The parts to watch: the third bowler in cricket, the samosa contest, and how fast the club pays back its price.
+- On a slow computer the timing games (dancing, cricket, volleyball) are harder, because the picture updates less often. The game corrects for some of that.
+- On/off cheats are not kept in the save.
+
+### Left out of this milestone
+- Taking drugs yourself, addiction and the recovery story from section H of the brief. Alcohol works. Nothing else can be used by the player.
+- BetNorth advertises on the radio and the phone, not on billboards. The two sheets that hold every sign in the city are full.
+- Tire repair, the LCB-No back room and safe, and weekly raids on the army base.
+
+### How it is put together
+The park is `js/wonderland.js` and `js/rides.js`, the malls `js/malls.js`, clubs `js/clubs.js`, the loft `js/loft.js`, dates `js/dating.js`, betting and basketball `js/sports.js`, the aquarium and the tower extras `js/sights.js`, rides on the app `js/fares.js`, the streetcar `js/tram.js`, summer `js/summer.js` and `js/cricket.js`, bonus missions `js/bonus.js`, cheats `js/cheats.js`. Every word and price is in the file with the same name in `data/`.
+
 ## Milestone 6: Niagara and Buffalo
 
 Status: finished. The whole story can be played, from the airport to either ending.
@@ -115,8 +153,9 @@ Open **Codes** on the title screen or in the pause menu and type one. It starts 
 | `milestone5` | Mission 22, in summer, with Missions 1 to 21 done and $66,070 |
 | `milestone6` | Mission 27, with Missions 1 to 26 done and $171,070 |
 | `milestone7` | After the story: all 33 missions done, $791,070, a coat and a gold helicopter |
+| `milestone8` | The same, with the loft, the club, real papers, wings and $1,500,000 |
 
-The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
+The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheat words go in the same box.
 
 ### Known limits
 - Tested in Chromium at desktop, phone and phone-sideways size, by scripted players that steer through the game's own controls. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
@@ -239,5 +278,5 @@ Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/cl
 - `js/game.js`: the main loop. `js/missions.js` runs the steps written in `data/missions.json`.
 - `reference/` is ignored by git on purpose: the repo is public and that game is private.
 
-## Next: Milestone 6
-Niagara and Buffalo: the border, the casino, aircraft, Missions 27 to 33 and the endings. See section 10 of `docs/game-brief.md`.
+## Next: Milestone 8
+Polish: balance, speed, accessibility and bug fixing. See section 10 of `docs/game-brief.md`.
