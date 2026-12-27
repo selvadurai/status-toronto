@@ -8,7 +8,7 @@
   class City {
     constructor(scene, world, map, shops, quality) {
       this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = []; this.mansions = [];
-      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.outskirts(); this.east(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
+      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.outskirts(); this.east(); this.south(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
     }
     // ---------------------------------------------------------------- loading by distance
     chunk(x, z) { const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; return this.chunks.get(k) || this.chunks.set(k, { x: (i + 0.5) * CH, z: (j + 0.5) * CH, base: [], detail: [], built: null }).get(k); }
@@ -22,8 +22,8 @@
     take(x, z, w, d, ry = 0) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; this.occ.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); }
     free(x, z, w, d, ry = 0, pad = 1) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; const a = x - w / 2 - pad, b = x + w / 2 + pad, c = z - d / 2 - pad, e = z + d / 2 + pad; return !this.occ.some((o) => a < o[1] && b > o[0] && c < o[3] && e > o[2]); }
     offRoad(x, z, w, d, ry = 0, pad = 0.5) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; for (let i = -1; i <= 1; i += 0.5) for (let j = -1; j <= 1; j += 0.5) if (this.map.onRoad(x + (i * w) / 2, z + (j * d) / 2, pad)) return false; return true; }
-    /** two sheets of signs, one for each half of the map, because one was full. on(c, f): do f with the right sheet for that chunk */
-    on(c, f) { const a = ST.atlas; ST.atlas = c.x < 100 ? a : ST.atlasE; try { return f(); } finally { ST.atlas = a; } }
+    /** three sheets of signs: west, east and south, because one was full. on(c, f): do f with the right sheet for that chunk */
+    on(c, f) { const a = ST.atlas; ST.atlas = c.z > 800 ? ST.atlasS : c.x < 100 ? a : ST.atlasE; try { return f(); } finally { ST.atlas = a; } }
     prepare() {
       for (const c of this.chunks.values()) this.on(c, () => {
         const dry = new Kit(true); for (const L of [c.base, c.detail]) for (const [x, z, ry, f] of L) dry.at(x, 0, z, ry, f);
@@ -52,9 +52,10 @@
       const P = [part(G.cyl(0.1, 0.2, 2.8, 6), bark, { p: [0, 1.4, 0] })], r = seeded(4), limb = (x, y, z, dx, dy, dz, w, n) => { const L = Math.hypot(dx, dy, dz), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(dx / L, dy / L, dz / L)); P.push(part(G.cyl(0.5, 1, 1, 5), bark, { m: new T.Matrix4().compose(new T.Vector3(x + dx / 2, y + dy / 2, z + dz / 2), q, new T.Vector3(w, L, w)), ol: 0.6 })); if (n) for (let i = 0; i < 3; i++) limb(x + dx * (0.6 + i * 0.2), y + dy * (0.6 + i * 0.2), z + dz * (0.6 + i * 0.2), dx * 0.4 + (r() - 0.5) * 1.1, 0.7 + r() * 0.7, dz * 0.4 + (r() - 0.5) * 1.1, w * 0.55, n - 1); };
       for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(); limb(0, 1.7 + i * 0.24, 0, Math.cos(a) * 1.1, 1.3 + r() * 0.6, Math.sin(a) * 1.1, 0.075, 1); }
       const bud = (lo, hi) => { const L = P.slice(), q = seeded(9); for (let i = 0; i < 9; i++) { const a = i * 2.4, d = 0.5 + q() * 1.05, s = 0.5 + q() * 0.34; L.push(part(G.blob(1, 1), lo, { p: [Math.cos(a) * d, 3 + q() * 1.7, Math.sin(a) * d], s: [s, s * 0.8, s], top: hi, ol: 0.7 })); } return merge(L); }, W = merge(P);
-      S.kind('cherry', W, { mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60, wear: { spring: bud(0xe58aa5, 0xf8c9d6) } });
-      S.kind('bare', W, { wear: { spring: bud(0x7fa83e, 0xb6d15c) }, mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60 });
-      S.kind('bush', merge([part(G.blob(1, 1), 0x4d6b4c, { p: [0, 0.42, 0], s: [0.8, 0.55, 0.7], top: 0x6d8a62 })]), { far: 170, inkFar: 60 });
+      S.kind('cherry', W, { mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60, wear: { spring: bud(0xe58aa5, 0xf8c9d6), fall: bud(0xa8281c, 0xe0502a) } });
+      S.kind('bare', W, { wear: { spring: bud(0x7fa83e, 0xb6d15c), fall: bud(0xc9601a, 0xf0a030) }, mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 380, inkFar: 60 });
+      S.kind('vine', merge([part(G.box(0.12, 1.5, 0.12), 0x7c5a3a, { p: [-1.4, 0.75, 0], ol: 0.6 }), part(G.blob(1, 1), 0x4f7a3c, { p: [-0.7, 1, 0], s: [0.85, 0.46, 0.36], top: 0x7ea04a, ol: 0.7 }), part(G.blob(1, 1), 0x4f7a3c, { p: [0.7, 1.05, 0], s: [0.85, 0.42, 0.34], top: 0x8fae52, ol: 0.7 }), part(G.blob(1, 1), 0x6b2f78, { p: [0.1, 0.72, 0.2], s: [0.16, 0.24, 0.14], ol: 0 }), part(G.blob(1, 1), 0x6b2f78, { p: [-0.9, 0.7, -0.18], s: [0.15, 0.22, 0.14], ol: 0 })]), { mat: ST.mat.leaf, ink: ST.mat.leafInk, far: 210, inkFar: 50, shadow: false });
+      S.kind('bush', merge([part(G.blob(1, 1), 0x4d6b4c, { p: [0, 0.42, 0], s: [0.8, 0.55, 0.7], top: 0x6d8a62 })]), { far: 170, inkFar: 60, wear: { fall: merge([part(G.blob(1, 1), 0x9c4a24, { p: [0, 0.42, 0], s: [0.8, 0.55, 0.7], top: 0xc9803a })]) } });
     }
     tree(kind, x, z, s, solid = true) { if (kind === 'bare' && ST.hash2(Math.round(x), Math.round(z)) < 0.14) kind = 'cherry'; this.w.scatter.add(kind, x, 0, z, s, this.rnd() * 6.3); if (solid && kind !== 'bush') { const o = this.w.circ(x, z, 0.2 * s, 5); o.thin = true; } }
 
@@ -73,7 +74,7 @@
 
     // ---------------------------------------------------------------- named places
     places() {
-      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace', mallS: 'centre', bungalow: 'bungalow', homestead: 'homestead', estate: 'estate', exotic: 'exotic', bluffs: 'bluffs', went: 'wentstop', tts: 'ttsstop' };
+      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace', mallS: 'centre', bungalow: 'bungalow', homestead: 'homestead', estate: 'estate', exotic: 'exotic', bluffs: 'bluffs', truckstop: 'truckstop', docks: 'docks', mill: 'mill', barns: 'barns', winery: 'winery', fruit: 'fruit', boatdock: 'boatdock', strip: 'strip', went: 'wentstop', tts: 'ttsstop' };
       for (const id in P) { const f = B[P[id].build]; if (f) this[f](P[id], id); }
     }
     eatery(p, id) {

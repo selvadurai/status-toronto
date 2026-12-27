@@ -158,6 +158,7 @@
   ST.time = { value: 0 };
   ST.night = { value: 0 };
   ST.snow = { value: 1 };
+  ST.leaves = { value: 0 }; // and how many fallen leaves
   // how wet the ground is, whether it is raining on it, and the sky it reflects
   ST.wet = { value: 0 };
   ST.rain = { value: 0 };
@@ -198,14 +199,15 @@
     const { bare = 0, ...rest } = o;
     const m = new T.MeshToonMaterial({ gradientMap: ramp, ...rest });
     m.onBeforeCompile = (s) => {
-      s.uniforms.uSnow = ST.snow; wetU(s);
+      s.uniforms.uSnow = ST.snow; s.uniforms.uFall = ST.leaves; wetU(s);
       s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz;');
-      s.fragmentShader = `varying vec3 vW; uniform float uSnow; ${NOISE} ${WET}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      s.fragmentShader = `varying vec3 vW; uniform float uSnow, uFall; ${NOISE} ${WET}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         float ga = gn(vW.xz * .5) * .6 + gn(vW.xz * 1.7) * .4, gb = gn(vW.xz * .045 + 7.);
         diffuseColor.rgb *= .94 + .11 * step(.52, ga) - .05 * step(ga, .3);
         vec3 snowC = mix(vec3(.80, .86, .97), vec3(.90, .93, .98), step(.42, gb * .7 + ga * .3)) - .05 * step(ga, .28);
         float melt = 1. - uSnow, md = gn(vW.xz * .09 + 21.) * .7 + ga * .3;
         ${bare > 0.3 ? 'diffuseColor.rgb = puddle(diffuseColor.rgb, vW.xz, ga, length(vViewPosition));' : 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.27, .2, .13), .62 * step(.03, uWet) * step(mix(.8, .6, uWet), md));'}
+        ${bare > 0.3 ? '' : `if (uFall > 0.) { diffuseColor.rgb *= mix(vec3(1.), vec3(1.22, .98, .72), uFall * .85); float lf = step(.6, gn(vW.xz * 2.6)) * step(.5, gn(vW.xz * .12 + 11.) * .72 + ga * .28); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.74, .27, .07), vec3(.86, .56, .1), step(.5, gn(vW.xz * 1.3 + 5.))), lf * uFall * .9); }`}
         snowC = mix(snowC, vec3(.68, .67, .66), melt * .45);
         diffuseColor.rgb = mix(diffuseColor.rgb, snowC, min(1., uSnow * 4.) * smoothstep(${(bare - 0.12).toFixed(2)} + melt * .74, ${(bare + 0.04).toFixed(2)} + melt * .64, ga * .7 + gb * .3));`)
         .replace('#include <dithering_fragment>', GRAIN);
@@ -218,15 +220,16 @@
   ST.roadMat = (o = {}) => {
     const m = new T.MeshToonMaterial({ gradientMap: ramp, vertexColors: true, side: T.DoubleSide, ...o });
     m.onBeforeCompile = (s) => {
-      s.uniforms.uSnow = ST.snow; s.uniforms.uNight = ST.night; wetU(s);
+      s.uniforms.uSnow = ST.snow; s.uniforms.uFall = ST.leaves; s.uniforms.uNight = ST.night; wetU(s);
       s.vertexShader = 'attribute float side; varying float vS; varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = side; vW = (modelMatrix * vec4(position, 1.)).xyz;');
-      s.fragmentShader = `varying float vS; varying vec3 vW; uniform float uSnow, uNight; ${NOISE} ${WET}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      s.fragmentShader = `varying float vS; varying vec3 vW; uniform float uSnow, uNight, uFall; ${NOISE} ${WET}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
         float ra = gn(vW.xz * .8), rb = gn(vW.xz * .11 + 3.);
         diffuseColor.rgb *= .95 + .09 * step(.55, ra) - .05 * step(rb, .3);
         diffuseColor.rgb = puddle(diffuseColor.rgb, vW.xz, ra, length(vViewPosition));
         if (vS >= 0.) {
           float sl = smoothstep(.83, .9, vS + (ra - .5) * .2) * step(vS, 1.5);
           diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.55, .56, .6), vec3(.86, .89, .95), step(.93, vS + (ra - .5) * .14)), sl * smoothstep(.1, 1., uSnow));
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.66, .25, .07), vec3(.8, .5, .12), step(.5, gn(vW.xz * 1.7))), uFall * step(.6, gn(vW.xz * 2.9)) * smoothstep(.8, .95, vS + (ra - .5) * .3) * step(vS, 1.5));
         }`).replace('#include <dithering_fragment>', GRAIN);
     };
     m.customProgramCacheKey = () => 'st-road';

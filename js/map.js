@@ -16,7 +16,8 @@
       const [ox, oz] = data.origin;
       this.X = (mx) => (mx - ox) * this.k; this.Z = (my) => (my - oz) * this.k;
       this.MX = (x) => x / this.k + ox; this.MY = (z) => z / this.k + oz;
-      this.bounds = { x0: this.X(52), x1: this.X(646), z0: this.Z(8), z1: this.Z(352) };
+      this.bounds = { x0: this.X(42), x1: this.X(646), z0: this.Z(8), z1: this.Z(598) };
+      this.limits = (data.limits || []).map((l) => ({ ...l, x0: this.X(l.rect[0]), z0: this.Z(l.rect[1]), x1: this.X(l.rect[0] + l.rect[2]), z1: this.Z(l.rect[1] + l.rect[3]) }));
       this.lake = data.lake.map(([a, b]) => [this.X(a), this.Z(b)]);
       this.districts = data.districts.map((d) => ({ ...d, x0: this.X(d.rect[0]), z0: this.Z(d.rect[1]), x1: this.X(d.rect[0] + d.rect[2]), z1: this.Z(d.rect[1] + d.rect[3]) }));
       this.places = {};
@@ -63,7 +64,8 @@
         for (let k = 0; k < line.keep.length - 1; k++) {
           const i0 = line.keep[k], i1 = line.keep[k + 1], P = pts.slice(i0, i1 + 1), a = node(...P[0]), b = node(...P[P.length - 1]);
           const cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
-          const e = { i: this.edges.length, a, b, pts: P, nor: N.slice(i0, i1 + 1), cum, len: cum[cum.length - 1], type: r.type, name: r.name, tracks: r.tracks, half, ...T };
+          const part = r.parts ? r.parts.filter((q) => q[0] <= k).pop() : null; // one long road can change its name, or open in stages
+          const e = { i: this.edges.length, a, b, pts: P, nor: N.slice(i0, i1 + 1), cum, len: cum[cum.length - 1], type: r.type, name: r.name, needs: r.needs || 0, tracks: r.tracks, half, ...T, ...(part ? part[1] : null) };
           e.high = P.some((p) => p[2] > 0.01);
           e.closedA = !!(r.closed && r.closed[0] && k === 0); e.closedB = !!(r.closed && r.closed[1] && k === line.keep.length - 2);
           this.edges.push(e); a.edges.push(e); b.edges.push(e);

@@ -154,6 +154,11 @@
     "feet": [{ "kind": "boots", "color": "#5a3f2c", "sole": "#3a2a20" }, { "kind": "boots", "color": "#2b2b30", "sole": "#1f1c1b" }, { "color": "#f3f1ea" }],
     "extras": [{ "toque": "#b9242c" }, { "scarf": "#f3b429" }, { "toque": "#2b5a80", "pom": 0, "scarf": "#d9d3c4" }, { "furhood": "#cbb08a" }, { "toque": "#3b3a3d", "pom": 0 }, { "headphones": "#f7f2e4" }, { "scarf": "#8f2c3a", "glasses": "#3a2c22" }, { "toque": "#f3b429" }],
     "seasons": {
+      "fall": {
+        "tops": [{"color": "#b0563c", "zip": "#7a3a24"}, {"color": "#c9803a", "coat": 0.32, "zip": "#7c4522"}, {"color": "#4d5a3f", "coat": 0.36, "zip": "#2f3a28"}, {"color": "#8f2c3a", "zip": "#5a1f28"}, {"color": "#d9c39a"}, {"color": "#5a4a3c", "coat": 0.42, "zip": "#3a2c20"}, {"color": "#2f4a5c", "zip": "#1f3240"}, {"color": "#e0a13a"}],
+        "feet": [{"kind": "boots", "color": "#6b4226", "sole": "#3a2a20"}, {"color": "#f3f1ea"}, {"color": "#26262b"}],
+        "extras": [{"scarf": "#c9803a"}, {}, {"scarf": "#8f2c3a"}, {"cap": "#7c4522"}, {"glasses": "#3a2c22", "scarf": "#4d5a3f"}, {"headphones": "#f7f2e4"}, {"toque": "#c0502a", "pom": 0}]
+      },
       "spring": {
         "tops": [
           { "color": "#f3b429", "coat": 0.3, "zip": "#c98a1f" }, { "color": "#5fa0c4", "zip": "#3b6f8f" }, { "color": "#8f2c3a", "sleeves": "#8f2c3a" }, { "color": "#c9b58a", "coat": 0.36, "zip": "#7a5a34" },

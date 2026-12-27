@@ -5,7 +5,7 @@
     {
       "id": "desi", "gain": 0.95, "name": "Desi Beats 101.9", "dj": "DJ Jaggi", "color": "#f0792b",
       "lines": ["Traffic on the 410 is a feeling, not a road.", "Big shout-out to everyone eating parantha at a red light.", "It is minus twenty-two. In Jalandhar it is plus twenty-two. Think about that.", "Text us your wedding date. All of you. It is the same date."],
-      "season": {"spring": ["The snow has melted. We have found eleven chappals and a Corolla.", "Potholes are open in Brampton. Bring your own snorkel.", "Wedding season has started. Please return the good speakers."]},
+      "season": {"spring": ["The snow has melted. We have found eleven chappals and a Corolla.", "Potholes are open in Brampton. Bring your own snorkel.", "Wedding season has started. Please return the good speakers."], "fall": ["The leaves are red, the sky is orange, and my hydro bill is purple.", "Diwali rockets are on sale by the plaza. Aim up. I cannot stress this enough.", "It is pumpkin season. My butter chicken has pumpkin in it. I did not consent to this."]},
       "songs": [
         { "name": "Tractor on the 401", "bpm": 96, "root": 50, "scale": [0, 1, 4, 5, 7, 8, 10], "swing": 0.16, "kit": "dhol", "low": "x..x..x.x..x..x.", "high": "..x.xx.x..x.xxxx", "hat": "x.x.x.x.x.x.x.x.", "voice": "tumbi", "lead": ["7.7.8.7.5.4.5...", "7.7.8.7.9.8.7...", "4.4.5.4.3.1.0...", "0.1.3.4.5.4.3.1."], "bass": ["0..0..0.0..0..0.", "0..0..0.3..3..4."], "bars": 32 },
         { "name": "Snow in Brampton", "bpm": 92, "root": 48, "scale": [0, 2, 3, 5, 7, 8, 10], "swing": 0.14, "kit": "dhol", "low": "x.....x.x..x....", "high": "..x.x...x.x.x.x.", "hat": "..x...x...x...x.", "voice": "flute", "lead": ["7---9---8-7-5---", "4---5---7-------", "9---b---a-9-7---", "5-4-3---2---0---"], "bass": ["0.......0.....4.", "5.......5.....3.", "3.......3.....2.", "4.......4.....4."], "bars": 32 },
@@ -15,7 +15,7 @@
     {
       "id": "six", "gain": 0.68, "name": "6ix FM", "dj": "Kay on the Night Shift", "color": "#5a3f9c",
       "lines": ["If you are outside right now, why?", "That one goes out to whoever is stuck on the Gardiner. So, everyone.", "Rent went up during that song.", "Somebody in Etobicoke requested silence. No."],
-      "season": {"spring": ["It is raining. It is nine degrees. Somebody in shorts just waved at me.", "The Gardiner is down to one lane. The lane is also closed.", "Condos are blooming on King Street."]},
+      "season": {"spring": ["It is raining. It is nine degrees. Somebody in shorts just waved at me.", "The Gardiner is down to one lane. The lane is also closed.", "Condos are blooming on King Street."], "fall": ["A new wave of students has landed. Every basement in Brampton just became two basements.", "Wet leaves on the QEW. Traffic is moving at the speed of regret.", "Patios are closing. The heaters are being put to bed. Good night, sweet heaters."]},
       "songs": [
         { "name": "Gardiner at Night", "bpm": 142, "root": 37, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "trap", "low": "x.....x...x.....", "high": "........x.......", "hat": "x.x.x.xxx.x.x.x.", "roll": 3, "voice": "bell", "lead": ["e...g...i...g...", "e.......b.......", "c...e...g...e...", "b.......d......."], "bass": ["0-----0---3-----", "0-------5---4---", "5-----5---3-----", "4-------2-1-0---"], "slide": true, "bars": 32 },
         { "name": "Kipling to Kennedy", "bpm": 138, "root": 35, "scale": [0, 1, 3, 5, 7, 8, 10], "kit": "trap", "low": "x..x......x..x..", "high": "........x.......", "hat": "x.xxx.x.x.x.xxx.", "roll": 5, "voice": "keys", "lead": ["7.....8...7.....", "5.....7.........", "4.....5...4.....", "3.....1.........."], "bass": ["0---..0-..5-----", "4---..4-..1-----"], "slide": true, "bars": 32 },
@@ -25,7 +25,7 @@
     {
       "id": "bars", "since": "m19", "gain": 1.35, "name": "Bars FM", "dj": "Your boy Harpreet. From the basement.", "color": "#2f7f4f",
       "lines": ["Three hundred and twelve followers. THREE HUNDRED AND TWELVE.", "I recorded this one under a duct.", "Bunty snored on the track. We kept it.", "This station reaches as far as the driveway."],
-      "season": {"spring": ["The basement flooded. The acoustics are INCREDIBLE.", "New track. It is about puddles. It is deep."]},
+      "season": {"spring": ["The basement flooded. The acoustics are INCREDIBLE.", "New track. It is about puddles. It is deep."], "fall": ["I raked for an hour. It was a metaphor. It was also raking.", "New track. It is about soup. It samples soup."]},
       "songs": [
         { "name": "Bars (Bars)", "bpm": 88, "root": 48, "scale": [0, 2, 3, 5, 7, 8, 10], "loose": 1, "kit": "box", "low": "x.....x..x......", "high": "....x.......x...", "hat": "x.x.x.x.x.x.x.x.", "voice": "off", "lead": ["7.7...7.9.7.....", "7.7...7.5.4.....", "7.7...7.9.b.....", "4...3...2...0..."], "bass": ["0.....0.....0...", "5.....5.....4..."], "bars": 24 },
         { "name": "Mom Thinks I Am an Accountant", "bpm": 84, "root": 45, "scale": [0, 2, 4, 5, 7, 9, 11], "loose": 1.3, "kit": "box", "low": "x..x....x.x.....", "high": "....x.......x..x", "hat": "x...x...x...x...", "voice": "off", "lead": ["4...4.5.4...2...", "0.......2.......", "4...4.5.7...5...", "4..............."], "bass": ["0.......0...4...", "5.......3...4..."], "bars": 24 },
@@ -35,7 +35,7 @@
     {
       "id": "latin", "gain": 1.15, "name": "Latin Nights 98.6", "dj": "Valentina en la Noche", "color": "#c9302c",
       "lines": ["Mi gente, put on a coat. Then dance.", "Somebody just salsa danced onto the 504 streetcar. Respect.", "It is not cold. It is a slow song.", "To the man crying on King Street: she knows."],
-      "season": {"spring": ["Primavera, mi gente. That is Spanish for 'bring a jacket anyway'.", "The patio is open. The patio is a puddle. Dance."]},
+      "season": {"spring": ["Primavera, mi gente. That is Spanish for 'bring a jacket anyway'.", "The patio is open. The patio is a puddle. Dance."], "fall": ["Otono! That is Spanish for 'where did I put the coat'.", "Dance now. In six weeks you will only shiver, which is also dancing."]},
       "songs": [
         { "name": "Bachata en la Nieve", "bpm": 128, "root": 45, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "bachata", "low": "x...x...x...x.x.", "high": "............x...", "hat": "x.xxx.xxx.xxx.xx", "voice": "guitar", "lead": ["7.9.b.9.e.b.9.b.", "5.7.9.7.c.9.7.9.", "3.5.7.5.a.7.5.7.", "4.6.8.6.b.8.6.8."], "bass": ["0...0...0...4...", "5...5...5...2...", "3...3...3...7...", "4...4...4...1..."], "bars": 32 },
         { "name": "Salsa on King", "bpm": 184, "root": 48, "scale": [0, 2, 3, 5, 7, 8, 11], "kit": "salsa", "low": "......x.......x.", "high": "x.....x.....x...", "hat": "x.xxx.xxx.xxx.xx", "voice": "piano", "lead": ["7.b.9b.e.b9.b.7.", "8.b.9b.d.b9.b.8.", "6.b.8b.d.b8.b.6.", "7.b.9b.e.b9.b.7."], "bass": ["0.....2.....4...", "0.....3.....5...", "4.....6.....8...", "0.....4.....0..."], "bars": 40 },

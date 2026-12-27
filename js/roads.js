@@ -53,8 +53,8 @@
       S.kind('mast', merge([part(G.cyl(0.12, 0.2, 12, 7), pole, { p: [0, 6, 0] }), ...[-1, 1].flatMap((s) => [part(G.cyl(0.06, 0.06, 3, 5), pole, { p: [s * 1.4, 12, 0], r: [0, 0, PI / 2 + s * 0.12] }), part(G.pill(0.2, 0.7, 3, 8), glow, { p: [s * 2.9, 12.15, 0], r: [0, 0, PI / 2], glow: 1.5 })])]), { far: 520, inkFar: 120 });
       const bank = (a) => merge([part(G.blob(1, 1), 0xeef3fb, { p: [0, 0, 0], s: [1.5, 0.5, 0.75] }), part(G.blob(1, 1), 0xeef3fb, { p: [a * 1.1, 0, 0.12], s: [0.95, 0.36, 0.6] })]);
       // by spring they are small, grey, and full of last winter
-      const slump = (a) => merge([part(G.blob(1, 1), 0x8f8b88, { p: [0, 0, 0], s: [0.62, 0.17, 0.34], top: 0xc9c9cb }), part(G.blob(1, 1), 0x7d7875, { p: [a * 0.62, 0, 0.1], s: [0.32, 0.1, 0.24], top: 0xb4b2b3, ol: 0.6 })]);
-      S.kind('bank', bank(1), { far: 150, inkFar: 60, shadow: false, wear: { spring: slump(1) } }); S.kind('bank2', bank(-1), { far: 150, inkFar: 60, shadow: false, wear: { spring: slump(-1) } });
+      const slump = (a) => merge([part(G.blob(1, 1), 0x8f8b88, { p: [0, 0, 0], s: [0.62, 0.17, 0.34], top: 0xc9c9cb }), part(G.blob(1, 1), 0x7d7875, { p: [a * 0.62, 0, 0.1], s: [0.32, 0.1, 0.24], top: 0xb4b2b3, ol: 0.6 })]), pile = (a) => merge([part(G.blob(1, 1), 0xa8481c, { p: [0, 0, 0], s: [0.8, 0.2, 0.46], top: 0xe08a2a }), part(G.blob(1, 1), 0x8f2f1c, { p: [a * 0.7, 0, 0.1], s: [0.4, 0.13, 0.3], top: 0xc9601a, ol: 0.6 })]); // raked, then left
+      S.kind('bank', bank(1), { far: 150, inkFar: 60, shadow: false, wear: { spring: slump(1), fall: pile(1) } }); S.kind('bank2', bank(-1), { far: 150, inkFar: 60, shadow: false, wear: { spring: slump(-1), fall: pile(-1) } });
     }
     lamp(kind, x, y, z, ry) {
       const ref = this.w.scatter.add(kind, x, y, z, 1, ry);
@@ -99,7 +99,7 @@
     }
     barriers(e, g0, g1) {
       const h = e.half - 0.2, open = (n, side) => { // is there a road joining on this side?
-        for (const o of n.edges) { if (o === e || o.name === e.name) continue; const a = this.map.headingAt(o, n), p = this.map.at(e, n === e.a ? 0 : e.len, 0, _q); if (Math.sign(Math.sin(a) * p.nx + Math.cos(a) * p.nz) === side) return true; }
+        for (const o of n.edges) { if (o === e || o.name === e.name || Math.cos(this.map.headingAt(o, n) - this.map.headingAt(e, n)) < -0.94) continue; const a = this.map.headingAt(o, n), p = this.map.at(e, n === e.a ? 0 : e.len, 0, _q); if (Math.sign(Math.sin(a) * p.nx + Math.cos(a) * p.nz) === side) return true; }
         return n.edges.length > 2 && !n.edges.some((o) => o !== e && Math.abs(Math.cos(this.map.headingAt(o, n) - this.map.headingAt(e, n)) + 1) < 0.25);
       };
       for (const s of [-1, 1]) this.wall(e, open(e.a, s) ? g0 + 5 : 0, e.len - (open(e.b, s) ? g1 + 5 : 0), s * h);
@@ -112,7 +112,8 @@
       this.kit.put(side(1), 0xa7a49c, { ol: 0.5 }); this.kit.put(side(-1), 0xa7a49c, { ol: 0.5 }); this.kit.put(under, 0x75737a, { ol: 0 });
       for (let s = 14; s < e.len - 6; s += 27) {
         m.at(e, s, 0, _p); if (_p.y < 5) continue; const x = _p.x, z = _p.z, y = _p.y, ry = Math.atan2(_p.nx, _p.nz), low = m.nearest(x, z, (o) => !o.high); if (low && low.d < low.e.half + 6) continue;
-        this.kit.at(x, 0, z, ry, (q) => { q.box(0, y - 2.7, 0, 1.4, 1.2, h * 1.7, 0x9c9992); for (const o of [-h * 0.5, h * 0.5]) { q.cyl(0, 0, o, 0.75, 0.85, y - 2.6, 0x9c9992, { n: 12 }); const p = q.pt(0, 0, o); this.w.circ(p.x, p.z, 0.85, y - 1.5); } });
+        const wet = m.inLake(x, z) ? 3.4 : 0; // piers stand on the bottom
+        this.kit.at(x, 0, z, ry, (q) => { q.box(0, y - 2.7, 0, 1.4, 1.2, h * 1.7, 0x9c9992); for (const o of [-h * 0.5, h * 0.5]) { q.cyl(0, -wet, o, 0.75, 0.85, y - 2.6 + wet, 0x9c9992, { n: 12 }); const p = q.pt(0, 0, o); this.w.circ(p.x, p.z, 0.85, y - 1.5); } });
       }
       // the end of the ramp: nobody walks inside the concrete
       for (let i = 1; i < e.pts.length; i++) { const a = e.pts[i - 1], b = e.pts[i]; if ((a[2] - 4.4) * (b[2] - 4.4) < 0) { const t = (4.4 - a[2]) / (b[2] - a[2]); m.at(e, lerp(S[i - 1], S[i], t), 0, _p); this.w.box(_p.x, _p.z, h * 2, 0.8, Math.atan2(_p.tx, _p.tz), 2.6); this.kit.at(_p.x, 0, _p.z, Math.atan2(_p.tx, _p.tz), (k) => k.box(0, 0, 0, h * 2, 3.1, 0.5, 0xa7a49c)); } }

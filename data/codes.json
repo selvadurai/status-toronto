@@ -42,9 +42,9 @@
       "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate"]
     },
     {
-      "code": "milestone5", "title": "Milestone 5", "text": "Missions 1 to 21 are done. Mission 22 is not built yet.",
+      "code": "milestone5", "title": "Milestone 5", "text": "Missions 1 to 21 are done. It is October. The road south is open.",
       "save": {
-        "act": 2, "season": "spring", "mission": 22, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21"], "cash": 66070, "day": 13, "hour": 11, "weather": "clear", "outfit": "street", "wardrobe": ["student", "rydr", "street", "wedding", "trackblack"], "licence": "real",
+        "act": 3, "season": "fall", "mission": 22, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21"], "cash": 66070, "day": 13, "hour": 11, "weather": "clear", "outfit": "street", "wardrobe": ["student", "rydr", "street", "wedding", "trackblack"], "licence": "real",
         "equipped": { "throwable": "chappal", "melee": "cricket_bat", "pistol": "pistol_9mm", "smg": "micro_smg" }, "armoury": ["dhol"], "ammo": { "pistol_9mm": [15, 60], "micro_smg": [32, 96] },
         "flags": { "intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900, "m15": "all", "m21": "all", "m21way": "card", "card": 1 }, "relations": { "priya": 10, "cousin": -10 }, "gangs": { "northside": 36, "flower_city": -40, "scarborough": 12 }, "rydr": { "account": "cousin", "rating": 4.88, "deliveries": 10 }
       },

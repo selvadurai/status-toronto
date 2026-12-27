@@ -146,7 +146,8 @@
       for (const o of this.circles) {
         _p.set(p.x + s * o, p.y, p.z + c * o); const x = _p.x, z = _p.z, col = W.resolve(_p, this.hw * 0.98, p.y + 0.1, 1.4); if (!col) continue;
         const dx = _p.x - x, dz = _p.z - z, L = Math.hypot(dx, dz); if (L < 1e-5) continue; const nx = dx / L, nz = dz / L, vn = this.vel.x * nx + this.vel.z * nz;
-        if (col.knock && vn < -5.5 && !this.bike) { this.roads && this.roads.knock(col, -nx, -nz); W.onKnock && W.onKnock(col, this); this.vel.multiplyScalar(0.72); hit = Math.max(hit, -vn * 0.6); this.dent(x - nx * this.hw, z - nz * this.hw, 0.1); continue; }
+        if (col.soft && vn < -1.5) { W.onKnock && W.onKnock(col, -nx, -nz, this); this.vel.multiplyScalar(this.bike ? 0.95 : 0.975); continue; }
+        if (col.knock && vn < -5.5 && !this.bike) { W.onKnock && W.onKnock(col, -nx, -nz, this); this.vel.multiplyScalar(0.72); hit = Math.max(hit, -vn * 0.6); this.dent(x - nx * this.hw, z - nz * this.hw, 0.1); continue; }
         p.x += dx; p.z += dz; if (vn < 0) { const e = 1.22; this.vel.x -= vn * nx * e; this.vel.z -= vn * nz * e; this.vel.multiplyScalar(0.985); this.av += clamp((nx * c - nz * s) * -vn * Math.sign(o || 1) * 0.05, -1.4, 1.4); hit = Math.max(hit, -vn); if (vn < -4) this.dent(x - nx * this.hw, z - nz * this.hw, clamp(-vn * 0.014, 0.04, 0.24)); }
       }
       if (hit > 2.5) this.bump(hit, 'wall');

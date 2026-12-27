@@ -1,5 +1,5 @@
 {
-  "_about": "Light for each season by hour of the day. top/low: sky. sun/si: sunlight and its strength. hs/hg/hi: light from sky and ground. n: how much windows and signs glow. snow: how much lies about (0 to 1). rain: it rains instead of snowing, and damp = how wet the ground stays when it is dry. works: road crews are out. odds: the weather. storm: what the phone says when it turns bad. Later milestones add fall and summer.",
+  "_about": "Light for each season by hour of the day. top/low: sky. sun/si: sunlight and its strength. hs/hg/hi: light from sky and ground. n: how much windows and signs glow. snow: how much lies about (0 to 1). rain: it rains instead of snowing, and damp = how wet the ground stays when it is dry. works: road crews are out. odds: the weather. storm: what the phone says when it turns bad. leaves: how much of them is on the ground. haze: how far you can see, against the usual. Summer comes last.",
   "winter": {
     "back": "Back to the cold", "snow": 1, "grip": 0.72, "up": [7.2, 17.3], "temperature": [-9, -23], "trees": "bare", "storm": "Snowstorm. Rydr pays double. The road does not care.",
     "hours": [
@@ -26,6 +26,20 @@
       {"h": 19.8, "top": "#34468c", "low": "#e2907c", "sun": "#f0947a", "si": 1.05, "hs": "#a79ac4", "hg": "#705f6c", "hi": 1.5, "n": 0.85},
       {"h": 21, "top": "#142450", "low": "#465a8c", "sun": "#8fa8e4", "si": 0.95, "hs": "#7288c8", "hg": "#424d6e", "hi": 1.35, "n": 1},
       {"h": 24, "top": "#0e1c40", "low": "#34497a", "sun": "#8fa8e4", "si": 0.95, "hs": "#6d84c4", "hg": "#3f4a68", "hi": 1.35, "n": 1}
+    ]
+  },
+  "fall": {
+    "back": "Back to the leaves", "snow": 0, "leaves": 1, "haze": 0.72, "grip": 0.88, "up": [7, 18.2], "temperature": [12, 3], "rain": true, "damp": 0.14, "odds": {"clear": 0.56, "flurries": 0.28, "storm": 0.16}, "storm": "Heavy rain. The leaves are now a surface.",
+    "hours": [
+      {"h": 0, "top": "#121a3e", "low": "#4a4a74", "sun": "#9aa8e0", "si": 0.95, "hs": "#7484c0", "hg": "#4c4660", "hi": 1.35, "n": 1},
+      {"h": 6, "top": "#22305c", "low": "#7a6a90", "sun": "#a8aede", "si": 0.85, "hs": "#848fc0", "hg": "#544a60", "hi": 1.35, "n": 0.95},
+      {"h": 7.4, "top": "#6a9ac8", "low": "#ffd2a4", "sun": "#ffc886", "si": 1.55, "hs": "#e2d8dc", "hg": "#b89a7c", "hi": 1.6, "n": 0.35},
+      {"h": 9.2, "top": "#5a9bcf", "low": "#f0e2c8", "sun": "#ffe3b4", "si": 1.95, "hs": "#ecebe6", "hg": "#c4ac84", "hi": 1.7, "n": 0},
+      {"h": 14.6, "top": "#4c93cc", "low": "#f4e0ba", "sun": "#ffdca0", "si": 2.0, "hs": "#f0e8dc", "hg": "#c8a878", "hi": 1.7, "n": 0},
+      {"h": 16.8, "top": "#4f86c0", "low": "#ffbe74", "sun": "#ffae58", "si": 2.0, "hs": "#f4d8c0", "hg": "#c4966a", "hi": 1.6, "n": 0.18},
+      {"h": 18.4, "top": "#3a4488", "low": "#ea8662", "sun": "#f58a5c", "si": 1.1, "hs": "#b098bc", "hg": "#7c5c60", "hi": 1.5, "n": 0.85},
+      {"h": 19.8, "top": "#182450", "low": "#5a5686", "sun": "#9aa8e0", "si": 0.95, "hs": "#7a88c4", "hg": "#4e4a68", "hi": 1.35, "n": 1},
+      {"h": 24, "top": "#121a3e", "low": "#4a4a74", "sun": "#9aa8e0", "si": 0.95, "hs": "#7484c0", "hg": "#4c4660", "hi": 1.35, "n": 1}
     ]
   }
 }
