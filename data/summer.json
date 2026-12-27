@@ -1,0 +1,177 @@
+{
+ "_about": "Summer, which is the last season. sites: beach, festival, patios and the cricket ground. people at = [across, towards the front, which way in quarter turns] from the place. spots: things you can do there. parade: Queens Quay, every afternoon. cricket, volley, eat: the three games.",
+ "hello": ["Bunty", "It is summer!! Beach is open. Cricket at the ground by our house, bring your knees. And there is a parade on Queens Quay from noon to 8 that nobody can find the end of."],
+ "poor": "You don't have the money. Summer is free. Everything in it is not.",
+ "shutText": "Come back when it is summer.",
+ "sites": {
+  "beach": {
+   "hours": [8, 21],
+   "near": 95,
+   "people": [{"look": "lifeguard", "at": [18, 8.2, 0], "pose": "cross", "say": ["I am on duty. The duty is looking at the water. The water is fine.", "Swim between the flags. We lost the flags.", "The lake is nineteen degrees. In February it was also nineteen degrees. Nobody has replaced the thermometer."]}, {"look": "scooper", "at": [-40, -9.3, 0], "pose": "hipsy", "call": "Ice cream! Financing available!", "say": ["One scoop is nine dollars. Two scoops is a co-signer.", "The van plays one song. I hear it when I sleep.", "Maple walnut. No walnut. The walnut has gone up."]}, {"look": "walk1", "at": [-2, 4.4, 0], "lie": 1, "say": ["I have been here since May. Is it still May?", "Do not wake me up. I am renewing my work permit in my head."]}, {"look": "walk6", "at": [5.4, 4.8, 0], "lie": 1, "say": ["I told my boss I have a fever. I will, in about an hour."]}, {"look": "walk9", "at": [27.4, 2, 0], "sit": 1, "say": ["We brought a tent, a stove, forty samosas and one towel.", "This is our spot. My uncle came at 5 am and lay down on it."]}, {"look": "beachuncle", "at": [29.6, 2.6, -1], "sit": 1, "face": "happy", "say": ["In my village the river was free also. But there was no parking ticket.", "I do not swim. I supervise.", "Forty-two dollars for parking. I told him, for that I will take the car into the water with me."]}, {"look": "aunty", "at": [31.6, 1, -2.4], "pose": "offer", "say": ["Take one samosa. Take two. You are looking like a coat hanger.", "Which one is your car? No car? Take three."]}, {"look": "spiker1", "at": [-11.4, -2.4, -1], "pose": "guard", "say": ["We are two against two. We are missing one two."]}, {"look": "spiker2", "at": [-10.6, 2.6, -1], "pose": "guard", "say": ["I played in college. Not this. I played video games."]}, {"look": "walk4", "at": [38.6, 9.4, 0.5], "pose": "phone", "say": ["I am live. Say hi to four people. One is my mother.", "The light is so good here. The rest of me is crying."]}, {"look": "walk12", "at": [-28, 8.6, 0], "pose": "up", "say": ["I went in up to the ankle. I am telling people I swam."]}],
+   "spots": [{"do": "sun", "at": [-6, 4.8, 0], "r": 2.3, "label": "Lie in the sun"}, {"do": "sun", "at": [11.4, 4.8, 0], "r": 2.3, "label": "Lie in the sun"}, {"do": "ice", "at": [-40, -7.4, 2], "r": 2.3, "label": "Ice cream · $9"}, {"do": "castle", "at": [35.4, 8.6, 0], "r": 2.5, "label": "Build a sandcastle"}, {"do": "volley", "at": [-20.4, 0.4, 1], "r": 3, "label": "Join the volleyball"}]
+  },
+  "festival": {
+   "hours": [11, 24],
+   "near": 95,
+   "music": [-40, 0],
+   "people": [{"look": "bandsing", "at": [-49.6, 0, 1], "pose": "wide", "y": 1.05, "bounce": 1, "say": ["This next one is about rent. They are all about rent."]}, {"look": "dholi1", "at": [-51.2, -3.4, 1], "pose": "swing", "y": 1.05, "bounce": 1, "dhol": 1, "say": ["I play weddings, parades and one divorce."]}, {"look": "bandkeys", "at": [-51.4, 3.2, 1], "pose": "lap", "y": 1.05, "bounce": 1, "say": ["We are called The Subletters."]}, {"look": "walk2", "at": [-41, -2.2, -1], "pose": "dance", "bounce": 1, "say": ["I have been dancing since the first food stall. It is digestion."]}, {"look": "walk7", "at": [-40, 1.6, -1], "pose": "cheer", "bounce": 1, "say": ["I do not know this band. I love this band."]}, {"look": "walk11", "at": [-42.4, 3.6, -1], "pose": "phone", "say": ["I am filming the whole concert. I will never watch it."]}, {"look": "walk3", "at": [-12, 0.7, 0], "sit": 1, "say": ["I tried eleven countries today. My stomach is asking for a visa."]}, {"look": "walk8", "at": [-10.6, -1.7, 2], "sit": 1, "say": ["The line for the washroom is also a festival."]}, {"look": "guest3", "at": [6.6, 0.7, 0], "sit": 1, "say": ["I make it better at home. I make everything better at home. That is why I am here, to check."]}, {"look": "eatjudge", "at": [24.6, -3.6, 0.2], "pose": "call", "call": "Samosa contest! Sign the waiver!", "say": ["Rules: no water, no crying, no chutney after the bell.", "Last year’s winner is still sitting down."]}],
+   "spots": [{"do": "eat", "at": [22, -1.4, 2], "r": 2.6, "label": "Samosa contest · $20"}, {"do": "bandtip", "at": [-46.4, 0, -1], "r": 2.4, "label": "Tip the band · $5"}],
+   "stalls": [{"look": "stall1", "name": "JERK OF ALL TRADES", "sub": "Chicken, rice, silence", "color": "#2f7f4f", "bg": "#f3b429", "at": [-32, -8, 0], "price": 16, "heal": 45, "food": "Jerk chicken", "say": ["Your mouth is on fire and it is thanking him.", "It comes with coleslaw. The coleslaw is a fire exit."]}, {"look": "stall2", "name": "SAMOSA MATH", "sub": "3 for $5, 7 for $13?", "color": "#c9302c", "bg": "#fbf1d8", "at": [-20, -8, 0], "price": 5, "heal": 25, "food": "Three samosas", "say": ["Seven for thirteen is worse than three for five. She knows. She is waiting to see who else knows."]}, {"look": "stall3", "name": "DUMPLING TRIBUNAL", "sub": "All decisions final", "color": "#a8326e", "bg": "#ffe9a8", "at": [-8, -8, 0], "price": 12, "heal": 35, "food": "Eight dumplings", "say": ["Eight arrived. One had already been judged.", "The soup is inside. The soup is now on your shirt."]}, {"look": "stall4", "name": "EMPANADA BLESS", "sub": "Hot. Like, hot hot", "color": "#24587c", "bg": "#ffd98a", "at": [4, -8, 0], "price": 9, "heal": 30, "food": "An empanada", "say": ["You did not wait. She told you to wait."]}, {"look": "stall5", "name": "GRAVY TRAINING", "sub": "Now with a second gravy", "color": "#5a3f9c", "bg": "#fff8e6", "at": [-26, 8, 2], "price": 14, "heal": 40, "food": "A poutine", "say": ["Second gravy is the same gravy, later."]}, {"look": "stall6", "name": "SUYA LATER", "sub": "Skewers. Goodbye.", "color": "#b9542c", "bg": "#fbf1d8", "at": [-14, 8, 2], "price": 11, "heal": 35, "food": "Two skewers", "say": ["He asked if you want it spicy. He did not listen to the answer."]}, {"look": "stall7", "name": "MANGO UNCHAINED", "sub": "Mango on a stick, $8", "color": "#f0792b", "bg": "#26180f", "at": [-2, 8, 2], "price": 8, "heal": 25, "food": "A mango on a stick", "say": ["It is carved like a flower. You eat the flower. It is a good Tuesday."]}, {"look": "stall8", "name": "BUTTER TART LAW", "sub": "Raisins: no. Case closed.", "color": "#7c4522", "bg": "#ffe9a8", "at": [10, 8, 2], "price": 6, "heal": 20, "food": "A butter tart", "say": ["It is mostly butter. The tart is a formality."]}]
+  },
+  "patioH": {
+   "hours": [11, 24],
+   "near": 60,
+   "patio": 1,
+   "people": [{"look": "patiohost", "at": [5.6, 5.4, 0], "pose": "offer", "call": "Patio! Real sun!", "say": ["Two hours maximum. The sun is on a separate bill.", "We have a table for one. It is by the bin. The bin has a view."]}, {"look": "walk5", "at": [-5.6, -0.6, 1], "sit": 1, "say": ["We are not talking about work. So we are not talking."]}, {"look": "walk10", "at": [-3.4, -0.6, -1], "sit": 1, "say": ["She has been looking at the menu since June."]}, {"look": "walk0", "at": [3.4, -0.6, -1], "sit": 1, "say": ["I ordered water. They asked which one."]}]
+  },
+  "patioY": {
+   "hours": [11, 24],
+   "near": 60,
+   "patio": 1,
+   "people": [{"look": "patiohost", "at": [5.6, 5.4, 0], "pose": "offer", "call": "Two minutes for a table! It is not two minutes!", "say": ["The patio is where the parking was. The parking is where the patio was. Nobody is happy."]}, {"look": "walk13", "at": [-5.6, -0.6, 1], "sit": 1, "say": ["He says he is an entrepreneur. He asked me for bus fare."]}, {"look": "bro", "at": [-3.4, -0.6, -1], "sit": 1, "say": ["It is not a job. It is a mindset. I need bus fare."]}, {"look": "walk6", "at": [3.4, -0.6, -1], "sit": 1, "say": ["A bus went past and ate my napkin."]}]
+  },
+  "patioP": {
+   "hours": [11, 24],
+   "near": 60,
+   "patio": 1,
+   "people": [{"look": "patiohost", "at": [5.6, 5.4, 0], "pose": "offer", "call": "Lake view! Partly a parking lot!", "say": ["You can see the lake if you stand on the chair. Do not stand on the chair."]}, {"look": "walk9", "at": [-5.6, -0.6, 1], "sit": 1, "say": ["We bought a boat. Now we sit here and look at other people’s boats."]}, {"look": "walk3", "at": [-3.4, -0.6, -1], "sit": 1, "say": ["The boat has a name. The name is Second Mortgage."]}]
+  },
+  "park": {
+   "hours": [9, 21],
+   "near": 90,
+   "people": [{"look": "ckump", "at": [1.9, -10.8, 0], "pose": "hipsy", "call": "Next man in!", "say": ["I have been umpire for thirty years. I have been right for four.", "My finger went up by itself. The decision stands."]}, {"look": "ckbowl1", "at": [-1.6, -12.6, 0], "pose": "swing", "say": ["I was once almost selected. My shoulder still talks about it."]}, {"look": "ckfield1", "at": [-13, -4, 0.6], "pose": "cross", "say": ["I am fielding. It is mostly standing. I am excellent."]}, {"look": "ckfield2", "at": [12, -7, -0.6], "pose": "phone", "say": ["My wife thinks I am at the hardware store. I have been at the hardware store since 2017."]}, {"look": "beachuncle", "at": [20, 30.6, 2], "sit": 1, "say": ["In my time we had no pads. No bat also. We had discipline and one brick."]}, {"look": "guest1", "at": [-20, 30.6, 2], "sit": 1, "say": ["He played for the university. Second team. Third team. He brought the water."]}],
+   "spots": [{"do": "cricket", "at": [1.5, 8.4, 2], "r": 4.2, "label": "Bat one over"}]
+  }
+ },
+ "patio": {
+  "title": "Patio season",
+  "lead": ["“You can sit. The sun is until four.”", "“The QR code is the menu. The menu is a feeling.”"],
+  "menu": [
+   {"name": "Mango lassi", "price": 9, "heal": 25, "about": "In a jar. The jar is two dollars of it."},
+   {"name": "Iced coffee, mostly iced", "price": 8, "heal": 20, "about": "You will find the coffee near the end."},
+   {"name": "Loaded nachos for one", "price": 21, "heal": 60, "about": "For one. It says so. It is watching you."},
+   {"name": "Tap water and shame", "price": 0, "heal": 5, "about": "The server writes down your face."}
+  ],
+  "back": "Just looking",
+  "busy": "You just sat down. Let the chair recover.",
+  "hear": [
+   "“I am not quitting. I am just going to stop going.”",
+   "“They want first month, last month, and a month in the middle as a surprise.”",
+   "“My landlord raised the rent and lowered the ceiling.”",
+   "“She has two degrees and three roommates. One of them is the oven.”",
+   "“He said he works in crypto. I said, where is that? He said, exactly.”",
+   "“We met on an app. He was four pictures of a truck.”",
+   "“I saw it with my own eyes: a parking space. In July. Downtown.”",
+   "“The food is small but the plate has a lot of confidence.”"
+  ],
+  "up": "Bill, tip, tip on the tip. You feel better."
+ },
+ "sun": {
+  "wipe": ["One hour later", "You did nothing. It was excellent."],
+  "say": ["You are warm. You have not been warm since the airport.", "A gull walked over you. It did not say sorry. It is from here.", "You are now medium rare.", "You are the colour of a stop sign. Cars are slowing down."],
+  "enough": "One more hour and you become a raisin. Come back tomorrow."
+ },
+ "ice": {"price": 9, "heal": 20, "say": ["It is melting faster than your savings.", "One scoop. It leaned, it thought about it, it stayed.", "Brain freeze. In this country, even dessert has a winter."]},
+ "castle": {
+  "title": "Sand is free. For now.",
+  "text": "You have a bucket, a beach and a housing market.",
+  "done": "You already built today. The city wants to see your permit.",
+  "opts": [
+   {"label": "A nice family house", "cash": 0, "respect": 2, "title": "Zoning says no", "say": "A man in a lanyard came out of the water, said “not here”, and went back in."},
+   {"label": "A condo tower", "cash": 60, "respect": 0, "title": "Sold out in nine minutes", "say": "Forty units. Nobody asked to see one. A seagull bought two as an investment."},
+   {"label": "A bungalow with a basement", "cash": 35, "respect": 1, "title": "Nine tenants already", "say": "They moved in before you finished the roof. One of them is a crab. He pays on time."}
+  ]
+ },
+ "tip": {"price": 5, "say": ["The singer said thank you in the middle of the song. It fit.", "“This one goes out to the guy with five dollars!”"]},
+ "names": {"patioH": ["THE LATE GULL", "WAIT\nHERE\nFOREVER", "#24587c", "#ffe9a8", 0], "patioY": ["THE PARKING SPOT", "2 HRS\nMAX", "#c9302c", "#fff8e6", 2], "patioP": ["PORT NAP", "SEAT\nYOUR-\nSELF", "#2f7f4f", "#ffe9a8", 4]},
+ "full": "You are full. Your belt agrees.",
+ "music": {
+  "parade": {
+   "id": "parade",
+   "name": "The Big Feather Parade",
+   "color": "#f0792b",
+   "gain": 1.1,
+   "songs": [{"name": "Cut the Line (Ministry Mix)", "bpm": 118, "root": 45, "scale": [0, 2, 4, 5, 7, 9, 11], "kit": "dembow", "low": "x...x...x...x...", "high": "...x..x....x..x.", "hat": "x.xxx.xxx.xxx.xx", "voice": "bell", "lead": ["7.9.b.9.7.4.7...", "8.a.b.a.8.4.8...", "9.b.c.b.9.7.9...", "b.b.a.9.8.7.8..."], "bass": ["0..0..4.0..0..4.", "3..3..5.3..3..5.", "4..4..6.4..4..6.", "0..0..4.4..4..2."], "bars": 40}, {"name": "Feather in the Fan Belt", "bpm": 116, "root": 43, "scale": [0, 2, 4, 5, 7, 9, 11], "kit": "dembow", "low": "x...x...x...x...", "high": "...x..x....x..x.", "hat": "x.xxx.xxx.xxx.xx", "voice": "bell", "lead": ["b.b..9.b.c.b.9..", "a.a..8.a.b.a.8..", "9.9..7.9.b.9.7..", "8.9.a.b.a.9.8.7."], "bass": ["0..0..2.0..4..2.", "5..5..3.5..5..3.", "3..3..5.3..3..5.", "4..4..4.4..6..4."], "bars": 40}]
+  },
+  "festival": {"id": "festival", "name": "The Subletters, live", "color": "#f3b429", "gain": 1.0, "songs": "desi"}
+ },
+ "parade": {
+  "hours": [12, 20],
+  "name": "The Big Feather Parade",
+  "road": "Queens Quay",
+  "label": "Join the parade",
+  "signs": ["ROAD CLOSED\nReason: joy", "DETOUR\nThrough your feelings"],
+  "start": "The Big Feather Parade is on Queens Quay until eight.",
+  "rain": "It is raining on the parade. The parade has decided that this is glitter.",
+  "bump": ["You rear-ended a raccoon. Traffic court will ask about this.", "The float did not feel it. The float has felt 401."],
+  "say": ["Join in! Nobody here knows the steps either!", "The feathers are nine pounds. The attitude is free.", "We started in June. We are looking for the end.", "I am an accountant. Today I am a bird."],
+  "crowd": ["I came to buy milk. That was Thursday.", "My dentist is on that float.", "This is the only thing in the city that is on time.", "Wave! That one waved at me! That was my landlord."],
+  "floats": [
+   {"id": "sun", "sign": "THE SUN\nBack by popular demand", "color": "#f0792b", "trim": "#ffd24a"},
+   {"id": "raccoon", "sign": "HER MAJESTY\nQUEEN OF THE BINS", "color": "#6b3fa0", "trim": "#ff7ab0"},
+   {"id": "cone", "sign": "CONE OF THE YEAR\nSame corner since 2009", "color": "#2f9bb0", "trim": "#ff8a2a"}
+  ],
+  "dancers": ["feather1", "feather2", "feather3", "feather4", "feather5", "feather6"],
+  "band": ["pan1", "pan2"]
+ },
+ "cricket": {
+  "title": "One over before the light goes",
+  "lead": "Six balls. Hit the line when the ball reaches the bat. If you get out, you hold the coats.",
+  "keys": "Space, click or tap when the ball reaches the white line. Esc to walk off.",
+  "touch": "Tap when the ball reaches the white line.",
+  "levels": [
+   {"name": "Uncle Balwinder, spin", "about": "Slow. Confusing. Has a theory about you.", "look": "ckbowl1", "target": 8, "pay": 40, "respect": 1, "T": [1.35, 1.6], "power": 1.05},
+   {"name": "Cousin from Surrey, medium", "about": "He has gloves. Nobody knows why.", "look": "ckbowl2", "target": 14, "pay": 90, "respect": 2, "T": [1.0, 1.25], "power": 1},
+   {"name": "The Dentist, fast", "about": "He is a real dentist. He looks forward to Mondays.", "look": "ckbowl3", "target": 20, "pay": 180, "respect": 4, "T": [0.72, 0.9], "power": 1}
+  ],
+  "back": "I will watch",
+  "btn": "HIT",
+  "say": {
+   "6": ["SIX! That is somebody’s minivan.", "SIX! The ball has left the municipality.", "SIX! Uncle has dropped his tea. He is not sorry."],
+   "4": ["FOUR! Straight to the samosas.", "FOUR! Nobody ran. Nobody was going to.", "FOUR! Along the carpet, which is grass."],
+   "2": ["Two. You strolled. It was beautiful.", "Two, because nobody would admit whose ball it was."],
+   "1": ["One. A quiet, legal single.", "One. The bat did most of it."],
+   "dot": ["Nothing. The umpire has written “hmm”.", "You hit a lot of air. The air is considering its options.", "Beaten! The bowler is pointing at his own head."],
+   "caught": ["CAUGHT! By a man holding a phone in the other hand.", "CAUGHT! He put down his plate for this."],
+   "bowled": ["BOWLED! The stumps have left the chat.", "BOWLED! That is the off stump, the middle stump and your weekend."]
+  },
+  "won": ["You won the over", "An uncle has offered you a job, a niece, and a job for the niece."],
+  "lost": ["Not enough", "You hold the coats. There are eleven coats. It is July."],
+  "out": ["You are out", "Walk back slowly and look at the bat. That is the tradition."],
+  "perfect": ["36 off six", "They are naming the bench after you. It is a used bench."],
+  "perfectCash": 500,
+  "ball": "Ball %n of 6",
+  "need": "%r runs · need %t"
+ },
+ "volley": {
+  "title": "Keep it up",
+  "keys": "Space, click or tap when the ball reaches the white line. Esc to stop.",
+  "touch": "Tap when the ball reaches the white line.",
+  "btn": "HIT",
+  "ok": ["Nice!", "Up!", "Mine!", "Yours!", "Somebody’s!"],
+  "ace": ["PERFECT!", "OH, HELLO!", "COLLEGE!"],
+  "miss": ["Sand. In the mouth.", "That was yours. It was very much yours.", "The ball is in the lake. The lake has eleven of ours now."],
+  "ends": [
+   {"at": 20, "title": "A legend of the sand", "say": "A stranger has asked for your number. For the ball. You have the ball.", "respect": 4, "cash": 80},
+   {"at": 12, "title": "Proper rally", "say": "People stopped eating to look. At a beach. In July.", "respect": 2, "cash": 30},
+   {"at": 5, "title": "It counts", "say": "The ball went over the net more than once. That is the sport.", "respect": 1},
+   {"at": 0, "title": "Sand sport is hard", "say": "The net is fine. Ask the net."}
+  ],
+  "line": "%n in a row"
+ },
+ "eat": {
+  "price": 20,
+  "title": "Samosa contest",
+  "keys": "Press Space or click to eat one. If the bar goes red, chew. Esc to give up.",
+  "touch": "Tap to eat one. If the bar goes red, chew.",
+  "btn": "EAT",
+  "rivals": [{"look": "eater1", "name": "Quiet Doreen", "n": 22, "pay": 60}, {"look": "eater2", "name": "The Accountant", "n": 29, "pay": 110}, {"look": "eater3", "name": "Big Nephew", "n": 36, "pay": 200}],
+  "choke": ["Hic!", "Too hot!", "Potato! In the nose!"],
+  "won": ["You won", "%a samosas to %b. %n shook your hand. Your hand smelled of victory and cumin."],
+  "lost": ["%n won", "%b samosas to %a. %n is not even breathing hard. %n is reading a book."],
+  "respect": 2,
+  "belly": "Your belly",
+  "line": "You %a · %n %b"
+ },
+ "chapter": "Summer"
+}
