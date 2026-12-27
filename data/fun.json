@@ -3,6 +3,7 @@
  "stars": "The ticket lady looks at you, then at the police car. “Not today, sweetie.”",
  "poor": "You don't have the money. The machine makes a sad little noise.",
  "fronts": {
+    "afterdark": {"name": "Falls After Dark", "w": 21, "h": 9, "color": "#2a1c46", "trim": "#17151b", "bg": "#17151b", "fg": "#4fd8ff", "top": "night", "sign": "FALLS AFTER DARK\nThe mist is included", "posters": ["TONIGHT\nEDM", "TOMORROW\nALSO\nEDM"]},
   "waxworks": {
    "name": "Wax People of Note",
    "room": "waxworks",

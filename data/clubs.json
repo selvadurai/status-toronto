@@ -1,0 +1,266 @@
+{
+ "_about": "The Vault and Falls After Dark: the rope, the music, the bar, the dance floor, bottle service and what the bill does to you. Rooms and rules are in js/clubs.js. music.*.songs is a list of songs, or the id of a radio station to borrow from. way: the path of the servers, cam: where the camera stands, both in room metres.",
+ "clubs": {
+  "vault": {
+   "name": "The Vault",
+   "short": "THE VAULT",
+   "sign": "THE VAULT",
+   "colors": ["#ff4f8b", "#ffd24a", "#7a5cff"],
+   "cover": 40,
+   "dj": "dani",
+   "host": "marco",
+   "bar": "vaultbar",
+   "barsign": "THE BAR (IT IS ALSO A LOAN)",
+   "coat": "COAT CHECK\n$12 a coat\n$14 a feeling",
+   "nights": ["bhangra", "hiphop", "latin"],
+   "closed": "A sign: OPEN 10 PM TO 3 AM. TONIGHT: %m. NO SNOW PANTS. NO “MY COUSIN KNOWS THE OWNER.”",
+   "regulars": [{"look": "clubber1", "pose": "cup", "say": ["I have been in line for the washroom since Thursday.", "I paid forty dollars to stand here. It is the nicest floor I have ever rented.", "This used to be a bank. It still takes your money."]}, {"look": "clubber2", "pose": "phone", "say": ["I am texting my friend. My friend is beside me. It is loud.", "I am not on my phone. My phone is on me.", "He said he works in finance. He is a parking meter guy."]}, {"look": "bro", "pose": "cross", "say": ["I know the owner. I know OF the owner. I know there is an owner.", "I would dance, but these pants are leased.", "Do you know what I pay for my condo? Ask me. Please ask me."]}]
+  },
+  "afterdark": {
+   "name": "Falls After Dark",
+   "short": "AFTER DARK",
+   "sign": "FALLS AFTER DARK",
+   "colors": ["#4fd8ff", "#c6ff4f", "#ff5fd0"],
+   "cover": 30,
+   "dj": "djbarrel",
+   "host": "nadine",
+   "bar": "mistbar",
+   "barsign": "THE WET BAR",
+   "coat": "PONCHO CHECK\n$9 dry\n$15 dripping",
+   "nights": ["edm"],
+   "closed": "A sign: OPEN 10 PM TO 3 AM. TONIGHT: %m. EVERY NIGHT: %m. PLEASE STOP ASKING FOR JAZZ.",
+   "regulars": [{"look": "hilltourist", "pose": "wide", "say": ["We came for the waterfall. That was four nights ago.", "My wife thinks I am at the fudge shop. My wife is the DJ’s biggest fan. She is right there.", "Is that fog machine? Or is that Niagara?"]}, {"look": "clubber3", "pose": "wave", "say": ["The bass moved my contact lens.", "I drove down from Toronto for the parking. The parking is $5 less.", "It is my bachelorette. It is my ninth. I just like the sash."]}, {"look": "clubber1", "pose": "cup", "say": ["This drink has a tiny barrel in it. The tiny barrel has a tiny lawyer.", "I cannot hear you, but I agree.", "I am engaged now, I think. We will look at it in the morning."]}]
+  }
+ },
+ "music": {
+  "bhangra": {
+   "id": "bhangra",
+   "name": "Bhangra Night",
+   "night": "BHANGRA NIGHT",
+   "dj": "DJ",
+   "color": "#f0792b",
+   "gain": 1.1,
+   "songs": "desi",
+   "lines": ["Shoulders first. Questions later.", "Somebody’s uncle has already done the splits. He is fine. He is not fine."]
+  },
+  "hiphop": {
+   "id": "hiphop",
+   "name": "Hip-hop and Drill",
+   "night": "HIP-HOP AND DRILL",
+   "dj": "DJ",
+   "color": "#5a3f9c",
+   "gain": 0.8,
+   "songs": "six",
+   "lines": ["Hands up. Hoods down. That is a house rule.", "Everybody here is about to drop a mixtape. Mind your feet."]
+  },
+  "latin": {
+   "id": "latin",
+   "name": "Latin Night",
+   "night": "NOCHE LATINA",
+   "dj": "DJ",
+   "color": "#c9302c",
+   "gain": 1.25,
+   "songs": "latin",
+   "lines": ["If you do not know the steps, follow someone’s aunt.", "Your hips have a work permit tonight."]
+  },
+  "edm": {
+   "id": "edm",
+   "name": "EDM, Until the Mist Clears",
+   "night": "EDM. ALL OF IT",
+   "dj": "DJ",
+   "color": "#4fd8ff",
+   "gain": 1.0,
+   "songs": [{"name": "Mist Drop", "bpm": 126, "root": 45, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "house", "low": "x...x...x...x...", "high": "....x.......x...", "hat": "..x...x...x...x.", "voice": "saw", "lead": ["7..7..7.9.9..b..", "7..7..7.5.5..4..", "9..9..9.b.b..e..", "b..b..9.7.7..5.."], "bass": ["..0...0...0...0.", "..5...5...5...5.", "..3...3...3...3.", "..4...4...4...4."], "bars": 40}, {"name": "Barrel Roll", "bpm": 128, "root": 41, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "house", "low": "x...x...x...x...", "high": "....x.......x..x", "hat": "..x...x...x..xx.", "voice": "saw", "lead": ["e.b.9.7.e.b.9.7.", "e.b.9.7.c.b.9.8.", "g.e.b.9.g.e.b.9.", "f.e.c.b.9.8.7.5."], "bass": ["0..0..0.0..0..0.", "5..5..5.5..5..5.", "3..3..3.3..3..3.", "4..4..4.4..4..6."], "bars": 40}, {"name": "Honeymoon Is Over", "bpm": 124, "root": 43, "scale": [0, 2, 4, 5, 7, 9, 11], "kit": "house", "low": "x...x...x...x...", "high": "....x.......x...", "hat": "x.x.x.x.x.x.x.xx", "voice": "piano", "lead": ["7.b...e...b.9...", "7.b...e...c.b...", "5.9...c...9.7...", "4.8...b...8.6..."], "bass": ["0...0.0...0.0...", "5...5.5...5.5...", "3...3.3...3.3...", "4...4.4...4.4..."], "bars": 40}],
+   "lines": ["The drop is coming. The drop has been coming for nine minutes.", "The floor is shaking. That is either the bass or the waterfall."]
+  }
+ },
+ "dress": {
+  "rules": {
+   "student": ["no", "“The vest. No. I am sorry. I am not sorry. It has a sheep on the inside, I can feel it from here.”"],
+   "hoodie": ["no", "“Not tonight.” He says it to the hoodie. He will not look at you."],
+   "rydr": ["no", "“Deliveries at the back. If you are not a delivery: also at the back. And then home.”"],
+   "track": ["no", "“Is that for running? Then run.”"],
+   "trackblack": ["no", "“A black tracksuit is still a tracksuit. It is just sadder.”"],
+   "poncho": ["no", "“This is a poncho. Sir. This is a bag with a hole.”"],
+   "rain": ["no", "“You look like a fish stick. Come back as a person.”"],
+   "robe": ["no", "“Is that a BATHROBE?”"],
+   "army": ["no", "“No soldiers. The last one made everybody line up. It was the best night we ever had. Still no.”"],
+   "gown": ["ok", "“Did you just graduate? Congratulations. Nobody in here has.”"],
+   "lucky": ["no", "“Not tonight.” The hoodie is lucky. The doorman is not a believer."],
+   "puffer": ["ok", "“Orange. Bold. You look like a road cone with a future. Fine.”"],
+   "bluepuffer": ["ok", "“A vest. But a CONFIDENT vest. Fine.”"],
+   "summer": ["ok", "“That shirt is louder than the DJ. In you go.”"],
+   "plaid": ["ok", "“Lumberjack? Are you a REAL one? Do not answer. In you go.”"],
+   "parka": ["ok", "“Coat check will need a second room. Go in.”"],
+   "overcoat": ["vip", "“Sir. SIR. Skip the line, sir. Is it warm in there? Can I touch it?”"],
+   "suit": ["vip", "“That is wool. That is ACTUAL wool. Right this way.”"],
+   "fur": ["vip", "“I do not know who you are, and I am too scared to ask. Come in.”"],
+   "sherwani": ["vip", "“Is it your wedding? Is it ANYBODY’S wedding? Go in. Go in!”"],
+   "street": ["vip", "“Black on black. The camera loves you. The line hates you. Go in.”"],
+   "other": ["ok", "“Fine. Fine! But do not lean on anything.”"]
+  }
+ },
+ "stars": "“There are police behind you. I count them. I count them for a living.”",
+ "banned": "“You.” He has a photo of you behind the rope. Come back in %d day(s).",
+ "owe": {
+  "title": "“You owe us”",
+  "text": "He holds up last time’s bill. It has a footprint on it. Yours. %n and we never speak of it."
+ },
+ "poor": "The card machine says something about you, out loud.",
+ "boss": "“Boss.” The rope is already open. The line pretends not to look.",
+ "last": "The lights come on. Everybody sees everybody. 3 am: time to go.",
+ "warn": "“HEY. Hands are for dancing.” One more, and you are outside.",
+ "fight": "Two large people carried you out like a sofa. You are banned for three days.",
+ "barsays": [
+  "Everything is served in a glass this big. The ice is most of it.",
+  "I can make you something with smoke. It is just smoke. It is $26.",
+  "Water is free. The cup is nine dollars."
+ ],
+ "drinks": [
+  {
+   "name": "Sparkling water, fancy glass",
+   "price": 9,
+   "about": "Same respect. Better morning.",
+   "health": 10,
+   "say": ["Bubbles. A lime. Nobody can tell. Nobody asked.", "You are the only person in here who will remember tonight."]
+  },
+  {
+   "name": "Mango lassi, club edition",
+   "price": 14,
+   "about": "No alcohol. There is a sparkler in it for no reason.",
+   "health": 20,
+   "say": ["Your mom would approve. Your mom would ask why it is fourteen dollars."]
+  },
+  {
+   "name": "Draft beer",
+   "price": 13,
+   "about": "It is mostly foam and rent.",
+   "strong": 25,
+   "say": ["It tastes like a boat. You feel a bit taller. You are not."]
+  },
+  {
+   "name": "The Gardiner",
+   "price": 21,
+   "about": "Orange, slow, and nobody finishes it.",
+   "strong": 45,
+   "say": ["The room has started to merge without signalling."]
+  },
+  {
+   "name": "The Overtime",
+   "price": 28,
+   "about": "Four things in one glass. Unpaid.",
+   "strong": 80,
+   "say": ["The floor moved. The floor says it did not. Do not drive."]
+  }
+ ],
+ "sober": "The floor has stopped moving. It says you owe it an apology.",
+ "taxi": {
+  "title": "“Keys, please.”",
+  "text": "A taxi pulls up before you reach for the car. The driver has done this before. “I take you home. You keep your licence. You drink water.”",
+  "yes": "Taxi home",
+  "no": "Walk it off",
+  "price": 35,
+  "ride": [
+   "The ride home",
+   ["He talked about his nephew in Winnipeg the whole way. You cried a little.", "You told the driver he was your best friend. He is somebody’s best friend. Not yours.", "You ordered butter chicken from the back seat. He made you share."]
+  ]
+ },
+ "request": [
+  "She nods. She already had it ready.",
+  "“That one? Really? ... Fine. It is your twenty dollars.”",
+  "You shouted a title. The DJ heard a different title. It is better."
+ ],
+ "dance": {
+  "keys": "Hit each arrow on the white one. Arrow keys or WASD. Esc to stop.",
+  "touch": "Tap the arrow when it reaches the white one.",
+  "ace": [
+   "SHOULDERS!",
+   "OH!",
+   "CLEAN!",
+   "AUNTY-APPROVED!",
+   "WHO IS THAT?"
+  ],
+  "ok": [
+   "OK!",
+   "SURE!",
+   "FINE!",
+   "THAT COUNTS!"
+  ],
+  "miss": [
+   "OOF",
+   "SORRY, MA’AM",
+   "MY FOOT",
+   "WRONG FOOT",
+   "THAT WAS A TABLE"
+  ],
+  "ends": [
+   {"at": 0.8, "title": "The circle opened", "say": "People are clapping. One man has taken off his watch and given it to nobody.", "respect": 4, "cash": 60},
+   {"at": 0.55, "title": "You can dance", "say": "Not in a scary way. In a wedding way.", "respect": 2},
+   {"at": 0.3, "title": "You moved", "say": "It was more than standing and less than dancing.", "respect": 1},
+   {"at": 0, "title": "A chair was also dancing", "say": "The chair was better. Someone filmed the chair."}
+  ]
+ },
+ "bottles": {
+  "title": "Bottle service",
+  "says": [
+   "Pick a table. The table picks what people think of you.",
+   "Every one of these comes with a firework. Legal said I have to call it a candle.",
+   "Tonight, or are you ‘just looking’?"
+  ],
+  "busy": [
+   "“Your table is right there. It misses you.”",
+   "“Another one? Finish your ice.”"
+  ],
+  "fine": "Plus 13% tax and 18% tip, which nobody mentions until later. Now you know. You will still be surprised.",
+  "list": [
+   {"name": "The Student Special", "price": 500, "spot": "student", "respect": 2, "about": "A tiny table by the washroom. One bottle, four straws.", "shout": "One bottle! ONE! Clear the washroom line!", "crowd": "A man leaving the washroom claps with wet hands.", "after": ["Seven people you do not know asked for a straw.", "You could have paid rent. You ARE the rent."], "cam": [2.6, 1.9, -2.6], "way": [[-10, 4], [-8.6, 6], [-10.6, 7.6]]},
+   {"name": "The Condo Bro", "price": 2500, "spot": "bro", "respect": 4, "about": "A real booth, two bottles, sparklers, and you skip the line.", "shout": "Two bottles for the booth! Somebody dim the condo!", "crowd": "“Bro! BRO!” Someone hugs you. You have never met.", "after": ["Three people pitched you an app. It is the same app.", "Someone set a sparkler near a vest. The vest is polyester. Everyone is fine."], "cam": [-3, 1.9, -3], "way": [[0, 6.6], [5, 6.4], [10.4, 5]]},
+   {"name": "The King West", "price": 10000, "spot": "king", "respect": 8, "about": "Front booth, a parade of sparklers, and the DJ says your name.", "shout": "PANKAJ DAHIYA! FRONT BOOTH! THE VEST HAS ARRIVED!", "crowd": "“PAN-KAJ! PAN-KAJ!” They are pronouncing it six ways.", "after": ["Your name was said into a microphone. Your mom felt it in Jalandhar.", "The sparklers cost more than your first car. Your first car was borrowed."], "cam": [-2.8, 1.9, -3.4], "way": [[-2, 6.6], [5.4, 6], [10.3, 0]]},
+   {"name": "The Kingpin", "price": 50000, "spot": "pin", "respect": 15, "about": "The whole raised floor. Six servers. A crown full of ice.", "shout": "CUT THE MUSIC. DO NOT CUT THE MUSIC. IT IS PJ!", "crowd": "“PJ! PJ! PJ!” The whole club. Even the coat check.", "after": ["Somebody put the crown on you. It was cold. It was full of ice.", "That was one year of tuition. International tuition. With fees."], "cam": [1.9, 2.4, -2.6], "way": [[3, 7], [6.8, 4], [7.4, -2], [9.1, -5.6]]}
+  ],
+  "bill": "%n. That is 13% tax (%x) and 18% tip (%y), on top of what you already paid. The host watches your face. It is his favourite part.",
+  "paid": "You paid it. The host shook your hand. He kept the pen.",
+  "dishes": "Wash dishes",
+  "run": "Run for it",
+  "ran": "You ran. They were faster. You owe them, and you are not welcome for two days.",
+  "rival": {
+   "chance": 0.6,
+   "title": "The Flower City booth",
+   "text": "A horn. Another crew just ordered bigger than you and is pointing at your ice. The host raises one eyebrow. “%p?”",
+   "top": "Go bigger",
+   "laugh": "Laugh it off",
+   "fight": "Go over there",
+   "won": "Their sparklers went out. Yours did not. Somewhere, a bank is crying.",
+   "laughed": "You raised your sparkling water to them. They did not know what to do. Neither did you. It looked great.",
+   "fought": "You went over there. The table went over there. The bouncers went over there. Banned for three days."
+  },
+  "visits": [
+   {"from": "Marco (host)", "text": "The man at table 9 liked your parade. He left an envelope. I did not open it. I opened it a little.", "cash": 400},
+   {"from": "Someone at the booth", "text": "I run a flower shop. I need a van that is not mine moved on a Tuesday. You seem like a van person. Check the Odd jobs on your phone."},
+   {"from": "Priya", "text": "I saw the video. You paid HOW much for ice? There is ice OUTSIDE. The entire country is ICE."},
+   {"from": "Mom", "text": "Beta why is there a video of you with a crown of ice. Wear a hat."},
+   {"from": "A promoter", "text": "Bro. Next Friday. Your face on the poster. No money. EXPOSURE. Bring your own face."}
+  ],
+  "sink": {
+   "title": "The dish pit",
+   "text": "“If you cannot pay, you scrub.” Tap each plate until it shines.",
+   "says": ["That is lipstick. That is also lipstick.", "This one has a contact lens.", "The dishwasher has an engineering degree. He nods at you."],
+   "done": "“Not bad. You have done this before.” You have. Bill settled."
+  }
+ },
+ "dancers": [
+  "clubber4",
+  "clubber5",
+  "clubber6",
+  "clubber1",
+  "clubber7",
+  "clubber2",
+  "clubber8",
+  "clubber3"
+ ],
+ "servers": [
+  "server1",
+  "server2",
+  "server3"
+ ]
+}
