@@ -22,6 +22,7 @@
         { "name": "Breakfast sandwich", "price": 6, "health": 25, "about": "Served all day. Made once." }
       ]
     },
+    "patty": { "title": "Patty Emergency", "says": ["Beef, chicken or regret?", "Coco bread is extra. Joy is extra.", "It is hot. I am telling you now, so I do not have to tell you later."], "menu": [{ "name": "Beef patty in coco bread", "price": 5, "health": 30, "tough": 60, "about": "The bread is around bread. Do not think about it." }, { "name": "Ginger beer, the serious kind", "price": 3, "health": 8, "fuel": 90, "about": "It looks back at you." }] },
     "root": {
       "title": "Root & Bun", "says": ["Papa, Mama or Teen? It is a size, not a question.", "Root beer in a frosty mug. In winter. Yes."],
       "menu": [ { "name": "Burger and root beer", "price": 11, "health": 35, "about": "The mug stays. You do not." } ]
@@ -41,7 +42,7 @@
   },
   "eats": { "roastB": "roast", "roastD": "roast", "roastY": "roast", "rootbun": "root", "birdB": "bird", "birdD": "bird", "dhaba": "dhaba", "mithai": "mithai",
     "roastN": "roast",
-    "dhabaM": "dhaba"
+    "dhabaM": "dhaba", "roastS": "roast", "pattyS": "patty"
   },
   "counters": {
     "outfitters": { "says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true },
@@ -55,6 +56,10 @@
     "varietyD": { "clerk": "clerk4", "sells": ["chips", "milk", "samosa", "coffee", "ticket"], "rob": { "cash": [150, 400], "cams": 0, "fight": 0.15, "alarm": 0.1, "stars": 2 } },
     "lcbB": { "clerk": "clerk2", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [1500, 3000], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3 } },
     "beerY": { "clerk": "clerk3", "goods": "cases", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [700, 1300], "cams": 2, "fight": 0.25, "alarm": 0.25, "stars": 2 } },
+    "beerS": { "clerk": "clerk4", "goods": "cases", "sells": ["nobeer", "ice", "chips"], "rob": { "cash": [700, 1300], "cams": 2, "fight": 0.25, "alarm": 0.25, "stars": 2 } },
+    "petroS": { "clerk": "clerk1", "sells": ["chips", "jerky", "coffee", "energy", "mask", "ticket"], "rob": { "cash": [800, 1500], "cams": 3, "fight": 0.1, "alarm": 0.3, "stars": 2 } },
+    "varietyS": { "clerk": "clerk3", "sells": ["chips", "milk", "samosa", "coffee", "ticket"], "rob": { "cash": [150, 400], "cams": 0, "fight": 0.15, "alarm": 0.1, "stars": 2 } },
+    "gourds": { "clerk": "clerk2", "sells": ["chips", "jerky", "milk", "coffee", "ticket"], "rob": { "cash": [300, 700], "cams": 1, "fight": 0.35, "alarm": 0.1, "stars": 2 } },
     "farmB": { "clerk": "clerk4", "goods": "sacks", "sells": ["weapon:lathi", "seeds", "jug", "samosa"], "norob": "The owner is your cousin's landlord's uncle. You put it down." },
     "lcbN": {"clerk": "clerk4", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": {"cash": [1800, 3200], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3}},
     "lcbM": {"clerk": "clerk2", "goods": "bottles", "guard": "guard", "sells": ["nobeer", "ice", "chips"], "rob": {"cash": [1600, 3000], "cams": 4, "fight": 0.05, "alarm": 0.6, "stars": 3}},

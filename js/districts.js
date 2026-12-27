@@ -8,7 +8,7 @@
   class City {
     constructor(scene, world, map, shops, quality) {
       this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = []; this.mansions = [];
-      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.outskirts(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
+      this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.outskirts(); this.east(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
     }
     // ---------------------------------------------------------------- loading by distance
     chunk(x, z) { const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; return this.chunks.get(k) || this.chunks.set(k, { x: (i + 0.5) * CH, z: (j + 0.5) * CH, base: [], detail: [], built: null }).get(k); }
@@ -71,7 +71,7 @@
 
     // ---------------------------------------------------------------- named places
     places() {
-      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace' };
+      const P = this.map.places, B = { eatery: 'eatery', police: 'police', hospital: 'hospital', plaza: 'plaza', rocky: 'rocky', outfitters: 'outfitters', mall: 'mall', basement: 'basement', park: 'park', tower6: 'tower6', aquarium: 'aquarium', union: 'union', arena: 'arena', vault: 'vault', ministry: 'ministry', condo: 'condo', rydrhub: 'rydrhub', queencentre: 'queencentre', mart: 'mart', unit: 'unit', drivecheck: 'drivecheck', golf: 'golf', mallN: 'centre', mallM: 'centre', parkade: 'parkade', chop: 'chop', banquet: 'banquet', palace: 'palace', mallS: 'centre', bungalow: 'bungalow', homestead: 'homestead', estate: 'estate', exotic: 'exotic', bluffs: 'bluffs' };
       for (const id in P) { const f = B[P[id].build]; if (f) this[f](P[id], id); }
     }
     eatery(p, id) {
@@ -297,7 +297,7 @@
     }
     fields() {
       const m = this.map, B = m.bounds, r = seeded(17);
-      for (let i = 0; i < 7400 * Math.min(1, this.q.trees); i++) {
+      for (let i = 0; i < 8700 * Math.min(1, this.q.trees); i++) {
         const x = lerp(B.x0 - 160, B.x1 + 160, r()), z = lerp(B.z0 - 160, 610, r()), n = noise2(x * 0.011 + 40, z * 0.011), s = 0.8 + r() * 0.9; if (n < 0.55 + r() * 0.12) continue;
         const d = m.districtAt(x, z, 4); if ((d && (d.build || r() < 0.93)) || m.inLake(x, z + 8) || m.onRoad(x, z, 7) || !this.free(x, z, 3, 3)) continue; this.tree(r() < 0.72 ? 'pine' : 'bare', x, z, s);
       }

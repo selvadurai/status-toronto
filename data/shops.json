@@ -7,6 +7,8 @@
     "rootbun": { "sign": "ROOT & BUN", "sub": "Burgers. Root beer. Regret.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#f1e4c8", "trim": "#7a3a24", "yaw": 180, "window": "NOW HIRING\nEVERYONE QUIT" },
     "roastD": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "OPEN 24 HOURS\nSTAFF OF ONE" },
     "roastY": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "WASHROOM CODE:\nBUY SOMETHING" },
+    "roastS": { "sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "drive": true, "window": "NOW HIRING\nNOW LEAVING" },
+    "pattyS": { "sign": "PATTY EMERGENCY", "sub": "Coco bread is a human right.", "bg": "#f3b429", "fg": "#8f2c3a", "wall": "#e9d3a0", "trim": "#8f2c3a", "yaw": 180, "window": "HOT.\nACTUALLY HOT." },
     "mithai": { "sign": "MITHAI MAHAL", "sub": "Sweets for every apology", "bg": "#a8326e", "fg": "#ffe9a8", "wall": "#f6d9e2", "trim": "#a8326e", "yaw": 180, "window": "LADOO BY THE KILO" },
     "birdD": { "sign": "BAYOU BIRD", "sub": "Chicken with opinions", "bg": "#f0792b", "fg": "#ffffff", "wall": "#f3e3c6", "trim": "#c0502a", "yaw": 180, "window": "SPICY\nNO REFUNDS" },
     "roastN": {"sign": "NORTHERN ROAST", "sub": "Double-double. Next.", "bg": "#7a3a24", "fg": "#ffe2ad", "wall": "#d9c3a0", "trim": "#7a3a24", "yaw": 0, "window": "NO LOITERING\nPAST 14 HOURS"},
@@ -21,6 +23,8 @@
     { "sign": "TRUCK INSURANCE", "bg": "#2a2a30", "fg": "#ffd24a" }
   ],
   "plazas": {
+    "plazaS": [{ "sign": "KOTTU + COFFEE", "bg": "#c0502a", "fg": "#ffffff" }, { "sign": "BUS PASS PHOTOS", "bg": "#1f6fb0", "fg": "#ffffff", "up": "TRANSFER TAX SERVICES\nWE ALSO WAIT", "upbg": "#26262b", "upfg": "#ffd24a" }, { "sign": "DUMPLING KINGDOM", "bg": "#b9242c", "fg": "#ffe9a8", "up": "SIX RELIGIONS\nONE STAIRCASE", "upbg": "#2f7f4f", "upfg": "#ffffff" }, { "sign": "BAKES + DOUBLES", "bg": "#f3b429", "fg": "#2a170c" }, { "sign": "SOFA. JUST ONE.", "bg": "#6b4a86", "fg": "#ffffff" }, { "sign": "HALAL PIZZA AND KEYS", "bg": "#2f7f4f", "fg": "#ffffff" }],
+    "plazaL": [{ "sign": "LUCKY EXIT NAILS", "bg": "#a8326e", "fg": "#ffffff" }, { "sign": "SUIYA & SONS", "bg": "#8f2c3a", "fg": "#ffd24a" }, { "sign": "DRIVING SCHOOL #14", "bg": "#f3b429", "fg": "#2a170c", "up": "IMMIGRATION ADVICE\n(mostly sighing)", "upbg": "#24587c", "upfg": "#ffffff" }, { "sign": "ROTI. YES, THAT KIND.", "bg": "#c0502a", "fg": "#ffffff", "up": "DANCE STUDIO\nSORRY, DOWNSTAIRS", "upbg": "#5a2f86", "upfg": "#ffffff" }, { "sign": "LAUNDRY (WAIT)", "bg": "#5a7fa0", "fg": "#ffffff" }, { "sign": "FISH TANK WORLD", "bg": "#2f7f8f", "fg": "#ffffff" }],
     "plazaY": [
       { "sign": "WINGS 2 STAY", "bg": "#c0502a", "fg": "#ffffff" },
       { "sign": "PAYDAY-ISH LOANS", "bg": "#f3b429", "fg": "#2a170c", "up": "KARATE + ACCOUNTING", "upbg": "#26262b", "upfg": "#ffffff" },
@@ -35,7 +39,8 @@
   "_malls": "Shopping centres, outside only for now. yaw 0 faces south.",
   "malls": {
     "yorkgate": { "sign": "YORKGATE", "bg": "#e4d8bd", "fg": "#24587c", "wall": "#d9cfc0", "trim": "#24587c", "dome": "#8fc2cf", "size": [88, 36], "lot": 26, "tenant": "DEPARTMENT STORE\n(liquidating since 2009)", "tbg": "#8f2c3a", "note": "OPENING HOURS\nWait for Milestone 7" },
-    "plazaone": { "sign": "PLAZA ONE", "bg": "#e9e6dc", "fg": "#b9242c", "wall": "#e9e6dc", "trim": "#b9242c", "dome": "#cfe0d8", "size": [80, 38], "lot": 28, "tenant": "HYPER STORE\n(there is no Plaza Two)", "tbg": "#2f7f4f", "note": "OPENING HOURS\nWait for Milestone 7" }
+    "plazaone": { "sign": "PLAZA ONE", "bg": "#e9e6dc", "fg": "#b9242c", "wall": "#e9e6dc", "trim": "#b9242c", "dome": "#cfe0d8", "size": [80, 38], "lot": 28, "tenant": "HYPER STORE\n(there is no Plaza Two)", "tbg": "#2f7f4f", "note": "OPENING HOURS\nWait for Milestone 7" },
+    "eastgate": { "sign": "EASTGATE CENTRE", "bg": "#e9e6dc", "fg": "#2f7f8f", "wall": "#dcd6cc", "trim": "#2f7f8f", "dome": "#cfe0d8", "size": [80, 36], "lot": 28, "tenant": "HOODIE WAREHOUSE\n(all sizes: extra large)", "tbg": "#5a3f9c", "note": "OPENING HOURS\nWait for Milestone 7" }
   },
   "_stores": "Shops you can walk into. sign to size: how the outside looks. gas: the price sign of a gas station. room: how the inside looks (js/rooms.js, counter). clerk: who works there. rob: cash range, cameras, odds the clerk fights, odds of an alarm, least stars. sells: ids from goods, armoury or clothing.",
   "stores": {
@@ -50,6 +55,10 @@
     "lcbN": {"sign": "LCB-NO", "sub": "Your ID is expired. So is the cooler.", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "size": [26, 13], "high": 5.2, "window": "ALL SALES FINAL\nSO ARE YOU"},
     "lcbM": {"sign": "LCB-NO", "sub": "Now with a parking lot", "bg": "#2f5a3f", "fg": "#ffffff", "wall": "#d9c7a4", "trim": "#2f5a3f", "yaw": 180, "size": [26, 13], "high": 5.2, "window": "TASTING BAR\nCLOSED FOR GOOD"},
     "petroN": {"sign": "NORTHERN PETRO", "sub": "Fuel and feelings", "bg": "#b9242c", "fg": "#ffffff", "wall": "#e9e6dc", "trim": "#b9242c", "size": [15, 8], "gas": "REGULAR\n193.9 (sorry)", "window": "WASHROOM KEY:\nLOST"},
+    "petroS": { "sign": "NORTHERN PETRO", "sub": "Fuel and feelings", "bg": "#b9242c", "fg": "#ffffff", "wall": "#e9e6dc", "trim": "#b9242c", "size": [15, 8], "yaw": 180, "gas": "REGULAR\n196.9 (sorry)", "window": "PUMP 3 IS\nHAUNTED" },
+    "gourds": { "sign": "GAS & GOURDS", "sub": "One of these is seasonal", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#b0563c", "trim": "#7c4522", "size": [15, 8], "yaw": 180, "gas": "REGULAR\n199.9 (views)", "window": "PIES\nDO NOT ASK WHEN" },
+    "beerS": { "sign": "THE BEER DEPOT", "sub": "The conveyor belt goes somewhere.", "bg": "#e07a1f", "fg": "#ffffff", "wall": "#b8b4ac", "trim": "#e07a1f", "size": [34, 20], "yaw": 180, "lot": 20, "high": 6.2, "barrels": 1, "window": "BELT IS NOT\nA RIDE" },
+    "varietyS": { "sign": "CORNER VARIETY", "sub": "Milk, lotto, advice", "bg": "#2f7f8f", "fg": "#ffffff", "wall": "#c9b58a", "trim": "#2f7f8f", "size": [13, 9], "window": "PATTIES\nCALLING CARDS (STILL)" },
     "estoM": {"sign": "ESTO GAS", "sub": "Pump first, cry later", "bg": "#24487c", "fg": "#ffffff", "wall": "#e3e6ea", "trim": "#24487c", "size": [14, 8], "gas": "REGULAR\n192.6 (why)", "window": "SAMOSAS\nWARM-ISH"}
   },
   "fillers": ["TINY CONDO SHOWROOM", "$19 SALAD", "DENTIST?", "PET SPA", "SHOE ROOM", "CASH FOR GOLD", "VAPE + BAGELS", "OAT MILK BAR", "MATTRESS BARN", "PHO SURE", "TAX PLACE", "COLD YOGA", "EMPTY SINCE 2019", "PATIO (CLOSED)", "AXE THROWING", "RAMEN LINEUP", "BANK", "OTHER BANK", "THIRD BANK", "RENT-A-DESK"],

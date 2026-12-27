@@ -13,7 +13,7 @@
     { "id": "downtown", "name": "Downtown", "sub": "the goal", "rect": [378, 224, 106, 80], "build": true, "act": 1 },
     { "id": "york", "name": "York", "sub": "first jobs", "rect": [270, 165, 95, 75], "act": 1, "opens": "Mission 5", "needs": 5, "build": true, "roads": ["Black Creek Drive"], "gate": [[318, 163.4, 0, 22]], "fence": [[270, 165, 315.8, 165], [320.2, 165, 365, 165], [270, 240, 365, 240], [270, 165, 270, 240], [365, 165, 365, 240]] },
     { "id": "northyork", "name": "North York", "sub": "Northside Crew", "rect": [360, 55, 120, 85], "act": 2, "opens": "Mission 10", "needs": 10, "build": true, "roads": ["Keele Street", "Bathurst Street"], "gate": [[388, 143.4, 0, 22], [438, 143.4, 0, 22]], "fence": [[360, 140, 385.8, 140], [390.2, 140, 435.8, 140], [440.2, 140, 480, 140], [360, 55, 480, 55], [360, 55, 360, 140], [480, 55, 480, 140]] },
-    { "id": "scarborough", "name": "Scarborough", "sub": "rival turf", "rect": [500, 95, 150, 150], "act": 2, "opens": "Mission 20" },
+    { "id": "scarborough", "name": "Scarborough", "sub": "rival turf", "rect": [497, 158, 143, 88], "act": 2, "opens": "Mission 20", "needs": 20, "build": true, "roads": ["McCowan Road", "Markham Road"], "gate": [[527, 162, 0, 22], [578, 162, 0, 22]], "fence": [[497, 158, 524.8, 158], [529.2, 158, 575.8, 158], [580.2, 158, 640, 158], [497, 158, 497, 246], [640, 158, 640, 246]] },
     { "id": "vaughan", "name": "Vaughan", "sub": "Wonderland North", "rect": [225, 75, 122, 48], "act": 0, "opens": "later in Act 2" },
     { "id": "mississauga", "name": "Mississauga", "sub": "chop shops", "rect": [96, 215, 88, 52], "act": 3, "opens": "Mission 8", "needs": 8, "build": true, "roads": ["Hurontario Street", "Burnhamthorpe Road"], "gate": [[168, 160, 0, 22], [91, 252.9, 82, 22]], "fence": [[96, 215, 165.8, 215], [170.2, 215, 184, 215], [96, 267, 184, 267], [184, 215, 184, 267], [96, 215, 96, 249.4], [96, 254, 96, 267]] },
     { "id": "caledon", "name": "Caledon", "sub": "Prince Raja", "rect": [70, 6, 110, 38], "act": 0, "opens": "Mission 14", "needs": 14, "build": true, "roads": ["Forks of the Credit Card Road"], "gate": [[122.7, 71.5, 5, 18]] },
@@ -35,7 +35,7 @@
   },
 
   "roads": [
-    { "name": "Highway 401", "type": "highway", "closed": [1, 1], "pts": [[152, 152], [168, 152], [180, 152], [210, 152], [236, 152], [300, 152], [318, 152], [360, 152], [388, 152], [420, 152], [438, 152], [489, 152], [538, 152]] },
+    { "name": "Highway 401", "type": "highway", "closed": [1, 1], "pts": [[152, 152], [168, 152], [180, 152], [210, 152], [236, 152], [300, 152], [318, 152], [360, 152], [388, 152], [420, 152], [438, 152], [489, 152], [527, 152], [578, 152], [632, 152]] },
     { "name": "Highway 410", "type": "parkway", "closed": [0, 1], "pts": [[210, 152], [210, 121], [210, 95], [210, 68]] },
     { "name": "DVP", "type": "parkway", "smooth": true, "pts": [[489, 152], [490, 176], [490, 205], [489.5, 235], [488.5, 260], [487.6, 273], [484.2, 285], [476, 292.6, 4], [464, 294.6, 8], [442, 295.2, 8]] },
     { "name": "Gardiner Expressway", "type": "parkway", "smooth": true, "closed": [0, 1], "pts": [[442, 295.2, 8], [422, 295.4, 8], [402, 295.5, 8], [388, 295.6, 8], [374, 295.6, 4], [361, 295.5, 0], [343, 295.2, 0]] },
@@ -97,7 +97,22 @@
     { "name": "Bubble Tea Boulevard", "type": "street", "pts": [[124, 228], [124, 252]] },
     { "name": "Condo Fee Crescent", "type": "street", "pts": [[146, 228], [146, 252]] },
     { "name": "Strata Street", "type": "street", "pts": [[102, 228], [102, 252]] },
-    { "name": "Forks of the Credit Card Road", "type": "country", "smooth": true, "pts": [[123, 80], [123, 66], [119, 52], [113, 40], [112, 31]] }
+    { "name": "Forks of the Credit Card Road", "type": "country", "smooth": true, "pts": [[123, 80], [123, 66], [119, 52], [113, 40], [112, 31]] },
+
+    { "name": "Hockey Mom Road", "type": "country", "smooth": true, "pts": [[113, 40], [126, 38], [141, 40], [155, 36], [166, 27]] },
+    { "name": "Trust Fund Trail", "type": "country", "smooth": true, "pts": [[113, 40], [100, 41], [88, 38], [80, 28]] },
+    { "name": "Hobby Farm Lane", "type": "country", "smooth": true, "pts": [[141, 40], [141, 28], [138, 17]] },
+
+    { "name": "McCowan Road", "type": "avenue", "pts": [[527, 152], [527, 172], [527, 192], [527, 213], [527, 238]] },
+    { "name": "Markham Road", "type": "avenue", "pts": [[578, 152], [578, 172], [578, 192], [578, 213], [578, 238]] },
+    { "name": "Transfer Road", "type": "street", "pts": [[504, 172], [504, 192], [504, 213], [504, 238]] },
+    { "name": "Progress Avenue", "type": "street", "pts": [[552, 172], [552, 192], [552, 213], [552, 238]] },
+    { "name": "Patty Lane", "type": "street", "pts": [[603, 172], [603, 192], [603, 213], [603, 238]] },
+    { "name": "Morningside Avenue", "type": "street", "pts": [[630, 172], [630, 192], [630, 213], [630, 238]] },
+    { "name": "Ellesmere Road", "type": "avenue", "pts": [[504, 172], [527, 172], [552, 172], [578, 172], [603, 172], [630, 172]] },
+    { "name": "Double Transfer Crescent", "type": "street", "pts": [[504, 192], [527, 192], [552, 192], [578, 192], [603, 192], [630, 192]] },
+    { "name": "Lawrence Avenue East", "type": "avenue", "pts": [[504, 213], [527, 213], [552, 213], [578, 213], [603, 213], [630, 213]] },
+    { "name": "Bluffer's Drive", "type": "street", "pts": [[504, 238], [527, 238], [552, 238], [578, 238], [603, 238], [630, 238]] }
   ],
 
   "farRoads": [
@@ -105,7 +120,7 @@
     { "name": "Gardiner", "pts": [[200, 293], [250, 294.5], [300, 295], [343, 295.2]] },
     { "name": "I-190", "pts": [[420, 525], [450, 540], [470, 556]] },
     { "name": "Hwy 401", "pts": [[40, 152], [152, 152]] },
-    { "name": "Hwy 401", "pts": [[538, 152], [660, 152]] },
+    { "name": "Hwy 401", "pts": [[632, 152], [680, 152]] },
     { "name": "410", "pts": [[210, 68], [210, 24]] },
     { "name": "DVP", "pts": [[489, 152], [490, 40]] },
     { "name": "", "pts": [[70, 100], [30, 100], [30, 24], [70, 24]] }
@@ -124,7 +139,10 @@
     { "road": "DVP", "at": 245, "dir": 1, "text": "KING STREET\nNext exit" },
     {"road": "Highway 401", "at": 372, "dir": 1, "text": "KEELE STREET\nNorth York"},
     {"road": "Highway 401", "at": 459, "dir": -1, "text": "BATHURST STREET\nNorth York"},
-    {"road": "Highway 401", "at": 196, "dir": -1, "text": "HURONTARIO STREET\nMississauga"}
+    {"road": "Highway 401", "at": 196, "dir": -1, "text": "HURONTARIO STREET\nMississauga"},
+    {"road": "Highway 401", "at": 508, "dir": 1, "text": "McCOWAN ROAD\nScarborough"},
+    {"road": "Highway 401", "at": 556, "dir": 1, "text": "MARKHAM ROAD\nScarborough, still"},
+    {"road": "Highway 401", "at": 602, "dir": -1, "text": "MARKHAM ROAD\nScarborough"}
   ],
 
   "places": [
@@ -193,7 +211,26 @@
     { "id": "policeM", "name": "Mississauga police", "icon": "police", "at": [113, 220], "district": "mississauga", "build": "police" },
     { "id": "hospitalM", "name": "Mississauga hospital", "icon": "hospital", "at": [135, 219.6], "district": "mississauga", "build": "hospital" },
     { "id": "estoM", "name": "Esto Gas", "icon": "shop", "at": [157, 219.7], "district": "mississauga", "build": "mart", "hours": [0, 24] },
-    { "id": "rajahouse", "name": "Prince Raja's mansion", "icon": "house", "at": [112, 20], "district": "caledon", "build": "palace", "about": "Eleven washrooms. One verse" }
+    { "id": "rajahouse", "name": "Prince Raja's mansion", "icon": "house", "at": [112, 20], "district": "caledon", "build": "palace", "about": "Eleven washrooms. One verse" },
+
+    { "id": "estate", "name": "Maple Leaf Property Solutions", "icon": "house", "at": [147.6, 30.4], "district": "caledon", "build": "estate", "about": "Three luxury cars. Zero repairs" },
+    { "id": "exotic", "name": "Mostly Legal Animal Farm", "icon": "park", "at": [92, 28], "district": "caledon", "build": "exotic", "about": "They are big cats. Some of them are just cats" },
+    { "id": "gourds", "name": "Gas & Gourds", "icon": "shop", "at": [107, 46.6], "district": "caledon", "build": "mart", "hours": [7, 23] },
+
+    { "id": "house", "name": "Mortgage Drive house", "icon": "house", "at": [152.1, 108.6], "district": "brampton", "build": "homestead", "about": "Four bedrooms, one basement, nine opinions" },
+
+    { "id": "safehouse", "name": "Scarborough safehouse", "icon": "house", "at": [510.2, 226], "district": "scarborough", "build": "bungalow", "about": "Ree's couch, your bed" },
+    { "id": "eastgate", "name": "Eastgate Centre", "icon": "shirt", "at": [539.5, 225], "district": "scarborough", "build": "mallS", "opens": "Milestone 7" },
+    { "id": "plazaS", "name": "Transfer Plaza", "icon": "shop", "at": [565, 220], "district": "scarborough", "build": "plaza", "about": "Every country on earth, one parking lot" },
+    { "id": "plazaL", "name": "Lucky Exit Plaza", "icon": "shop", "at": [590.5, 179], "district": "scarborough", "build": "plaza", "about": "The exit is not lucky" },
+    { "id": "hospitalS", "name": "Scarborough hospital", "icon": "hospital", "at": [590.5, 207.5], "district": "scarborough", "build": "hospital" },
+    { "id": "policeS", "name": "Scarborough police", "icon": "police", "at": [616.5, 207.8], "district": "scarborough", "build": "police" },
+    { "id": "beerS", "name": "The Beer Depot", "icon": "shop", "at": [565, 180.2], "district": "scarborough", "build": "mart", "hours": [10, 21] },
+    { "id": "petroS", "name": "Northern Petro", "icon": "shop", "at": [539.6, 179.6], "district": "scarborough", "build": "mart", "hours": [0, 24] },
+    { "id": "roastS", "name": "Northern Roast", "icon": "food", "at": [515.4, 206], "district": "scarborough", "build": "eatery", "hours": [0, 24] },
+    { "id": "pattyS", "name": "Patty Emergency", "icon": "food", "at": [616.5, 220], "district": "scarborough", "build": "eatery", "hours": [10, 26] },
+    { "id": "varietyS", "name": "Corner Variety", "icon": "shop", "at": [515.5, 186.4], "district": "scarborough", "build": "mart", "hours": [7, 23] },
+    { "id": "bluffs", "name": "The Bluffs lookout", "icon": "park", "at": [591, 247], "district": "scarborough", "build": "bluffs", "about": "Free view. The only one left" }
   ],
 
   "_works": "Lanes the road crews close when a season has works: k = how far along the road, dir = which side, len in metres.",
@@ -208,7 +245,9 @@
     {"road": "Black Creek Drive", "k": 0.4, "dir": 1, "len": 60, "sign": "FRESH ASPHALT\nMind the holes"},
     {"road": "Finch Avenue", "k": 0.5, "dir": 1, "len": 70, "sign": "NEW TRANSIT LINE\nOpening: do not ask"},
     {"road": "Keele Street", "k": 0.7, "dir": -1, "len": 60, "sign": "LANE CLOSED\nCrew on break"},
-    {"road": "Hurontario Street", "k": 0.4, "dir": 1, "len": 90, "sign": "TRAIN COMING\nEventually"}
+    {"road": "Hurontario Street", "k": 0.4, "dir": 1, "len": 90, "sign": "TRAIN COMING\nEventually"},
+    {"road": "Lawrence Avenue East", "k": 0.5, "dir": 1, "len": 64, "sign": "SUBWAY EXTENSION\nPromised six times"},
+    {"road": "Ellesmere Road", "k": 0.3, "dir": -1, "len": 60, "sign": "BUS LANE\nNo bus"}
   ],
-  "potholes": 150
+  "potholes": 180
 }

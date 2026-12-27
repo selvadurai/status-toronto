@@ -47,10 +47,10 @@
     { "id": "i14", "name": "The Tall Order", "type": "suv", "color": "#f0792b", "near": [620, -440], "pay": 520, "hint": "North York, between the towers. You will need a stool." },
     { "id": "i15", "name": "The Crypto Winter", "type": "sports", "color": "#8a4fc4", "near": [820, 320], "pay": 950, "hint": "Downtown, near the towers. It used to be two cars." },
     { "id": "i16", "name": "The Expense Account", "type": "luxury", "color": "#1f3a5f", "near": [640, 380], "pay": 880, "hint": "Downtown, King Street end. It is a business car. The business is lunch." },
-    { "id": "i17", "name": "The Bluffs Cruiser", "type": "sedan", "color": "#5fa88a", "near": [1200, 0], "pay": 450, "hint": "Scarborough. That part of town is not open yet." },
-    { "id": "i18", "name": "The Roti Run", "type": "van", "color": "#f3b429", "near": [1300, 60], "pay": 480, "hint": "Scarborough. That part of town is not open yet." },
-    { "id": "i19", "name": "The Zoo Volunteer", "type": "pickup", "color": "#7a5a34", "near": [1400, -60], "pay": 560, "hint": "Scarborough. That part of town is not open yet." },
-    { "id": "i20", "name": "The Last Subway", "type": "sports", "color": "#f3f1ea", "near": [1500, 100], "pay": 1100, "hint": "Scarborough. That part of town is not open yet." }
+    { "id": "i17", "name": "The Bluffs Cruiser", "type": "sedan", "color": "#5fa88a", "near": [1350, 392], "pay": 450, "hint": "Scarborough, by the lake end of Progress Avenue. Smells like a picnic from 1998." },
+    { "id": "i18", "name": "The Roti Run", "type": "van", "color": "#f3b429", "near": [1325, 190], "pay": 480, "hint": "Scarborough, outside the Transfer Plaza on Lawrence. Follow the smell. Then follow the van." },
+    { "id": "i19", "name": "The Zoo Volunteer", "type": "pickup", "color": "#7a5a34", "near": [1640, -30], "pay": 560, "hint": "Scarborough, Morningside. There is hay in the back. Do not ask what the hay is for." },
+    { "id": "i20", "name": "The Last Subway", "type": "sports", "color": "#f3f1ea", "near": [1530, 130], "pay": 1100, "hint": "Scarborough, Patty Lane. It is fast. It never arrived. The city is still studying it." }
   ],
   "account": { "start": 4.88, "low": 4.5, "fine": 4.7, "from": "Cousin", "texts": ["WHO GAVE ME ONE STAR. That is MY face on the app. MY FACE.", "4.4?? I had 4.9 for SIX YEARS. I delivered soup in a HURRICANE.", "Bro. The app sent me an email about 'attitude'. What did you SAY to them?"] }
 }

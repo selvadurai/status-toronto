@@ -28,7 +28,7 @@
       "code": "milestone4", "title": "Milestone 4", "text": "Missions 1 to 14 are done. Mission 15 is not built yet.",
       "save": {
         "act": 2, "season": "spring", "mission": 15, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14"], "cash": 16070, "day": 9, "hour": 11, "weather": "clear", "outfit": "street", "wardrobe": ["student", "rydr", "street", "wedding", "trackblack"], "licence": "real",
-        "equipped": { "throwable": "chappal", "handgun": "pistol_9mm" }, "ammo": { "pistol_9mm": [15, 60] },
+        "equipped": { "throwable": "chappal", "pistol": "pistol_9mm" }, "ammo": { "pistol_9mm": [15, 60] },
         "flags": { "intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900 }, "relations": { "priya": 3, "cousin": 14 }, "gangs": { "northside": 36, "flower_city": -35 }, "rydr": { "account": "cousin", "rating": 4.88, "deliveries": 10 }
       },
       "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate"]
