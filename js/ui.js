@@ -22,7 +22,7 @@
     flash() { if (this.G.opt.still) return; const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 
     // ---------------------------------------------------------------- messages
-    toast(text, sec = 3) { const t = $('toasts'); if ([...t.children].some((p) => p.textContent === text && !p.className)) return; const p = document.createElement('p'); p.textContent = text; t.append(p); while (t.children.length > 3) t.firstChild.remove(); setTimeout(() => { p.className = 'out'; setTimeout(() => p.remove(), 320); }, sec * 1000); }
+    toast(text, sec = 3) { const t = $('toasts'); if ([...t.children].some((p) => p.textContent === text && !p.className)) return; const p = document.createElement('p'); p.textContent = text; t.append(p); while (t.children.length > (innerWidth < 560 ? 2 : 3)) t.firstChild.remove(); setTimeout(() => { p.className = 'out'; setTimeout(() => p.remove(), 320); }, sec * 1000); }
     banner(small, big, line = '', kind = '', sec = 3.4) { const b = $('banner'); b.hidden = true; void b.offsetWidth; b.className = kind; b.innerHTML = '<small></small><b></b><i></i>'; b.children[0].textContent = small; b.children[1].textContent = big; b.children[2].textContent = line; b.hidden = false; clearTimeout(this.bt); this.bt = setTimeout(() => (b.hidden = true), sec * 1000); }
     hurt() { const h = $('hurt'); h.style.opacity = 0.75; clearTimeout(this.ht); this.ht = setTimeout(() => (h.style.opacity = 0), 180); }
     /** a lesson: one control at a time. keys written as [Space] become key caps. */

@@ -1,5 +1,12 @@
 {
   "_about": "What the streets are for: races, corners and bags. races: at is [x, z, yaw] in metres on the road where the grid is, path is the way round, pace is metres a second for the slowest rival, skill makes the others quicker. need: the mission that opens it. corners: what it costs and earns to take over a crew's corner. sales: what a bag costs and fetches; odds are [buyer, not interested, law-abiding, undercover] by day and by night. Fentanyl is not on the list and never will be.",
+  "news": [
+    { "id": "races", "need": "m10", "from": "Rocky", "text": "yo there is a race by the 401. checkered mark on your map. bring a car. or a horse. just win" },
+    { "id": "bags", "need": "m15", "from": "Ree", "text": "The man with the trunk in North York has small bags now. Buyers find you if you stand still. So do the police." },
+    { "id": "corners", "need": "m21", "from": "Gurnoor", "text": "boss if you clear out a crew corner we can KEEP it. it pays. it has a bench" },
+    { "id": "diwali", "need": "m21", "season": "fall", "from": "Mom", "text": "Diwali stall is open at the Driving School plaza. Buy diyas. NOT rockets. I know you" },
+    { "id": "south", "need": "m23", "from": "Rocky", "text": "Hamilton guys race around the steel mill at night. and in the day. they do not sleep" }
+  ],
   "races": {
     "entryNote": "Entry %s. First place takes %s.", "refund": "Second. You get your entry back, and a nod.", "nothing": "They keep the entry. One of them pats your hood.",
     "again": 0.25, "lost": "You left the race. The race did not notice.", "wrecked": "The car is a sculpture now.",

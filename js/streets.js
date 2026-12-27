@@ -5,18 +5,20 @@
   const T = THREE, ST = window.ST, { clamp, lerp, pick, wrap, Kit, money } = ST, PI = Math.PI, hop = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), nth = (n) => n + (['th', 'st', 'nd', 'rd'][n] || 'th'), say = (s, ...v) => v.reduce((t, x) => t.replace('%s', x), s), clock = (t) => `${Math.floor(Math.max(0, t) / 60)}:${String(Math.floor(Math.max(0, t) % 60)).padStart(2, '0')}`;
 
   class Streets {
-    constructor(G) { this.G = G; this.R = G.data.streets; this.t = 0; this.fight = null; this.free = null; this.stall = null; }
+    constructor(G) { this.G = G; this.R = G.data.streets; this.t = 0; this.fight = null; this.free = null; this.stall = null; this.quiet = 0; }
     get S() { return this.G.save; }
     did(m) { return this.S.missions.includes(m); }
     get day() { return this.G.homes.day; }
-    clear() { this.endFight(); this.free = null; this.fold(); }
+    clear() { this.endFight(); this.free = null; this.fold(); this.quiet = (this.S ? this.S.playTime : 0) + 25; }
     fold() { const s = this.stall; if (!s) return; this.stall = null; s.g.removeFromParent(); this.G.people.dismiss('starter'); }
 
     update(dt) {
       const G = this.G; if (!G.playing) return; if (this.fight) this.battle(dt); if (this.free && ((this.free.t -= dt) <= 0 || G.missions.now)) this.free = null; this.watch(dt); this.t -= dt; if (this.t > 0) return; this.t = 0.6;
-      const P = G.player.pos, busy = !!G.missions.now || G.indoors; this.till(); if (!busy) this.buyers(P);
+      const P = G.player.pos, busy = !!G.missions.now || G.indoors; this.till(); if (!busy) this.news(); if (!busy) this.buyers(P);
       const r = !busy && this.races.find((q) => Math.hypot(q.at[0] - P.x, q.at[1] - P.z) < 90); if (this.stall && (!r || this.stall.id !== r.id)) this.fold(); if (r && !this.stall) this.set(r);
     }
+    /** a text when something opens, one at a time */
+    news() { const G = this.G, S = this.S; if (this.quiet > S.playTime) return; const n = this.R.news.find((q) => this.did(q.need) && !(S.news || {})[q.id] && (!q.season || S.season === q.season)); if (!n) return; (S.news = S.news || {})[n.id] = 1; this.quiet = S.playTime + 45; G.phone.text(n.from, n.text); G.dirty(); }
     goal() { const f = this.fight; if (!f) return null; const p = f.p; if (!f.on) return { x: p.x, z: p.z, y: 0, r: 6, title: 'Your corner', text: `${f.C.name} want it back. ${clock(f.t)}` }; const n = f.foes.filter((q) => !q.out && !q.ko && !q.gone).length; return { x: p.x, z: p.z, y: 0, r: 12, title: this.R.corners.hold_, text: n ? `Throw them out (${n} left)` : 'More of them are coming' }; }
 
     // ---------------------------------------------------------------- races
@@ -107,6 +109,8 @@
   const M = ST.Missions.prototype, over = (k, f) => { const o = M[k]; M[k] = function (...a) { return f.call(this, (...b) => o.apply(this, b), ...a); }; };
   /** your own car is not the mission's to tow away */
   over('clean', function (old) { const v = this.cars.racer; delete this.cars.racer; old(); if (v && !v.gone) { this.racer = v; v.keep = true; v.mission = null; } });
+  /** if you walk out of the race, the car is just a car again */
+  over('stop', function (old, keep) { old(keep); const v = this.racer; this.racer = null; if (v && !v.gone && !v.mine) { v.keep = false; this.G.strays.add(v); } });
   ST.raceDefs = (R) => R.races.list.map((r) => ({ id: r.id, odd: true, race: r, tag: 'Street race', title: r.title, sub: r.sub, reward: r.prize, tough: 0.45, steps: [{ do: 'grid' }, { do: 'race' }] }));
   /** the way round, as a line of points in the right-hand lane every six metres */
   ST.raceLine = (map, r) => {
@@ -130,7 +134,7 @@
         if (heat && me.s > end * 0.4) { heat = 0; G.police.atLeast(r.stars); } out = !on || near > 75 ? out + dt : 0; if (out > (on ? 7 : 14)) { why = R.lost; return true; } if (done === V.length) late += dt; if (late > 40) { why = R.lost; return true; }
         while (next < marks.length && me.s >= marks[next] - 9 && near < L[me.i].half * 1.7 + 6) { next++; if (next < marks.length) G.sound.play('beep'); } if (next >= marks.length) return true; const at = 1 + V.filter((q) => q.done || q.s > me.s).length; this.meter(`${nth(at)} of ${V.length + 1}`, `${Math.max(0, Math.round((end - me.s) / 10) * 10)} m`, me.s / end); const g = L[Math.min(L.length - 1, Math.round(marks[next] / 6))]; if (on) G.setGoal({ x: g.x, z: g.z, y: g.y, r: 7, text: next === marks.length - 1 ? 'The finish line' : 'Through the marker', flat: true }); else G.setGoal({ x: v.pos.x, z: v.pos.z, y: 0, r: 2, text: 'Get back in', car: v }); return false;
       });
-      this.meter(); G.setGoal(null); if (why) { this.fail(why); return; } const place = 1 + done; for (const q of V) { q.v.driver = q.v.on = q.v.hold = false; q.v.keep = false; } this.podium(place, t);
+      this.meter(); G.setGoal(null); if (why) { this.podium(0, t, why); return; } const place = 1 + done; for (const q of V) { q.v.driver = q.v.on = q.v.hold = false; q.v.keep = false; } this.podium(place, t);
     },
     /** drives the line, slows for corners, goes round people who do not */
     rival(q, dt, L, mine, all) {
@@ -140,9 +144,9 @@
       for (let n = 0; n < 3; n++) { const lat = free[(n + base) % 3]; let ok = 99; for (const o of G.fleet.list) { if (o === v || Math.abs(o.pos.y - v.pos.y) > 3) continue; const a = o.pos.x - v.pos.x, b = o.pos.z - v.pos.z, f = a * H.dx + b * H.dz, side = (o.pos.x - H.x) * -H.dz + (o.pos.z - H.z) * H.dx; if (f > 1 && f < 9 + sp * 1.5 && Math.abs(side - lat) < 2.3) ok = Math.min(ok, f - v.hl - o.hl); } if (!best || ok > best[1] + 4) best = [lat, ok]; if (ok > 90) break; } if (best[1] < 5 + sp * 0.4) want = Math.min(want, Math.max(3, best[1] * 0.9)); q.lat += clamp(best[0] - q.lat, -dt * 5.5, dt * 5.5);
       const X = L[j], a = wrap(Math.atan2(X.x - X.dz * q.lat - v.pos.x, X.z + X.dx * q.lat - v.pos.z) - v.yaw), w = want * (Math.abs(a) > 0.9 ? 0.4 : Math.abs(a) > 0.45 ? 0.7 : 1); if (Math.abs(sp) < 0.9) { q.still = (q.still || 0) + dt; if (q.still > 1.3) { q.still = 0; q.back = 1.2; q.turn = clamp(a, -1, 1); q.jam = (q.jam || 0) + 1; if (q.jam > 2 && !G.sees(v.pos.x, 1, v.pos.z)) { q.jam = 0; const p = L[Math.min(L.length - 1, q.i + 1)]; v.place(p.x, p.z, Math.atan2(p.dx, p.dz), p.y > 1 ? p.y : undefined); } } } else { q.still = 0; if (sp > 8) q.jam = 0; } v.drive(dt, sp < w ? 1 : sp > w + 2.5 ? -0.9 : 0, clamp(-a * 2.1, -1, 1), Math.abs(a) > 1.1 && sp > 9); v.hurt = 0; v.hp = 100;
     },
-    podium(place, t) {
-      const G = this.G, S = G.save, R = G.data.streets.races, def = this.now.def, r = def.race, had = (S.races || {})[r.id], v = this.cars.racer; delete this.cars.racer; this.halt(); this.now = null; if (v && !v.gone) { v.mission = null; if (!v.mine) { v.keep = false; G.strays.add(v); } } for (const k in this.cars) this.cars[k].keep = false; this.cars = {}; const time = clock(t); let pay = 0; if (place === 1) { pay = Math.round(r.prize * (had ? R.again : 1)); (S.races = S.races || {})[r.id] = had ? Math.min(had, t) : t; G.stats.races = (G.stats.races || 0) + 1; S.respect += had ? 1 : 3; } else if (place === 2) pay = r.entry;
-      if (pay) G.pay(pay); G.sound.play(place === 1 ? 'passed' : place === 2 ? 'goal' : 'failed'); G.ui.banner(`${def.title}, ${time}`, `${nth(place)} PLACE`, place === 1 ? `+${money(pay)}` : place === 2 ? R.refund : R.nothing, place === 1 ? 'done' : '', 4.6); if (place === 1 && !S.flags.races && R.list.every((q) => S.races[q.id])) { S.flags.races = 1; G.pay(R.all.cash); setTimeout(() => G.ui.banner(...R.all.banner, 'done', 6), 5000); } G.season(S.season); G.dress(); G.dirty(); G.store(true);
+    podium(place, t, why) {
+      const G = this.G, S = G.save, R = G.data.streets.races, def = this.now.def, r = def.race, had = (S.races || {})[r.id], v = this.cars.racer; delete this.cars.racer; this.halt(); this.now = null; if (v && !v.gone) { v.mission = null; if (!v.mine) { v.keep = false; G.strays.add(v); } } for (const k in this.cars) { const q = this.cars[k]; q.keep = q.driver = q.on = q.hold = false; } this.cars = {}; const time = clock(t); let pay = 0; if (place === 1) { pay = Math.round(r.prize * (had ? R.again : 1)); (S.races = S.races || {})[r.id] = had ? Math.min(had, t) : t; G.stats.races = (G.stats.races || 0) + 1; S.respect += had ? 1 : 3; } else if (place === 2) pay = r.entry;
+      if (pay) G.pay(pay); G.sound.play(place === 1 ? 'passed' : place === 2 ? 'goal' : 'failed'); G.ui.banner(`${def.title}, ${time}`, place ? `${nth(place)} PLACE` : 'DID NOT FINISH', why ? why : place === 1 ? `+${money(pay)}` : place === 2 ? R.refund : R.nothing, place === 1 ? 'done' : '', 4.6); if (place === 1 && !S.flags.races && R.list.every((q) => S.races[q.id])) { S.flags.races = 1; G.pay(R.all.cash); setTimeout(() => G.ui.banner(...R.all.banner, 'done', 6), 5000); } G.season(S.season); G.dress(); G.dirty(); G.store(true);
     },
   });
   ST.Streets = Streets;
