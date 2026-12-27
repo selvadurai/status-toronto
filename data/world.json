@@ -5,7 +5,7 @@
   "size": [680, 640],
 
   "lake": [[192, 312], [205, 303.4], [240, 301], [300, 301], [350, 302], [378, 304], [400, 304.5], [440, 304.5], [478, 304], [492, 300], [520, 294], [560, 283], [600, 274], [640, 267], [700, 262], [700, 470], [600, 476], [520, 472], [430, 475], [419.5, 476], [418, 500], [417, 530], [418.4, 554], [421, 566], [421, 588], [403.4, 588], [403.4, 566], [402.4, 554], [402.4, 530], [404, 500], [403.5, 476], [330, 476], [290, 471], [240, 470.5], [190, 470], [152, 470], [152, 475], [100, 475], [100, 460], [152, 460], [152, 463], [190, 463], [196, 463], [195, 454], [179, 430], [172, 408], [168.5, 380], [173, 345], [181, 322]],
-  "island": { "at": [425, 316], "size": [46, 9] },
+  "island": { "at": [425, 334], "size": [48, 10.4] },
 
   "districts": [
     { "id": "pearson", "name": "Pearson", "sub": "airport", "rect": [188, 163, 74, 47], "build": true, "act": 0 },
@@ -41,7 +41,9 @@
     { "name": "Gardiner Expressway", "type": "parkway", "smooth": true, "pts": [[442, 295.2, 8], [422, 295.4, 8], [402, 295.5, 8], [388, 295.6, 8], [374, 295.6, 4], [361, 295.5, 0], [343, 295.2, 0], [322, 295.1], [300, 295], [275, 294.8], [250, 294.5], [225, 294], [200, 293], [192, 298.6], [185, 305.5], [176, 313], [170, 319], [167, 326], [160.5, 339], [157.5, 352], [156.8, 372], [158.5, 392], [161, 408], [164.6, 423], [169, 438], [171.4, 446], [175, 456, 5], [179.4, 466.5, 9], [184, 477, 5], [189, 487], [197, 496], [207, 504], [225, 515.5], [247, 526.6], [270, 535], [300, 541], [330, 546]], "parts": [[6, { "needs": 22 }], [12, { "name": "QEW", "needs": 22 }], [21, { "name": "QEW", "needs": 23 }], [24, { "name": "QEW", "needs": 24 }], [31, { "name": "QEW", "needs": 26 }]] },
     { "name": "Hurontario Street", "type": "avenue", "smooth": true, "needs": 22, "pts": [[168, 252], [168.4, 262], [170.6, 277], [177.4, 293], [185, 305.5]] },
     { "name": "Lakeshore Road", "type": "avenue", "smooth": true, "needs": 22, "pts": [[140, 324], [154, 325], [167, 326]] },
+    { "name": "Yacht Club Lane", "type": "street", "needs": 22, "pts": [[167, 326], [174.4, 328.6]] },
     { "name": "Overtime Road", "type": "avenue", "pts": [[158.5, 392], [138, 392], [118, 392], [96, 392], [74, 392]] },
+    { "name": "Boat Launch Road", "type": "street", "pts": [[158.5, 392], [166.4, 392]] },
     { "name": "Commuter Court", "type": "street", "pts": [[138, 378], [138, 392], [138, 408]] },
     { "name": "Slow Merge Road", "type": "street", "pts": [[118, 378], [118, 392], [118, 408]] },
     { "name": "Cottage Traffic Trail", "type": "street", "pts": [[96, 378], [96, 392], [96, 408]] },
@@ -250,6 +252,9 @@
     { "id": "estoY", "name": "Esto Gas", "icon": "shop", "at": [307.6, 184.2], "district": "york", "build": "mart", "hours": [0, 24] },
     { "id": "beerY", "name": "The Beer Depot", "icon": "shop", "at": [350.6, 186.2], "district": "york", "build": "mart", "hours": [10, 21] },
     { "id": "bikesO", "name": "Midlife Cycles", "icon": "shop", "at": [83, 318], "yaw": 0, "district": "oakville", "build": "mart", "hours": [9, 21], "about": "Motorcycles for dentists" },
+    { "id": "marinaD", "name": "Harbour Rentals", "icon": "boat", "at": [422, 304.4], "yaw": 0, "district": "downtown", "build": "marina", "about": "Jet skis, boats and regret by the hour" },
+    { "id": "marinaO", "name": "Yacht Club, Public Entrance", "icon": "boat", "at": [178.2, 330.2], "yaw": 72, "district": "oakville", "build": "marina", "about": "The other entrance has a gate" },
+    { "id": "marinaU", "name": "Burlington Boat Launch", "icon": "boat", "at": [169.9, 393], "yaw": 80, "district": "burlington", "build": "marina", "about": "Retired men watch you park" },
     { "id": "golfO", "name": "Glen Mortgage Golf Club", "icon": "park", "at": [126, 334.6], "district": "oakville", "build": "golf", "about": "Closed until May" },
     { "id": "northside", "name": "Northside plaza", "icon": "shop", "at": [375, 119.2], "district": "northyork", "build": "plaza", "about": "Ree's office. It has no door" },
     { "id": "yorkgate", "name": "Yorkgate mall", "icon": "shirt", "at": [400.5, 122], "district": "northyork", "build": "mallN", "opens": "Milestone 7" },

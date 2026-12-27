@@ -11,5 +11,5 @@
   "stops": { "over": 32, "fine": 120, "none": 200, "fakeCaught": 0.3, "wait": 13 },
   "busted": ["Six hours of fluorescent light.", "They kept your weapons. And your dignity.", "The bench was bolted to the floor. So were you, nearly.", "You met a guy named Doug. You do not want to talk about Doug."],
   "wasted": ["Eight hours in Emergency. Six were the waiting room.", "The doctor said rest. The bill said otherwise.", "They sewed you up and took your weapons.", "Your health card was from another country. So was the doctor."],
-  "lake": "The lake. In winter. On purpose, apparently."
+  "lake": "The lake. In Canada. On purpose, apparently."
 }

@@ -24,7 +24,7 @@
   class Bikes {
     constructor(G) { this.G = G; this.R = G.data.vehicles; this.run = 0; for (const s of this.R.spots) { const p = G.map.places[s.place]; if (!p) continue; const q = G.crews.at(s.place, s.at); G.city.parking.push({ x: q.x, z: q.z, yaw: q.yaw, type: s.type, act: s.act }); } }
     /** how you sit on this one */
-    sit(P, v) { const s = v.spec.sit || {}; P.sit = 1; P.hip = s.hip || -1.02; P.knee = s.knee || 1.2; P.spread = s.spread || 0.12; P.arms = 'bars'; P.lean = s.lean === undefined ? 0.24 : s.lean; P.pedal = v.spec.motor ? undefined : 0; }
+    sit(P, v) { const s = v.spec.sit || {}; if (s.stand) { P.sit = 0; P.hip = P.pedal = P.spread = undefined; P.arms = 'bars'; P.lean = 0.05; return; } P.sit = 1; P.hip = s.hip || -1.02; P.knee = s.knee || 1.2; P.spread = s.spread || 0.12; P.arms = 'bars'; P.lean = s.lean === undefined ? 0.24 : s.lean; P.pedal = v.spec.motor ? undefined : 0; }
     /** the first time, somebody explains */
     first(v) { const F = this.G.save.flags; if (v.spec.motor && v.bike && !F.moto && !this.G.missions.now) { F.moto = 1; setTimeout(() => this.G.player.car === v && this.G.tip('wheelie'), 2500); } }
     seat(v) { return v.spec.seat || [0.82, -0.26]; }

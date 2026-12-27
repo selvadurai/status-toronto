@@ -5,6 +5,7 @@
   const disc = (c, s) => w(`<circle cx="12" cy="12" r="10.4" fill="${c}"/>${s}`), box = (c, s) => w(`<rect x="1.8" y="1.8" width="20.4" height="20.4" rx="5" fill="${c}"/>${s}`), P = '#fbf1d8';
   ST.ICONS = {
     mission: w('<path d="M12 1.4 22.6 12 12 22.6 1.4 12Z" fill="#f3b429"/><path d="M12 6.4v6.6M12 16.8v.2" stroke-width="3.2"/>'),
+    boat: w('<path d="M2 13h20l-3.4 7.4H6Z" fill="#d8323a"/><path d="M12 13V2.6L19 10.600h-7M12 5 6.4 10.600H12" fill="#fbf1d8"/>'),
     car: w('<path d="M2 12.6 5.4 11 8 6h8.4l3 5 2.6 1.4v5H2Z" fill="#d8323a"/><path d="M7.4 11 9.2 8h3v3Zm7 0V8h1.2l1.6 3Z" fill="#cfe6f0" stroke-width="1.2"/><circle cx="7" cy="17.6" r="2.4" fill="#fbf1d8"/><circle cx="17" cy="17.6" r="2.4" fill="#fbf1d8"/>'),
     bike: w('<circle cx="5.6" cy="16" r="4" fill="#fbf1d8"/><circle cx="18.4" cy="16" r="4" fill="#fbf1d8"/><path d="M5.6 16 9 9h6.4l3 7M9 9l3 7h-6.4M12 16l3.4-7L14.6 6h3M7.4 7.4h3" stroke="#1f7f86" stroke-width="2.4"/>'),
     bag: w('<path d="M3.5 8.4h17l-1.2 13H4.7Z" fill="#f0792b"/><path d="M8 11V6.4a4 4 0 0 1 8 0V11"/>'),
