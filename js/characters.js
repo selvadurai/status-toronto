@@ -261,6 +261,7 @@
       ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, lerp(0.56, 0.28, v) - Math.abs(u * 2 - 1) * 0.22, 0.11 + Math.sin(v * PI) * 0.035), 30, 4), X.toqueTrim || shade(c, 0.82), {});
       if (X.pom !== 0) ph(G.blob(1, 1), 0xf7f2e4, { p: [0, H.ry + 0.2, 0], s: 0.085 });
     }
+    if (X.hardhat) { ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, lerp(PI / 2, 0.4, v), 0.12), 28, 7), X.hardhat, {}); ph(ST.surface((u, v) => { const a = (u * 2 - 1) * PI, p = headPoint(H, a, 0.4, 0.12 + v * (0.05 + 0.09 * Math.max(0, Math.cos(a)))); return [p[0], p[1] - v * 0.02, p[2]]; }, 28, 1), X.hardhat, {}); ph(G.box(1, 1, 1), X.hardhat, { p: [0, H.ry + 0.1, 0], s: [0.09, 0.07, H.rz * 1.5], ol: 0.4 }); }
     if (X.cap || X.visor) {
       const c = X.cap || X.visor;
       if (X.cap) ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, lerp(PI / 2, 0.38, v), 0.095), 30, 7), c, {});

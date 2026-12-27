@@ -166,7 +166,7 @@
     /** what to call this spot on screen */
     nameAt(x, z) {
       const B = this.places.wentB; if (B && Math.abs(x - B.x) < 48 && z > B.z - 12 && z < B.z + 18) return [B.name, 'Brampton']; const d = this.districtAt(x, z), n = this.nearest(x, z);
-      if (this.isle(x, z) !== null) return ['The island', 'The lake']; if (!d && this.inLake(x, z)) return ['The lake', 'Ontario']; const road = n && n.d < n.e.half + n.e.walk + 6 ? n.e.name : '';
+      if (this.isle(x, z) !== null) return ['The island', 'The lake']; if (!d && this.inLake(x, z)) return x > 450 && z > 1440 ? ['The river', 'Niagara'] : ['The lake', 'Ontario']; const road = n && n.d < n.e.half + n.e.walk + 6 ? n.e.name : '';
       return [road || (d ? d.name : 'Somewhere in Ontario'), d ? d.name : 'Ontario'];
     }
   }

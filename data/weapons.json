@@ -22,7 +22,7 @@
   "crossbow":         { "slot": "rifle", "damage": 90, "fireRate": 1.6, "range": 90, "clip": 1, "price": 3000, "unlock": "act3", "silent": true },
 
   "ak_rifle":         { "slot": "assault", "damage": 30, "fireRate": 0.1, "range": 60, "clip": 30, "price": 4000, "unlock": "act3" },
-  "service_rifle":    { "slot": "assault", "damage": 28, "fireRate": 0.09, "range": 75, "clip": 30, "price": null, "unlock": "hamilton_docks_shipment" },
+  "service_rifle":    { "slot": "assault", "damage": 28, "fireRate": 0.09, "range": 75, "clip": 30, "price": 6500, "unlock": "hamilton_docks_shipment" },
 
   "sniper_rifle":     { "slot": "sniper", "damage": 150, "fireRate": 1.8, "range": 250, "clip": 1, "unlock": "act3_mission_reward", "scope": true },
 

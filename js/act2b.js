@@ -18,7 +18,7 @@
 
     // ---------------------------------------------------------------- a getaway car, before it gets away
     async do_ram(s) {
-      const G = this.G, P = G.player, v = this.putCar([s.car, s.type, ...s.at], true), u = {}, c = { hp: 100 }, L = s.path.map((q) => this.pos(q)), say = (s.lines || []).map((q) => ({ k: q[0], l: q[1] })); v.hold = v.driver = v.on = true; v.roads = G.roads; (this.tails = this.tails || []).push(v); this.target_(v, c, 3.6 / this.level); let i = 0, far = 0, tg = 0, out = '', head = s.lead || 1.6;
+      const G = this.G, P = G.player, v = this.putCar([s.car, s.type, ...s.at], true), u = {}, c = { hp: 100 }, L = s.path.map((q) => this.pos(q)), say = (s.lines || []).map((q) => ({ k: q[0], l: q[1] })); v.hold = v.driver = v.on = true; v.roads = G.roads; (this.tails = this.tails || []).push(v); this.target_(v, c, (s.soft || 3.6) / this.level); let i = 0, far = 0, tg = 0, out = '', head = s.lead || 1.6;
       await this.until((dt) => {
         head -= dt; const d = hop(v.pos, P.pos), want = s.speed * (d > 110 ? 0.6 : d > 55 ? 0.82 : d < 15 ? 1.08 : 1) * (c.hp < 40 ? 0.86 : 1) * Math.sqrt(this.level); if (head <= 0 || d > 60) { if (this.steerTo(v, u, L[i], dt, want) < 13) { i++; u.path = null; if (i >= L.length) { out = 'away'; return true; } } } this.drained(v, c, 0.6 / this.level, dt);
         if (c.hit) { c.hit = false; G.shake = Math.max(G.shake, 0.25); while (say.length && c.hp < say[0].k) G.chat(say.shift().l); } if (c.hp < 65 && Math.random() < dt * (c.hp < 30 ? 16 : 7)) this.smoke_(v, c.hp < 30); let left = hop(v.pos, L[i]); for (let j = i; j < L.length - 1; j++) left += hop(L[j], L[j + 1]);

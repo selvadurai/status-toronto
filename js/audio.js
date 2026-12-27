@@ -75,6 +75,7 @@
         case 'ring': for (let i = 0; i < 2; i++) for (let j = 0; j < 6; j++) T(j % 2 ? 940 : 1180, 0.055, { delay: i * 0.55 + j * 0.055, type: 'triangle', vol: 0.13 }); break;
         case 'buzz': for (let i = 0; i < 2; i++) T(140, 0.16, { type: 'sawtooth', vol: 0.07, delay: i * 0.24 }); break;
         case 'hangup': T(480, 0.12, { vol: 0.1 }); T(380, 0.18, { vol: 0.1, delay: 0.13 }); break;
+        case 'clap': for (let i = 0; i < 16; i++) H(0.03, { f: 1100 + Math.random() * 900, q: 1.6, vol: 0.12, delay: Math.random() * 0.9 }); break;
         case 'ding': T(1568, 0.7, { vol: 0.13 }); T(1244, 0.9, { vol: 0.1, delay: 0.24 }); break;
         case 'beep': T(880, 0.06, { type: 'square', vol: 0.05 }); break;
         case 'star1': T(330, 0.3, { type: 'triangle', to: 300, vol: 0.18 }); T(262, 0.6, { type: 'triangle', to: 190, vol: 0.2, delay: 0.3 }); break;

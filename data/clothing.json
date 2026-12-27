@@ -5,6 +5,7 @@
     "hoodie": { "name": "Blue hoodie", "look": "pankaj_hoodie", "warm": 0.35, "about": "One size fits most of the basement." },
     "rydr": { "name": "Hoodie and Rydr bag", "look": "pankaj_rydr", "warm": 0.35, "about": "The bag is warmer than you are." },
     "parka": { "name": "Real winter jacket", "look": "pankaj_parka", "warm": 0.95, "price": 320, "about": "The shivering stops. You forgot what that was like." },
+    "poncho": { "name": "Free poncho", "look": "pankaj_poncho", "warm": 0.3, "about": "It was free. It says so on the back." },
     "puffer": { "name": "Orange puffer", "look": "pankaj_puffer", "warm": 0.8, "price": 180, "about": "Visible from the airport." },
     "plaid": { "name": "Lumber plaid", "look": "pankaj_plaid", "warm": 0.6, "price": 90, "about": "You have never touched a tree." },
     "track": { "name": "Grey tracksuit", "look": "pankaj_track", "warm": 0.4, "price": 70, "about": "For not running." },

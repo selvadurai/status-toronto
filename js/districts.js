@@ -7,8 +7,10 @@
 
   class City {
     constructor(scene, world, map, shops, quality) {
-      this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = []; this.mansions = [];
+      this.scene = scene; this.w = world; this.map = map; this.shops = shops; this.q = quality; this.chunks = new Map(); this.occ = []; this.parking = []; this.queue = []; this.rnd = seeded(2024); this.houses = []; this.hides = []; this.mansions = []; this.men = [];
       this.nature(); this.places(); this.pearson(); this.brampton(); this.downtown(); this.suburbs(); this.outskirts(); this.east(); this.south(); this.closed(); this.street(); this.fields(); this.gates(); this.prepare(); this.w.finishPads(); this.w.scatter.build();
+      // snowmen are seasonal workers
+      (world.onSeason = world.onSeason || []).push((name, S) => { const cold = S.snow > 0.05; if (this.cold === cold) return; if (this.cold !== undefined) for (const c of this.chunks.values()) this.dispose(c); this.cold = cold; for (const o of this.men) o.off = !cold; });
     }
     // ---------------------------------------------------------------- loading by distance
     chunk(x, z) { const i = Math.floor(x / CH), j = Math.floor(z / CH), k = i + ',' + j; return this.chunks.get(k) || this.chunks.set(k, { x: (i + 0.5) * CH, z: (j + 0.5) * CH, base: [], detail: [], built: null }).get(k); }
@@ -18,7 +20,7 @@
     solid(k, x, z, w, d, top = 99, base = -1, thin) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.box(p.x, p.z, w, d, k.yaw, top, base); if (thin) o.thin = true; }
     /** somewhere to wait for the police to lose interest: a dumpster, with the way out along dx, dz */
     hide(k, x, z, dx, dz) { if (!k.dry) return; const p = k.pt(x, 0, z), a = p.x, b = p.z, q = k.pt(x + dx, 0, z + dz); this.hides.push({ x: a, z: b, yaw: Math.atan2(q.x - a, q.z - b) }); }
-    post(k, x, z, r, top = 99) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.circ(p.x, p.z, r, top); o.thin = true; }
+    post(k, x, z, r, top = 99, list) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.circ(p.x, p.z, r, top); o.thin = true; if (list) list.push(o); }
     take(x, z, w, d, ry = 0) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; this.occ.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); }
     free(x, z, w, d, ry = 0, pad = 1) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; const a = x - w / 2 - pad, b = x + w / 2 + pad, c = z - d / 2 - pad, e = z + d / 2 + pad; return !this.occ.some((o) => a < o[1] && b > o[0] && c < o[3] && e > o[2]); }
     offRoad(x, z, w, d, ry = 0, pad = 0.5) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; for (let i = -1; i <= 1; i += 0.5) for (let j = -1; j <= 1; j += 0.5) if (this.map.onRoad(x + (i * w) / 2, z + (j * d) / 2, pad)) return false; return true; }
@@ -135,7 +137,7 @@
         for (const x of [-3.6, 3.6]) { k.box(x, h * 0.5 + 0.62, f + 0.02, 1.9, 0.1, 0.16, 0xf7f2e4, { ol: 0.4 }); }
         if (note) k.sign(note, -g * 3.6, 1.5, f + 0.06, 1.9, 0.95, { bg: '#fbf1d8', fg: '#b9242c' });
         k.at(-g * 0.2 + 0.7, 0, back - 1.4, 0, (q) => { q.box(0, 0, 0, 0.1, 1, 0.1, 0x7c4522, { ol: 0.5 }); q.pill ? 0 : q.box(0, 1, 0, 0.26, 0.26, 0.5, door, { ol: 0.7 }); });
-        if (man) k.at(-g * 3.8, 0, f + 3.6, 0.3, (q) => { q.ball(0, 0.45, 0, 0.55, 0xf4f7fc); q.ball(0, 1.15, 0, 0.4, 0xf4f7fc); q.ball(0, 1.68, 0, 0.28, 0xf4f7fc); q.put(G.cone(0.05, 0.3, 6), 0xf0792b, { p: [0, 1.68, 0.36], r: [HALF, 0, 0] }); for (const s of [-1, 1]) { q.ball(s * 0.1, 1.76, 0.25, 0.035, 0x232126, { lo: 1, ol: 0 }); q.bar([s * 0.35, 1.2, 0], [s * 0.95, 1.5, 0.05], 0.025, 0x6b4a34); } q.cyl(0, 1.9, 0, 0.2, 0.22, 0.26, 0x232126); q.cyl(0, 1.88, 0, 0.32, 0.32, 0.04, 0x232126); this.post(q, 0, 0, 0.5, 1.9); });
+        if (man && (k.dry || ST.snow.value > 0.05)) k.at(-g * 3.8, 0, f + 3.6, 0.3, (q) => { q.ball(0, 0.45, 0, 0.55, 0xf4f7fc); q.ball(0, 1.15, 0, 0.4, 0xf4f7fc); q.ball(0, 1.68, 0, 0.28, 0xf4f7fc); q.put(G.cone(0.05, 0.3, 6), 0xf0792b, { p: [0, 1.68, 0.36], r: [HALF, 0, 0] }); for (const s of [-1, 1]) { q.ball(s * 0.1, 1.76, 0.25, 0.035, 0x232126, { lo: 1, ol: 0 }); q.bar([s * 0.35, 1.2, 0], [s * 0.95, 1.5, 0.05], 0.025, 0x6b4a34); } q.cyl(0, 1.9, 0, 0.2, 0.22, 0.26, 0x232126); q.cyl(0, 1.88, 0, 0.32, 0.32, 0.04, 0x232126); this.post(q, 0, 0, 0.5, 1.9, this.men); });
         if (net) k.at(g * 3.2, 0, back - 2, PI, (q) => { q.bar([-0.9, 0, 0], [-0.9, 1.2, 0], 0.04, 0xc9302c); q.bar([0.9, 0, 0], [0.9, 1.2, 0], 0.04, 0xc9302c); q.bar([-0.9, 1.2, 0], [0.9, 1.2, 0], 0.04, 0xc9302c); q.bar([-0.9, 1.2, 0], [-0.7, 0, -0.8], 0.02, 0xf7f2e4); q.bar([0.9, 1.2, 0], [0.7, 0, -0.8], 0.02, 0xf7f2e4); });
       });
       this.houses.push({ x: x + Math.sin(ry) * (D / 2 + 1.6) - Math.cos(ry) * g * 0.6, z: z + Math.cos(ry) * (D / 2 + 1.6) + Math.sin(ry) * g * 0.6, yaw: ry, curb: { x: x + Math.sin(ry) * (back + 4.5), z: z + Math.cos(ry) * (back + 4.5) } });
