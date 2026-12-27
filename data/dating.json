@@ -1,0 +1,574 @@
+{
+ "_about": "Four adults you can get to know. rounds and dates: line, then three answers of [what you say, how it lands (-1 to 2), the reply]. likes: how much each person enjoys a place. Rules: js/dating.js.",
+ "next": "...",
+ "thanks": "Thank you",
+ "fair": "Fair enough. Have a good one",
+ "push": "Oh come on, one coffee",
+ "night": "Good night",
+ "got": "%n gave you a real handle. Call from your contacts to plan a date.",
+ "thrown": "“She said no. That was the end of the sentence. So is this door.”",
+ "left": "They walked away, and they were right to. No means no. Respect −5. They will not talk to you for five days.",
+ "grace": "You took a no well. Respect +1. Maybe another day.",
+ "number": "You have a number! It feels very round.",
+ "hello": "Hi %n! It is PJ. From before.",
+ "helpline": [
+  "Welcome to the TTS help line. For delays, press 1. For more delays, press 2. For love, please hold. The next love arrives in 48 minutes.",
+  "You have reached lost property. We have forty-one umbrellas and your confidence.",
+  "This is the transit help line. You are the ninth one today. She is very good at this."
+ ],
+ "later": [
+  "They are busy. They smiled, though. Try tomorrow.",
+  "Not now. Another day."
+ ],
+ "cops": [
+  "Lose the police first. It is not a good opener.",
+  "There is a siren behind you. It is ruining your eyes."
+ ],
+ "already": "You have a date to get to. One at a time.",
+ "fixme": "Can you fix my car?",
+ "hang": "Never mind",
+ "poor": "You cannot afford it. Coffee is $9. Love is $9.",
+ "meet": "%n will be there. You have %t. Do not bring the police.",
+ "stood": "You did not show up. That was the whole job.",
+ "police": "%n saw the police lights and walked the other way.",
+ "late": "You are late. It has been noticed",
+ "down": "They liked you more before",
+ "nocar": "You need one of your own cars nearby.",
+ "finecar": "Maya: “There is nothing wrong with it. YOU sound a bit off.”",
+ "fixed": [
+  "Maya fixed it in nine seconds with a hammer and one word. No charge.",
+  "Fixed. Maya also took out a sandwich. It was from March.",
+  "Good as new. Better. She took the dent out with a plunger."
+ ],
+ "spots": {
+  "skytable": {
+   "name": "Dinner on The 6 Tower",
+   "place": "tower6",
+   "where": "The 6 Tower",
+   "price": 220,
+   "hours": [
+    16,
+    23
+   ],
+   "room": "skytable",
+   "at": [
+    "date",
+    "date2"
+   ],
+   "sit": 1,
+   "cam": [
+    1.1,
+    1.75,
+    -4
+   ],
+   "enter": [
+    "Table for two. It is by the window. They are all by the window."
+   ],
+   "lines": [
+    "The room is turning. I thought it was me."
+   ],
+   "opts": [
+    ["We will see the whole city. I will show you where I started: that basement.", 2, "Which one? There are nine thousand. ...Oh. Tell me about it."],
+    ["The bread is free. I asked twice.", 1, "Put some in your bag. I did."],
+    ["I booked the most expensive table.", 0, "It is the same table as all the others. It just moves."]
+   ]
+  },
+  "aquarium": {
+   "name": "The shark tunnel",
+   "place": "aquarium",
+   "where": "Ripplez Aquarium",
+   "price": 88,
+   "hours": [
+    9,
+    23
+   ],
+   "room": "aquarium",
+   "at": [
+    "date",
+    "date2"
+   ],
+   "cam": [
+    1.2,
+    1.6,
+    3.6
+   ],
+   "enter": [
+    "Two tickets, one tunnel, nine sharks."
+   ],
+   "lines": [
+    "That shark has looked at you three times. Do you owe him money?"
+   ],
+   "opts": [
+    ["Look, the little orange one is following us. He thinks we know the way out.", 2, "We do not know the way out. None of us know the way out."],
+    ["It is quiet. I forgot what quiet sounds like.", 1, "It sounds like a filter pump. But a nice one."],
+    ["I could fight that shark.", -1, "The shark has a pension. Leave him alone."]
+   ]
+  },
+  "lookout": {
+   "name": "The Bluffs, at the rail",
+   "place": "bluffs",
+   "where": "The Bluffs",
+   "price": 0,
+   "hours": [
+    6,
+    24
+   ],
+   "at": [[-0.6, -22.4, 3], [0.6, -22.4, -3]],
+   "cam": [2.6, 2.5, 4.2],
+   "enter": [
+    "The view is free. You brought two teas."
+   ],
+   "lines": [
+    "You can see all the way to where the lake just gives up."
+   ],
+   "opts": [
+    ["When I got here, I sent my mom a picture of this. She said: where are the people?", 2, "Where ARE the people? No, do not tell me. I like it."],
+    ["I brought you a tea. It is still nearly hot.", 2, "Nearly hot is the most honest temperature."],
+    ["Nice. Shall we go somewhere better?", -1, "There is no better. That is why there is a rail."]
+   ]
+  },
+  "arena": {
+   "name": "Talons game, row two",
+   "place": "arena",
+   "where": "Bank Arena",
+   "price": 180,
+   "hours": [
+    18,
+    23
+   ],
+   "game": 1,
+   "room": "arena",
+   "at": [
+    "seat",
+    "seat2"
+   ],
+   "sit": 1,
+   "cam": [
+    -0.9,
+    1.7,
+    -3.6
+   ],
+   "enter": [
+    "Row two. You can hear the shoes."
+   ],
+   "lines": [
+    "Do we stand up? Everybody is standing up. What happened?"
+   ],
+   "opts": [
+    ["I have no idea. Yell “DEFENCE” and look angry.", 2, "DEFENCE! ...That felt incredible. Again?"],
+    ["That is a three. It is worth three. I am helping.", 1, "Thank you, professor."],
+    ["Sit down, I have money on this.", -1, "Oh, you are one of THOSE."]
+   ]
+  },
+  "coffee": {
+   "name": "Late coffee at Northern Roast",
+   "place": "roastD",
+   "where": "Northern Roast, downtown",
+   "price": 9,
+   "hours": [
+    20,
+    28
+   ],
+   "cup": 1,
+   "at": [
+    [-3.1, 1.9, 1.45],
+    [-2, 1.9, -1.7]
+   ],
+   "cam": [
+    0.5,
+    1.65,
+    3.8
+   ],
+   "enter": [
+    "Two coffees. One honey dip. Two forks."
+   ],
+   "lines": [
+    "Only two kinds of people drink coffee at this hour. Which are we?"
+   ],
+   "opts": [
+    ["The kind that split the honey dip.", 2, "You took the smaller half. I saw that. I am writing it down."],
+    ["Nurses, truckers, and me.", 1, "That is three kinds. You are bad at this. Keep going."],
+    ["Mine is decaf.", 0, "So you are here for the water."]
+   ]
+  }
+ },
+ "people": {
+  "simran": {
+   "name": "Simran",
+   "job": "ER nurse",
+   "since": 4,
+   "place": "hospitalD",
+   "at": [
+    3.4,
+    1.6
+   ],
+   "turn": 0.3,
+   "hours": [
+    7,
+    24
+   ],
+   "look": "simran",
+   "night": "simran_night",
+   "arms": "cup",
+   "cup": 1,
+   "handle": "@simran.offshift",
+   "hi": [
+    "Simran: “I have six minutes. I am spending two of them on you.”",
+    "Simran: “You are standing. Good. I like you standing.”"
+   ],
+   "cold": "Simran is looking at her chart. There is no chart.",
+   "style": [
+    "hoodie",
+    "denim",
+    "parka",
+    "kurta",
+    "plaid"
+   ],
+   "hates": [
+    "fur",
+    "gown"
+   ],
+   "rounds": [
+    {"line": "I have been awake for nineteen hours. Whatever this is, make it short.", "opts": [["When did you last eat something that was not from a machine?", 2, "...Tuesday. Nobody has asked me that. Including me."], ["You look great for nineteen hours.", 1, "I look like a phone at 2%. But thank you."], ["I also work hard. I sleep until noon to recover.", -1, "I am going to pretend my pager went off."]]},
+    {"line": "Do you know how many people came in today because of an e-bike?", "opts": [["More than you can count, and I deliver on one. I will slow down.", 2, "Please do. I never want to meet you at work."], ["Is it four?", 1, "It was four before breakfast."], ["I ride with no hands. Want to see?", -1, "I have a form for that. It has a lot of pages."]]},
+    {"line": "People say “I hate hospitals” to my face. Every day.", "opts": [["The hospital is just a building. You are the good part.", 2, "That is... okay. That one got through."], ["What do you say back?", 1, "I say: “It has mixed feelings about you too.”"], ["I hate hospitals.", -1, "Wow. Four thousand and one."]]}
+   ],
+   "yes": "Okay. You listen. That is rare, it should be in a museum. Here is my handle. I reply between emergencies.",
+   "first": "It is Simran. If I stop typing mid-word, somebody fell off a scooter.",
+   "no": [
+    "You are sweet. I am tired and I am going home alone, to my bed. We are very happy together.",
+    "Not today. Nothing is wrong with you. I checked. It is my job."
+   ],
+   "never": "I said no. I say it to people with broken legs. You will also survive it.",
+   "fake": [
+    "Sure! Call me. It is 555-0143. Any time. Really any time."
+   ],
+   "busy": [
+    "Double shift. Try me tomorrow.",
+    "I am asleep. This is a recording. It is not a recording. Tomorrow."
+   ],
+   "pickup": [
+    "Is anyone bleeding? No? Then hi.",
+    "I am off in ten minutes. I have been off in ten minutes for three hours."
+   ],
+   "dates": [
+    {"line": "What would your mom say if she saw you right now?", "opts": [["“Is she eating enough?” She would ask about you, not me.", 2, "I already love her."], ["She would ask why I did not wear a jacket.", 1, "She is right. You should wear a jacket."], ["My mom thinks I am in the library.", -1, "So you lie to nurses AND moms."]]},
+    {"line": "A man came in with a hockey puck stuck in a kettle. His hand was also in there.", "opts": [["How did you get it out?", 2, "Butter. The answer is always butter."], ["Did he get his tea?", 2, "Ha! He asked for it. He actually asked for it."], ["What an idiot.", -1, "He was a nice man having a bad kettle."]]},
+    {"line": "I might leave the city. Everybody I know has left for somewhere cheaper.", "opts": [["Tell me where. I want to hear the good version.", 2, "A small lake. One dog. No pager. The dog is also a nurse."], ["The city would miss you.", 1, "The city owes me eleven weeks of vacation."], ["You can not. Who would fix me?", 0, "Someone with a stapler, probably."]]},
+    {"line": "Do you ever get scared? Out there, doing... delivery.", "opts": [["Yes. Mostly of ice, and of my cousin's driving.", 2, "Good. The ones who are never scared are my regulars."], ["Not when I am busy.", 1, "Same. It waits for you in the parking lot, though."], ["Never. I am built different.", -1, "I have seen the X-rays. Everybody is built the same."]]},
+    {"line": "What do you do when you have a whole day off?", "opts": [["Laundry, a long call home, and one very big nap.", 2, "Say “very big nap” again. Slowly."], ["Walk by the lake.", 1, "In this city? In this wind? Brave."], ["I do not take days off. I grind.", -1, "I have met your kind. Usually on a stretcher."]]}
+   ],
+   "spots": {
+    "aquarium": "I like it here. Nothing in this building can ask me for a warm blanket.",
+    "coffee": "Coffee at this hour. You understand my people."
+   },
+   "likes": {
+    "coffee": 2,
+    "aquarium": 2,
+    "lookout": 1,
+    "skytable": -1,
+    "arena": 0
+   },
+   "good": [
+    "I forgot to check my pager for a whole hour. That is a medical record.",
+    "This was lovely. Text me when you are home. That is an order. I give those."
+   ],
+   "fine": [
+    "That was nice. I only fell asleep once.",
+    "Good night. Eat a vegetable."
+   ],
+   "bad": [
+    "I have had better evenings, and some of them had stretchers.",
+    "I am going to walk home. In the snow, if I have to. I will find snow."
+   ],
+   "stood": "I waited. I waited the way people wait in MY waiting room. Now I understand the reviews.",
+   "cops": "You brought POLICE? I see them all day at work. Call me when it is just you.",
+   "perk": {
+    "short": "You keep your weapons when WASTED",
+    "title": "Simran has your back",
+    "text": "When you are WASTED, she keeps your things in a drawer. You wake up with all your weapons.",
+    "msg": "I told the front desk: his stuff goes in MY drawer. I did not ask why it is so heavy. Do not tell me."
+   }
+  },
+  "alexis": {
+   "name": "Alexis",
+   "job": "paralegal",
+   "since": 7,
+   "place": "ministry",
+   "at": [
+    -4.2,
+    2
+   ],
+   "turn": -0.3,
+   "hours": [
+    8,
+    20
+   ],
+   "look": "alexis",
+   "night": "alexis_night",
+   "arms": "phone",
+   "handle": "@alexis.reads.everything",
+   "hi": [
+    "Alexis: “Anything you say to me is friendly. Not privileged.”",
+    "Alexis: “Do not sign anything today. Mercury is in small claims.”"
+   ],
+   "cold": "Alexis has read you, and put you in a folder.",
+   "style": [
+    "suit",
+    "overcoat",
+    "denim",
+    "varsity",
+    "sherwani"
+   ],
+   "hates": [
+    "drip",
+    "robe",
+    "golf"
+   ],
+   "rounds": [
+    {"line": "I am in this line for a client. I have been in it since the last government.", "opts": [["Can I hold your place while you sit down?", 2, "That is the most romantic thing anyone has said in this building."], ["What number are you?", 1, "1,284,552. They are on 4."], ["Want to skip it? I know a guy.", -1, "I know that guy. I put that guy in a filing cabinet."]]},
+    {"line": "Quick question. A landlord wants fourteen months up front. What do you say?", "opts": [["That is not legal here. First and last, and that is it.", 2, "Oh. Oh, you READ things."], ["I say: how many rooms?", 1, "One. It is a closet with a window painted on it."], ["I pay it. That is the market.", -1, "I need to sit down. There are no chairs. It is the Ministry."]]},
+    {"line": "I argue for a living. It makes me terrible at dinner.", "opts": [["Good. I have eleven opinions about samosas. Bring notes.", 2, "Exhibit A: you may be fun."], ["I do not mind losing.", 1, "I will need that in writing."], ["You would be prettier if you relaxed.", -1, "Objection. Sustained. Goodbye."]]}
+   ],
+   "yes": "I have considered your application. It is approved. In ONE day, in this building. Tell nobody. Here is my handle.",
+   "first": "Alexis here. By reading this text you agree to nothing. Hi.",
+   "no": [
+    "I am going to say no, clearly, so that nobody has to appeal it. You were very polite.",
+    "No, but it was a well prepared case."
+   ],
+   "never": "No is a complete sentence. I have won cases with it. Leave me alone, please.",
+   "fake": [
+    "Of course. 555-0143. They... I mean I... always pick up."
+   ],
+   "busy": [
+    "In court. I mean at court. I am not IN court. Tomorrow.",
+    "I have two hundred pages to read. Tomorrow. Bring snacks."
+   ],
+   "pickup": [
+    "You have reached Alexis. State your business, your outfit and your intentions.",
+    "Yes? Is this a date or a deposition?"
+   ],
+   "dates": [
+    {"line": "True or false: you have been arrested.", "opts": [["Ask me again when my paralegal is here.", 2, "Ha! Correct. That is the only correct answer."], ["True. It was a misunderstanding with a goose.", 2, "I know that goose. That goose has priors."], ["False. Never. Why? Who said that?", -1, "You answered three questions. I asked one."]]},
+    {"line": "I keep a list of every contract I refused to sign. A gym is on it four times.", "opts": [["What is the worst one?", 2, "A phone plan. It wanted my second-born. Second. They had a system."], ["I just press “I agree”.", -1, "I felt that in my spine."], ["I had a gym too. It still emails me.", 1, "They never let go. We should start a support group."]]},
+    {"line": "My family wanted a lawyer. They tell people I am “nearly”.", "opts": [["Mine tell people I am in a library. You are not nearly anything. You are good at this.", 2, "...Strike that from the record. No. Keep it in."], ["Will you become one?", 1, "I have the books. They hold up my table."], ["Lawyers do make more money.", -1, "So do banks. I do not date those either."]]},
+    {"line": "Tell me one thing you did this week that was fair.", "opts": [["I paid Priya back before she asked.", 2, "Priya is a lucky woman. That is basically folklore."], ["I let a bus go first.", 1, "That is the law. But nobody does it, so: a point."], ["Fair is for people who lose.", -1, "I will remember that. In alphabetical order."]]},
+    {"line": "If I won a million dollars I would still do this job.", "opts": [["Because somebody has to read the small print?", 2, "Because somebody has to read it OUT LOUD."], ["I would buy you a chair for the Ministry.", 2, "Two chairs. So people can wait together."], ["Then you are crazy.", -1, "Overruled."]]}
+   ],
+   "spots": {
+    "skytable": "The menu has a clause. “Prices may turn with the room.” I respect the drafting.",
+    "coffee": "Eleven at night and bad coffee. This is where all good arguments happen."
+   },
+   "likes": {
+    "skytable": 2,
+    "coffee": 2,
+    "lookout": 1,
+    "aquarium": 0,
+    "arena": -1
+   },
+   "good": [
+    "The court finds in favour of a second date. Next case.",
+    "I had a list of twelve questions. You answered all of them and asked me two. Good night."
+   ],
+   "fine": [
+    "A reasonable evening. I use “reasonable” in the legal sense.",
+    "That was fine. I would sign it again. With changes."
+   ],
+   "bad": [
+    "We will call this one a mistrial.",
+    "I am going home to read something with fewer lies in it. A phone contract."
+   ],
+   "stood": "You did not appear. In my world we just rule against you.",
+   "cops": "You arrived WITH the police. That is my office, not my evening. Another day.",
+   "perk": {
+    "short": "Half bail, and you keep your weapons",
+    "title": "Alexis is on the case",
+    "text": "When you are BUSTED, bail costs half, and she gets your weapons back.",
+    "msg": "I had a word with the station. They made a spelling mistake on your file. They always make a spelling mistake. Half bail, and your things come home."
+   }
+  },
+  "dani": {
+   "name": "Dani",
+   "job": "DJ at The Vault",
+   "since": 1,
+   "look": "dani",
+   "night": "dani",
+   "arms": "dance",
+   "handle": "@dani.after.dark",
+   "hi": [
+    "Dani points at you, then at the floor. It means dance."
+   ],
+   "cold": "Dani has put on headphones. There is no music in them.",
+   "style": [
+    "drip",
+    "street",
+    "track",
+    "varsity",
+    "trackblack"
+   ],
+   "hates": [
+    "suit",
+    "parka",
+    "golf"
+   ],
+   "rounds": [
+    {"line": "If you say “play something people know”, I have a button, and there is a hole under you.", "opts": [["What do YOU want to play?", 2, "...Eleven minutes of a drum machine and a train. Nobody ever lets me."], ["Play whatever. The room is with you.", 1, "The room is with the free popcorn. But thanks."], ["Play something people know.", -1, "I am pressing the button. It is broken. You are lucky."]]},
+    {"line": "What did you think of the last drop?", "opts": [["You took the bass away for four bars. I missed it like a person.", 2, "You HEARD that? Okay. Okay okay okay."], ["Loud. My teeth liked it.", 1, "I play for the teeth, honestly."], ["I was looking at my phone.", -1, "So was everybody. I was looking at a small light and crying."]]},
+    {"line": "Everybody who comes up here wants something. So. What is it?", "opts": [["To ask how you got so good. And then get out of your light.", 2, "Nine years, one basement and a very patient neighbour."], ["A hello. It is a small one.", 1, "Hello. That was a good small one."], ["A free booth.", -1, "There it is. The national anthem of King Street."]]}
+   ],
+   "yes": "You dance like you mean it and you talk like you listen. Here. That is my real one, not the one for promoters.",
+   "first": "dani. i text in small letters. the caps are for the drops",
+   "no": [
+    "Not tonight. I am married to this table until three. You are nice though. Go and dance.",
+    "No, but I will play your song. It is a very good no."
+   ],
+   "never": "I said no. Marco? MARCO.",
+   "fake": [
+    "Yeah totally. 555-0143. Say it is for the... guest list."
+   ],
+   "busy": [
+    "sleeping. it is only 4 pm. tomorrow",
+    "in a basement with a synthesizer. tomorrow"
+   ],
+   "pickup": [
+    "yo. talk loud, my ears went to a festival in 2019",
+    "hey. are you outside? please be outside. i need outside"
+   ],
+   "dates": [
+    {"line": "What was the first song you ever loved? No lying. I can tell.", "opts": [["My mom's tape. It played on the bus, with the horn over it.", 2, "With the HORN over it. I am going to sample that in my head all night."], ["Something by a boy band. I regret nothing.", 2, "Respect. The key change is a public service."], ["I only like serious music.", -1, "Serious music is for elevators that went to university."]]},
+    {"line": "I play for eight hundred people, and I go home and eat cereal in the dark.", "opts": [["What cereal?", 2, "The one with the bee. Do not tell the promoters."], ["That sounds lonely.", 1, "It is quiet. Lonely is a different note. But close."], ["Eight hundred? I thought it was more.", -1, "It WAS more before you arrived."]]},
+    {"line": "Close your eyes. What do you hear?", "opts": [["A fan. A fork. Someone laughing in the wrong place. It nearly has a beat.", 2, "That is it. That is the whole job. You just did my job."], ["You, waiting for me to say something clever.", 1, "Ha. Also that."], ["Nothing.", -1, "Nothing is never nothing. We will work on it."]]},
+    {"line": "A big club in another city wants me. More money. More smoke machines.", "opts": [["Would they let you play the train song?", 2, "...No. Huh. No, they would not. Thank you."], ["Go. I would drive you.", 1, "In what? Actually, do not tell me."], ["Take me with you.", -1, "You would not fit in the record bag. I checked, with my eyes."]]},
+    {"line": "Do people ever dance with you because of... your reputation?", "opts": [["They mostly step back. You did not.", 2, "I was behind a table. But I would not have."], ["I hope it is the shoulders.", 2, "It is a little bit the shoulders."], ["They should.", -1, "Boo. That is the sound of a crowd. Boo."]]}
+   ],
+   "spots": {
+    "arena": "Listen to that. Nineteen thousand people and one organ. The organ is winning.",
+    "lookout": "No speakers for three kilometres. I can hear my own blood. It is at 90 beats a minute."
+   },
+   "likes": {
+    "arena": 2,
+    "lookout": 2,
+    "coffee": 1,
+    "skytable": -1,
+    "aquarium": 0
+   },
+   "good": [
+    "okay that was a good one. no skips. good night",
+    "i am putting tonight on a loop. night!"
+   ],
+   "fine": [
+    "it was nice. strong intro. the middle needs work",
+    "good night. drink water. dance more"
+   ],
+   "bad": [
+    "that was a remix of a date i already did not like",
+    "i am going to go home and turn something up"
+   ],
+   "stood": "you did not show. i did a whole soundcheck on my FACE",
+   "cops": "you brought the wrong kind of lights. i only like mine. another time",
+   "perk": {
+    "short": "Free VIP at The Vault",
+    "title": "On the list, for good",
+    "text": "No line, no cover and no dress code, at The Vault and at Falls After Dark.",
+    "msg": "told marco: he is family. marco said “which family”. i said good question. just come in"
+   }
+  },
+  "maya": {
+   "name": "Maya",
+   "job": "mechanic",
+   "since": 8,
+   "place": "chop",
+   "at": [
+    5.2,
+    2.6
+   ],
+   "turn": 0.4,
+   "hours": [
+    8,
+    21
+   ],
+   "look": "maya",
+   "night": "maya_night",
+   "arms": "hipsy",
+   "handle": "@maya.torque",
+   "hi": [
+    "Maya: “I heard you coming. So did Oakville. That is a muffler, or it was.”",
+    "Maya: “Is it making the noise again? You ARE the noise.”"
+   ],
+   "cold": "Maya has rolled under a car. There is a smaller car under it. She has rolled under that too.",
+   "style": [
+    "denim",
+    "plaid",
+    "hoodie",
+    "rydr",
+    "student"
+   ],
+   "hates": [
+    "fur",
+    "suit",
+    "sherwani"
+   ],
+   "rounds": [
+    {"line": "If this is about a car, it is $120 an hour. If it is not about a car, it is $140.", "opts": [["What are you fixing? It sounds happy already.", 2, "A '94 pickup. Everybody said scrap. I said: rude."], ["I have $140.", 1, "Ha. Put it away. You will need it for tires."], ["Does a man own this place?", -1, "A man SWEEPS this place. He is my brother. He is not good at it."]]},
+    {"line": "Tell me the worst thing you ever did to a car. I will know if you lie.", "opts": [["I drove a hatchback into a snowbank and then blamed the snowbank.", 2, "The snowbank is always guilty. Good answer."], ["I missed an oil change. Or nine.", 1, "NINE. Okay. Honest. Sick, but honest."], ["Nothing. I am a perfect driver.", -1, "Your bumper is in your hand."]]},
+    {"line": "People bring me a rattle and say “it is probably nothing”. It is never nothing.", "opts": [["What is the best noise you ever found?", 2, "A live budgie. In the heater. His name is Gasket now. He is on the shelf."], ["What if it IS nothing?", 1, "Then I charge for the nothing. That is called diagnostics."], ["I just turn the radio up.", -1, "That is how people end up on the news."]]}
+   ],
+   "yes": "You talk straight and you look after things that are not worth it. Fine. Here is my handle. Do not send me a photo of a dashboard light.",
+   "first": "Maya. My hands are dirty so this is all voice typing. It thinks I said Mayor. I am the Mayor now.",
+   "no": [
+    "Nah. You are nice, but I have four cars and a budgie. No room on the hoist.",
+    "No, thanks. No hard feelings. Check your tires."
+   ],
+   "never": "I said no, and I am holding a wrench. Those are two different facts. Learn both.",
+   "fake": [
+    "Yeah, for sure. 555-0143. Ask for... parts."
+   ],
+   "busy": [
+    "Under a truck. Tomorrow.",
+    "A transmission just looked at me funny. Tomorrow."
+   ],
+   "pickup": [
+    "Maya's. Is it on fire? How on fire?",
+    "Hey. Let me wash my hands. Okay, I am not going to wash my hands."
+   ],
+   "dates": [
+    {"line": "I named the shop's first car. It was a wagon. It was called Gravy.", "opts": [["Why Gravy?", 2, "It leaked. Brown. From everywhere. I loved that car."], ["I would drive a car called Gravy.", 2, "You would have to. It had no brakes."], ["Cars do not need names.", -1, "Say sorry to the parking lot."]]},
+    {"line": "My dad says I should “find something cleaner”.", "opts": [["You make dead things run. What is cleaner than that?", 2, "...I am going to tell him that. I am going to say I said it."], ["Dads. Mine wanted an engineer.", 1, "An engineer drew this. I am the reason it works."], ["He has a point about the hands.", -1, "These hands pay his phone bill."]]},
+    {"line": "Best road in the city. Go.", "opts": [["The lake road at five in the morning. No one. Just the hum.", 2, "The HUM. Yes. You are allowed in the shop."], ["The 401, at 3 am. For four minutes it is a road.", 2, "I saw that once. I nearly pulled over to cry."], ["Any road, if you go fast enough.", -1, "That is what my customers say. From the tow truck."]]},
+    {"line": "What do you do when something is really, truly broken?", "opts": [["Sit with it for a bit. Then find the first small thing I can fix.", 2, "That is exactly how you do an engine. Huh."], ["Call somebody who knows.", 1, "Correct. That is me. Hi."], ["Get a new one.", -1, "You and I are about to have an argument, and I have the torque."]]},
+    {"line": "You have been looking at that door hinge for a minute.", "opts": [["It squeaks in B flat. It wants one drop of oil.", 2, "I have oil in my bag. Do not laugh. Hold my drink."], ["You looked at it first.", 2, "I looked at it when I came IN."], ["Sorry, I was bored.", -1, "The hinge is having a better night than you, then."]]}
+   ],
+   "spots": {
+    "arena": "They fold the floor away for hockey. There is a MACHINE for it. I have watched the video forty times.",
+    "lookout": "Good spot. You can park facing the view AND facing out. That is planning."
+   },
+   "likes": {
+    "lookout": 2,
+    "arena": 2,
+    "coffee": 1,
+    "aquarium": 0,
+    "skytable": -2
+   },
+   "good": [
+    "Zero rattles. That is the best thing I can say about anything. Good night.",
+    "That ran smooth. We should take it out again."
+   ],
+   "fine": [
+    "It turned over. It did not purr. But it turned over.",
+    "Good night. Rotate your tires. It is not a metaphor."
+   ],
+   "bad": [
+    "That one is for the scrap yard. Sorry.",
+    "I have had better evenings with a seized bolt."
+   ],
+   "stood": "You did not show. I put on the CLEAN overalls.",
+   "cops": "You showed up with sirens. I do not fix those. Try again without them.",
+   "perk": {
+    "short": "Free repairs. Call her, or stop by",
+    "title": "Friend of the garage",
+    "text": "Maya fixes any car for free. Stop beside her in Mississauga, or call her from your contacts and she comes to you.",
+    "msg": "Your car makes a noise. I hear it from here. Call me whenever it breaks. No charge. Gasket says hi."
+   }
+  }
+ }
+}
