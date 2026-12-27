@@ -1,0 +1,202 @@
+{
+ "_about": "Fishing. lb: smallest, usual, biggest. inch: length = inch x cube root of pounds. waters: how common, by season (shore and mid are Lake Ontario, river is the Niagara). likes: bait. deep: 0 likes a float, 1 the bottom, 2 only the bottom. The gear in the shops: data/tackle.json.",
+ "species": [
+  {"id": "perch", "name": "Yellow perch", "lb": [0.2, 0.5, 2.2], "inch": 12.6, "look": {"shape": "perch", "back": "#6f7a2a", "side": "#e8c23a", "belly": "#fbf3d6", "fin": "#f0792b", "bars": "#46501f"}, "waters": {"shore": {"winter": 14, "spring": 12, "summer": 10}, "river": {"winter": 0, "spring": 0, "summer": 5}}, "likes": {"worm": 6, "minnow": 3, "leech": 1.5, "jig": 1.5, "spinner": 1}, "fight": {"zip": 0.7, "heart": 0.6, "runs": 1, "jumps": 0}, "deep": 0, "perlb": 8, "leader": ["Pinky from the pier", 1.6], "prize": 40, "tip": "Lake shore, all year. Worms under a float.", "line": "Tastes like cottage country. Costs less."},
+  {"id": "pike", "name": "Northern pike", "lb": [2, 7, 26], "inch": 15.8, "look": {"shape": "pike", "back": "#3d5a2c", "side": "#7d9a4a", "belly": "#f3efd4", "fin": "#c9702c", "spots": "#e6e39a", "spotn": 46}, "waters": {"shore": {"winter": 12, "spring": 10, "summer": 7}, "river": {"winter": 0, "spring": 0, "summer": 3}}, "likes": {"spoon": 6, "crank": 4, "spinner": 4, "jig": 2, "musky": 1.5, "minnow": 0.7}, "fight": {"zip": 1.15, "heart": 1, "runs": 2, "jumps": 0.4, "shake": 1}, "deep": 0, "perlb": 3, "leader": ["Marge, 1987", 19], "prize": 120, "tip": "Lake shore, best in winter. Throw a spoon and keep reeling.", "line": "All teeth and no manners. It looked at you first."},
+  {"id": "brown", "name": "Brown trout", "lb": [2, 6.5, 24], "inch": 13.4, "look": {"shape": "trout", "back": "#7a5a26", "side": "#d3a24a", "belly": "#f8ecc8", "fin": "#c98a3a", "spots": "#4a2a1c", "spotn": 38, "red": "#c9402c"}, "waters": {"shore": {"winter": 8, "spring": 7, "summer": 4}, "river": {"winter": 8, "spring": 8, "summer": 4}, "mid": {"winter": 5, "spring": 5, "summer": 5}}, "likes": {"spoon": 5, "spinner": 5, "crank": 3.5, "roe": 3.5, "troll": 2, "minnow": 2, "worm": 0.5}, "fight": {"zip": 1.15, "heart": 1, "runs": 2, "jumps": 0.6, "shake": 1}, "deep": 0, "perlb": 5, "leader": ["Sal, no witnesses", 17], "prize": 130, "tip": "Lake shore and river. Spoons and spinners at the harbour mouth. Roe in the river.", "line": "Shy, spotted, and furious about it."},
+  {"id": "rainbow", "name": "Rainbow trout", "lb": [2, 7, 22], "inch": 13.4, "look": {"shape": "trout", "back": "#4c6a5a", "side": "#cfd8d6", "belly": "#ffffff", "fin": "#a9b0a2", "band": "#e8597a", "spots": "#2c3530", "spotn": 44}, "waters": {"shore": {"winter": 8, "spring": 9, "summer": 4}, "river": {"winter": 10, "spring": 10, "summer": 5}, "mid": {"winter": 7, "spring": 7, "summer": 7}}, "likes": {"roe": 5, "spinner": 4.5, "spoon": 4.5, "jig": 2, "crank": 2, "troll": 3, "worm": 0.7}, "fight": {"zip": 1.4, "heart": 1, "runs": 3, "jumps": 2}, "deep": 0, "perlb": 5, "leader": ["The man in the good vest", 16], "prize": 140, "tip": "Shore, river and mid-lake. Spinners and spoons, or roe under a float. It jumps.", "line": "It spent more time in the air than you did in college."},
+  {"id": "sucker", "name": "White sucker", "lb": [1, 2.8, 7], "inch": 13.2, "look": {"shape": "sucker", "back": "#6a6450", "side": "#b9ad8a", "belly": "#fbf5e6", "fin": "#b98a5a"}, "waters": {"shore": {"winter": 8, "spring": 9, "summer": 5}, "river": {"winter": 0, "spring": 0, "summer": 4}}, "likes": {"worm": 6, "leech": 1, "corn": 1, "roe": 0.6}, "fight": {"zip": 0.75, "heart": 0.8, "runs": 1, "jumps": 0}, "deep": 1, "perlb": 0.6, "leader": ["Gary's cousin Gary", 5.5], "prize": 40, "tip": "Lake shore, on the bottom. Worms and a sinker.", "line": "It signed something too. You can tell by the mouth."},
+  {"id": "carp", "name": "Common carp", "lb": [4, 14, 42], "inch": 12.6, "look": {"shape": "carp", "back": "#6a5526", "side": "#c2943e", "belly": "#f0dca0", "fin": "#b9602c", "scales": "#7a5a26"}, "waters": {"shore": {"winter": 4, "spring": 6, "summer": 9}, "river": {"winter": 0, "spring": 0, "summer": 6}}, "likes": {"corn": 7, "worm": 0.8}, "fight": {"zip": 0.95, "heart": 1.15, "runs": 3, "jumps": 0, "dive": 1}, "deep": 1, "perlb": 0.6, "leader": ["A grad student with corn", 32], "prize": 130, "tip": "Lake shore. Corn on the bottom gets the big ones. Bring a stronger line.", "line": "Eats anything. Fights like the rent is due.", "bigon": {"corn": 1.4}},
+  {"id": "chinook", "name": "Chinook salmon", "lb": [14, 20, 28], "inch": 12.7, "look": {"shape": "salmon", "back": "#2f4f52", "side": "#c3ccd2", "belly": "#ffffff", "fin": "#5a6a6a", "spots": "#1c2a2c", "spotn": 40, "kype": 0.5}, "waters": {"shore": {"winter": 0.5, "spring": 0.5, "summer": 0.5}, "river": {"winter": 0.4, "spring": 0.4, "summer": 0.4}, "mid": {"winter": 11, "spring": 11, "summer": 11}}, "likes": {"troll": 6, "spoon": 5, "crank": 2, "roe": 1.5}, "fight": {"zip": 1.75, "heart": 2.1, "runs": 5, "jumps": 3, "shake": 1, "dive": 1, "last": 18, "king": 1}, "deep": 0, "perlb": 5, "leader": ["Captain Wendell", 25.5], "prize": 250, "tip": "Middle of Lake Ontario, by boat. Rare from shore. Trolling lures.", "line": "Your arms have asked to speak to a union."},
+  {"id": "chinookXL", "name": "Massive Chinook salmon", "lb": [30, 36, 46], "inch": 12.7, "look": {"shape": "salmon", "back": "#26363a", "side": "#8f8468", "belly": "#e9e2cc", "fin": "#4a4a40", "spots": "#14191a", "spotn": 56, "kype": 1, "hump": 1}, "waters": {"shore": {"winter": 0.15, "spring": 0.15, "summer": 0.15}, "river": {"winter": 0.12, "spring": 0.12, "summer": 0.12}, "mid": {"winter": 3.2, "spring": 3.2, "summer": 3.2}}, "likes": {"troll": 6, "spoon": 2.5, "roe": 1}, "fight": {"zip": 1.95, "heart": 2, "runs": 8, "jumps": 5, "shake": 2, "dive": 2, "last": 30, "king": 2}, "deep": 0, "perlb": 6, "leader": ["Captain Wendell, before the divorce", 44], "prize": 1000, "tip": "Middle of Lake Ontario, by boat. Big-water rod, strongest line, a trolling lure, and a clear afternoon.", "line": "It had plans. You were not in them."},
+  {"id": "atlantic", "name": "Atlantic salmon", "lb": [4, 10, 24], "inch": 13.4, "look": {"shape": "trout", "back": "#4a5a5e", "side": "#d3dade", "belly": "#ffffff", "fin": "#6a7274", "spots": "#20282a", "spotn": 22}, "waters": {"mid": {"winter": 4, "spring": 4, "summer": 4}}, "likes": {"troll": 4, "spoon": 4, "spinner": 2, "crank": 1}, "fight": {"zip": 1.55, "heart": 1.1, "runs": 3, "jumps": 3}, "deep": 0, "perlb": 7, "leader": ["A judge, on leave", 20], "prize": 200, "tip": "Middle of Lake Ontario, by boat. Trolling lures and spoons.", "line": "Went extinct here once. Came back. Immigration did not lose the file."},
+  {"id": "laker", "name": "Lake trout", "lb": [4, 12, 34], "inch": 13.6, "look": {"shape": "trout", "back": "#4a5648", "side": "#8f9a86", "belly": "#f3f0e2", "fin": "#d98a4a", "spots": "#e9e4cc", "spotn": 60}, "waters": {"mid": {"winter": 8, "spring": 8, "summer": 8}}, "likes": {"spoon": 5, "troll": 4, "jig": 3, "minnow": 2}, "fight": {"zip": 0.95, "heart": 1.1, "runs": 2, "jumps": 0, "dive": 2}, "deep": 1, "perlb": 4, "leader": ["Marge, 1994", 27], "prize": 160, "tip": "Middle of Lake Ontario, deep. Spoons and trolling lures.", "line": "Lives at the bottom. Hates visitors. Relatable."},
+  {"id": "redhorse", "name": "Redhorse sucker", "lb": [1.5, 4, 10], "inch": 13.2, "look": {"shape": "sucker", "back": "#7a5a32", "side": "#d9a45a", "belly": "#fdf4dc", "fin": "#d9442c", "scales": "#a97a3a"}, "waters": {"river": {"winter": 10, "spring": 10, "summer": 6}}, "likes": {"worm": 6, "leech": 1, "corn": 0.8, "roe": 0.6}, "fight": {"zip": 0.9, "heart": 0.9, "runs": 2, "jumps": 0}, "deep": 1, "perlb": 0.8, "leader": ["Sal's barber", 8], "prize": 60, "tip": "Niagara River, on the bottom. Worms and a sinker.", "line": "Red fins, gold sides, a mouth like a vacuum. A catch."},
+  {"id": "muskie", "name": "Muskie", "lb": [10, 18, 29], "inch": 15.8, "look": {"shape": "pike", "back": "#5a5a3a", "side": "#b0a878", "belly": "#f6f0dc", "fin": "#a9442c", "bars": "#5a5232", "barn": 17}, "waters": {"river": {"winter": 5, "spring": 5, "summer": 4}}, "likes": {"musky": 6, "crank": 2, "spoon": 1, "spinner": 0.8}, "fight": {"zip": 1.3, "heart": 1.25, "runs": 3, "jumps": 1.4, "shake": 2, "last": 8}, "deep": 0, "perlb": 3, "leader": ["Sal, 2003", 27], "prize": 250, "tip": "Niagara River. Big muskie lures, and patience.", "line": "The fish of ten thousand casts. You are welcome."},
+  {"id": "muskieXL", "name": "Massive muskie", "lb": [34, 42, 60], "inch": 15.8, "look": {"shape": "pike", "back": "#4a4a30", "side": "#9a9164", "belly": "#efe8cc", "fin": "#8f3222", "bars": "#39341e", "barn": 21, "hump": 0.5}, "waters": {"river": {"winter": 1.6, "spring": 1.6, "summer": 1.6}}, "likes": {"musky": 6, "crank": 0.7}, "fight": {"zip": 1.35, "heart": 1.6, "runs": 5, "jumps": 2, "shake": 3, "dive": 1, "last": 14}, "deep": 0, "perlb": 3.5, "leader": ["Sal, 2003, again", 54], "prize": 800, "tip": "Niagara River, rarely. Big muskie lures on a heavy rod.", "line": "Older than your landlord's furnace. Better maintained."},
+  {"id": "sturgeon", "name": "Lake sturgeon", "lb": [25, 70, 165], "inch": 15.8, "look": {"shape": "sturgeon", "back": "#4a4a46", "side": "#7f7c70", "belly": "#e6dfce", "fin": "#5a5850", "scutes": "#c9c0a4"}, "waters": {"river": {"winter": 3, "spring": 3, "summer": 3}}, "likes": {"worm": 5, "minnow": 2, "roe": 1}, "fight": {"zip": 0.85, "heart": 2.3, "runs": 5, "jumps": 0.6, "dive": 4}, "deep": 2, "perlb": 0, "leader": ["The Ministry, 1911", 150], "prize": 900, "tip": "Niagara River, right on the bottom. Worms, a sinker, and the strongest line.", "line": "A dinosaur with a moustache. It goes back. Everyone claps.", "protected": 1},
+  {"id": "smallmouth", "name": "Smallmouth bass", "lb": [1, 3, 8.2], "inch": 12, "look": {"shape": "bass", "back": "#5a5a2c", "side": "#a9924a", "belly": "#f3ead0", "fin": "#7a6a3a", "bars": "#4f4a22", "barn": 9}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 8}, "river": {"winter": 0, "spring": 0, "summer": 9}}, "likes": {"worm": 6, "jig": 3, "crank": 2.5, "spinner": 2, "leech": 2, "minnow": 2}, "fight": {"zip": 1.45, "heart": 0.9, "runs": 2, "jumps": 2}, "deep": 0, "perlb": 5, "leader": ["Pinky from the pier", 6.9], "prize": 100, "tip": "Summer, lake and river. Mostly worms. Jigs and crankbaits work too.", "line": "Three pounds of fish, nine pounds of opinion."},
+  {"id": "largemouth", "name": "Largemouth bass", "lb": [1, 3.4, 10], "inch": 11.6, "look": {"shape": "bass", "back": "#44602c", "side": "#9fb45a", "belly": "#fbf6dc", "fin": "#6a7a3a", "stripe": "#2f3d1c", "jaw": 1}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 7}, "river": {"winter": 0, "spring": 0, "summer": 4}}, "likes": {"worm": 6, "jig": 2.5, "crank": 2.5, "spinner": 2.5, "minnow": 1.5}, "fight": {"zip": 1.2, "heart": 0.85, "runs": 2, "jumps": 1.6, "shake": 1}, "deep": 0, "perlb": 5, "leader": ["A podcast host", 8], "prize": 100, "tip": "Summer, lake and river. Mostly worms. Lures work too.", "line": "All mouth. Runs for council next year."},
+  {"id": "sunfish", "name": "Sunfish", "lb": [0.1, 0.4, 1.4], "inch": 10.9, "look": {"shape": "sun", "back": "#3f5a4a", "side": "#8fa86a", "belly": "#f0a03a", "fin": "#5a6a4a", "bars": "#4a6a5a", "barn": 7, "ear": "#1c1f24"}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 9}, "river": {"winter": 0, "spring": 0, "summer": 5}}, "likes": {"worm": 6, "leech": 0.8, "corn": 0.8, "jig": 0.6}, "fight": {"zip": 0.9, "heart": 0.5, "runs": 1, "jumps": 0}, "deep": 0, "perlb": 5, "leader": ["A very serious uncle", 1.1], "prize": 30, "tip": "Summer, lake and river. A worm under a float.", "line": "Everyone's first fish. Also somehow yours."},
+  {"id": "bluegill", "name": "Bluegill", "lb": [0.1, 0.4, 1.6], "inch": 10.8, "look": {"shape": "sun", "back": "#33506a", "side": "#7fa08f", "belly": "#f3b04a", "fin": "#4a5f6a", "bars": "#3f5f6f", "barn": 6, "ear": "#14161c"}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 9}, "river": {"winter": 0, "spring": 0, "summer": 5}}, "likes": {"worm": 6, "leech": 0.8, "corn": 0.8, "jig": 0.6}, "fight": {"zip": 0.95, "heart": 0.5, "runs": 1, "jumps": 0}, "deep": 0, "perlb": 5, "leader": ["Pinky's upstairs neighbour", 1.3], "prize": 30, "tip": "Summer, lake and river. A worm under a float.", "line": "Small, blue about it, and first in line for the worm."},
+  {"id": "pumpkinseed", "name": "Pumpkinseed", "lb": [0.1, 0.35, 1.2], "inch": 10.7, "look": {"shape": "sun", "back": "#5a6a3a", "side": "#e2a83a", "belly": "#f0792b", "fin": "#7a7a4a", "spots": "#2f9bb0", "spotn": 34, "ear": "#1c1f24", "eardot": "#e0332c"}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 8}, "river": {"winter": 0, "spring": 0, "summer": 4}}, "likes": {"worm": 6, "leech": 0.8, "corn": 0.8, "jig": 0.6}, "fight": {"zip": 0.9, "heart": 0.5, "runs": 1, "jumps": 0}, "deep": 0, "perlb": 5, "leader": ["The very serious uncle's rival", 0.95], "prize": 30, "tip": "Summer, lake and river. A worm under a float.", "line": "Painted by someone who had just discovered paint."},
+  {"id": "crappie", "name": "Black crappie", "lb": [0.3, 0.9, 3.6], "inch": 11.8, "look": {"shape": "sun", "back": "#3a4a44", "side": "#c9d2c6", "belly": "#ffffff", "fin": "#6a7a6a", "spots": "#2a3430", "spotn": 60}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 6}, "river": {"winter": 0, "spring": 0, "summer": 4}}, "likes": {"jig": 6, "minnow": 4, "spinner": 2, "worm": 0.6}, "fight": {"zip": 0.8, "heart": 0.55, "runs": 1, "jumps": 0}, "deep": 0, "perlb": 7, "leader": ["Someone's dentist", 2.8], "prize": 50, "tip": "Summer, lake and river. Jigs. A minnow under a float also works.", "line": "Say it out loud. Now say it to your mother."},
+  {"id": "walleye", "name": "Walleye", "lb": [1, 4, 15], "inch": 14, "look": {"shape": "perch", "back": "#5a5422", "side": "#c2a84a", "belly": "#fdf9ea", "fin": "#a98a3a", "spots": "#6a5a26", "spotn": 26, "eye": "#dfe9ea"}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 5}, "river": {"winter": 0, "spring": 0, "summer": 7}}, "likes": {"jig": 6, "crank": 4.5, "minnow": 3, "leech": 3, "spinner": 2, "worm": 1}, "fight": {"zip": 0.95, "heart": 0.95, "runs": 2, "jumps": 0, "shake": 1}, "deep": 1, "perlb": 8, "leader": ["Marge, last Tuesday", 11.5], "prize": 140, "tip": "Summer, lake and river. Jigs and crankbaits. A minnow or a leech near the bottom.", "line": "Eyes like a cat at a window. Best with lemon."},
+  {"id": "catfish", "name": "Channel catfish", "lb": [2, 9, 27], "inch": 12.2, "look": {"shape": "cat", "back": "#3f4448", "side": "#7a7f80", "belly": "#f0ece0", "fin": "#4a4f52"}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 5}, "river": {"winter": 0, "spring": 0, "summer": 6}}, "likes": {"stink": 8, "worm": 3.5, "minnow": 1, "leech": 0.6}, "fight": {"zip": 0.95, "heart": 1.15, "runs": 3, "jumps": 0, "dive": 1}, "deep": 1, "perlb": 2, "leader": ["Whoever stole Sal's rod", 24], "prize": 120, "tip": "Summer, lake and river, on the bottom. Stink bait gets the big ones. Worms get the rest.", "line": "It smelled dinner from another municipality.", "bigon": {"stink": 1.6}},
+  {"id": "catfishXL", "name": "Monster channel catfish", "lb": [28, 37, 58], "inch": 12.2, "look": {"shape": "cat", "back": "#3f4448", "side": "#7a7f80", "belly": "#f0ece0", "fin": "#4a4f52"}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 1.6}, "river": {"winter": 0, "spring": 0, "summer": 2.2}}, "likes": {"stink": 8, "worm": 0.8}, "fight": {"zip": 1, "heart": 1.4, "runs": 4, "jumps": 0, "dive": 2, "last": 6}, "deep": 2, "perlb": 2, "leader": ["Whoever stole Sal's other rod", 50], "prize": 400, "tip": "Summer, lake and river, right on the bottom. Stink bait, a sinker, a heavy rod.", "line": "It has whiskers and a mortgage."},
+  {"id": "bullhead", "name": "Brown bullhead", "lb": [0.4, 1.1, 4], "inch": 12.2, "look": {"shape": "cat", "back": "#4f3f28", "side": "#8f7440", "belly": "#f3e3b0", "fin": "#4a3a28", "spots": "#5f4c2c", "spotn": 26}, "waters": {"shore": {"winter": 0, "spring": 0, "summer": 8}, "river": {"winter": 0, "spring": 0, "summer": 5}}, "likes": {"worm": 6, "minnow": 1.5, "leech": 1.2, "corn": 0.8, "roe": 0.6}, "fight": {"zip": 0.8, "heart": 0.8, "runs": 1, "jumps": 0, "dive": 1}, "deep": 1, "perlb": 1.5, "leader": ["Sal's nephew, at night", 3.1], "prize": 50, "tip": "Summer, lake and river, on the bottom. Worms and a sinker.", "line": "A catfish that never got the promotion."}
+ ],
+ "waters": {
+  "shore": "Lake Ontario, from shore",
+  "mid": "Middle of Lake Ontario",
+  "river": "Niagara River"
+ },
+ "wait": {
+  "bait": [
+   4,
+   15
+  ],
+  "lure": 0.085,
+  "poor": 1.7,
+  "hook": 1.25,
+  "deepshore": 95,
+  "reach": 4.6
+ },
+ "keep": {
+  "pocket": 1,
+  "cooler": 6
+ },
+ "decks": {
+  "jetski": [
+   0,
+   0.95,
+   -0.5,
+   0,
+   1
+  ],
+  "speedboat": [
+   0,
+   0.62,
+   -2.5,
+   3.1416,
+   1
+  ],
+  "fishboat": [
+   -0.1,
+   0.64,
+   -3.45,
+   3.1416,
+   0.9
+  ],
+  "tourboat": [
+   0,
+   3.66,
+   -6.6,
+   3.1416,
+   1
+  ]
+ },
+ "respect": {
+  "small": 1,
+  "big": 3,
+  "king": 6,
+  "daily": 25
+ },
+ "say": {
+  "here": "Fish here",
+  "boat": "Fish from the boat",
+  "norod": "Good water. You need a fishing rod. Bait & Debate, on Chad Mountain Road, sells them.",
+  "title": "Tackle box",
+  "lead": "Pick a rod, something to put on the hook, and how it sits in the water.",
+  "rod": "Rod",
+  "bait": "On the hook",
+  "how": "How it sits",
+  "float": "Float",
+  "sinker": "Sinker",
+  "free": "Just the hook",
+  "lure": "Lures swim when you reel",
+  "go": "Fish",
+  "nobait": "You have nothing to put on the hook. The shop has worms. They are fresh. They are looking at you.",
+  "none": "None left",
+  "cast": "Hold {jump} and let go to cast.",
+  "castT": "Hold Cast, then let go.",
+  "castP": "Hold A and let go to cast.",
+  "lurein": "Keep reeling. Lures only work when they move.",
+  "waiting": "Now you wait. This is most of it.",
+  "early": "Too early. It let go.",
+  "late": "It ate for free and left.",
+  "bite": "BITE!",
+  "hook": "FISH ON!",
+  "dry": "Not in the water. The hook found Ontario.",
+  "empty": "Nothing. Cast again.",
+  "teach": [
+   "Hold {jump} to reel when it is tired. Hold {hit} to give line when it runs.",
+   "It pulls one way, you lean the other: {left} and {right}.",
+   "Red means the line will snap. Too loose and the hook falls out."
+  ],
+  "teachT": [
+   "Hold [Reel] when it is tired. Hold [Give] when it runs.",
+   "It pulls one way, you lean the other: drag on the left side of the screen.",
+   "Red means the line will snap. Too loose and the hook falls out."
+  ],
+  "teachP": [
+   "Hold A to reel when it is tired. Hold RT to give line when it runs.",
+   "It pulls one way, you lean the other: left stick.",
+   "Red means the line will snap. Too loose and the hook falls out."
+  ],
+  "reel": "Reel",
+  "give": "Give",
+  "castb": "Cast",
+  "hookb": "Hook!",
+  "tension": "Line",
+  "fish": "Fish",
+  "out": "%m m out",
+  "left": "LEAN LEFT",
+  "right": "LEAN RIGHT",
+  "st": {
+   "run": "IT IS RUNNING. GIVE LINE!",
+   "hold": "Steady",
+   "tired": "Reel!",
+   "jump": "IT JUMPS. GIVE LINE!",
+   "shake": "Head shakes. Hold on.",
+   "dive": "It is going down",
+   "last": "IT SAW YOU. GIVE LINE!"
+  },
+  "snap": [
+   "The line snapped. Somewhere a fish is telling this story.",
+   "Snap. The lure lives there now."
+  ],
+  "loose": [
+   "Too loose. The hook fell out.",
+   "It spat the hook. Politely, but still."
+  ],
+  "spool": [
+   "Empty reel. It took all of it. All of it.",
+   "That was the end of the line. Literally."
+  ],
+  "thrown": [
+   "It jumped and threw the hook back at you."
+  ],
+  "toohard": "That one is too much for this rod. %n told you so.",
+  "towed": "It is towing the boat. This is normal, says nobody.",
+  "caught": "%n",
+  "newrec": "New record!",
+  "newkind": "First one!",
+  "size": "%w lb · %i inches",
+  "release": "Let it go",
+  "keep": "Keep it",
+  "keepn": "Keep it (%a of %b)",
+  "full": "Full. Weigh them in at a shop.",
+  "again": "Fish again",
+  "stop": "Stop fishing",
+  "box": "Tackle",
+  "released": [
+   "It looked back once. Respect.",
+   "Off it goes. It will tell people about you."
+  ],
+  "kept": "On ice. Weigh it in at either shop for derby cash.",
+  "protected": "Protected. It goes back, with applause.",
+  "board": "Derby board beaten: %n. +%p",
+  "lostlure": "You lost the %l.",
+  "again2": "Again?",
+  "wet": "Not while you are in the water.",
+  "stars": "Not with the police behind you. They fish too, badly.",
+  "mission": "Finish this first.",
+  "moving": "Stop the boat first.",
+  "finder": "Under the boat: %l",
+  "likes": "Good here right now: %l.",
+  "nolikes": "Nothing here wants this right now. Try something else.",
+  "king": "CHINOOK!",
+  "kingXL": "MASSIVE CHINOOK!",
+  "kingsub": "Hold on to something.",
+  "kinglanded": "YOU LANDED IT",
+  "kinglost": "It won. It usually does. That is why people come back.",
+  "log": "Fish log",
+  "loglead": "%a of %b kinds caught",
+  "unknown": "Not caught yet",
+  "record": "Best %w lb, %i in · %n caught",
+  "nolog": "No fish yet. The fish are aware.",
+  "incooler": "In the cooler: %l",
+  "incoolern": "Nothing in the cooler."
+ }
+}

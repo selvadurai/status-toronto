@@ -417,6 +417,7 @@
         case 'call': R.set(-0.17, tH + 0.17, 0.07); this.poleR.set(-1, -0.7, 0.2); break;
         case 'cup': R.set(-0.1, tH * 0.72, 0.28); this.poleR.set(-0.7, -1, 0); break;
         case 'hold': L.set(0.14, tH * 0.48, 0.32); R.set(-0.14, tH * 0.48, 0.32); this.poleL.set(1, -0.8, -0.2); this.poleR.set(-1, -0.8, -0.2); break;
+        case 'rod': { const l = P.lift || 0, a = P.crank || 0; L.set(0.05, tH * (0.6 + l * 0.3), 0.47); R.set(-0.07 + Math.cos(a) * 0.035, tH * (0.46 + l * 0.22) + Math.sin(a) * 0.045, 0.27); this.poleL.set(1, -0.7, -0.1); this.poleR.set(-1, -0.6, -0.4); rate = 26; break; }
         case 'offer': R.set(-0.08, tH * 0.62, 0.46); L.set(0.08, tH * 0.62, 0.46); break;
         case 'cheer': L.set(sh + 0.16, tH + 0.36 + Math.sin(t * 13) * 0.05, 0.08); R.set(-sh - 0.16, tH + 0.36 - Math.sin(t * 13) * 0.05, 0.08); this.poleL.set(1, 0, 0.1); this.poleR.set(-1, 0, 0.1); break;
         case 'climb': L.set(0.15, tH + 0.3 + kick * 0.12, 0.24); R.set(-0.15, tH + 0.3 - kick * 0.12, 0.24); this.poleL.set(1, -0.4, 0); this.poleR.set(-1, -0.4, 0); rate = 26; break;

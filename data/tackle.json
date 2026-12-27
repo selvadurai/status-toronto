@@ -1,0 +1,57 @@
+{
+ "_about": "Two sportsman shops: what is on the shelves, who is behind the counter, and the outdoor range beside the one in the north. The fish: data/fishing.json. js/tackle.js draws it.",
+ "shops": {
+  "tackleN": {"sign": "BAIT & DEBATE", "sub": "ROD, GUN AND OPINIONS", "bg": "#2f5a3f", "fg": "#ffe9a8", "wall": "#96582a", "wall2": "#a9662f", "roof": "#7a2f26", "trim": "#2f5a3f", "size": [18, 12], "fish": "pike", "range": true, "clerk": "marge", "clerkName": "Marge", "helper": "tacklekid",
+   "says": ["Bait on the left. Bang on the right. Do not mix them up again.", "The pike are eating. So is the parking lot. Mind the snow.", "You want a fish or you want a story? The story is free."],
+   "window": "LIVE WORMS\nDEAD SERIOUS", "rules": ["NO FISH\nWEIGHED TWICE", "YES, THE WORMS\nARE CANADIAN", "MEASURE IT\nTHEN LIE"]},
+  "tackleG": {"sign": "THE REEL ESTATE", "sub": "ROD, GUN & RIVERFRONT", "bg": "#24587c", "fg": "#ffffff", "wall": "#3f7f9a", "wall2": "#4a8ca8", "roof": "#24405a", "trim": "#f7f2e4", "size": [16, 10], "fish": "muskie", "range": false, "clerk": "sal", "clerkName": "Sal", "helper": "tackleaunt",
+   "says": ["The only thing on this river you can still afford.", "Muskie as long as your lease. I have a photo. It is at home.", "The river is right behind you. So is everybody I ever lost a rod to."],
+   "window": "OPEN HOUSE\nFOR WORMS", "rules": ["RIVERFRONT\nVIEW: FREE", "STURGEON GO BACK\nTOURISTS TOO", "NO REFUNDS\nON PATIENCE"]}
+ },
+ "rods": {
+  "light": {"name": "Light rod", "price": 35, "max": 9, "power": 1, "cast": 17, "len": 1.7, "color": "#f3b429", "about": "Perch, sunfish, trout if you are brave."},
+  "medium": {"name": "Medium rod", "price": 95, "max": 17, "power": 1.6, "cast": 24, "len": 1.95, "color": "#2f9bb0", "about": "Bass, walleye, pike, trout. Does most things."},
+  "heavy": {"name": "Heavy rod", "price": 210, "max": 30, "power": 2.6, "cast": 28, "len": 2.05, "color": "#b9242c", "about": "Carp, catfish, muskie, a regular Chinook."},
+  "big": {"name": "Big-water rod", "price": 420, "max": 60, "power": 3.8, "cast": 26, "len": 2.2, "color": "#26262b", "about": "Massive Chinook, massive muskie, sturgeon. It came with a waiver."}
+ },
+ "lines": [
+  {"id": "l8", "name": "8 lb line", "lb": 8, "spool": 130, "price": 0},
+  {"id": "l15", "name": "15 lb line", "lb": 15, "spool": 170, "price": 18, "about": "Goes on every rod you own. 170 metres."},
+  {"id": "l25", "name": "25 lb line", "lb": 25, "spool": 230, "price": 36, "about": "For fish with a gym membership. 230 metres."},
+  {"id": "l50", "name": "50 lb braid", "lb": 50, "spool": 300, "price": 75, "about": "300 metres. You could tow a hatchback. Do not."}
+ ],
+ "bait": {
+  "worm": {"name": "Worms", "n": 12, "price": 5, "about": "A dozen. Perch, bass, sunfish, bluegill, bullhead, catfish, suckers, small catfish. Everybody eats a worm."},
+  "minnow": {"name": "Minnows", "n": 10, "price": 9, "about": "Ten. Crappie, walleye, perch, trout."},
+  "leech": {"name": "Leeches", "n": 10, "price": 10, "about": "Ten. Walleye mostly. Keep the lid on."},
+  "roe": {"name": "Roe", "n": 8, "price": 12, "about": "Eight bags. For trout that ignore lures."},
+  "corn": {"name": "Corn", "n": 15, "price": 3, "about": "A can. The big carp want corn. Not a snack. Fine, a snack."},
+  "stink": {"name": "Stink bait", "n": 10, "price": 8, "about": "Big channel catfish. Do not open it indoors. Someone opened it indoors."}
+ },
+ "lures": {
+  "spoon": {"name": "Spoon", "price": 9, "color": "#e2e6e8", "about": "Pike first. Trout, lake trout and salmon too."},
+  "spinner": {"name": "Spinner", "price": 8, "color": "#f5c518", "about": "Trout and pike. It spins. It works."},
+  "crank": {"name": "Crankbait", "price": 14, "color": "#e0332c", "about": "Pike, trout, walleye, bass. Wobbles like Bunty's hatchback."},
+  "jig": {"name": "Jig", "price": 6, "color": "#4fb04a", "about": "Walleye, crappie, bass. Hop it along the bottom."},
+  "musky": {"name": "Muskie lure", "price": 38, "color": "#f0792b", "size": 2, "about": "The size of a shoe. Muskie only. Mostly."},
+  "troll": {"name": "Salmon trolling lure", "price": 26, "color": "#4fd0c0", "size": 1.5, "about": "Glows a bit. For the middle of Lake Ontario."}
+ },
+ "extras": {
+  "float": {"name": "Floats", "n": 4, "price": 6, "about": "Four. Keeps bait off the bottom. Dips when something eats."},
+  "sinker": {"name": "Sinkers", "n": 6, "price": 5, "about": "Six. Puts bait on the bottom, where the big ugly ones live."},
+  "net": {"name": "Landing net", "keep": 1, "price": 45, "about": "Lands a fish sooner. Also good for hats."},
+  "cooler": {"name": "Cooler", "keep": 1, "price": 55, "about": "Keeps 6 fish instead of 1 in your jacket. Your jacket agrees."},
+  "belt": {"name": "Fishing belt", "keep": 1, "price": 60, "about": "Tires big fish faster. Looks like an award."},
+  "finder": {"name": "Fish finder", "keep": 1, "price": 180, "about": "For the boat. Bites come sooner, and it names names."}
+ },
+ "tabs": [
+  {"id": "rods", "name": "Rods and line", "sells": ["rod:light", "rod:medium", "rod:heavy", "rod:big", "line:l15", "line:l25", "line:l50"]},
+  {"id": "bait", "name": "Bait", "sells": ["bait:worm", "bait:corn", "bait:stink", "bait:minnow", "bait:leech", "bait:roe"]},
+  {"id": "lures", "name": "Lures", "sells": ["lure:spoon", "lure:spinner", "lure:crank", "lure:jig", "lure:musky", "lure:troll"]},
+  {"id": "bits", "name": "Floats and gear", "sells": ["extra:float", "extra:sinker", "extra:net", "extra:cooler", "extra:belt", "extra:finder"]}
+ ],
+ "guns": {"says": "Licence first. Then we talk about hobbies.", "sells": ["weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:pistol_9mm", "ammo:pistol_9mm", "outfit:plaid", "outfit:parka"], "licensed": ["hunting_rifle", "pump_shotgun", "pistol_9mm"]},
+ "derby": {"title": "Weigh-in", "lead": "Every pound is worth something. Beat the name on the board and there is a prize.", "none": "Nothing in the cooler. Go outside. There is a lake.", "sell": "Weigh in all of it", "done": "%n fish, %w lb. %p.", "board": "The board", "beat": "You", "says": ["The scale is honest. It is the only one here.", "Hold still. The fish, not you."]},
+ "range": {"price": 15, "seconds": 45, "targets": 14, "title": "Outdoor range", "ask": "Outdoor range, $15", "lead": "A loaned rifle, 45 seconds, and targets that keep standing up. Ammunition is included. Excuses are not.", "result": "%n targets. Best: %b.", "prize": [[8, 40, "Not bad"], [12, 90, "Marge nodded"], [16, 200, "Marge put her tea down"]], "again": "Again", "done": "Enough", "line": "STAY BEHIND THE LINE", "sign": "OUTDOOR RANGE\nPOINT THAT WAY →", "moose": "That was the paper moose. It is protected. By Marge. −3."},
+ "say": {"door": "Go in: %n", "closed": "Closed until %h:00", "out": "Go outside", "tackle": "Rods, bait and tackle", "guns": "Guns and ammunition", "weigh": "Weigh in your fish", "wall": "Look at the wall", "wanted": "Not with the police behind you.", "have": "You have it.", "better": "You have stronger line already.", "nolic": "Needs a gun licence (PAL).", "count": "You have %n.", "first": "First rod. Now find water. Look for the edge of the lake and stand close to it.", "walltitle": "Wall of fish", "wallempty": "Nothing of yours up here yet. There is a nail with your name on it. Marge spelled it wrong.", "walllead": "Your biggest, by weight. The nails are free. The bragging is constant.", "yours": "YOUR FISH\nHERE", "poor": "Not enough money."}
+}

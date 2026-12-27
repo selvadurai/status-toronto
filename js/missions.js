@@ -24,7 +24,7 @@
     event(k, d) { this.heard[k] = d || true; if (k === 'crash' && this.crashLines && d > 5.5) { const L = this.crashLines; if (!this.G.sound.limit('crashline', 9000)) this.G.chat([L[(this.crashN = (this.crashN || 0) + 1) % L.length]], { soft: true }); } }
 
     // ---------------------------------------------------------------- running
-    async start(id, replay) { if (this.G.mog.run) this.G.mog.end(); if (this.G.chad.run) this.G.chad.strip();
+    async start(id, replay) { if (this.G.mog.run) this.G.mog.end(); if (this.G.chad.run) this.G.chad.strip(); this.G.fishing.off();
       const G = this.G, def = this.defs[id]; if (this.now) this.stop(); if (G.tower.up) G.tower.clear(); if (G.jobs.list.length || G.jobs.online) G.jobs.clear(); this.now = { id, def, replay, i: 0, t: 0 }; this.cp = null; if (!def.auto && !def.odd) this.valet(def); G.maps.way = G.save.way = null; const intro = !def.auto || replay; if (intro) { G.ui.banner(def.number ? `Mission ${def.number}` : def.tag || 'Odd job', def.title, def.sub); G.sound.play('goal'); } return this.play(0);
     }
     /** whatever you came in gets put in a real parking spot, so it cannot block the mission or the street */

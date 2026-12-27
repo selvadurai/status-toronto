@@ -8,6 +8,8 @@
     gym: w('<circle cx="12" cy="12" r="10.4" fill="#1f7f86"/><path d="M8.600 12h6.800" stroke-width="3"/><path d="M5.400 9v6M8 7.400v9.200M16 7.400v9.200M18.600 9v6" stroke="#fbf1d8" stroke-width="2.500"/>'),
     mog: w('<circle cx="12" cy="12" r="10.4" fill="#7a4fb0"/><path d="M5.600 16.600 4.800 8.200l4 3.400L12 6.400l3.200 5.200 4-3.400-.8 8.400Z" fill="#f3b429" stroke-width="1.700"/>'),
     chute: w('<circle cx="12" cy="12" r="10.4" fill="#2f6fb0"/><path d="M4.800 11.400a7.200 6.600 0 0 1 14.400 0q-1.800-1.500-3.600 0q-1.800-1.500-3.600 0q-1.800-1.500-3.600 0q-1.800-1.500-3.600 0Z" fill="#fbf1d8" stroke-width="1.500"/><path d="M5.200 11.600L12 18.400l6.800-6.800M12 11.600v6.800" fill="none" stroke-width="1.300"/>'),
+    tackle: w('<circle cx="12" cy="12" r="10.4" fill="#2f7f6f"/><path d="M3.900 12.400c2.300-3.700 8.200-4.700 11.900-.6l3.900-2.900v7l-3.900-2.900c-3.700 4.100-9.600 3.100-11.900-.6Z" fill="#fbf1d8" stroke-width="1.500"/><path d="M7.600 11.500v.2" stroke-width="2.200"/>'),
+    fish: w('<path d="M1.600 12c3.200-6.200 11.200-7.600 15.700-1l5-4v10l-5-4c-4.500 6.600-12.500 5.200-15.700-1Z" fill="#5fb0a0"/><path d="M6.400 10.600v.2" stroke-width="2.600"/><path d="M10.400 8.600q1.700 3.400 0 6.800" fill="none" stroke-width="1.600"/>'),
     gun: w('<circle cx="12" cy="12" r="10.4" fill="#b9242c"/><path d="M4.6 8h14.800v3.600h-6.400l-.6 2.400H9.600l-1 3.800H5.800l1.200-6.200H4.600Z" fill="#fbf1d8" stroke-width="1.600"/>'),
     mission: w('<path d="M12 1.4 22.6 12 12 22.6 1.4 12Z" fill="#f3b429"/><path d="M12 6.4v6.6M12 16.8v.2" stroke-width="3.2"/>'),
     boat: w('<path d="M2 13h20l-3.4 7.4H6Z" fill="#d8323a"/><path d="M12 13V2.6L19 10.600h-7M12 5 6.4 10.600H12" fill="#fbf1d8"/>'),
