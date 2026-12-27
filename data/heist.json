@@ -1,0 +1,21 @@
+{
+ "_about": "The slot machine that is also a vault door (Mission 29). good: after each reel. miss: what the machine says when you miss.",
+ "reels": {
+  "title": "The vault",
+  "help": "It is a slot machine. Stop all three reels on the loonie, between the red lines. Space stops the reel in the yellow box.",
+  "touch": "It is a slot machine. Stop all three reels on the loonie, between the red lines. Tap to stop the reel in the yellow box.",
+  "start": "Three loonies. It pays out once.",
+  "stop": "Stop",
+  "good": [
+   "One loonie. Something inside went click.",
+   "Two. Something inside went clunk.",
+   "THREE. It is singing. Earl was right."
+  ],
+  "miss": [
+   "A goose. It is always a goose.",
+   "So close. That is what they all say.",
+   "The machine blinked at you.",
+   "The house thanks you for playing."
+  ]
+ }
+}

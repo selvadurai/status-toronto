@@ -102,9 +102,12 @@
         for (const o of n.edges) { if (o === e || o.name === e.name || Math.cos(this.map.headingAt(o, n) - this.map.headingAt(e, n)) < -0.94) continue; const a = this.map.headingAt(o, n), p = this.map.at(e, n === e.a ? 0 : e.len, 0, _q); if (Math.sign(Math.sin(a) * p.nx + Math.cos(a) * p.nz) === side) return true; }
         return n.edges.length > 2 && !n.edges.some((o) => o !== e && Math.abs(Math.cos(this.map.headingAt(o, n) - this.map.headingAt(e, n)) + 1) < 0.25);
       };
-      for (const s of [-1, 1]) this.wall(e, open(e.a, s) ? g0 + 5 : 0, e.len - (open(e.b, s) ? g1 + 5 : 0), s * h);
+      const cut = (n, g) => Math.max(g + 5, this.bend(n, e) + 7);
+      for (const s of [-1, 1]) this.wall(e, open(e.a, s) ? cut(e.a, g0) : 0, e.len - (open(e.b, s) ? cut(e.b, g1) : 0), s * h);
       this.wall(e, e.a.arms > 2 ? g0 + 4 : 0, e.len - (e.b.arms > 2 ? g1 + 4 : 0), 0);
     }
+    /** two roads that meet at a corner: how wide the other one is (0 when the road just goes on) */
+    bend(n, e) { if (n.edges.length !== 2) return 0; const o = n.edges.find((q) => q !== e); return !o || Math.cos(this.map.headingAt(o, n) - this.map.headingAt(e, n)) < -0.7 ? 0 : o.half; }
     bridge(e) {
       const m = this.map, h = e.half + 0.35, S = e.cum;
       const side = (s) => ST.surface((u, v) => { m.at(e, S[Math.round(v * (S.length - 1))], s * h, _p); const lo = _p.y < 4.4 ? -0.2 : _p.y - 1.5; return [_p.x, lerp(_p.y + 0.05, lo, u), _p.z]; }, 1, S.length - 1, s > 0);
@@ -130,7 +133,7 @@
     furnish(e, A, B) {
       const m = this.map, S = this.w.scatter, r = this.rnd;
       if (e.barrier) { for (let s = 22; s < e.len - 10; s += 46) { m.at(e, s, 0, _p); if (s > A && s < B) this.lamp('mast', _p.x, _p.y, _p.z, Math.atan2(_p.tx, _p.tz)); } }
-      else { let k = 0; for (let s = A + 9; s < B - 7; s += e.type === 'avenue' ? 15 : 19, k++) { const sd = k % 2 ? 1 : -1; m.at(e, s, sd * (e.half + 0.75), _p); this.lamp('lamp', _p.x, _p.y, _p.z, Math.atan2(-_p.nx * sd, -_p.nz * sd)); } }
+      else { let k = 0; for (let s = A + 9; s < B - 7; s += e.type === 'avenue' ? 15 : 19, k++) { const sd = k % 2 ? 1 : -1, ca = this.bend(e.a, e), cb = this.bend(e.b, e); if ((ca && s < ca + 14) || (cb && s > e.len - cb - 14)) continue; m.at(e, s, sd * (e.half + 0.75), _p); this.lamp('lamp', _p.x, _p.y, _p.z, Math.atan2(-_p.nx * sd, -_p.nz * sd)); } }
       if (e.high) return;
       for (const sd of [-1, 1]) for (let s = A + 6 + r() * 4; s < B - 6; s += e.barrier ? 16 + r() * 20 : 4 + r() * 9) { m.at(e, s, sd * (e.half + (e.barrier ? 1.8 : 0.35)), _p); const z = 0.65 + r() * 0.5; S.add(r() < 0.5 ? 'bank' : 'bank2', _p.x, 0, _p.z, [z, z * (0.8 + r() * 0.5), z], Math.atan2(_p.nx, _p.nz)); }
     }

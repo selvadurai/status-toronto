@@ -8,6 +8,14 @@
     "woman2": { "leg": 0.71, "torsoH": 0.53, "torsoR": [0.19, 0.176, 0.186, 0.142], "shoulder": 0.19, "hipW": 0.094, "armU": 0.25, "armF": 0.23, "limb": 0.045, "headScale": 0.63, "head": { "rx": 0.345, "ry": 0.33, "rz": 0.325, "cheek": 0.1 }, "face": { "lash": 1 } }
   },
   "cast": {
+    "pankaj_robe": {"like": "pankaj", "top": {"color": "#f3b8c8", "coat": 0.95, "vneck": "#fffaf0", "trim": "#fffaf0", "cuff": "#fffaf0"}, "bottom": {"color": "#e9a9bb"}, "feet": {"color": "#fffaf0", "sole": "#f3b8c8"}, "extras": {"kada": 1, "shades": 1}, "mood": "calm"},
+    "pankaj_overcoat": {"like": "pankaj_street", "top": {"color": "#c19a63", "coat": 1, "collar": "#a8824e", "shirt": "#26262b", "trim": "#a8824e"}, "bottom": {"color": "#26262b"}, "feet": {"color": "#1f1c1b", "sole": "#1f1c1b"}, "extras": {"kada": 1, "shades": 1, "chain": "#f5c518"}, "mood": "calm"},
+    "earl": {"build": "big", "skin": "#7a4a2c", "hair": {"style": "bald", "color": "#b9b2a8"}, "beard": {"color": "#b9b2a8", "full": 1}, "top": {"color": "#c9302c", "short": 1}, "bottom": {"color": "#3b4a63"}, "feet": {"kind": "boots", "color": "#4a3222", "sole": "#2a1a12"}, "extras": {"apron": "#f7f2e4"}, "mood": "calm"},
+    "doug": {"build": "man", "skin": "#e9b896", "hair": {"style": "short", "color": "#9a8f84"}, "stache": "#9a8f84", "top": {"color": "#2f3a4a", "collar": "#2f3a4a", "badge": 1}, "bottom": {"color": "#26262b"}, "feet": {"color": "#1f1c1b"}, "extras": {"badge": "#f5c518", "tie": "#8f2c3a"}, "mood": "tired"},
+    "blue1": {"build": "big", "skin": "#dba07a", "hair": {"style": "short", "color": "#8a5a34"}, "beard": {"color": "#8a5a34"}, "top": {"color": "#3f6fa8", "shirt": "#f3f1ea"}, "bottom": {"color": "#4a4f57"}, "feet": {"kind": "boots", "color": "#5a3722", "sole": "#3a2418"}, "extras": {"cap": "#f3f1ea"}, "mood": "mean"},
+    "blue2": {"build": "man", "skin": "#8a5a3a", "hair": {"style": "fade", "color": "#1d1512"}, "top": {"color": "#3f6fa8", "hood": 1}, "bottom": {"color": "#26262b"}, "feet": {"color": "#f3f1ea"}, "extras": {"toque": "#f3f1ea"}, "mood": "mean"},
+    "blue3": {"build": "woman2", "skin": "#e9c2a2", "hair": {"style": "bun", "color": "#b5532a"}, "top": {"color": "#3f6fa8", "puffer": 1}, "bottom": {"color": "#3b4a63"}, "feet": {"kind": "boots", "color": "#26262b", "sole": "#1f1c1b"}, "extras": {}, "mood": "mean"},
+    "blueboss": {"build": "big", "skin": "#d99a72", "hair": {"style": "slick", "color": "#3a2c22"}, "beard": {"color": "#3a2c22", "full": 1}, "top": {"color": "#f3f1ea", "coat": 0.9, "shirt": "#3f6fa8", "trim": "#3f6fa8"}, "bottom": {"color": "#3b4a63"}, "feet": {"color": "#1f1c1b"}, "extras": {"chain": 1, "shades": 1}, "mood": "smug"},
     "lorraine": {"build": "woman2", "skin": "#e8b48c", "hair": {"style": "bob", "color": "#e6e1d6"}, "top": {"color": "#6b4a2f", "collar": "#e9dcc0", "zip": "#d9d3c4"}, "bottom": {"color": "#3a3f36"}, "feet": {"kind": "boots", "color": "#3a2418", "sole": "#1f1c1b"}, "extras": {"headset": "#2b2b30", "shades": "#232126", "scarf": "#d3323a"}, "mood": "calm"},
     "nervous": {"build": "man", "skin": "#f0c8a0", "hair": {"style": "bald", "color": "#3a2c22"}, "top": {"color": "#c9b58a", "collar": "#f3f1ea", "tie": "#7a2f3a"}, "bottom": {"color": "#5a5046"}, "feet": {"kind": "boots", "color": "#2b2523", "sole": "#1a1715"}, "extras": {"glasses": "#3a2c22"}, "mood": "worry"},
     "robe1": {"build": "big", "skin": "#c98a5e", "hair": {"style": "slick", "color": "#1d1512"}, "top": {"color": "#f3b8c8", "coat": 0.95, "vneck": "#fffaf0", "trim": "#fffaf0"}, "bottom": {"color": "#f3f1ea"}, "feet": {"color": "#fffaf0"}, "extras": {"shades": 1}, "mood": "mean", "beard": {"color": "#1d1512", "full": 1}},
@@ -220,6 +228,15 @@
     }
   },
   "voices": {
+    "earl": {"name": "Big Earl", "rate": 6},
+    "doug": {"name": "Doug", "rate": 6},
+    "blue1": {"name": "The Blue Cheese Boys", "rate": 6},
+    "blue2": {"name": "The Blue Cheese Boys", "rate": 6},
+    "blue3": {"name": "The Blue Cheese Boys", "rate": 6},
+    "blueboss": {"name": "Roquefort", "rate": 6},
+    "cashier": {"name": "Cashier", "rate": 6},
+    "casinohost": {"name": "Casino host", "rate": 5.5},
+    "barkeep": {"name": "Bartender", "rate": 5.5},
     "lorraine": {"name": "Captain Lorraine", "rate": 5},
     "nervous": {"name": "A nervous man", "rate": 9},
     "robe1": {"name": "Man in a bathrobe", "rate": 6},

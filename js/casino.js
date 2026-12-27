@@ -76,6 +76,7 @@
     /** the free bus from anywhere. It is only free in one direction, but this one also brings you home. */
     async bus() { const P = this.G.player, from = { x: P.pos.x, z: P.pos.z, yaw: P.yaw }; await this.enter('door', {}); if (this.here) this.here.from = from; }
     people(o = {}) {
+      if (o.night) return;
       const G = this.G, R = this.R, ox = G.rooms.now.ox, few = G.q.people < 12, add = (id, look, x, z, yaw, pose) => { const a = G.people.actor(id, look, ox + x, z, yaw); this.cast.push(id); a.onHit = () => this.bump(); if (pose === 'sit') { a.floor = 0.2; a.pos.y = 0.2; a.ghost = true; a.char.pose.sit = 1; a.char.pose.arms = 'lap'; } return a; };
       for (const [id, look, x, z, yaw] of R.room.dealers) add('cz_' + id, look, x, z, yaw).char.pose.arms = 'hipsy'; add('cz_cash', 'cashier', 0.6, -14.9, 0); add('cz_bar', 'barkeep', 21.4, 10.4, -HALF).char.pose.arms = 'cross'; add('cz_host', 'casinohost', 12.2, -6.9, -HALF - 0.4).char.pose.arms = 'cross'; add('cz_doug', 'guard', -11.9, -14.7, 0.2).char.pose.arms = 'cross';
       if (!o.empty) R.room.guests.slice(0, few ? 4 : 8).forEach(([look, x, z, yaw, pose], i) => add('cz_g' + i, look, x, z, yaw, pose));

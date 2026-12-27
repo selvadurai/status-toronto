@@ -29,7 +29,7 @@
     },
     enter() {}, leave() {}, inside() { return null; },
     closed() { const G = this.G; G.sound.play('no'); G.ui.toast(this.R.say.closed, 5); },
-    async ferry(to) { const G = this.G, F = G.map.places.islandair, q = to === 'islandair' ? F.ferry : G.map.places[to].door, R = this.R.ferry; if (G.police.stars) { G.sound.play('no'); G.ui.toast(R.wanted, 4); return; } G.busy = true; G.sound.play('horn2'); await G.ui.wipe(R.title, pick(R.lines), () => { G.world.setHour((G.world.hour + 0.2) % 24); G.player.warp(q.x + (to === 'islandair' ? 1.6 : 0), q.z + (to === 'islandair' ? 0 : 1.4), 0); G.rig.behind(true); G.settle(); }, 1500); G.busy = false; },
+    async ferry(to) { const G = this.G, F = G.map.places.islandair, q = to === 'islandair' ? F.ferry : G.map.places[to].door, R = this.R.ferry; if (G.police.stars) { G.sound.play('no'); G.ui.toast(R.wanted, 4); return; } G.busy = true; G.sound.play('trainhorn'); await G.ui.wipe(R.title, pick(R.lines), () => { G.world.setHour((G.world.hour + 0.2) % 24); G.player.warp(q.x + (to === 'islandair' ? 1.6 : 0), q.z + (to === 'islandair' ? 0 : 1.4), 0); G.rig.behind(true); G.settle(); }, 1500); G.busy = false; },
     /** the island has one desk and it does everything */
     island() {
       const G = this.G, R = this.R, S = this.S, n = this.lessons, D = R.desk, L = R.jobs, row = (t, s, b) => `<div class="item"><div><b>${esc(t)}</b><span>${esc(s)}</span></div>${b || ''}</div>`; G.sound.play('ui');

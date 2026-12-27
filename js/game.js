@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const T = THREE, ST = window.ST, { clamp, damp, pick } = ST, V3 = T.Vector3, PI = Math.PI, $ = (id) => document.getElementById(id), _v = new V3(), _w = new V3();
-  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes', 'crews', 'ministry', 'unlocks', 'odd', 'transit', 'malls', 'tower', 'streets', 'casino', 'border', 'fun', 'rides', 'papers', 'air'];
+  const FILES = ['world', 'seasons', 'people', 'shops', 'vehicles', 'clips', 'dialogue', 'food', 'jobs', 'clothing', 'properties', 'missions', 'lessons', 'settings', 'weapons', 'armoury', 'police', 'stores', 'radio', 'codes', 'crews', 'ministry', 'unlocks', 'odd', 'transit', 'malls', 'tower', 'streets', 'casino', 'border', 'fun', 'rides', 'papers', 'air', 'heist'];
 
   class Game {
     constructor() {

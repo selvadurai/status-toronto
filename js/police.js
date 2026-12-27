@@ -8,7 +8,7 @@
     constructor(G) { this.G = G; this.R = G.data.police; this.heat = 0; this.stars = 0; this.units = []; this.cops = []; this.last = { x: 0, z: 0 }; this.lost = 0; this.held = null; this.grab = 0; this.t = 0; this.sendT = 0; this.shown = -1; this.lures = []; this.patrolT = 40; this.lights(); }
     /** south of the river everything is a size larger */
     get us() { return !!this.G.border && this.G.border.land === 'us'; }
-    get off() { const m = this.G.missions.now; return !!(m && (m.def.police === false || (this.G.indoors && this.G.indoors.def.cover))); }
+    get off() { const m = this.G.missions.now; return !!(m && ((m.def.police === false && !m.cops) || (this.G.indoors && this.G.indoors.def.cover))); }
     get cool() { return this.R.cool[this.stars] * (this.G.missions.now && this.G.missions.now.def.cool ? this.G.missions.now.def.cool : 1); }
 
     // ---------------------------------------------------------------- crimes and witnesses

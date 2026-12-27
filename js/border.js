@@ -54,7 +54,7 @@
     /** in, one way or another */
     arrive(side, quiet) { const G = this.G, first = !this.S.flags['been_' + side]; this.land = side; this.pending = null; this.ok = false; this.S.flags['been_' + side] = 1; G.dirty(); if (quiet) return; const r = this.R[side].in; if (side === 'us' || first) G.ui.banner(first ? 'You made it' : 'Again', r[0], r[1], 'done', 4); G.sound.play('passed'); if (!G.missions.now) G.store(true); }
     /** through the arm, or round it */
-    run(side, crashed) { const G = this.G, W = this.R[side]; this.land = side; this.pending = null; this.ok = false; G.dirty(); if (crashed) G.ui.banner('BORDER', W.crash, W.crashsub, '', 4.5); else G.ui.toast(W.walk, 5); G.sound.play('alarm'); G.police.atLeast(crashed ? this.R.stars.crash : this.R.stars.walk); G.event('ranborder'); }
+    run(side, crashed) { const G = this.G, W = this.R[side]; this.land = side; this.pending = null; this.ok = false; G.dirty(); if (crashed) G.ui.banner('BORDER', W.crash, W.crashsub, '', 4.5); else G.ui.toast(W.walk, 5); G.sound.play('alarm'); this.call(crashed ? this.R.stars.crash : this.R.stars.walk); G.event('ranborder'); }
 
     // ---------------------------------------------------------------- the booth
     door(p) {
@@ -83,11 +83,13 @@
     /** papers fine, trunk not */
     search(side) {
       const G = this.G, Q = this.R.search, fine = Math.min(this.S.cash, this.R.fine), why = this.guns.length ? Q.armed : Q.stolen, p = G.ui.panel(Q.title, `${this.line(Q.say)}<p>${esc(why)}</p><div class="stack">${[['pay', [Q.pay[0], Q.pay[1].replace('%s', money(fine))]], ['run', Q.run]].map(([k, [a, b]]) => `<div class="item"><div><b>${esc(a)}</b><span>${esc(b)}</span></div><button class="small" data-w="${k}">Do it</button></div>`).join('')}</div>`, { thin: true, noClose: true, id: 'border' });
-      p.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => { if (b.dataset.w === 'pay') { G.pay(-fine); for (const id of this.guns) G.fight.drop(id); this.open(side, 'They kept the interesting parts. You may go.'); } else { this.shut(); this.land = side; this.pending = null; this.smash(this.arms.find((a) => a.side === side)); G.police.atLeast(this.R.stars.real); } }));
+      p.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => { if (b.dataset.w === 'pay') { G.pay(-fine); for (const id of this.guns) G.fight.drop(id); this.open(side, 'They kept the interesting parts. You may go.'); } else { this.shut(); this.land = side; this.pending = null; this.smash(this.arms.find((a) => a.side === side)); this.call(this.R.stars.real); } }));
     }
     envelope(side, cost) { const G = this.G, W = this.R[side]; G.pay(-cost); this.S.flags.bribes = (this.S.flags.bribes || 0) + 1; G.dirty(); if (Math.random() < this.R.bribe.fail * this.fate) this.fail(side, W.unbribed); else this.say(W.title, [pick(W.bribed)], () => this.open(side), 'Drive on'); }
     get fate() { return this.S.difficulty === 'easy' ? 0.6 : this.S.difficulty === 'hard' ? 1.3 : 1; }
-    fail(side, lines) { const G = this.G, W = this.R[side]; this.say(W.title, [pick(lines)], () => { this.shut(); G.ui.banner('BORDER', 'RUN', 'The arm is closed. The arm is also plastic.', '', 4); this.pending = side; G.police.atLeast(this.R.stars.caught); G.sound.play('alarm'); G.event('borderfail'); }, 'Oh no'); }
+    /** the police come even in a mission that has none */
+    call(n) { const G = this.G, m = G.missions.now; if (m) m.cops = true; G.police.atLeast(n); }
+    fail(side, lines) { const G = this.G, W = this.R[side]; this.say(W.title, [pick(lines)], () => { this.shut(); G.ui.banner('BORDER', 'RUN', 'The arm is closed. The arm is also plastic.', '', 4); this.pending = side; this.call(this.R.stars.caught); G.sound.play('alarm'); G.event('borderfail'); }, 'Oh no'); }
     /** three quick questions. Short, boring answers win. */
     quiz(side) {
       const G = this.G, R = this.R, W = R[side], Q = shuffle(R.ask).slice(0, 3); let risk = R.fake + (this.hot ? R.stolen : 0) + (this.guns.length ? R.armed : 0), i = 0; const next = () => { if (i >= Q.length) { this.G.event('quizzed'); const caught = Math.random() < clamp(risk * this.fate, 0.03, 0.95); this.verdict = risk; if (caught) this.fail(side, W.caught); else this.say(W.title, [pick(W.pass)], () => this.open(side), 'Drive on'); return; }
