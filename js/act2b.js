@@ -10,7 +10,7 @@
 
   Object.assign(M, {
     /** a named bar near the top of the screen. k from 0 to 1. No arguments: put it away. */
-    meter(name, value, k, hot) { const e = $('meter'); if (!e) return; if (name === undefined) { e.hidden = true; return; } e.hidden = false; e.children[0].textContent = name; e.children[1].textContent = value || ''; e.classList.toggle('hot', !!hot); e.children[2].firstElementChild.style.width = clamp(k, 0, 1) * 100 + '%'; },
+    meter(name, value, k, hot) { const e = $('meter'); if (!e) return; if (name === undefined || name === null) { e.hidden = true; return; } e.hidden = false; e.children[0].textContent = name; e.children[1].textContent = value || ''; e.classList.toggle('hot', !!hot); e.children[2].firstElementChild.style.width = clamp(k, 0, 1) * 100 + '%'; },
     /** somebody's car takes hits from yours, and from bullets, and nothing else counts */
     target_(v, c, k) { v.hp = 90; v.tough = 1; v.onBump = (n, what, o) => { if (o && o === this.G.player.car && !(c.wait > 0)) { c.wait = 0.45; c.hp -= clamp(n * k, 6, 34); c.hit = true; } v.hp = 90; }; },
     drained(v, c, k, dt) { c.wait = (c.wait || 0) - dt; if (v.hp < 90) { c.hp -= (90 - v.hp) * k; c.hit = true; v.hp = 90; } },

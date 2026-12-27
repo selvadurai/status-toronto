@@ -262,6 +262,7 @@
       if (X.pom !== 0) ph(G.blob(1, 1), 0xf7f2e4, { p: [0, H.ry + 0.2, 0], s: 0.085 });
     }
     if (X.hardhat) { ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, lerp(PI / 2, 0.4, v), 0.12), 28, 7), X.hardhat, {}); ph(ST.surface((u, v) => { const a = (u * 2 - 1) * PI, p = headPoint(H, a, 0.4, 0.12 + v * (0.05 + 0.09 * Math.max(0, Math.cos(a)))); return [p[0], p[1] - v * 0.02, p[2]]; }, 28, 1), X.hardhat, {}); ph(G.box(1, 1, 1), X.hardhat, { p: [0, H.ry + 0.1, 0], s: [0.09, 0.07, H.rz * 1.5], ol: 0.4 }); }
+    if (X.antlers) for (const s of [-1, 1]) { const c = X.antlers, y = H.ry; ph(G.ball(1, 12, 8), c, { p: [s * H.rx * 1.35, y + 0.16, 0], s: [0.24, 0.06, 0.15], r: [0, 0, s * 0.5] }); for (let i = 0; i < 3; i++) ph(G.pill(0.035, 0.16, 3, 6), c, { p: [s * (H.rx * 1.1 + i * 0.12), y + 0.3 + i * 0.04, 0], r: [0, 0, -s * 0.15], ol: 0.5 }); }
     if (X.mortar) { const c = X.mortar; ph(ST.surface((u, v) => headPoint(H, (u * 2 - 1) * PI, lerp(PI / 2, 0.5, v), 0.095), 28, 6), c, {}); ph(G.box(1, 1, 1), c, { p: [0, H.ry + 0.13, 0], s: [H.rx * 2.3, 0.03, H.rx * 2.3], r: [0, PI / 4, 0] }); ph(G.ball(0.03, 8, 6), 0xf0b429, { p: [0, H.ry + 0.16, 0], ol: 0.4 }); ph(G.pill(0.012, 0.2, 3, 5), 0xf0b429, { p: [H.rx * 1.3, H.ry + 0.03, 0.12], ol: 0.4 }); ph(G.box(1, 1, 1), 0xf0b429, { p: [H.rx * 1.3, H.ry - 0.1, 0.12], s: [0.045, 0.09, 0.045], ol: 0.4 }); }
     if (X.cap || X.visor) {
       const c = X.cap || X.visor;

@@ -44,6 +44,7 @@
    "title": "The 6 Tower",
    "text": "The big one. The lift is right in front of you, and the first ride is free."
   },
+  {"codes": ["wonderland", "vaughan", "rides", "rollercoaster", "coaster"], "at": "wonderland", "back": 6, "hour": 11, "needs": 7, "from": "milestone3", "title": "Wonderland North", "text": "Two coasters, a drop tower, a log, and bumper cars. The gate is straight ahead. It closes for the winter."},
   {
    "codes": ["casino", "luckyrapids", "poker", "roulette", "slots"],
    "room": "casino",
