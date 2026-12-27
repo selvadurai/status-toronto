@@ -241,6 +241,7 @@
     {"id": "square", "name": "Yonge and Dundas", "icon": "star", "at": [447.2, 230.2], "district": "downtown", "build": "yongedundas", "about": "Giant screens, performers, and people who know the truth"},
     {"id": "gymB", "name": "Iron Paratha", "icon": "gym", "at": [114.2, 118.4], "district": "brampton", "build": "gym", "about": "A gym. Run, lift, spar. The buffet is next door, on purpose"},
     {"id": "gymT", "name": "The Sweat Lease", "icon": "gym", "at": [450, 257.8], "district": "downtown", "build": "gym", "about": "A gym. Run, lift, spar. Twelve month minimum"},
+    {"id": "mogoff", "name": "Mog-offs", "icon": "mog", "at": [436, 258.34], "district": "downtown", "build": "mogspot", "hours": [20, 27], "about": "Two looksmaxxers, one circle. After dark only"},
     {"id": "casaloma", "name": "Casa Loma", "icon": "star", "at": [383, 194.4], "district": "downtown", "build": "casaloma", "about": "A real castle. He lost it to property tax"},
     {"id": "patioY", "name": "The Parking Spot patio", "icon": "food", "at": [445.8, 239.7], "yaw": -90, "district": "downtown", "build": "patio", "about": "Used to be a parking spot. In summer"},
     {"id": "patioP", "name": "Port Nap patio", "icon": "food", "at": [174.4, 325.4], "yaw": 0, "district": "mississauga", "build": "patio", "about": "Lake view if you stand on the chair. In summer"},

@@ -66,7 +66,7 @@
     }
     out(s, n) { const p = this.G.map.places[s.place], y = p.yaw || 0, c = Math.cos(y), q = Math.sin(y), [x, z, r] = n, X = p.door.x + x * c + z * q, Z = p.door.z - x * q + z * c; return { x: X, z: Z, y: this.G.world.ground(X, Z, 0), yaw: y + (r || 0) }; }
     sit(w, a) { const c = w.char, p = c.pose; p.sit = c.sit = 1; p.hip = -1.45; p.knee = 1.45; p.arms = 'offer'; w.sat = { x: a.x, z: a.z, yaw: a.yaw }; const hold = () => { c.root.position.set(a.x, 0.14, a.z); c.root.rotation.set(0, a.yaw, 0); w.yaw = a.yaw; }; if (w === this.G.player) { w.arms = 'offer'; w.ridden = hold; } hold(); }
-    up(A) { const P = this.G.player; if (P.sat) { P.ridden = null; P.sat = null; P.char.sit = P.char.pose.sit = 0; P.char.pose.hip = P.char.pose.knee = undefined; P.arms = null; } if (A) A.sat = null; }
+    up(A) { const P = this.G.player; if (P.sat) { P.ridden = null; P.sat = null; P.char.sit = P.char.pose.sit = 0; P.char.pose.hip = undefined; P.char.pose.knee = 1.15; P.arms = null; } if (A) A.sat = null; }
     shot(s, a, c) { const G = this.G, mx = (a.x + c.x) / 2, mz = (a.z + c.z) / 2, y = a.y || 0, [x, h, z] = s.cam, tall = G.cam.aspect < 0.8 ? 1.3 : 1, r = s.room ? 0 : G.map.places[s.place].yaw || 0, C = Math.cos(r), Q = Math.sin(r), w = (u, v) => [mx + u * C + v * Q, mz - u * Q + v * C], p = w(x * tall, z * tall), t = w(x * 0.9 * tall, z * 0.9 * tall); G.rig.shot({ from: [p[0], y + h, p[1]], to: [t[0], y + h - 0.1, t[1]], look: [mx, y + (s.eye || 0.5) - (tall > 1 ? 0.15 : 0), mz], sec: 90, fov: 52, exact: true }); }
 
     // ---------------------------------------------------------------- what a good friend with a wrench does

@@ -185,6 +185,6 @@
   const _v = new T.Vector3(), q2 = (n) => n * 0.35;
 
   // ================================================================== two names and two bars, for any fight with rules
-  ST.versus = (a, b) => { let e = document.getElementById('bout'); if (!a) { if (e) e.hidden = true; return; } if (!e) { e = document.createElement('div'); e.id = 'bout'; document.body.append(e); } e.innerHTML = `<div><b>${esc(a)}</b><i><u></u></i></div><em>VS</em><div><b>${esc(b)}</b><i><u></u></i></div>`; e.hidden = false; };
+  ST.versus = (a, b) => { let e = document.getElementById('bout'); document.body.classList.toggle('bouting', !!a); if (!a) { if (e) e.hidden = true; return; } if (!e) { e = document.createElement('div'); e.id = 'bout'; document.body.append(e); } e.innerHTML = `<div><b>${esc(a)}</b><i><u></u></i></div><em>VS</em><div><b>${esc(b)}</b><i><u></u></i></div>`; e.hidden = false; };
   ST.versus.set = (x, y) => { const e = document.getElementById('bout'); if (!e) return; const L = e.querySelectorAll('u'); [x, y].forEach((v, i) => { const w = Math.round(clamp(v, 0, 1) * 100) + '%'; if (L[i] && L[i].style.width !== w) L[i].style.width = w; }); };
 })();
