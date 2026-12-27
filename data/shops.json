@@ -50,6 +50,7 @@
   },
   "_stores": "Shops you can walk into. sign to size: how the outside looks. gas: the price sign of a gas station. room: how the inside looks (js/rooms.js, counter). clerk: who works there. rob: cash range, cameras, odds the clerk fights, odds of an alarm, least stars. sells: ids from goods, armoury or clothing.",
   "stores": {
+    "lucky8": {"sign": "LUCKY 8 MARKET", "sub": "Fresh. Loud. Cash.", "bg": "#1f7a45", "fg": "#fff3c8", "wall": "#e6dcc0", "trim": "#1f7a45", "window": "FRESH"},
     "petroNY": { "sign": "PATRIOT PETRO", "sub": "Gas in gallons. Do the math.", "bg": "#24406b", "fg": "#ffffff", "wall": "#f3f1ea", "trim": "#b9242c", "size": [15, 8], "gas": "REGULAR\n$3.09 (what?)", "window": "SODA: 2 LITRES\nCUP: ONE" },
     "libertyBF": { "sign": "LIBERTY GUNS & GROCERIES", "sub": "Aisle 4: both", "bg": "#b9242c", "fg": "#ffffff", "wall": "#dfe5e8", "trim": "#24406b", "size": [26, 11], "yaw": 180, "lot": 12, "window": "ID REQUIRED\n(FOR MILK)" },
     "martBF": { "sign": "24/7-ISH USA", "sub": "The ish is bigger here", "bg": "#2f7f4f", "fg": "#ffffff", "wall": "#e9dcc0", "trim": "#c9302c", "size": [17, 9], "lot": 12, "window": "CHEESE\nIN A CAN" },

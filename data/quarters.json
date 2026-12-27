@@ -1,0 +1,240 @@
+{
+ "_about": "Chinatown on Spadina Avenue and The Village on Church Street. rows: the narrow shops, from north to south (w = metres wide, h = metres high, up = a sign that hangs over the sidewalk, zh = the same sign in characters, used only when the device can draw them). people: folks who stand around and talk. rooms: the dumpling house, the pub and the cabaret. Music patterns work like data/radio.json.",
+ "areas": [
+  {
+   "id": "chinatown",
+   "name": "Chinatown",
+   "rect": [376, 229.5, 14, 29],
+   "hello": "Chinatown. Everything is fresh, everything is loud, and somebody’s aunt has already judged your order."
+  },
+  {
+   "id": "village",
+   "name": "The Village",
+   "rect": [455.6, 229.5, 11, 29],
+   "hello": "The Village. The crosswalks are rainbow, the coffee is strong, and the rent is the only thing here that nobody is proud of."
+  }
+ ],
+ "chinatown": {
+  "gate": [
+   "CHINATOWN",
+   "Please do not park under the gate"
+  ],
+  "gatezh": "唐人街",
+  "east": [
+   {"w": 8.4, "h": 11, "color": "#c25a3c", "sign": "PHO SURE THING", "bg": "#2f7f4f", "fg": "#fff3c8", "up": "PHO", "awn": "#2f7f4f"},
+   {"w": 7.6, "h": 13.5, "color": "#e3c48a", "sign": "BUBBLE & TROUBLE TEA", "bg": "#8a4a9c", "fg": "#ffffff", "up": "TEA", "zh": "茶", "awn": "#8a4a9c"},
+   {"w": 8, "h": 10, "color": "#8a3a34", "sign": "HERBS FOR THAT", "bg": "#7a3a24", "fg": "#ffe2ad", "up": "HERBS", "zh": "藥材"}
+  ],
+  "east2": [
+   {"w": 8.6, "h": 14, "color": "#d9a05a", "sign": "DRAGON DENTAL", "bg": "#24587c", "fg": "#ffffff", "up": "DENTIST"},
+   {"w": 8.4, "h": 10.5, "color": "#a8452f", "sign": "KARAOKE. SORRY.", "bg": "#b9242c", "fg": "#ffd24a", "up": "KARAOKE", "neon": 1},
+   {"w": 8.6, "h": 12.5, "color": "#6f9a8a", "sign": "LUGGAGE FOREVER 50% OFF", "bg": "#f3b429", "fg": "#2a170c", "up": "SALE"}
+  ],
+  "west": [
+   {"w": 8.6, "h": 12, "color": "#b5513a", "sign": "GOOD FORTUNE TRAVEL", "bg": "#b9242c", "fg": "#ffe9a8", "up": "FLY HOME", "zh": "福"},
+   {"w": 8, "h": 9.6, "color": "#e8d2a0", "sign": "PHONE CASE EMPIRE", "bg": "#2f9bb0", "fg": "#ffffff", "up": "PHONES"},
+   {"w": 8.6, "h": 13.6, "color": "#7a3a34", "sign": "NOODLE WITH A VIEW (OF PARKING)", "bg": "#f3b429", "fg": "#5a1a12", "up": "NOODLES", "zh": "麵"}
+  ],
+  "west2": [
+   {"w": 8, "h": 10.4, "color": "#cf7a4a", "sign": "DUCK IN WINDOW", "bg": "#7a1f1a", "fg": "#ffd24a", "up": "BBQ", "zh": "燒臘", "ducks": 1},
+   {"w": 8.4, "h": 14, "color": "#e6b85a", "sign": "TIRED FEET? SAME.", "bg": "#3f6fa8", "fg": "#ffffff", "up": "FEET"},
+   {"w": 8.6, "h": 11, "color": "#a04a3a", "sign": "TEN DOLLAR HAIRCUT", "bg": "#26262b", "fg": "#ff6a5a", "up": "HAIR", "neon": 1}
+  ],
+  "market": {
+   "sign": "LUCKY 8 MARKET",
+   "zh": "超級市場",
+   "bg": "#1f7a45",
+   "fg": "#fff3c8",
+   "stands": ["DRAGON FRUIT\nNo dragons", "DURIAN\nNot on the bus", "BOK CHOY $2\nWas $1. Was better", "LIVE CRAB\nHe knows"]
+  },
+  "bakery": {
+   "sign": "THE BUN ALSO RISES",
+   "zh": "餅家",
+   "bg": "#c9441c",
+   "fg": "#ffe9a8"
+  },
+  "moon": {
+   "sign": "MOON GATE DUMPLINGS",
+   "zh": "餃子館",
+   "bg": "#8f1f1a",
+   "fg": "#ffd24a"
+  },
+  "people": [
+   {"id": "mei", "look": "marketaunt", "at": [427.6, 266], "face": -90, "arms": "offer", "say": ["You squeeze it, you buy it. You LOOK at it hard, you buy it.", "Two for five. One is three. Why would you buy one? Are you alone?", "My son is a dentist. That is his sign. He charges me too."]},
+   {"id": "chess1", "look": "chessman1", "at": [404.85, 296.3], "face": 0, "arms": "hold", "say": ["We have played this game since 1994. This exact game. He has not moved.", "The city wants a permit for the table. The table is older than the city.", "A man offered me three million for my building. I said: move, you are blocking the sun."]},
+   {"id": "chess2", "look": "chessman2", "at": [404.85, 298.4], "face": 180, "arms": "cross", "say": ["I am thinking.", "Do not help him.", "If I move, I lose. So I will not move. That is also how I kept my rent at four hundred dollars."]},
+   {"id": "photog", "look": "giftourist", "at": [424.6, 257], "face": -120, "arms": "phone", "say": ["I have taken ninety photos of the gate. A van is in all of them.", "My phone says I have walked eleven thousand steps. Ten thousand were looking for parking."]}
+  ]
+ },
+ "village": {
+  "west": [
+   {"w": 6.4, "h": 11, "color": "#e58aa5", "sign": "HAIR OF THE DOG GROOMING", "bg": "#e0337a", "fg": "#ffffff"},
+   {"w": 6.2, "h": 9.6, "color": "#7fc4b8", "sign": "PLANT PARENTS", "bg": "#2f7f4f", "fg": "#ffffff"},
+   {"w": 6.2, "h": 12, "color": "#f0b45a", "sign": "RENT CONTROL VINTAGE", "bg": "#7a5cff", "fg": "#ffffff"}
+  ],
+  "east": [
+   {"w": 6.6, "h": 10.4, "color": "#8a7fd0", "sign": "CHAPTER & VERSE BOOKS", "bg": "#3a2a6a", "fg": "#ffe9a8"},
+   {"w": 6.4, "h": 12.4, "color": "#f0846a", "sign": "BRUNCH UNTIL FURTHER NOTICE", "bg": "#f3b429", "fg": "#2a170c"},
+   {"w": 6.4, "h": 9.8, "color": "#6fb0d8", "sign": "FLAG & POLE HARDWARE", "bg": "#24587c", "fg": "#ffffff"},
+   {"w": 6.6, "h": 11.4, "color": "#f2d06a", "sign": "THE GLITTER WAREHOUSE", "bg": "#d8309a", "fg": "#ffffff"}
+  ],
+  "flags": [
+   "#e8383d",
+   "#f58a2c",
+   "#f6d33c",
+   "#36a852",
+   "#2f6fd0",
+   "#8a3fb0"
+  ],
+  "cafe": {
+   "sign": "FLAT WHITE LIES",
+   "sub": "Coffee. Gossip. Outlets.",
+   "bg": "#f7f2e4",
+   "fg": "#5a3222"
+  },
+  "pub": {
+   "sign": "THE SPARE ROOM",
+   "sub": "A pub. It is also $2,400 a month.",
+   "bg": "#1f4a3a",
+   "fg": "#ffd24a"
+  },
+  "court": {
+   "sign": "SEQUIN COURT",
+   "sub": "ALL RISE · DRAG SHOW NIGHTLY 9 TO 2",
+   "bg": "#3a1040",
+   "fg": "#ff9ad8"
+  },
+  "people": [
+   {"id": "vend", "look": "flagvend", "at": [798, 287.5], "face": 90, "arms": "wave", "say": ["Flags! I have every flag. If you do not see your flag, wait an hour.", "Everybody is welcome here. Except the parking officer.", "Somebody asked if the crosswalk works in winter. It works in every season, darling. It is a crosswalk."]},
+   {"id": "couple1", "look": "villager1", "at": [812, 300.4], "face": 60, "arms": "hipsy", "say": ["We have been engaged for six years. The venue is still being approved by the city.", "He proposed on this corner. A streetcar bell rang. There is no streetcar here. Nobody knows."]},
+   {"id": "couple2", "look": "villager2", "at": [812.9, 301.7], "face": 240, "arms": "cup", "say": ["We share a one-bedroom with a man named Trevor. We do not know Trevor.", "I moved here for love. I stayed because moving costs four thousand dollars."]},
+   {"id": "elder", "look": "villager3", "at": [798, 271.5], "face": 100, "arms": "cross", "say": ["I marched on this street when it was a bad idea. Now it has a bank. Two banks. I am not sure who won.", "Every one of these bars used to be a different bar. I was thrown out of all of them. Beautiful years."]}
+  ]
+ },
+ "moon": {
+  "name": "Moon Gate Dumpling House",
+  "waiter": "moonwaiter",
+  "cook": "mooncook",
+  "guests": [
+   {"look": "moonguest1", "at": [-4.6, -0.6, 1.57], "arms": "cup", "say": ["We came at four to beat the line. The line also came at four.", "Do not say “soup dumpling, please.” Point. Nod. Survive."]},
+   {"look": "moonguest2", "at": [-2.6, -0.6, -1.57], "arms": "talk", "say": ["That was my seventh. I have a meeting at two. I have cancelled the meeting."]},
+   {"look": "moonguest3", "at": [4.9, -1.7, 2.6], "arms": "phone", "say": ["I am rating this place one star, so that nobody else comes."]}
+  ],
+  "wait": [
+   "Sit. No, there. No. THERE.",
+   "You ready? You are ready.",
+   "No substitutions. No questions. Tea is free. Do not ask what kind."
+  ],
+  "walls": [
+   "PORK & CHIVE",
+   "SHRIMP",
+   "SOUP (HOT!)",
+   "NAPA, NO MEAT",
+   "PAN FRIED",
+   "OF THE DAY",
+   "CASH ONLY",
+   "NO SHARING"
+  ],
+  "dare": {
+   "name": "The Fifty",
+   "price": 30,
+   "count": 50,
+   "seconds": 30,
+   "prize": 150,
+   "respect": 3,
+   "text": "Fifty dumplings. Thirty seconds. Finish them and they are free, plus $150 and your photo on the wall. Nobody under a photo is smiling.",
+   "how": "Press when the chopsticks are over a dumpling.",
+   "win": ["The wall has your photo", "A waiter nodded. In this room, that is a parade."],
+   "lose": ["You ate %n", "The table next to you is finishing your plate. They are not asking."]
+  }
+ },
+ "pub": {
+  "name": "The Spare Room",
+  "keep": "pubkeep",
+  "host": "trivia",
+  "guests": [
+   {"look": "villager1", "at": [-3.4, 2.6, 0.8], "arms": "cup", "say": ["It is called The Spare Room because nobody in this city has one.", "The pool table is level. The floor is not. So the pool table is not."]},
+   {"look": "pubguest1", "at": [4.8, 2.2, -1.2], "arms": "cross", "say": ["I once won trivia four weeks in a row. My team was called “Quiz in My Pants.” We were asked to change it.", "They raised the rent. So they raised the beer. So I raised my voice."]},
+   {"look": "pubguest2", "at": [-0.9, -0.9, 3.14], "arms": "phone", "say": ["Best bar on Church Street. Do not write that down."]}
+  ],
+  "says": [
+   "What can I get you? The fries are a side. The gossip is free.",
+   "We have twelve taps and eleven of them are on.",
+   "Last week a landlord came in and asked who owned the building. We all pointed at each other."
+  ],
+  "drinks": [
+   {"name": "Soda and lime", "price": 4, "health": 8, "about": "The designated driver is the only hero in this room.", "say": ["Cold. Bubbly. Legally excellent."]},
+   {"name": "Pint of Queen’s Amber", "price": 9, "strong": 25, "about": "Brewed three blocks away by a man named Gary.", "say": ["You can taste Gary’s effort."]},
+   {"name": "Loaded fries", "price": 13, "health": 45, "about": "Loaded with what? With love. And cheese. Mostly cheese.", "say": ["Seven strangers became your friends. The fries are gone. So are they."]},
+   {"name": "The Subletter", "price": 16, "strong": 60, "about": "Three shots who have never met, sharing one glass.", "say": ["It moved in, it made noise, and it left a stain."]}
+  ],
+  "trivia": {
+   "name": "Pub trivia",
+   "fee": 10,
+   "prize": 120,
+   "respect": 2,
+   "need": 4,
+   "ask": 5,
+   "intro": "Five questions. Get four and you win $120. No phones. We can see your phone.",
+   "right": ["Correct! I am as surprised as you.", "Yes! Give this person a chair.", "Correct. My ex got that wrong."],
+   "wrong": ["No. But you said it with your whole chest.", "Wrong! Gary knew that one. GARY.", "No. Security! We do not have security. Never mind."],
+   "win": ["Trivia champion", "Your prize is $120 and a plant that is already dead."],
+   "lose": ["Not tonight", "You leave with your dignity. Check your pockets, actually."],
+   "list": [{"q": "What is the biggest reason a Toronto train is late?", "a": ["Another train", "A signal problem", "All of the above, today"], "ok": 2}, {"q": "How many seasons are there in Toronto?", "a": ["Four", "Two: winter and construction", "One, but it argues"], "ok": 1}, {"q": "A sign says “Luxury one-bedroom.” What is missing?", "a": ["The bedroom", "The luxury", "The one"], "ok": 0}, {"q": "What is a double-double?", "a": ["A basketball thing", "Two cream, two sugar", "Rent, after renewal"], "ok": 1}, {"q": "How do you say “I am very angry” in Canadian?", "a": ["“Sorry?”", "“How DARE you”", "“Interesting.”"], "ok": 0}, {"q": "Which animal really runs this city?", "a": ["The beaver", "The raccoon", "The goose, at the lake"], "ok": 1}, {"q": "What does “steps from the subway” mean?", "a": ["Ten steps", "A thousand steps", "They did not say how many"], "ok": 2}, {"q": "What did the landlord fix this year?", "a": ["The heat", "The leak", "The price"], "ok": 2}, {"q": "What is the penalty for a parking ticket you ignore?", "a": ["Another ticket", "Jail", "Your car learns a new address"], "ok": 2}, {"q": "What does a celebrity say when they land at Pearson?", "a": ["“Where is my bag?”", "“I love Toronto”", "“Is this the line?” It is always the line"], "ok": 1}, {"q": "How long does a condo take to build?", "a": ["Two years", "Ten years", "It is COMING SOON"], "ok": 2}, {"q": "Someone holds the door for you from forty metres away. You must...", "a": ["Walk normally", "Jog, and apologize", "Use another door"], "ok": 1}]
+  }
+ },
+ "court": {
+  "name": "Sequin Court",
+  "cover": 15,
+  "keep": "courtbar",
+  "usher": "bailiff",
+  "closed": "A sign: COURT IS NOT IN SESSION. DOORS AT 7. SHOW FROM 9 TO 2. BRING LOONIES.",
+  "early": "The first show is at 9. Until then the stage is being argued about.",
+  "says": [
+   "You want a drink, or a verdict?",
+   "Tip the queens, darling. They have rent too. They have THREE rents.",
+   "The cocktail is purple because the lights are purple. It is water. It is $11."
+  ],
+  "drinks": [
+   {"name": "Purple water", "price": 11, "health": 10, "about": "It is the lights.", "say": ["It is water. You feel fabulous anyway."]},
+   {"name": "Contempt of Court", "price": 17, "strong": 45, "about": "Pink, rude and gone before you can object.", "say": ["Objection! Overruled. You are a bit wobbly."]},
+   {"name": "Bail", "price": 24, "strong": 70, "about": "You will need somebody else to pay it.", "say": ["The gavel is echoing. Nobody is holding the gavel."]}
+  ],
+  "queens": [
+   {"look": "queen1", "name": "Gardina Expressway", "song": "Six Lanes of Love", "lines": ["I am Gardina Expressway! I am old, I am falling apart, and you will ALL still ride me to work.", "The city said they would fix me by 2020. Honey. HONEY.", "If your date is late, he is not cheating. He is on ME."]},
+   {"look": "queen2", "name": "Anita Deposit", "song": "First and Last", "lines": ["I am Anita Deposit. I need the first month, the last month, and a photo of your soul.", "My landlord came to the show. He clapped. Then he charged me for the noise.", "I pay two thousand dollars for a room with a window. The window looks at another window."]},
+   {"look": "queen3", "name": "Miss Appropriation", "song": "Expense Account", "lines": ["Miss Appropriation! I worked at City Hall. Do NOT ask where the money is. You are looking at it.", "These sequins? Eleven thousand of them. All of them billed to a bridge.", "The police stopped me tonight. They asked, “Do you know how fast you were going?” I said: in THESE heels?"]}
+  ],
+  "guests": [
+   {"look": "villager2", "at": [-5.4, 3.6, 2.4], "arms": "cup", "say": ["I have seen this show forty times. I cry at the traffic one.", "Sit near the front if you want to be in the show. Sit at the back if you want to be in the show later."]},
+   {"look": "villager3", "at": [5.2, 3.4, -2.4], "arms": "cross", "say": ["In my day we did this with one light bulb and a borrowed dress. The jokes were the same."]},
+   {"look": "clubber2", "at": [3.2, 1.4, 3.14], "arms": "up", "say": ["YES! YES! ... Sorry. YES!"]},
+   {"look": "clubber6", "at": [-3.2, 1.4, 3.14], "arms": "wave", "say": ["She looked at me. She looked AT me. I live here now."]},
+   {"look": "flagvend", "at": [-6.8, 0.6, 2], "arms": "phone", "say": ["My flags are outside. My heart is in here."]}
+  ],
+  "tip": {
+   "price": 20,
+   "respect": 1,
+   "most": 3,
+   "say": ["She caught it without looking. That is thirty years of training.", "“Is this a TWENTY? Marry me. Bring the other nineteen.”", "The bill went into the crown. The crown is a bank now."]
+  },
+  "stage": {
+   "ask": "Get on the stage",
+   "title": "“You. With the hair. UP.”",
+   "text": "%q points at you with a gavel. The whole room turns around. There is no way out of this except dancing.",
+   "yes": "All rise",
+   "no": "Hide behind a menu",
+   "after": ["“The court finds you... GUILTY of trying. Give it up for him!”", "“He came here with nothing. Look at him now. Still nothing! But he MOVED!”"]
+  },
+  "music": {
+   "id": "court",
+   "name": "Sequin Court",
+   "night": "ALL RISE",
+   "dj": "DJ",
+   "color": "#d8309a",
+   "gain": 1,
+   "lines": ["The queen will see you now."],
+   "songs": [{"name": "Six Lanes of Love", "bpm": 118, "root": 45, "scale": [0, 2, 3, 5, 7, 8, 10], "kit": "house", "low": "x...x...x...x...", "high": "....x.......x...", "hat": "..x...x...x...x.", "voice": "saw", "lead": ["7...9.b...9.7...", "e...c.b...9.b...", "7...9.b...c.e...", "g.f.e...c.b.9..."], "bass": ["0.7.0.7.0.7.0.7.", "5.c.5.c.5.c.5.c.", "3.a.3.a.3.a.3.a.", "4.b.4.b.4.b.4.b."], "bars": 32}, {"name": "First and Last", "bpm": 122, "root": 43, "scale": [0, 2, 4, 5, 7, 9, 11], "kit": "house", "low": "x...x...x...x...", "high": "....x.......x..x", "hat": "x.x.x.x.x.x.x.x.", "voice": "piano", "lead": ["7.7.b...9.7.9...", "b.b.e...c.b.9...", "9.9.c...b.9.7...", "8.8.b...9.8.6..."], "bass": ["0..0..7.0..0..7.", "2..2..9.2..2..9.", "5..5..c.5..5..c.", "4..4..b.4..4..b."], "bars": 32}, {"name": "Expense Account", "bpm": 112, "root": 41, "scale": [0, 2, 3, 5, 7, 8, 11], "kit": "house", "low": "x...x...x..x....", "high": "....x.......x...", "hat": "..x.x.x...x.x.x.", "voice": "saw", "lead": ["7.....b.a.b.....", "7.....b.c.b.a...", "e.....c.b.c.....", "b.a.9.8.7......."], "bass": ["0.0...7.0.0...6.", "5.5...c.5.5...b.", "3.3...a.3.3...9.", "4.4...b.4.4...6."], "bars": 32}]
+  }
+ }
+}

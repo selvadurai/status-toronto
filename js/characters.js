@@ -27,6 +27,8 @@
     bob: { line: (a, s) => curve(a, [[0, 0.5], [0.62, 0.4], [0.9, -0.1], [1.1, -0.72], [PI, -0.86]]) - saw(s * a, 15, 0.5) * curve(a, [[0, 0.12], [0.8, 0.06], [PI, 0.07]]), vol: 0.065, flare: 0.13 },
     long: { line: (a, s) => curve(a, [[0, 0.7], [0.5, 0.5], [0.9, 0.08], [1.15, -0.5], [1.5, -0.8], [PI, -0.95]]) - (s > 0 ? 0 : 0.1) * Math.max(0, 1 - a), vol: 0.07, flare: 0.1, tail: 1 },
     bun: { line: (a) => curve(a, [[0, 0.68], [0.8, 0.52], [1.15, 0.12], [1.5, 0.05], [1.9, -0.1], [PI, -0.4]]), vol: 0.05, bun: 1 },
+    beehive: { line: (a, s) => curve(a, [[0, 0.72], [0.5, 0.56], [0.9, 0.14], [1.15, -0.3], [1.5, -0.5], [PI, -0.6]]), vol: 0.09, hive: 1 },
+    diva: { line: (a, s) => curve(a, [[0, 0.7], [0.5, 0.5], [0.85, 0.06], [1.1, -0.6], [1.5, -0.9], [PI, -1]]), vol: 0.13, flare: 0.2, tail: 1, waves: 1 },
     braid: { line: (a) => curve(a, [[0, 0.7], [0.7, 0.5], [1.1, 0.08], [1.5, -0.1], [1.9, -0.3], [PI, -0.6]]), vol: 0.055, braid: 1 },
   };
   const hairParts = (H, style, color, add, lo) => {
@@ -43,6 +45,8 @@
     }
     if (S.curls) { const r = ST.seeded(9); for (let i = 0; i < (lo ? 26 : 44); i++) { const az = r() * 2 * PI - PI, el = lerp(S.line(Math.abs(az), 1), 1.5, Math.pow(r(), 1.3)); add(G.blob(1, 1), color, { p: headPoint(H, az, el, 0.03), s: 0.085 + r() * 0.03, top: light, ol: 0.7 }); } }
     if (S.bun) add(G.blob(1, 2), color, { p: [0, H.ry * 0.75, -H.rz * 1.05], s: 0.15, top: light });
+    if (S.hive) [1.14, 1.2, 1.16, 1.02, 0.76].forEach((w, i) => add(G.ball(1, 16, 10), color, { p: [0, H.ry * (0.72 + i * 0.34), -H.rz * (0.2 + i * 0.04)], s: [H.rx * w, 0.13, H.rz * w * 0.96], top: light, ol: 0.8 })); // wigs with a building permit
+    if (S.waves) { for (const s of [-1, 1]) for (let i = 0; i < 6; i++) add(G.blob(1, 1), color, { p: [s * H.rx * (1.06 + (i % 2) * 0.16), H.ry * (0.5 - i * 0.42), -H.rz * (0.1 + (i % 3) * 0.16)], s: 0.15 + (i % 2) * 0.03, top: light, ol: 0.7 }); for (let i = 0; i < 5; i++) add(G.blob(1, 1), color, { p: [(i - 2) * 0.13, H.ry * (1.1 - Math.abs(i - 2) * 0.08), -0.02 - (i % 2) * 0.08], s: 0.16, top: light, ol: 0.7 }); }
     if (S.tail) add(G.ball(1, 14, 10), color, { p: [0, -H.ry * 0.95, -H.rz * 0.62], s: [H.rx * 0.95, 0.34, 0.17], top: light });
     if (S.braid) for (let i = 0; i < 6; i++) add(G.blob(1, 1), color, { p: [(i % 2 ? 0.02 : -0.02), -H.ry * 0.55 - i * 0.12, -H.rz * 1.0 - 0.03 + i * 0.015], s: [0.095 - i * 0.007, 0.09, 0.08 - i * 0.006], top: light, ol: 0.8 });
   };

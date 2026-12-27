@@ -217,6 +217,14 @@
   ],
 
   "places": [
+    {"id": "chinagate", "name": "Chinatown", "icon": "star", "at": [383, 230.4], "district": "downtown", "build": "chinatown", "about": "Gate, lanterns, market, bakery, dumplings"},
+    {"id": "moon", "room": "moon", "name": "Moon Gate Dumplings", "icon": "food", "at": [385.4, 239.1], "district": "downtown", "build": "none", "hours": [10, 26], "about": "Dumplings. Sit where you are told"},
+    {"id": "lucky8", "name": "Lucky 8 Market", "icon": "shop", "at": [385.4, 231.7], "district": "downtown", "build": "none", "hours": [7, 23], "about": "Fruit, fish and opinions"},
+    {"id": "bunrise", "name": "The Bun Also Rises", "icon": "food", "at": [380.6, 236.4], "district": "downtown", "build": "none", "hours": [6, 21], "about": "Bakery: egg tarts and pineapple buns"},
+    {"id": "rainbow", "name": "The Village", "icon": "star", "at": [461, 234.8], "district": "downtown", "build": "village", "about": "Rainbow crosswalks, a cafe and two bars"},
+    {"id": "flatwhite", "name": "Flat White Lies", "icon": "food", "at": [459.2, 239.4], "district": "downtown", "build": "none", "hours": [6, 24], "about": "Cafe with outlets"},
+    {"id": "spareroom", "name": "The Spare Room", "icon": "note", "at": [462.8, 231.6], "district": "downtown", "build": "none", "hours": [11, 26], "about": "Pub with trivia"},
+    {"id": "sequin", "name": "Sequin Court", "icon": "note", "at": [459.2, 232], "district": "downtown", "build": "none", "hours": [19, 26.5], "about": "Drag show, 9 to 2"},
     {"id": "beach", "name": "Eastside Beach", "icon": "park", "at": [470.0, 301.2], "yaw": 0, "district": "downtown", "build": "beach", "about": "Sand, sun, volleyball, a nine dollar scoop. In summer"},
     {"id": "festival", "name": "Taste of Everything", "icon": "food", "at": [385.0, 300.6], "yaw": 0, "district": "downtown", "build": "festival", "about": "Eight stalls, one band, a samosa contest. In summer"},
     {"id": "patioH", "name": "The Late Gull patio", "icon": "food", "at": [440.0, 302.2], "yaw": 180, "district": "downtown", "build": "patio", "about": "Harbour view, until a yacht parks. In summer"},

@@ -1,6 +1,13 @@
 {
  "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
  "goods": {
+    "pinebun": {"name": "Pineapple bun", "price": 3, "health": 18, "about": "Contains no pineapple. It has never contained pineapple."},
+    "eggtart": {"name": "Egg tart, still hot", "price": 3, "health": 16, "fuel": 60, "about": "You will burn your mouth. You will do it again."},
+    "porkbun": {"name": "BBQ pork bun", "price": 4, "health": 25, "about": "A small warm pillow with a secret."},
+    "mooncake": {"name": "Moon cake in a tin", "price": 38, "health": 60, "about": "It is dense. Light also bends around it."},
+    "durian": {"name": "Durian", "price": 22, "health": 40, "about": "You ate it. Everybody knows you ate it. Brampton knows."},
+    "lychee": {"name": "Bag of lychees", "price": 9, "health": 25, "about": "Nature’s bubble tea."},
+    "tealeaf": {"name": "Chrysanthemum tea box", "price": 2, "health": 10, "fuel": 40, "about": "A juice box for people with a mortgage."},
   "fudgemaple": {"name": "Maple fudge, one kilo", "price": 18, "health": 35, "about": "Your dentist just felt something."},
   "fudgeplain": {"name": "Plain fudge", "price": 14, "health": 30, "about": "For people who also order plain pizza."},
   "fudgepoutine": {"name": "Poutine fudge", "price": 20, "health": 45, "about": "Why. (It is very good.)"},
@@ -24,6 +31,8 @@
   "nobeer": {"name": "Zero percent beer", "price": 5, "health": 5, "about": "All of the shame, none of the fun."}
  },
  "eat": {
+    "moon": {"title": "Moon Gate Dumplings", "says": ["Eat now. Talk later.", "You finished? You are not finished.", "Dip. Do not swim.", "More tea. You did not ask. It is already poured."], "save": true, "menu": [{"name": "Soup dumplings, eight", "price": 14, "health": 45, "tough": 90, "about": "There is a lake inside each one. A very hot lake."}, {"name": "Pork and chive, twelve", "price": 13, "health": 50, "about": "Your next three conversations will be short."}, {"name": "Shrimp dumplings, a small tower", "price": 16, "health": 40, "fuel": 120, "about": "So thin you can see your future through the skin. It is another dumpling."}, {"name": "Cucumber, smashed", "price": 7, "health": 15, "about": "What did it do?"}]},
+    "flatwhite": {"title": "Flat White Lies", "says": ["Name for the cup? I will spell it wrong with love.", "The wifi password is a compliment. Give me one.", "Oat, soy, almond, or emotional?", "The table by the outlet is taken. It has been taken since March."], "save": true, "menu": [{"name": "Flat white", "price": 6, "health": 8, "fuel": 150, "about": "It is a small latte that went to theatre school."}, {"name": "Rainbow bagel", "price": 7, "health": 25, "about": "Tastes like bagel. Looks like June."}, {"name": "Breakup brownie", "price": 5, "health": 20, "tough": 60, "about": "You will be fine. Have a second one."}]},
   "wings": {"title": "Big Earl's Wings", "says": ["Hot, medium, or 'my lawyer will call'?", "Ranch? Out. Get OUT.", "Napkins are a dollar. You will pay it."], "save": true, "menu": [{"name": "Ten wings, medium", "price": 14, "health": 40, "tough": 90, "about": "Medium here is a medical term."}, {"name": "Fifty wings, Earl's own", "price": 48, "health": 100, "tough": 200, "about": "You will hurt less, because you will feel nothing."}, {"name": "Beef on a weird bun", "price": 11, "health": 30, "about": "It is a local thing. Do not ask. Do agree."}]},
   "waffle": {"title": "Waffle Situation", "says": ["Sit anywhere. Not there.", "We have been open since 1974. In a row.", "Somebody fought here an hour ago. He won. He is the cook."], "save": true, "menu": [{"name": "A waffle", "price": 6, "health": 30, "about": "Round, warm, legal."}, {"name": "Waffle with everything", "price": 13, "health": 60, "tough": 60, "about": "Everything includes a second waffle."}, {"name": "Bottomless coffee", "price": 3, "health": 10, "fuel": 120, "about": "They keep pouring. Nobody has ever said when."}]},
   "qcpoutine": {"title": "Poutine Economics", "says": ["Supply is fries. Demand is you.", "The curds squeak. That is the dividend."], "menu": [{"name": "Regular poutine", "price": 9, "health": 30, "tough": 60, "about": "Fries, gravy, cheese, silence."}, {"name": "Butter chicken poutine", "price": 14, "health": 50, "tough": 60, "about": "Multiculturalism, in a bowl, at last."}]},
@@ -51,6 +60,8 @@
   "grounds": {"title": "Grounds for Divorce", "says": ["Oat, soy, almond, or silence?", "Your name for the cup? ... I will write Pancake."], "menu": [{"name": "Flat white", "price": 8, "health": 20, "about": "The foam has a leaf. The leaf has opinions."}, {"name": "Cold brew, 20 hours", "price": 9, "health": 25, "about": "Your heart is typing."}]}
  },
  "eats": {
+    "flatwhite": "flatwhite",
+    "moon": "moon",
   "wingsBF": "wings",
   "waffleNY": "waffle",
   "qcpoutine": "qcpoutine",
@@ -87,6 +98,7 @@
   "ygcoffee": "grounds"
  },
  "counters": {
+    "bunrise": {"says": "Take a tray. Take tongs. Click the tongs twice. It is the law.", "sells": ["goods:pinebun", "goods:eggtart", "goods:porkbun", "goods:mooncake"]},
   "fudgeN": {"says": "Free sample? It is one sample. We remember faces.", "sells": ["goods:fudgemaple", "goods:fudgeplain", "goods:fudgepoutine", "goods:choco"]},
   "mapleN": {"says": "Everything is maple. The magnets are maple. I am maple.", "sells": ["goods:maple", "goods:magnet", "goods:snowglobe", "goods:perfume", "outfit:summer"]},
   "libertyBF": {"says": "Welcome! Milk on the left, everything else on the right. Do you have ID? For the milk.", "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:hunting_rifle", "ammo:hunting_rifle", "goods:chips", "goods:helmet"]},
@@ -97,6 +109,7 @@
   "styleY": {"says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"]}
  },
  "inside": {
+    "lucky8": {"clerk": "marketclerk", "goods": "sacks8", "sells": ["durian", "lychee", "tealeaf", "chips", "energy", "maple"], "rob": {"cash": [300, 700], "cams": 2, "fight": 0.3, "alarm": 0.2, "stars": 2}},
   "petroNY": {"clerk": "clerk2", "sells": ["chips", "jerky", "coffee", "energy", "mask"], "rob": {"cash": [1200, 2200], "cams": 3, "fight": 0.4, "alarm": 0.3, "stars": 3}},
   "martBF": {"clerk": "clerk1", "sells": ["chips", "jerky", "coffee", "energy", "mask"], "rob": {"cash": [1200, 2400], "cams": 3, "fight": 0.4, "alarm": 0.3, "stars": 3}},
   "petroB": {"clerk": "clerk1", "sells": ["chips", "jerky", "coffee", "energy", "mask", "ticket"], "rob": {"cash": [800, 1500], "cams": 3, "fight": 0.1, "alarm": 0.3, "stars": 2}},
