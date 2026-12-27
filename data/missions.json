@@ -13,6 +13,7 @@
       "start": "arrivals.door",
       "auto": true,
       "next": "m02",
+      "after": {"toasts": [[5, "You can roam now. The train to Union is up the road, and Queen Centre and The 6 Tower are downtown. Or follow the marker.", 9]]},
       "steps": [
         {"do": "world", "hour": 17.6, "weather": "flurries"},
         {"do": "outfit", "id": "student"},
@@ -57,7 +58,7 @@
       "giver": "cousin",
       "stand": [-1088.5, -262.4, -0.9],
       "ask": "Talk to your cousin",
-      "after": {"toasts": [[4.6, "Go online in the Rydr app whenever you need money.", 6]], "texts": [["Institute of Excellence", "Dear MR PANKAGE. Your tuition is late. Please come to the campus. It is above the phone repair shop."]]},
+      "after": {"toasts": [[4.6, "Go online in the Rydr app whenever you need money.", 6], [12, "Queen Centre, The 6 Tower and the trains are open. Look for them on your map.", 8]], "texts": [["Institute of Excellence", "Dear MR PANKAGE. Your tuition is late. Please come to the campus. It is above the phone repair shop."]]},
       "steps": [
         {"do": "world", "weather": "flurries", "from": 8.5, "to": 15.5, "hour": 9.2},
         {"do": "check", "player": [-1090.6, -261, 2.2], "cast": [["cousin", "cousin", -1088.5, -262.4, -0.9]], "cars": [["cousin", "cousin", -1088, -268.2, 1.5708]]},

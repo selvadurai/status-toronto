@@ -1,5 +1,30 @@
 # Progress
 
+## Added on request: trains, Queen Centre and The 6 Tower
+
+All of this is open from the start of the game, as soon as Mission 1 is done. It was planned for later milestones.
+
+- **WENT train** between Brampton station (Main Street) and Union. $9, or step over the gate and hope the inspector is asleep. It really arrives, waits and leaves. The ride takes about 40 seconds with the scenery going past, or sleep through it.
+- **The subway (TTS)** with nine stops. $3.35. The ride itself is a quick cut. Stops in areas that are still closed say which mission opens them.
+- **Transit map** in the phone, at the stations and in Union.
+- **Queen Centre** (downtown, Queen Street): clothes, a barber (haircut and beard, kept in every outfit), a jeweller, a phone shop (case colours, headphones), an arcade with a small game called STATUS '87, a food court with a free sample, a fountain, and a guard on two wheels. Hit people there and you are out until tomorrow.
+- **The 6 Tower**: a lift to an open deck 176 metres up, a glass ledge, four telescopes, a few visitors. First ride free, then $15. It puts downtown on your map. The view is the real city, not a picture.
+- Trains, the mall and the tower are closed while you are in a mission or wanted by the police.
+
+| Code | What it does |
+|---|---|
+| `gotrain` or `train` | Free pass for every train and subway, and takes you to Brampton station |
+| `ttc` or `subway` | The same pass, and takes you to St George station |
+| `union` | Takes you to Union |
+| `queencentre` or `mall` | Takes you to Queen Centre |
+| `cntower` or `tower` | Takes you to The 6 Tower |
+
+These use your last game. During a mission they offer to leave it. During Mission 1, which cannot be left, they offer a second game in an empty slot.
+
+Left out: the Niagara train stop (Milestone 6), riding the streetcar, a subway carriage you can walk in, the tower's edge walk, restaurant and base jump, and the inside of the other malls (Milestone 7).
+
+Files: `js/train.js`, `js/transit.js`, `js/mall.js`, `js/tower.js`, with words and prices in `data/transit.json`, `data/malls.json`, `data/tower.json`.
+
 ## Milestone 4: Act 2, part 2
 
 Status: finished, waiting for feedback. Next up is Milestone 5 (the road south: QEW towns, boats, bikes, Missions 22 to 26).
@@ -37,7 +62,7 @@ The codes live in `data/codes.json`. When a milestone is finished, add the next 
 - Difficulty is a guess until people play it. The parts to watch: the escape in Mission 17, the million views in Mission 18, the three waves in Mission 20 and the way out in Mission 21.
 - Computer drivers sometimes bunch up at busy lights, and on the 401 on purpose.
 - Flower City's visits to your house only happen while the game runs with a tenant in the basement.
-- The sheet that holds the city's signs is almost full (4,072 of 4,096 rows). Milestone 5 needs a second sheet, the way rooms already have their own.
+- The city's signs are now on two sheets (about 2,400 of 3,072 rows used on each), so there is room for Milestone 5.
 
 ### Left out of this milestone
 - Vaughan. Selling things on the street, street races and taking over crew areas. Inside the malls. Dirt bikes and sport bikes (they come with Milestone 5).

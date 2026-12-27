@@ -9,7 +9,7 @@
     "board": "Board the train to %s", "sleep": "Sleep until %s", "arrive": "%s",
     "arrived": ["Only eleven minutes late. A record.", "You are here. So is everyone else.", "Please take your things. Someone will."],
     "stops": { "wentB": "Brampton", "union": "Union" },
-    "talk": [[0.06, "Doors closing. Please stop holding the doors, Brayden."], [0.24, "This is the quiet car. That means you, sir."], [0.42, "We are stopped for a signal problem. The signal is fine. We are the problem."], [0.58, "Thank you for your patience. We did not ask, but we took it."], [0.78, "Next stop: %s. Please collect your bags, your kids and your dignity."]],
+    "talk": [[0.06, "Doors closing. Please stop holding the doors, Brayden."], [0.24, "This is the quiet car. That means you, sir."], [0.42, "We are stopped for a signal problem. The signal is fine. We are the problem."], [0.58, "Thank you for your patience. We did not ask, but we took it."], [0.78, "Next stop: %s. Please collect your bags, your cousin and your dignity."]],
     "inspector": { "title": "Fare inspector", "who": "officer", "says": "Proof of payment, please. A sad face is not proof of payment.", "acts": [["Pay the fine", "pay"], ["“I am new here.”", "new"], ["Pretend to be asleep", "asleep"]], "ok": "“Nine years on this job and nobody has ever stayed asleep that badly. Go on.”", "okay": "“Welcome to Canada. Next time, tap.”", "no": "“Everyone is new here.” Fine: %s.", "paid": "Fine paid: %s. The receipt is longer than the train." }
   },
   "tts": {
