@@ -90,7 +90,7 @@
       for (const i of [-3, 3]) this.parking.push({ x: p.x + i * 3, z: p.z + 12.5, yaw: PI, type: 'police' });
     }
     hospital(p, id) {
-      const down = p.district === 'downtown', ry = down ? 0 : PI / 2 * 0, W = down ? 30 : 28, D = 18, H = down ? 22 : 13; this.take(p.x, p.z + 3, W + 4, D + 8); this.door(id, p.x, p.z, ry, D / 2 + 3);
+      const down = p.district === 'downtown', ry = down ? 0 : PI / 2 * 0, W = down ? 30 : 28, D = 18, H = down ? 22 : 13; this.take(p.x, p.z + 3, W + 4, D + 8); this.door(id, p.x, p.z, ry, D / 2 + 3); this.padAt(p.x, p.z + 12.4, 0, 16, 7.6, 0x8b8a90, 0.7);
       this.add(p.x, p.z, ry, (k) => { k.rbox(0, 0, 0, W, H, D, 1.6, 0xe9e6dc, { win: [1, 2.8, 3.4] }); k.rbox(0, H - 0.2, 0, W + 0.5, 0.7, D + 0.5, 1.8, 0xc9302c); k.box(-W / 2 + 4, H, 2, 5, 5, 1, 0xf7f2e4); k.sign('H', -W / 2 + 4, H + 2.5, 2.53, 4.6, 4.6, { bg: '#c9302c', fg: '#ffffff', edge: '#ffffff', size: 0.95 }); this.solid(k, 0, 0, W, D, H); }, (k) => { const z = D / 2; k.box(0, 3.4, z + 2.2, 12, 0.6, 5, 0xc9302c); for (const x of [-1, 1]) { k.cyl(x * 5.4, 0, z + 4.2, 0.18, 0.18, 3.4, 0xf7f2e4); this.post(k, x * 5.4, z + 4.2, 0.2); } k.sign('EMERGENCY\nWait: yes', 0, 5.2, z + 0.05, 9, 2, { bg: '#c9302c', fg: '#ffffff', edge: '#c9302c' }); k.box(0, 0.05, z, 5, 3, 0.2, 0xbfe0ea, { win: [5, 1.25, 3] }); });
     }
     plaza(p, id) {

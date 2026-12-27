@@ -15,6 +15,8 @@ Status: finished, waiting for feedback. Next up is Milestone 4 (Act 2, part 2: S
 - **Two sellers:** the Trunk Guy at Permit Road parking after 10 pm (from Mission 13), and the mop closet at Second Chance Auto (from Mission 8, closed every fifth day).
 - **Phone:** Ree (sealed boxes to deliver) and Rocky (raps at you) are in Contacts.
 - **Radio:** new spring lines and news about the missions, as text only.
+- **Leave the mission** is now a button in the pause menu. The mission waits for you.
+- Cars you walk away from are towed once you are far away. The newest three stay.
 
 ### Milestone codes
 Open **Codes** on the title screen or in the pause menu and type one. It starts in an empty save slot, or asks which one to replace.
