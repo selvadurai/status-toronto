@@ -1,5 +1,5 @@
 {
- "_about": "Wonderland North in Vaughan. stalls: a game from data/fun.json, or food (heal). people: who works there and what they say, at is [across, down, which way in quarter turns] in metres. prizes in bumper: hits needed. Rides are in data/rides.json.",
+ "_about": "Wonderland North in Vaughan. stalls: a game from data/fun.json, or food (heal). people: who works there and what they say, at is [across, down, which way in quarter turns] in metres. prizes in bumper: hits needed. rows: lineups: [from, to, which way people face in degrees, how many people, sign at the end]. Rides are in data/rides.json.",
  "tag": "Everything is a ride. Some of it moves.",
  "mountain": "WONDER MOUNTAIN\nPlease stop licking it",
  "goose": "IN MEMORY OF THE GOOSE\nWHO ASKED TO SEE THE MANAGER",
@@ -43,9 +43,28 @@
   {"look": "greeter", "at": [-46, -455.4, 0], "pose": "point", "verb": "Talk", "say": ["The Rent goes up forty-six metres. Landlords say it could go higher.", "If your phone falls out, it belongs to the squirrels.", "Row one is for people with nothing left to lose."]},
   {"look": "student", "at": [72, -455.8, 0], "pose": "phone", "verb": "Talk", "say": ["I have been in this line since second year.", "They told me it's a loop. They were not joking.", "At the end they ask you to start again."]},
   {"look": "clerk3", "at": [-36, -436.8, 2], "pose": "hipsy", "verb": "Talk", "say": ["Fixed or variable? Trick question. The seat belt is fixed.", "Everybody looks at the view. Then there is no view.", "My cousin has been up there since 2022."]},
-  {"look": "student", "at": [14.6, -431, -1], "pose": "cup", "verb": "Talk", "say": ["I came for the lemonade. I stayed because of the price.", "I have been on nothing. I like to hold the bags.", "I am a bag person. Every family has one."]}
- ],
- "stores": [
+  {"look": "student", "at": [14.6, -431, -1], "pose": "cup", "verb": "Talk", "say": ["I came for the lemonade. I stayed because of the price.", "I have been on nothing. I like to hold the bags.", "I am a bag person. Every family has one."]},
+    {"look": "balloonman", "at": [-62, -446, 1], "pose": "wave", "verb": "Talk", "say": ["Balloons, twelve dollars. The string is extra. The string is always extra.", "I started with four hundred balloons. I weigh less in the mornings.", "That one is not for sale. That one is in charge."]},
+    {"look": "beaverbev", "at": [16.6, -449, -1], "pose": "wave", "bounce": 1, "verb": "Hug the beaver", "call": "CHOMP!", "say": ["I am Beaver Bev. I built this place. With my teeth.", "Monty and I are not speaking. He knows what he did to the dam.", "I have hugged nine thousand people today. Two of them were on purpose."]},
+    {"look": "parkguard", "at": [-6.8, -388.6, 0], "pose": "cross", "verb": "Talk", "say": ["No outside food, no outside water, no outside opinions.", "The lineup for the washroom starts at the lineup for the lemonade.", "It is a full day today. Yesterday was also a full day. Tomorrow we open the second gate, on paper."]},
+    {"look": "fun7", "at": [-150, -440.9, 2], "pose": "facepalm", "verb": "Talk", "say": ["I sat in the front of the log. My brother-in-law said the front stays dry.", "My phone is in a bag of rice. The rice was fourteen dollars.", "I am not crying. That is the log."]},
+    {"look": "fun1", "at": [7.2, -397.4, -1], "pose": "hold", "verb": "Talk", "say": ["Three hundred dollars I spent to win her. Her name is Denise.", "Denise needs her own seat on the bus. I paid for it. She is worth it.", "The man said, one more try. He said it forty times."]}
+  ],
+ "rows": [
+    [[-49.4, -456.6], [-49.4, -441.6], 180, 20, "FROM HERE\n2 HOURS"],
+    [[-47.4, -441.6], [-31, -441.6], -90, 20, "FROM HERE\n3 HOURS"],
+    [[69.6, -457], [69.6, -441.6], 180, 20, "FROM HERE\nKEEP HOPING"],
+    [[71.6, -441.6], [88, -441.6], -90, 20, "FROM HERE\nBRING SOUP"],
+    [[-32.4, -433.4], [-32.4, -439.6], 0, 9, "FROM HERE\n40 MINUTES"],
+    [[75.6, -434], [75.6, -440], 0, 9, "FROM HERE\nHALF A SHIFT"],
+    [[-74, -434.6], [-74, -440.4], 0, 9, "FROM HERE\nONE COFFEE"],
+    [[134, -432.6], [134, -440], 0, 11, "FROM HERE\n1 HOUR"],
+    [[-168.4, -442], [-150, -442], -90, 22, "FROM HERE\nYOU ARE DRY"],
+    [[-114, -433], [-114, -440], 0, 10, "FROM HERE\nJUST LIKE\nTHE 401"],
+    [[4.6, -382.4], [4.6, -366], 180, 17, "FROM HERE\nSUMMER"],
+    [[-4.9, -382.4], [-4.9, -366], 180, 17, "FROM HERE\nAUGUST"]
+  ],
+  "stores": [
   [-300, -330, 60, 34, "#8a96a0", "SAUGA SOFA WAREHOUSE\nIn Vaughan", "#24587c", "#ffffff"],
   [-250, -330, 30, 30, "#b7a78c", "TILE EMPIRE\n4,000 beiges", "#7c4522", "#ffe9a8"],
   [-160, -332, 40, 30, "#c4c0b4", "BANQUET HALL 9\nof 61", "#5a1f4a", "#ffd24a"],

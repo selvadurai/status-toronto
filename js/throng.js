@@ -66,7 +66,7 @@
       const b = q.bl, L = b.L, s = (((q.s + this.t * b.pace) % (L * 2)) + L * 2) % (L * 2), up = s < L, u = up ? s : L * 2 - s, row = b.lanes[up ? 0 : 1], i = Math.min(row.length - 2, u | 0), f = u - i, off = row[i] + (row[i + 1] - row[i]) * f, dir = up ? 1 : -1, bend = (row[i + 1] - row[i]) * dir; [q.x, q.z] = b.at(u, off); q.off = off; q.y = b.y; q.dir = dir; q.yaw = Math.atan2(b.dx * dir + b.nx * bend, b.dz * dir + b.nz * bend); const t = Math.min(s, Math.abs(s - L), L * 2 - s); if (t < 0.6) q.yaw += (up === s < L * 0.5 ? 1 : -1) * (0.6 - t) * 1.6;
     }
     clear() { for (const [q, p] of this.real) { this.G.people.remove(p); q.real = null; } this.real.clear(); if (this.group) this.group.visible = false; this.on = false; for (const q of this.slots) { q.run = null; q.gone = 0; } }
-    get here() { const G = this.G, R = this.R, f = G.focus, h = G.world.hour, b = this.box, m = R.near_ || 80; return !G.indoors && !(R.needs && G.save.mission < R.needs) && (R.from <= R.to ? h >= R.from && h < R.to : h >= R.from || h < R.to) && f.x > b[0] - m && f.x < b[2] + m && f.z > b[1] - m && f.z < b[3] + m; }
+    get here() { const G = this.G, R = this.R, f = G.focus, h = G.world.hour, b = this.box, m = R.near_ || 80; return !G.indoors && !(R.park && G.park.closed()) && !(R.needs && G.save.mission < R.needs) && (R.from <= R.to ? h >= R.from && h < R.to : h >= R.from || h < R.to) && f.x > b[0] - m && f.x < b[2] + m && f.z > b[1] - m && f.z < b[3] + m; }
     update(dt) {
       const G = this.G; if (!this.here) { if (this.on) this.clear(); return; } if (this.kinds && this.season !== G.world.season) this.unmake(); if (!this.kinds) this.make(); if (!this.on) { this.on = true; this.group.visible = true; } this.t += dt; uT.value = G.time;
       const R = this.R, q0 = G.q.people, lv = q0 < 8 ? 0 : q0 < 12 ? 1 : 2, reach = R.reach[lv], thick = R.thick[lv] * (G.missions.now ? R.mission : 1), f = G.focus, now = G.time, V = this.vis, eye = G.cam.position; V.length = 0; if ((this.think -= dt) <= 0) { this.think = 0.7; this.holes = Object.keys(G.people.actors).map((k) => G.people.actors[k]).filter((a) => a.pos.x > this.box[0] - 14 && a.pos.x < this.box[2] + 14 && a.pos.z > this.box[1] - 14 && a.pos.z < this.box[3] + 14).map((a) => [a.pos.x, a.pos.z, G.missions.now ? 7 : a.room || 1.1]); }
@@ -102,9 +102,11 @@
     /** a blast: the same, for everybody it reaches */
     blast(x, z, r) { if (!this.on) return; let n = 0; for (const q of this.vis) if (!q.real && !q.hid && Math.hypot(q.x - x, q.z - z) < r && n++ < 8) this.wake(q); }
   }
+  /** the lineups at the theme park: people in twos */
+  const lines = (R, rows) => (R.park ? { ...R, lines: rows.flatMap(([a, b, face, n]) => [-0.36, 0.36].map((o) => { const f = (face * PI) / 180, x = Math.cos(f) * o, z = -Math.sin(f) * o; return { a: [a[0] + x, a[1] + z], b: [b[0] + x, b[1] + z], face, n: Math.round(n / 2), deep: 0.4 }; })) } : R);
   /** every crowded place in the game. Everybody else only talks to this */
   ST.Throng = class {
-    constructor(G) { const C = G.data.crowd, K = C.king; this.list = [{ from: K.from, to: K.to, ...C.throng }, ...C.throngs.map((t) => ({ ...C.throng, roads: null, ...t }))].map((R) => new Area(G, R)); }
+    constructor(G) { const C = G.data.crowd, K = C.king; this.list = [{ from: K.from, to: K.to, ...C.throng }, ...C.throngs.map((t) => ({ ...C.throng, roads: null, ...t }))].map((R) => new Area(G, lines(R, G.data.wonderland.rows))); }
     update(dt) { for (const a of this.list) a.update(dt); }
     clear() { for (const a of this.list) a.clear(); }
     panic(x, z) { for (const a of this.list) a.panic(x, z); }
