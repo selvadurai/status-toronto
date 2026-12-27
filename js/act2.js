@@ -43,7 +43,7 @@
     /** a line about the controls, only when it is first needed */
     async do_tip(s) { this.G.tip(s.id, s.sec || 9); },
     /** the little eye: how close you are to being noticed, from 0 to 1 */
-    eye(k, hot) { const e = $('eye'); if (!e) return; const on = k > 0.02 || hot; if (e.hidden === on) e.hidden = !on; if (on) { e.firstElementChild.style.height = Math.round(clamp(k, 0, 1) * 100) + '%'; e.classList.toggle('hot', k > 0.55 || !!hot); } },
+    eye(k, hot) { const e = $('eye'); if (!e) return; const on = k > 0.02 || !!hot; if (e.hidden === on) e.hidden = !on; if (on) { e.firstElementChild.style.height = Math.round(clamp(k, 0, 1) * 100) + '%'; e.classList.toggle('hot', k > 0.55 || !!hot); } },
     /** a place given as a number pair from the front of somewhere, or in a room */
     rel(s, q) { const G = this.G; if (G.indoors) return G.rooms.spot(q); if (!s.from) return { x: q[0], z: q[1], yaw: q[2] || 0 }; const p = G.map.places[s.from]; return { x: p.x + q[0], z: p.z + q[1], yaw: q[2] || 0 }; },
 
