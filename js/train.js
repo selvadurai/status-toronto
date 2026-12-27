@@ -1,4 +1,4 @@
-/* The WENT train: an engine and two coaches you can walk around in, and the little line it runs on in Brampton. The shapes come from my
+/* The WENT train: an engine and two coaches you can walk around in, and the short lines it runs on. The shapes come from my
    earlier game. The colours, the name and the delays are new. */
 (function () {
   'use strict';
@@ -47,15 +47,17 @@
   /** the whole train on a straight track. at 0 the coaches are at the platform */
   class Train {
     constructor(H) {
-      this.H = H; this.g = new T.Group(); this.doors = 0; this.leaves = []; this.s = H.far; this.v = 0; this.mode = 'away'; this.t = 20; this.want = null; this.g.rotation.y = HALF; this.g.visible = false;
-      OFF.forEach((z, i) => { const c = new T.Group(); c.add(coach(new Kit(), i === 1).build({ ink: ST.mat.ink }), glass()); for (const s of [-1, 1]) for (const d of [-1, 1]) { const l = leaf(s, d); c.add(l.m); if (s > 0) this.leaves.push(l); } c.position.z = z; this.g.add(c); }); const e = engine(); e.position.z = LOCO; this.g.add(e); this.g.position.set(H.x, FLOOR, H.z); this.wall = H.w.box(H.x + 7.6, H.z, 52, 4.5); this.wall.off = true; this.place();
+      this.H = H; this.g = new T.Group(); this.doors = 0; this.leaves = []; this.s = H.far; this.v = 0; this.mode = 'away'; this.t = 20; this.want = null; this.g.visible = false;
+      OFF.forEach((z, i) => { const c = new T.Group(); c.add(coach(new Kit(), i === 1).build({ ink: ST.mat.ink }), glass()); for (const s of [-1, 1]) for (const d of [-1, 1]) { const l = leaf(s, d); c.add(l.m); if (s > 0) this.leaves.push(l); } c.position.z = z; this.g.add(c); }); const e = engine(); e.position.z = LOCO; this.g.add(e); this.walls = {}; this.moveTo(H);
     }
-    place() { this.g.position.x = this.H.x + this.s; this.g.updateMatrixWorld(true); for (const l of this.leaves) l.m.position.z = l.d * 0.97 * this.doors; }
+    /** the same train, at another station */
+    moveTo(H) { if (this.wall) this.wall.off = true; const w = this.H.w, k = `${H.x},${H.z}`; H.w = w; this.H = H; this.dx = Math.cos(H.yaw); this.dz = -Math.sin(H.yaw); this.g.position.set(H.x, FLOOR, H.z); this.g.rotation.y = HALF + H.yaw; this.wall = this.walls[k] = this.walls[k] || w.box(H.x + 7.6 * this.dx, H.z + 7.6 * this.dz, 52, 4.5, H.yaw); this.wall.off = true; this.mode = 'away'; this.s = H.far; this.v = 0; this.t = 6; this.doors = 0; this.held = false; this.g.visible = false; this.place(); }
+    place() { this.g.position.x = this.H.x + this.s * this.dx; this.g.position.z = this.H.z + this.s * this.dz; this.g.updateMatrixWorld(true); for (const l of this.leaves) l.m.position.z = l.d * 0.97 * this.doors; }
     get here() { return this.mode === 'dwell' && this.t > 1.5; }
     call() { if (this.mode === 'dwell') this.t = Math.max(this.t, this.H.hold); else if (this.mode === 'away') this.come(); this.held = true; }
     come() { this.mode = 'in'; this.s = this.H.far; this.v = 30; this.g.visible = true; this.rang = false; }
     update(dt, G) {
-      const S = G.sound, X = this.H.x + this.s, loud = clamp(1.2 - Math.hypot(X - G.focus.x, this.H.z - G.focus.z) / 170, 0, 1) * (G.indoors ? 0 : 1), hear = (k, o) => loud > 0.05 && S.play(k, { v: loud, ...o }); this.t -= dt; const open = this.mode === 'dwell' && this.t > 1.3; this.doors = clamp(this.doors + (open ? 1.3 : -1.1) * dt, 0, 1); this.wall.off = this.mode !== 'dwell';
+      const S = G.sound, X = this.H.x + this.s * this.dx, Z = this.H.z + this.s * this.dz, loud = clamp(1.2 - Math.hypot(X - G.focus.x, Z - G.focus.z) / 170, 0, 1) * (G.indoors ? 0 : 1), hear = (k, o) => loud > 0.05 && S.play(k, { v: loud, ...o }); this.t -= dt; const open = this.mode === 'dwell' && this.t > 1.3; this.doors = clamp(this.doors + (open ? 1.3 : -1.1) * dt, 0, 1); this.wall.off = this.mode !== 'dwell';
       if (this.mode === 'away') { if (this.t <= 0 && Math.hypot(this.H.x - G.focus.x, this.H.z - G.focus.z) < 260 && !G.indoors) this.come(); return; }
       if (this.mode === 'in') { const d = this.s, want = Math.min(31, Math.sqrt(2 * 5.2 * d) + 0.15); this.v = want; this.s = Math.max(0, d - want * dt); if (!this.rang && d < 235) { this.rang = true; hear('trainhorn', { v: loud * 0.6 }); } if (d < 90 && !S.limit('wentbell', 700) && d > 4) hear('bell', { v: loud * 0.5 }); if (this.s < 0.05) { this.s = 0; this.v = 0; this.mode = 'dwell'; this.t = this.held ? this.H.hold : 16; hear('chime'); } }
       else if (this.mode === 'dwell') { if (this.t <= 0 && this.doors <= 0) { this.mode = 'out'; this.v = 0; this.held = false; hear('trainhorn', { v: loud * 0.5 }); if (this.onGone) this.onGone(); } else if (this.t < 1.3 && !this.shutting) { this.shutting = true; hear('chime', { v: loud * 0.7 }); } if (this.t > 1.3) this.shutting = false; }
@@ -64,8 +66,8 @@
     }
     /** nobody gets hit. They get told. */
     shoo(G) {
-      const P = G.player, o = P.car || P, p = o.pos, r = P.car ? P.car.hl : 0.4, front = this.H.x + this.s + (this.mode === 'in' ? -19 - this.v * 0.6 : 35 + this.v * 0.6), back = this.H.x + this.s + (this.mode === 'in' ? 34 : -18), a = Math.min(front, back), b = Math.max(front, back), dz = p.z - this.H.z; if (p.x < a || p.x > b || Math.abs(dz) > 2.5 + r || p.y > 5) return;
-      const s = dz < 0 ? -1 : 1; p.z = this.H.z + s * (2.6 + r); if (o.vel) o.vel.multiplyScalar(0.2); if (!G.sound.limit('shoo', 2500)) { G.sound.play('trainhorn'); G.shake = Math.max(G.shake, 0.3); G.ui.toast(ST.pick(['The train has the right of way. It also has the weight.', 'That was a train.'])); }
+      const P = G.player, o = P.car || P, p = o.pos, r = P.car ? P.car.hl : 0.4, front = this.s + (this.mode === 'in' ? -19 - this.v * 0.6 : 35 + this.v * 0.6), back = this.s + (this.mode === 'in' ? 34 : -18), a = Math.min(front, back), b = Math.max(front, back), x = p.x - this.H.x, z = p.z - this.H.z, u = x * this.dx + z * this.dz, w = -x * this.dz + z * this.dx; if (u < a || u > b || Math.abs(w) > 2.5 + r || p.y > 5) return;
+      const q = (w < 0 ? -1 : 1) * (2.6 + r) - w; p.x -= this.dz * q; p.z += this.dx * q; if (o.vel) o.vel.multiplyScalar(0.2); if (!G.sound.limit('shoo', 2500)) { G.sound.play('trainhorn'); G.shake = Math.max(G.shake, 0.3); G.ui.toast(ST.pick(['The train has the right of way. It also has the weight.', 'That was a train.'])); }
     }
   }
   Object.assign(Train, { SEATS, LEN, HW, DOOR, FLOOR, coach, glass, leaf, engine, TEAL, DARK, CREAM }); ST.Train = Train;
