@@ -1,4 +1,5 @@
-/* Every sound is made in code: engines, snow underfoot, horns, a phone that never stops, and an original winter tune. */
+/* Every sound is made in code: engines, snow underfoot, horns, a phone that never stops, and an original winter tune.
+   There is no background hiss of any kind (wind, rain, road, room). It was here once and it was unpleasant. Do not bring it back. */
 (function () {
   'use strict';
   const ST = window.ST, { clamp } = ST, NOTES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -11,15 +12,13 @@
     F5 . . E5 D5 . C5 . | A4 . C5 . F5 . . . | E5 . D5 . C5 . G4 . | Bb4 . . A4 G4 . . . | D5 . . C5 Bb4 . A4 . | G4 . A4 . C5 . E5 . | D5 . . . A4 . . . | D4 . . . . . . .`);
 
   class Sound {
-    constructor() { this.ctx = null; this.vol = { voices: 0.9, music: 0.55, effects: 0.8 }; this.mood = 'walk'; this.step = 0; this.last = {}; this.amb = {}; this.duck = 0; }
+    constructor() { this.ctx = null; this.vol = { voices: 0.9, music: 0.55, effects: 0.8 }; this.mood = 'walk'; this.step = 0; this.last = {}; this.duck = 0; }
     unlock() {
       if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return; let c; try { c = this.ctx = new A(); } catch (e) { return; }
       const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.connect(c.destination); this.master = c.createGain(); this.master.gain.value = 0.9; this.master.connect(comp);
       const bus = (v) => { const g = c.createGain(); g.gain.value = v; g.connect(this.master); return g; }; this.sfx = bus(0); this.mus = bus(0);
       const n = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noiseBuf = n;
-      const loop = (k, type, f, q) => { const s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = n; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b).connect(g).connect(this.sfx); s.start(0, Math.random()); this.amb[k] = { g, b }; };
-      loop('wind', 'bandpass', 700, 0.5); loop('road', 'lowpass', 260, 0.8); loop('city', 'lowpass', 170, 0.6); loop('room', 'lowpass', 120, 1.4); loop('rain', 'highpass', 1500, 0.4); loop('plane', 'lowpass', 420, 0.5);
       // your engine: two rough waves through a filter
       const g = c.createGain(), f = c.createBiquadFilter(), a = c.createOscillator(), b = c.createOscillator(), b2 = c.createGain(); a.type = 'sawtooth'; b.type = 'square'; b2.gain.value = 0.5; f.type = 'lowpass'; f.frequency.value = 300; f.Q.value = 1.5; g.gain.value = 0; a.connect(f); b.connect(b2).connect(f); f.connect(g).connect(this.sfx); a.start(); b.start(); this.eng = { g, f, a, b };
       this.setVol(); this.next = c.currentTime + 0.1; setInterval(() => this.tick(), 50); c.resume && c.resume().catch(() => {});
@@ -28,7 +27,6 @@
     /** quieter music while a recorded voice is playing */
     hush(on) { if (this.duck === on) return; this.duck = on; this.setVol(); }
     pause(on) { if (!this.ctx) return; this.master.gain.setTargetAtTime(on ? 0.0 : 0.9, this.ctx.currentTime, 0.05); }
-    ambient(k, v, f) { const a = this.amb[k]; if (!a) return; const t = this.ctx.currentTime; if (Math.abs((a.v || 0) - v) > 0.002) { a.v = v; a.g.gain.setTargetAtTime(v, t, 0.2); } if (f) a.b.frequency.setTargetAtTime(f, t, 0.2); }
     limit(k, gap) { const n = performance.now(); if (n - (this.last[k] || -1e9) < gap) return true; this.last[k] = n; return false; }
     /** engine note for what you are driving, or null for silence */
     engine(v, gas) {
@@ -130,8 +128,8 @@
         if (i === 0) { if (slow) for (const f of ch) this.tone(f, st * 9, { at: t, type: 'triangle', vol: 0.05, a: 0.35, hold: 0.6, bus: B }); this.tone(S.root[b], slow ? 1 : 0.4, { at: t, type: 'triangle', vol: slow ? 0.22 : 0.32, bus: B }); } if (!slow && (i === 3 || i === 6)) this.tone(S.root[b] * (i === 6 ? 1.5 : 1), 0.24, { at: t, type: 'triangle', vol: 0.26, bus: B });
         // plucked strings, tumbi style
         const p = slow ? (i % 2 === 0 ? ch[(i / 2 + b) % 3] : 0) : [ch[2], 0, ch[2] * 2, ch[1] * 2, 0, ch[2] * 2, ch[1] * 2, 0][i]; if (p) { this.tone(p, slow ? 0.9 : 0.18, { at: t, type: 'triangle', vol: slow ? 0.09 : 0.075, bus: B }); this.tone(p * 2.004, slow ? 0.3 : 0.1, { at: t, type: slow ? 'sine' : 'sawtooth', vol: slow ? 0.03 : 0.022, bus: B }); }
-        const l = S.lead[b][i]; if (l && pass % 2 === 0) { const L = st * (slow ? 2.7 : 1.9); this.tone(l * 0.985, L, { at: t, to: l, bend: 0.12, type: 'sine', vol: slow ? 0.13 : 0.12, a: 0.03, hold: 0.5, bus: B }); this.tone(l * 1.003, L * 0.9, { at: t, type: 'triangle', vol: 0.04, a: 0.04, bus: B }); this.hiss(0.09, { at: t, f: l * 2, q: 3, vol: 0.02, bus: B }); }
-        if (!slow) { const k = [1, 0, 2, 2, 0, 2, 1, 2][i]; if (k) this.drum(t, k === 1, M === 'rush' ? 1 : 0.8); this.hiss(0.03, { at: t, f: 7000, vol: i % 2 ? 0.045 : 0.02, bus: B }); } else if (M === 'walk' && pass > 0 && (i === 0 || i === 5)) this.drum(t, i === 0, 0.35);
+        const l = S.lead[b][i]; if (l && pass % 2 === 0) { const L = st * (slow ? 2.7 : 1.9); this.tone(l * 0.985, L, { at: t, to: l, bend: 0.12, type: 'sine', vol: slow ? 0.13 : 0.12, a: 0.03, hold: 0.5, bus: B }); this.tone(l * 1.003, L * 0.9, { at: t, type: 'triangle', vol: 0.04, a: 0.04, bus: B }); }
+        if (!slow) { const k = [1, 0, 2, 2, 0, 2, 1, 2][i]; if (k) this.drum(t, k === 1, M === 'rush' ? 1 : 0.8); } else if (M === 'walk' && pass > 0 && (i === 0 || i === 5)) this.drum(t, i === 0, 0.35);
       }
     }
   }

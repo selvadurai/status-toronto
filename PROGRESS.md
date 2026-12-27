@@ -99,6 +99,7 @@ Run `python3 -m http.server 8000` in this folder, then open http://localhost:800
 - **Talking:** silent on purpose, with subtitles, speech bubbles and moving mouths. Every line has an ID, so a real recording can be added later.
 
 ### Decisions after feedback
+- **No background hiss.** The wind, rain, road, city and room noise loops, and the plane's in the opening, were removed because they sounded like white noise. Do not bring them back. What you hear is music, your engine and short effects.
 - **No cartoon babble.** It was built as section 6 of the brief describes, then removed because it sounded bad. Do not bring it back, including for radio DJs and new characters. A line without a recording stays silent.
 
 ### Adding a real voice clip
