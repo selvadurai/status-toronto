@@ -21,7 +21,7 @@
     }
     /** put it on, if it changed. The first time only sets the mark */
     check(quiet) {
-      const G = this.G, b = this.b, f = this.step, was = b.step, m = this.arms, had = b.arms; b.step = f; b.arms = m; G.dress(); if (quiet || was === undefined) return; const q = this.band; if (f !== was) { G.ui.toast(q.say, 6); G.sound.play(Math.abs(f) < Math.abs(was) ? 'chime' : 'pop', { v: 0.5 }); if (q.text && !(b.told || []).includes(f)) { b.told = [...(b.told || []), f]; G.sleep(6000).then(() => G.playing && this.step === f && G.phone.text(q.from, q.text)); } } else if (m > (had || 0)) { G.ui.toast(this.R.say.best, 6); G.sound.play('passed', { v: 0.6 }); }
+      const G = this.G, b = this.b, f = this.step, was = b.step, m = this.arms, had = b.arms; b.step = f; b.arms = m; G.dress(); if (quiet || was === undefined) return; const q = this.band; if (f !== was) { G.ui.toast(q.say, 6); G.sound.play(Math.abs(f) < Math.abs(was) ? 'chime' : 'thud', { v: 0.4 }); if (q.text && !(b.told || []).includes(f)) { b.told = [...(b.told || []), f]; G.sleep(6000).then(() => G.playing && this.step === f && G.phone.text(q.from, q.text)); } } else if (m > (had || 0)) { G.ui.toast(this.R.say.best, 6); G.sound.play('passed', { v: 0.6 }); }
     }
 
     // ---------------------------------------------------------------- food in, food out

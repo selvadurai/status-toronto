@@ -22,7 +22,7 @@
     ammo(id) { const d = this.items[id], S = this.S; if (!this.clip(id)) return null; if (id === 'snowball') return S.ammo[id] || (S.ammo[id] = [0, 0]); return S.ammo[id] || (S.ammo[id] = d.slot === 'throwable' ? [d.clip, 0] : [d.clip, d.reserve || 0]); }
     own(id) { return id === 'fists' || this.S.armoury.includes(id) || Object.values(this.S.equipped).includes(id); }
     /** can this be pulled out right now? */
-    can(id) { const G = this.G, d = this.items[id]; if (!d || d.slot === 'gadget') return id === 'drone'; if (G.player.car) return !!d.driveBy; if (d.seasonal && d.seasonal !== this.S.season) return false; return true; }
+    can(id) { const G = this.G, d = this.items[id]; if (G.spar && id !== 'fists') return false; if (!d || d.slot === 'gadget') return id === 'drone'; if (G.player.car) return !!d.driveBy; if (d.seasonal && d.seasonal !== this.S.season) return false; return true; }
     /** what the wheel offers in a slice: what you carry, plus fists and snow, which are everywhere */
     options(slot) { const c = this.S.equipped[slot], L = c ? [c] : []; if (slot === 'melee') L.unshift('fists'); if (slot === 'throwable' && this.S.season === 'winter' && c !== 'snowball' && !this.G.indoors) L.push('snowball'); return L.filter((id) => this.can(id)); }
     all() { return SLOTS.filter((s) => s !== 'gadget').flatMap((s) => this.options(s)); }

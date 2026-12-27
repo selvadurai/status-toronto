@@ -12,7 +12,7 @@
     warp(x, z, yaw = 0, y) { if (this.car) this.leave(true); this.pos.set(x, y === undefined ? this.G.world.ground(x, z, 0) : y, z); this.vel.set(0, 0, 0); this.vy = 0; this.air = false; this.busy = null; this.down = 0; this.char.pose.down = 0; this.head = this.yaw = yaw; this.root.rotation.set(0, yaw, 0); this.root.position.copy(this.pos); this.stance = 0; }
     look(face, sec = 2) { this.char.setFace(face); this.faceT = sec; }
     /** lose some health. Armour goes first. In a scene, never all of it. */
-    hurt(n) { const G = this.G, S = G.save; n *= G.hard.hurt * (this.tough > 0 ? 0.55 : 1) * G.body.skin; if (S.armour > 0) { const a = Math.min(S.armour, n * 0.75); S.armour -= a; n -= a; } this.health = Math.max(G.locked || G.busy || G.scene_ || !G.police ? 8 : 0, this.health - n); this.calm = 6; G.ui.hurt(); if (this.health <= 0) G.police.wasted(); }
+    hurt(n) { const G = this.G, S = G.save; n *= G.hard.hurt * (this.tough > 0 ? 0.55 : 1) * G.body.skin; if (S.armour > 0 && !G.spar) { const a = Math.min(S.armour, n * 0.75); S.armour -= a; n -= a; } this.health = Math.max(G.locked || G.busy || G.scene_ || G.spar || !G.police ? 8 : 0, this.health - n); this.calm = 6; G.ui.hurt(); if (this.health <= 0) G.police.wasted(); }
 
     /** carry something in one hand. arms: 'bagR' for heavy things. */
     hold(mesh, arms = null) { this.char.hold(mesh, 'R'); this.load = !!mesh; this.carry = mesh ? arms : null; if (mesh && this.char.held.B && this.char.held.B.userData.gun) this.char.hold(null, 'B'); if (this.G.fight) this.G.fight.shown = undefined; }

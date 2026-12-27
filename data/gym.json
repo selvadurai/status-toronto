@@ -1,0 +1,78 @@
+{
+ "_about": "Two gyms, one membership, no way to cancel it. gyms: how each place looks and who is in it. at: [x, z, turn in degrees] in the room. do: run, curl, phone, talk or stand. partners: who will spar with you, from easy to hard. treadmill, weights, bench: the levels, what they take off and what they put on. need: strength you must have first. Nothing here is medical advice. It is barely gym advice.",
+ "price": 15, "member": 89, "hungry": 12,
+ "desk": {
+  "title": "Front desk", "lead": "The day pass is %d. The membership is %m, once, for both gyms. Cancelling is also possible. You go to the head office, in person, on a Tuesday, in 1998.",
+  "day": "Day pass: %d", "all": "Membership: %m", "no": "I am just warm from outside",
+  "got": "You are in for today. The towel is extra. The towel is also a sock.", "gotall": "Welcome to the family. The family has your credit card.", "poor": "Your card laughed. It is the only thing here getting abs.",
+  "first": "Get a pass at the front desk first.", "label": "Front desk", "in": "You are a member. The clerk scans your card, sighs, and scans it again.", "today": "You have a day pass. It expires at midnight, like a pumpkin."
+ },
+ "weak": "You are too hungry to lift anything. Eat first.",
+ "tired": "Your muscles are done for today. More sets help less. Come back tomorrow.",
+ "treadmill": {
+  "label": "Run on the treadmill", "title": "Treadmill", "lead": "Left, right, left, right. If you stop, the floor does not.",
+  "help": "Tap left and right in turn (A / D or the arrow keys). Stay off the back edge.", "touch": "Tap the left and right side of the screen in turn. Stay off the back edge.", "back": "BACK EDGE", "front": "FRONT",
+  "levels": [
+   {"name": "Walk", "about": "2 km. Your phone will count it as a wedding.", "km": 2, "sec": 22, "v": [1.7, 2.5], "kg": 0.8, "food": 6, "mus": 0.6},
+   {"name": "Run", "about": "5 km. The machine picks the speed. You pick the face.", "km": 5, "sec": 30, "v": [2.3, 3.9], "kg": 1.6, "food": 11, "mus": 1.2},
+   {"name": "Rent is due", "about": "8 km. The screen shows your landlord, walking behind you.", "km": 8, "sec": 36, "v": [3, 5.4], "kg": 2.6, "food": 17, "mus": 2}],
+  "go": ["Left. Right.", "Good. Now again, forever.", "The belt is getting ideas.", "Do not look at the calories.", "You passed a man eating a donut.", "Almost. This is a lie."],
+  "trip": "Wrong foot!", "slow": "Faster!", "won": ["You ran %k km and arrived exactly where you started. Like Bay Street.", "%k km. The view did not change once.", "%k km. In this city, that is two subway delays."], "fell": ["The treadmill let go of you. It said it was mutual.", "You left the treadmill the way people leave Toronto. Backwards."], "stop": "You stepped off. The machine will tell nobody. It told everybody."
+ },
+ "weights": {
+  "label": "Lift weights", "title": "Dumbbells", "lead": "Press when the marker is on the green. Ten good ones. Three bad ones and your arms go home.",
+  "help": "Press Space (or click) when the marker is on the green.", "touch": "Tap when the marker is on the green.", "btn": "LIFT", "reps": 10, "miss": 3,
+  "levels": [
+   {"name": "8 kg", "about": "The pink ones. They do not care who is looking.", "kg": 8, "need": 0, "zone": 0.25, "v": 0.85, "mus": 7, "lose": 0.2, "food": 6},
+   {"name": "16 kg", "about": "Normal people weights. Nobody here is using them.", "kg": 16, "need": 22, "zone": 0.19, "v": 1.05, "mus": 9, "lose": 0.3, "food": 8},
+   {"name": "32 kg", "about": "You will hear a noise. The noise is you.", "kg": 32, "need": 48, "zone": 0.14, "v": 1.3, "mus": 12, "lose": 0.4, "food": 11}],
+  "good": ["Up!", "Clean.", "Look at that.", "The mirror nodded."], "best": ["PERFECT!", "SO CLEAN!", "THE MIRROR CLAPPED!"], "bad": ["That was mostly back.", "Your elbow left.", "The mirror looked away."],
+  "won": "%g good reps, %p perfect. Your sleeves have asked for a meeting.", "lost": "%g good reps. Your arms have resigned, with two weeks' notice."
+ },
+ "bench": {
+  "label": "Bench press", "title": "Bench press", "lead": "Two hands, two buttons. Hold both to push. Keep the bar level, or the plates leave.",
+  "help": "Hold A and D (or both arrow keys) to push. Let one go for a moment to level the bar.", "touch": "Hold both sides of the screen to push. Let one go for a moment to level the bar.", "reps": 6,
+  "levels": [
+   {"name": "40 kg", "about": "The bar, two plates and some hope.", "kg": 40, "need": 0, "push": 0.86, "wob": 0.26, "mus": 8, "lose": 0.2, "food": 8},
+   {"name": "80 kg", "about": "One of you. On top of you.", "kg": 80, "need": 22, "push": 0.72, "wob": 0.36, "mus": 11, "lose": 0.3, "food": 10},
+   {"name": "120 kg", "about": "A small fridge. Full.", "kg": 120, "need": 48, "push": 0.62, "wob": 0.46, "mus": 15, "lose": 0.4, "food": 14}],
+  "good": ["One more!", "Light weight!", "All you! (It was not all you.)", "Breathe. You forgot."], "tilt": "LEVEL IT!", "pin": "The bar sat on you. %s lifted it off with two fingers and no comment.", "slide": "The plates slid off one side. Then the other side. The whole gym turned around. Clips are four dollars.",
+  "won": "%g reps at %k kg. Your chest has its own postal code.", "lost": "%g reps at %k kg.", "clips": "NO CLIPS"
+ },
+ "spar": {
+  "label": "Spar in the ring", "title": "The ring", "lead": "Gloves on. No stars, no hospital, no weapons. First one on the mat buys the smoothies.",
+  "tap": "Tap out", "you": "You", "go": "FIGHT!", "bell": "Round one", "beat": "Beaten %n×", "never": "Not beaten yet",
+  "win": "You win", "lose": "You are on the mat", "losesay": ["You learned something today. It was the ceiling.", "The mat is comfortable. You will stay a moment.", "They helped you up. Then they corrected your posture."], "tapsay": "You tapped out. Smart. The mat will miss you.",
+  "tip": {"key": "Hit: click or {hit}. Hold {aim} or the right button to block.", "touch": "HIT to punch. Hold AIM to block.", "pad": "Right trigger to punch. Hold left trigger to block."}
+ },
+ "gyms": {
+  "gymB": {
+   "style": "paratha", "sign": "IRON PARATHA", "sub": "EST. AFTER LUNCH", "bg": "#7a1f1a", "fg": "#ffd24a", "wall": "#d9793a", "trim": "#7a1f1a", "in": "#f0d3a0", "floor": "#4a4048", "neon": "#ffb03a",
+   "door": ["OPEN 24 HOURS", "(THE HEATER IS NOT)"], "wallsign": "SWEAT NOW.\nBUFFET AFTER.", "rules": "RULES\n1. Wipe the bench\n2. Wipe your tears\n3. No phone calls\nlonger than your set", "ring": "NO HITTING THE FACE\n(it has a wedding in May)",
+   "clerk": {"look": "gymclerkB", "name": "Rupi", "say": ["The first month is free. The first month is over.", "Showers are at the back. So is the line for the showers.", "Somebody left a tiffin in the squat rack. It has been there longer than me."]},
+   "folk": [
+    {"id": "a", "look": "gymB1", "at": [8.25, 3.2, 90], "do": "run", "say": ["I have been running since January. I am in the same spot.", "I run from my problems. This machine keeps us even."]},
+    {"id": "b", "look": "gymB2", "at": [8.25, 5.6, 90], "do": "walk", "say": ["Two kilometres before chai, two after. Nobody told me about the samosa in between."]},
+    {"id": "c", "look": "gymB3", "at": [-8.5, 2.7, -90], "do": "curl", "say": ["Leg day? Beta, I drive a manual. Every day is leg day.", "I only train the arm that is in the photo."]},
+    {"id": "d", "look": "gymB4", "at": [-2.6, 1.7, 60], "do": "talk", "say": ["I come here two hours a day. I have not touched anything.", "I am waiting for the bench. I have been waiting since 2019. It is a nice community."]}],
+   "partners": [
+    {"id": "p0", "look": "gymB5", "name": "Gentle Gurpreet", "about": "Says sorry before, during and after.", "hp": 60, "power": 4, "slow": 1.5, "pace": 2.6, "mus": 6, "respect": 1, "cash": 60, "say": ["Sorry. Not yet. Okay, now sorry."]},
+    {"id": "p1", "look": "gymB6", "name": "Big Manny", "about": "Drives a gravel truck. Brings the gravel.", "hp": 110, "power": 7, "slow": 1.05, "pace": 3.2, "mus": 9, "respect": 3, "cash": 150, "say": ["I bench a couch. My cousin is on the couch.", "I will go easy. This is easy."]},
+    {"id": "p2", "look": "gymB7", "name": "The Accountant", "about": "Very quiet. Files your jaw under losses.", "hp": 170, "power": 10, "slow": 0.65, "pace": 4.2, "mus": 13, "respect": 6, "cash": 400, "say": ["I have reviewed your chin. There are gaps.", "You may keep the receipt."]}]
+  },
+  "gymT": {
+   "style": "lease", "sign": "THE SWEAT LEASE", "sub": "FIRST AND LAST MONTH'S CARDIO", "bg": "#17151b", "fg": "#c6ff4f", "wall": "#2f3038", "trim": "#17151b", "in": "#c9ccd6", "floor": "#2b2c33", "neon": "#c6ff4f",
+   "door": ["OPEN 24 HOURS", "MIRRORS: 25 HOURS"], "wallsign": "PAIN IS TEMPORARY.\nTHE LEASE IS TWELVE MONTHS.", "rules": "RULES\n1. Film yourself\n2. Not others\n3. Re-rack weights\n4. This one is a joke\nto everybody", "ring": "THIS RING IS 480 SQ FT\nAND RENTS FOR $2,900",
+   "clerk": {"look": "gymclerkT", "name": "Blake", "say": ["We have a sauna. It is the hallway.", "The water is free. The cup is a subscription.", "You are number 212 in line for the squat rack. It is moving. The line, not the rack."]},
+   "folk": [
+    {"id": "a", "look": "gymT1", "at": [8.25, 3.2, 90], "do": "run", "say": ["I run so I can afford to sit. Emotionally.", "My watch says I am dead. It has said so since Tuesday."]},
+    {"id": "b", "look": "gymT2", "at": [8.25, 5.6, 90], "do": "run", "say": ["I am on a work call. Say hi. You are on mute."]},
+    {"id": "c", "look": "maxx4", "at": [-8.5, 2.7, -90], "do": "curl", "say": ["I do not train for strength. I train for the shadow under my cheek.", "After dark I stand on King Street. By night it is a sport."]},
+    {"id": "d", "look": "gymT3", "at": [-2.6, 1.7, 60], "do": "phone", "say": ["Seventy-one videos today. I have not lifted yet. The light is not ready.", "Can you move? You are in my before."]}],
+   "partners": [
+    {"id": "p0", "look": "gymT4", "name": "Tim from HR", "about": "Fires people for a living. Hits like an email.", "hp": 60, "power": 4, "slow": 1.5, "pace": 2.6, "mus": 6, "respect": 1, "cash": 60, "say": ["Let us circle back to your face.", "This punch is not a reflection of your performance."]},
+    {"id": "p1", "look": "gymT5", "name": "Coach Savannah", "about": "Teaches kickboxing at 5 a.m. By choice.", "hp": 115, "power": 7, "slow": 0.95, "pace": 3.6, "mus": 9, "respect": 3, "cash": 150, "say": ["Hands up. Higher. That is your forehead. Higher.", "I have two rules. You are about to learn the second one."]},
+    {"id": "p2", "look": "gymT6", "name": "The Librarian", "about": "Nobody has heard a sound. Including you, after.", "hp": 175, "power": 10, "slow": 0.62, "pace": 4.3, "mus": 13, "respect": 6, "cash": 400, "say": ["Shh.", "You are overdue."]}]
+  }
+ }
+}
