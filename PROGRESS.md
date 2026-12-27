@@ -13,9 +13,10 @@
 
 - **Rake House in Oakville:** a gate made of rakes, driveway, pool, studio, half a basketball court, and lawn rakes that hit you in the face. The gate opens after Mission 12. The living room opens after the mission "Rake's Chain".
 - **Jane and Finch, at the west end of Finch Avenue:** two towers, a plaza with a patty shop, a court, a community garden, and the grey house with four rooms. After "Rake's Chain" it is a community kitchen.
+- **Gunshots and police** (`js/heard.js`, `shots` in `data/police.json`): if nobody hears it, nothing happens. If people hear it, some of them phone, and how many depends on the area. One call sends one car to look around. They only chase you if they see you. Three calls in 75 seconds, shooting in front of police, or hitting somebody still means a chase.
 
 ### Next in this milestone
-The gunshot rule, planes at Pearson, the jetpack, and four extra missions.
+Planes at Pearson, the jetpack, and four extra missions.
 
 ## Milestone 7: city life
 

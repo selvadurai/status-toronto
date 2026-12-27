@@ -2,7 +2,21 @@
   "_about": "How the police think. crimes: heat = how much trouble it adds (one point is about one star), least = at least this many stars once reported, loud = everyone nearby phones, seen = only counts if somebody sees it. care: the odds that a witness bothers. cool: seconds out of sight before they give up, by stars. cars and foot: how many come, by stars. view: how far an officer sees, in metres.",
   "crimes": {
     "dent": { "heat": 0.2 }, "prank": { "heat": 0.06 }, "fight": { "heat": 0.32 }, "crew": { "heat": 0.1 }, "steal": { "heat": 0.75, "least": 1 }, "jack": { "heat": 1, "least": 1 }, "hitrun": { "heat": 0.55, "least": 1 }, "cop": { "heat": 0.7, "least": 2, "sure": true },
-    "gun": { "heat": 0.6, "least": 1 }, "shoot": { "heat": 0.7, "least": 2, "loud": true }, "boom": { "heat": 1.2, "least": 3, "loud": true, "sure": true }, "rob": { "heat": 1, "least": 2, "sure": true }, "fake": { "heat": 1, "least": 2, "sure": true }, "run": { "heat": 0.8, "least": 1, "sure": true }
+    "gun": { "heat": 0.6, "least": 1, "look": true }, "noise": { "heat": 0, "look": true }, "spotted": { "heat": 0.9, "least": 1 }, "shoot": { "heat": 0.7, "least": 2, "loud": true }, "boom": { "heat": 1.2, "least": 3, "loud": true, "sure": true }, "rob": { "heat": 1, "least": 2, "sure": true }, "fake": { "heat": 1, "least": 2, "sure": true }, "run": { "heat": 0.8, "least": 1, "sure": true }
+  },
+  "shots": {
+    "_about": "A gunshot that hits nobody and that no officer sees. hear: metres. ask: how many people think about phoning. care: the odds for each of them, by district (road = between districts). areas: exceptions, as world x from, to and z from, to, with hours. calls within seconds: when it stops being a visit and becomes a chase. stay: seconds they look around. near: how close to the place you can be seen, in metres.",
+    "hear": 55, "ask": 4, "calls": 3, "within": 75, "stay": 13, "near": 48,
+    "care": { "road": 0.08, "downtown": 0.17, "brampton": 0.16, "york": 0.2, "northyork": 0.14, "scarborough": 0.14, "vaughan": 0.22, "mississauga": 0.22, "pearson": 0.6, "caledon": 0.08, "northwood": 0.9, "oakville": 0.65, "burlington": 0.35, "hamilton": 0.1, "stcatharines": 0.14, "niagara": 0.22, "nyfalls": 0.08, "buffalo": 0.04 },
+    "areas": [ { "id": "king", "at": [400, 960, 370, 430], "from": 20, "to": 3.5, "care": 0.04 }, { "id": "jane", "at": [225, 330, -505, -205], "care": 0.07 }, { "id": "village", "at": [780, 830, 240, 316], "care": 0.25 } ],
+    "nobody": "Nobody heard that. Out here, a gunshot is just weather.",
+    "nocall": "People heard it. Nobody phoned. It depends who lives there: Oakville calls. King Street at night does not.",
+    "coming": "Somebody reported a shot. One car is coming to look. Be somewhere else, or be very boring.",
+    "tip": "They only chase you if they see you near the place, or with a gun in your hand. Walk away.",
+    "many": "Three calls about shots in one minute. They stopped looking and started chasing.",
+    "saw": "They saw you near the shot. You have the face of somebody near a shot.",
+    "gun": "They saw the gun. The gun was doing most of the talking.",
+    "nothing": "The officers looked around. They wrote “possible fireworks” and went for coffee."
   },
   "care": 0.55, "bikes": 0.35, "callTime": 4.5, "cool": [0, 11, 17, 25, 34, 44], "cars": [0, 1, 2, 3, 4, 4], "ring": [0, 45, 65, 90, 120, 150], "view": 40,
   "officer": { "hp": 75, "power": 7, "run": 5.3, "hold": 1, "door": 2.6 },
