@@ -618,6 +618,7 @@
         {"do": "goto", "at": [-457, -296], "r": 26, "text": "Take it to the 410. Queen Street goes straight there", "along": [{"t": 9, "lines": ["m18_roc_11", "m18_pan_12", "m18_roc_13"]}], "in": "super"},
         {"do": "check", "hour": 16.2, "weather": "clear", "cars": [["super", "sports", -476, -292.8, 1.5708]], "dismiss": ["scratch", "rocky"], "in": "super"},
         {"do": "views", "car": "super", "goal": 1000000, "time": 175, "roads": ["Highway 410", "Highway 401"], "at": [-450, -150], "name": "VIEWS", "text": "Go fast. Miss things narrowly. Drive on the wrong side", "go": "Get on the 410 or the 401", "say": {"fast": ["m18_roc_14", "m18_roc_15"], "close": ["m18_roc_16", "m18_roc_17", "m18_roc_18"], "drift": ["m18_roc_19", "m18_roc_20"], "wrong": ["m18_roc_21", "m18_roc_22"], "crash": ["m18_roc_23", "m18_roc_24"]}, "won": ["ONE MILLION VIEWS", "He held one note the whole time. It was the wrong note."], "fail": "%n views. Forty of them were his dad."},
+        {"do": "check", "hour": 16.6, "weather": "clear", "cars": [["super", "sports", -476, -292.8, 1.5708]], "in": "super"},
         {"do": "goto", "at": "rocky.stop", "r": 9, "text": "Drive Rocky home before the owner finishes ticket forty", "stop": true, "along": [{"t": 3, "lines": ["m18_roc_25", "m18_pan_26", "m18_roc_27"]}], "in": "super"},
         {"do": "cutin", "cast": [["rocky", "rocky", "side"]], "car": "super"},
         {"do": "exit", "text": "Get out. Wipe the steering wheel"},
