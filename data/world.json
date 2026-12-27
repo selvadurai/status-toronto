@@ -414,6 +414,7 @@
     {"id": "oddities", "name": "Believe It or Nah", "icon": "park", "at": [377.4, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "about": "A museum of things"},
     {"id": "dinogolf", "name": "Prehistoric Putt", "icon": "park", "at": [382.4, 550.5], "yaw": 180, "district": "niagara", "build": "fun", "about": "Mini golf with dinosaurs"},
     {"id": "deadlords", "name": "Deadlords", "icon": "park", "at": [387.6, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "about": "Zombie shooting gallery"},
+    {"id": "skyschool", "name": "Steve's Sky School", "icon": "chute", "at": [204, 193.6], "yaw": 0, "district": "pearson", "build": "skyschool", "about": "He sells jumps from a plane. The parachute is included"},
     {"id": "villa", "name": "Villa Fontana", "icon": "fork", "at": [331, 133], "district": "vaughan", "build": "villa", "about": "A banquet hall. It is always a private event"},
     {"id": "wonderland", "name": "Wonderland North", "icon": "star", "at": [300.0, 103.2], "yaw": 0, "district": "vaughan", "build": "wonder", "about": "Rides, games, funnel cake. Closed in winter", "keep": 1},
     {"id": "therent", "name": "The Rent", "icon": "park", "at": [290.8, 86.4], "yaw": 0, "district": "vaughan", "build": "ride", "about": "A coaster. It only goes up", "park": 1, "keep": 10},

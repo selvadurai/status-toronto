@@ -1,0 +1,41 @@
+{
+ "_about": "Parachutes. Every plane and helicopter carries one under the seat. zones: landing targets painted on the ground; at is world metres [x, z], roof means it is on top of a building. rings: how close (metres), what it pays once a day, and what it is called. steve: the man at Pearson who sells jumps. fall and air: speeds in metres a second.",
+ "low": 22,
+ "fall": {"sink": 44, "glide": 17, "dive": 62, "rush": 27, "auto": 34},
+ "air": {"speed": 7, "push": 4.2, "sink": 4.7, "drop": 5.2, "brake": 3.3, "flare": 1.3, "flaretime": 1.5, "turn": 1.15},
+ "soft": 3.6, "hard": 8.2,
+ "rings": [[1.8, 1500, "BULLSEYE", "Dead centre. Somebody owes somebody a coffee."], [5.2, 600, "ON THE TARGET", "Close enough to brag. Not close enough to stop."], [12.5, 200, "ON THE PAPER", "You hit the edge. It counts. Barely."]],
+ "zones": [
+  {"id": "pearson", "name": "Pearson infield", "at": [-405, 192], "about": "The big target. It is next to a runway. Nobody planned this"},
+  {"id": "beach", "name": "The beach", "at": [868, 604], "about": "Sand on one side, lake on the other. Choose one"},
+  {"id": "castle", "name": "The castle lawn", "at": [441, 100], "about": "He built a castle and forgot to roof the garden"},
+  {"id": "rake", "name": "Rake's lawn", "at": [-1064, 852], "needs": 6, "about": "He has asked people to stop"},
+  {"id": "wonder", "name": "Wonderland lot", "at": [-26, -284], "needs": 27, "about": "Row 9 is a target now. Row 9 is angry"},
+  {"id": "grapes", "name": "The vineyard", "at": [-876, 1856], "needs": 22, "about": "Between two rows of grapes. The grapes were there first"},
+  {"id": "falls", "name": "Falls View field", "at": [444, 1985], "needs": 27, "about": "Do not miss to the east"}
+ ],
+ "sign": ["DROP ZONE", "please do not picnic here"],
+ "map": "Drop zone: %n",
+ "maptext": "Land on it with a parachute. The middle pays the most, once a day",
+ "lost": "%m metres and %s seconds of falling. Zero bones.",
+ "tip": "Landed on tiptoe. Steve would clap.",
+ "tumble": ["You landed like a couch.", "Your knees would like to speak to the manager.", "That was a landing the way a dropped plate is a landing."],
+ "wet": "You landed in the water. The parachute is a jellyfish now.",
+ "roof": "You are on a roof. Nobody up here asked for you. You still have the parachute, so jump off.",
+ "again": "You already got paid for this target today. This one was for love.",
+ "open": ["Something large opens above you. It is good news.", "The parachute opens. So do your eyes.", "It opened. You did not think about it until now. Good."],
+ "auto": "It opened by itself. Steve thinks of everything.",
+ "folk": ["DID HE JUST—", "That man fell out of the sky.", "Is there a fee for that?", "I am not even surprised any more.", "He landed on his FEET.", "Sir, this is a public place."],
+ "bye": ["The aircraft would like to know who is flying it.", "Nobody is flying that now. It has noticed.", "You left. The aircraft is taking it badly."],
+ "steve": {
+  "name": "Steve", "label": "Talk to Steve about jumping", "title": "Steve's Sky School", "sign": "STEVE'S\nSKY SCHOOL", "board": "YOU JUMP.\nI COUNT.", "price": 150, "far": 350, "high": 460, "free": 3,
+  "text": "“One plane. One parachute. One Steve. I pack them myself. The price includes the plane, the pilot and the ground.”",
+  "here": "Jump here: %p", "there": "Jump over %n: %p", "no": "I like the floor",
+  "poor": "“Gravity is free. The plane is not.”",
+  "stars": "“There is a helicopter with a light looking for you. I do not fly near other people's business.”",
+  "door": ["The door opens", "Steve counts to three. He skips two."],
+  "gift": "Steve gives you your own parachute. It opens if you ever fall off something tall. “You will. I have seen you walk.”",
+  "bye": ["“Good choice. The floor is also nice.”", "“Everybody says no. Then everybody comes back.”"],
+  "lines": ["“I have packed nine thousand parachutes. Two complaints. Both from people who landed fine.”", "“If it does not open, bring it back.”"]
+ }
+}
