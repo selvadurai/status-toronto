@@ -1,11 +1,40 @@
 # Progress
 
-## Milestone 5: the road south
+## Milestone 6: Niagara and Buffalo
 
-Status: finished, waiting for feedback. Next up is Milestone 6 (Niagara and Buffalo: border, casino, aircraft, Missions 27 to 33, endings).
+Status: finished. The whole story can be played, from the airport to either ending.
 
 ### What is new
-- **October.** Act 3 is fall: orange trees, leaves on wet roads, fog, pumpkins on the lawns. Winter snowmen are gone until winter.
+- **The seasons** are winter (Missions 1 to 6), spring (7 to 21) and summer (22 to the end). There is no fall. Old saves that were in fall wake up in summer.
+- **Niagara Falls** opens at Mission 26: the big Falls, a train stop on the WENT line, the casino, the Rainbow Bridge and Honeymoon Hill.
+- **Lucky Rapids casino:** slots, roulette, blackjack, poker, baccarat, craps, video poker and a money wheel. In-game money only. The odds are the real ones, so the house wins in the end.
+- **Honeymoon Hill:** haunted houses and museums you walk into, a mirror maze, a wheel and other rides you sit on, fairground games and photo spots.
+- **The border:** cross with real papers, with the fake card, with a bribe, or straight through the barrier. **Real papers** come from the Institute in Brampton and the Ministry: three small exams, a form, $1,365 and three days.
+- **The other side:** Niagara Falls NY, the I-190 and Buffalo, with miles, American police and wing places.
+- **Aircraft:** a flight school on the Toronto island, planes, helicopters, a parachute, and Loonie Air flights to Buffalo.
+- **A Niagara motel** to sleep in.
+- **Missions 27 to 33:** Border Run, The Buffalo Contact, Lucky Rapids, Surplus, QEW Convoy, Penthouse, King of King West. All have checkpoints and can be replayed.
+- **Two endings** at the top of Dhillon Tower: take the throne, or fly home. Then credits with your own numbers, and the city stays open. Replay Mission 33 to see the other one.
+- **A secret third ending** for people who find all 50 lost student cards.
+- **Your roof:** after the story, ride up Dhillon Tower any time. The gold helicopter is on the pad.
+
+### Codes for places
+`casino`, `niagara`, `hill`, `border`, `papers` (real papers at once), `fly` (wings, two planes and a helicopter), `loonieair`.
+
+### Known limits
+- Tested in Chromium at desktop and phone size, by scripted players that steer through the game's own controls. The missions were played in overlapping parts, not in one sitting. Not yet played by a person, on a real phone, in Safari or with a real gamepad.
+- Difficulty is a guess until people play it. The parts to watch: the roof of the soup truck in Mission 31, the fights in the penthouse in Mission 32, and the gold helicopter in Mission 33.
+- Your own `data/weapons.json` has one small change: the Diwali rockets are marked for summer, because there is no fall.
+
+### How it is put together
+Missions 27 to 33 use steps from `js/act4.js`, `js/north.js`, `js/roof.js` and `js/finale.js`. Endings, credits and the graduation are in `js/finale.js` with every word in `data/finale.json`. The casino is `js/casino.js`, the border `js/border.js`, the hill `js/fun.js`, `js/rides.js` and `js/arcade.js`, the papers `js/papers.js`, aircraft `js/air.js`.
+
+## Milestone 5: the road south
+
+Status: finished.
+
+### What is new
+- **Summer** starts here, at Mission 22. (It was first built as fall. There is no fall in the game any more: winter, spring, then summer to the end.)
 - **The QEW** from Downtown to Niagara, with a high bridge at Hamilton. **Burlington** opens at Mission 22, **Hamilton** at Mission 23, **St. Catharines** at Mission 24, a small **Niagara Falls** at Mission 26.
 - **Missions 22 to 26:** Big Rig, Steel and Smoke, Grape Escape, Royalty Check, Into the Mist. All have checkpoints and can be replayed. Mission 24 has three endings: burn the barns, take the wine, or own half. The owner's half pays every day at the barn door.
 - **Boats:** jet ski, speedboat, fishing boat and tour boat at three marinas and in Niagara. You can swim, briefly.
@@ -24,8 +53,7 @@ Status: finished, waiting for feedback. Next up is Milestone 6 (Niagara and Buff
 - `service_rifle` and `sniper_rifle` had no price in `data/weapons.json`. They now cost $6,500 and $8,000 before the dock's markup.
 
 ### Left out of this milestone
-- Vaughan and its amusement park, and the inside of the other malls (Milestone 7). The big Niagara with the casino and the Niagara train stop (Milestone 6).
-- Halloween and Thanksgiving have no events of their own, only the pumpkins.
+- Vaughan and its amusement park, and the inside of the other malls (Milestone 7).
 - Riding the streetcar, tire repair, the LCB-No back room and safe.
 
 ### How it is put together
@@ -84,8 +112,9 @@ Open **Codes** on the title screen or in the pause menu and type one. It starts 
 | `milestone2` | Mission 3, with Missions 1 and 2 done and $556 |
 | `milestone3` | Mission 7, with Missions 1 to 6 done and $1,864 |
 | `milestone4` | Mission 15, with Missions 1 to 14 done and $16,070 |
-| `milestone5` | Mission 22, in October, with Missions 1 to 21 done and $66,070 |
-| `milestone6` | Missions 1 to 26 done and $171,070. Mission 27 is not built yet, so roam, race, or replay |
+| `milestone5` | Mission 22, in summer, with Missions 1 to 21 done and $66,070 |
+| `milestone6` | Mission 27, with Missions 1 to 26 done and $171,070 |
+| `milestone7` | After the story: all 33 missions done, $791,070, a coat and a gold helicopter |
 
 The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheats in the brief (`brampton`, `dosa` and the rest) are not built yet; this box is where phones will enter them.
 

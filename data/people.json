@@ -301,7 +301,7 @@
     "officer": { "name": "Curb officer", "rate": 6.4 },
     "cop": { "name": "Police officer", "rate": 5.6 }, "priya": { "name": "Priya", "rate": 7 }, "registrar": { "name": "Institute of Excellence", "rate": 6 }, "plowman": { "name": "Plow driver", "rate": 5 }, "bobby": { "name": "Uncle Bobby", "rate": 4.6 }, "contact": { "name": "Bobby's nephew", "rate": 6.4 }, "examiner": { "name": "Examiner", "rate": 4.8 }, "ree": { "name": "Ree", "rate": 5.6 }, "grey": { "name": "Grey Tracksuit", "rate": 6 }, "olive": { "name": "Olive Parka", "rate": 6 }, "redvest": { "name": "Red Vest", "rate": 6 }, "stranger": { "name": "Friendly stranger", "rate": 6.4 }, "clerk1": { "name": "Clerk", "rate": 6 }, "clerk2": { "name": "Clerk", "rate": 6 }, "clerk3": { "name": "Clerk", "rate": 5.4 }, "clerk4": { "name": "Owner", "rate": 5.2 }, "guard": { "name": "Guard", "rate": 5 }, "trooper": { "name": "State trooper", "rate": 5.2 }, "cop1": { "name": "Police officer", "rate": 5.4 }, "cop2": { "name": "Police officer", "rate": 6 },
     "app": { "name": "Rydr app", "rate": 9 },
-    "pa": { "name": "Airport speaker", "rate": 5.2 },
+    "pa": { "name": "Airport speaker", "rate": 5.2 }, "liftvoice": { "name": "Elevator", "rate": 5.2 },
     "customer1": { "name": "Customer", "rate": 5.8 },
     "customer2": { "name": "Customer", "rate": 6.6 },
     "customer3": { "name": "Customer", "rate": 5.2 },

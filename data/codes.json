@@ -1,6 +1,6 @@
 {
  "_about": "Codes for the Codes box on the title screen and in the pause menu. Capitals and spaces do not matter. visits are codes for places: at is the place, back is how far from its door you stand, flag is something to switch on in the save (pass: free trains and subways). Each milestone code starts a new game at the first mission of that milestone: save is laid over a fresh save, been lists the places already driven between, so the map has no clouds there. When a milestone is built, add its code here. built is the number of milestones a code can reach, all is how many there will be.",
- "built": 6,
+ "built": 7,
  "all": 8,
  "say": {
   "wrong": "No such code. Check the spelling.",
@@ -113,9 +113,16 @@
   {
    "code": "milestone6",
    "title": "Milestone 6",
-   "text": "Missions 1 to 26 are done. The road south is yours. The border opens in the next milestone.",
+   "text": "Missions 1 to 26 are done. Niagara is open: the bridge, the casino and Mission 27.",
    "save": {"act": 3, "season": "summer", "mission": 27, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21", "m22", "m23", "m24", "m25", "m26"], "cash": 171070, "day": 18, "hour": 11, "weather": "clear", "outfit": "summer", "wardrobe": ["summer", "student", "rydr", "street", "wedding", "trackblack"], "licence": "real", "equipped": {"throwable": "chappal", "melee": "cricket_bat", "pistol": "pistol_9mm", "smg": "micro_smg", "assault": "service_rifle"}, "armoury": ["dhol"], "ammo": {"pistol_9mm": [15, 60], "micro_smg": [32, 96], "service_rifle": [30, 90]}, "flags": {"intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900, "m15": "all", "m21": "all", "m21way": "card", "card": 1, "m24": "own", "barns": 1, "royalty": 1}, "relations": {"priya": 10, "cousin": -10, "raja": 6}, "gangs": {"northside": 36, "flower_city": -40, "scarborough": 12}, "rydr": {"account": "cousin", "rating": 4.88, "deliveries": 10}},
    "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate", "ministry", "safehouse", "exotic", "truckstop", "docks", "gourds2", "boatdock"]
+  },
+  {
+   "code": "milestone7",
+   "title": "Milestone 7",
+   "text": "The story is finished. The city is open, and it is summer.",
+   "save": {"act": 3, "season": "summer", "mission": 34, "missions": ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11", "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21", "m22", "m23", "m24", "m25", "m26", "m27", "m28", "m29", "m30", "m31", "m32", "m33"], "cash": 791070, "day": 27, "hour": 13, "weather": "clear", "outfit": "overcoat", "wardrobe": ["overcoat", "summer", "student", "rydr", "street", "wedding", "trackblack"], "licence": "real", "equipped": {"throwable": "chappal", "melee": "cricket_bat", "pistol": "pistol_9mm", "smg": "micro_smg", "assault": "service_rifle"}, "armoury": ["dhol"], "ammo": {"pistol_9mm": [15, 60], "micro_smg": [32, 96], "service_rifle": [30, 150], "rocket_launcher": [1, 5], "minigun": [200, 200]}, "flags": {"intro": true, "rydr": true, "tuition": 400, "m04": "earn", "bobby": 300, "rent": 900, "m15": "all", "m21": "all", "m21way": "card", "card": 1, "m24": "own", "barns": 1, "royalty": 1, "m27": "van", "buffalo": 1, "flights": 1, "heist": 1, "m30": "uniform", "sunny": 1, "ph_guest": "in", "newguy": 1, "ph": 1, "wings": 1, "king": 1, "ending": "throne"}, "relations": {"priya": 10, "cousin": -10, "raja": 6, "ree": 4}, "gangs": {"northside": 36, "flower_city": -40, "scarborough": 12}, "rydr": {"account": "cousin", "rating": 4.88, "deliveries": 10}, "hangar": ["goldheli"]},
+   "been": ["arrivals", "basement", "dhaba", "rootbun", "plazaone", "banquet", "northside", "yorkgate", "ministry", "safehouse", "exotic", "truckstop", "docks", "gourds2", "boatdock", "wentN", "casino", "dhillon", "vault"]
   }
  ]
 }
