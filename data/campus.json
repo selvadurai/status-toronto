@@ -1,0 +1,103 @@
+{
+  "_about": "Five places in Brampton that sell paper. room: the Institute of Excellence, now with a classroom you can walk into; greet is what the teacher says every time you come in. mills: four more schools. courses: price in dollars, title goes on the diploma, health is what the snack gives. quiz: all answers are right, because you have paid; say is what they answer. folk: at is metres across and out from the front wall. all: what happens when you own every diploma from the four schools.",
+  "since": "m02",
+  "wanted": "“We take cash, cards and cousins. We do not take sirens. Lose them first.”",
+  "reach": 2.6,
+  "room": {
+    "title": "Institute of Excellence",
+    "label": "Go in: Institute of Excellence",
+    "out": "Leave",
+    "greet": "No class today, go to work and make money",
+    "teacher": "teacherv",
+    "talk": ["No class today, go to work and make money.", "Tomorrow? Tomorrow also no class. Tomorrow you work double.", "Your attendance is perfect. Nobody was here, and you were nobody.", "The course is called Business Excellence. You are the business.", "Homework? Rent. It is due on the first.", "I have a PhD. I also have a taxi. Guess which one paid for the other."],
+    "sleeper": {"look": "napstudent", "say": ["Night shift. Then class. Then night shift. This is the class part.", "Shh. He gives marks for sleeping quietly."]},
+    "board": "TODAY'S LESSON:\nRENT",
+    "signs": ["ATTENDANCE\n0 of 400", "NO REFUNDS\nNO CHAIRS LEFT\nNO QUESTIONS", "PHONE REPAIR\n(MAIN CAMPUS)", "GRADUATES WORKING IN THEIR FIELD:\nIT IS A NICE FIELD", "EXAM ROOM"]
+  },
+  "ui": {"stat": "diplomas nobody accepts", "label": "Enrol: %n", "drive": "Drive-thru: %n", "buy": "Buy", "have": "On your wall", "again": "Look at it", "next": "Next question", "last": "Graduate", "take": "Take the diploma", "exam": "Final exam, question %n of %t", "count": "Diplomas from the four schools: %n of %t"},
+  "right": ["Correct.", "Also correct.", "Correct. You paid, so it was always correct.", "Nobody has ever said that. Correct.", "Correct. Please stop thinking so hard, it is not included."],
+  "first": ["Mom", "Panku!! A DIPLOMA! I put it on the wall. What is it in? Never mind what it is in. It is on the WALL"],
+  "all": {"banner": ["Twelve diplomas", "DOCTOR OF EVERYTHING", "Nobody in the world will accept any of them."], "outfit": "doctor", "text": ["Cousin", "bro you are a DOCTOR and a MASTER and a SNACK. do I have to call you sir now. my knee hurts what is it"], "toast": "The purple gown of a Doctor of Everything hangs in your closet at home."},
+  "mills": {
+    "millS": {
+      "kind": "samosa", "w": 14.4, "wall": "#f1cf97", "trim": "#8a4a1f", "bg": "#8a4a1f", "fg": "#ffe9a8", "door": "ADMISSIONS\nAND CATERING",
+      "sign": "SAMOSA STATE UNIVERSITY", "sub": "HIGHER EDUCATION, LOWER PRICES, MINT OR TAMARIND", "posters": ["BUY 1 DEGREE\nGET 1 SAMOSA", "TUITION\nINCLUDES\nCHUTNEY"],
+      "head": {"look": "deanchutney", "name": "Dean Chutney"},
+      "hello": "Welcome to Samosa State! We are the only university in Brampton with a fryer. The library is behind the fryer. It is also a fryer.",
+      "back": ["Back for more knowledge? Mild, medium or doctorate?", "Our graduates work everywhere. One of them is working on your order right now."],
+      "courses": [
+        {"id": "s1", "name": "Certificate in Snacks", "title": "Certified Snacker", "price": 49, "health": 10, "about": "Two weeks of theory, one samosa of practice. The two weeks are optional."},
+        {"id": "s2", "name": "Bachelor of Chutney", "title": "Bachelor of Chutney (Honours)", "price": 149, "health": 15, "about": "Honours means extra mint."},
+        {"id": "s3", "name": "Master of Deep Frying", "title": "Master of Deep Frying", "price": 399, "health": 25, "about": "Your thesis has to be golden brown."}
+      ],
+      "quiz": [
+        {"q": "What shape is a samosa?", "a": [["A triangle", "Geometry credit. Correct."], ["Delicious", "That is the advanced answer."], ["It was just here", "Correct. It was."]]},
+        {"q": "The oil is hot. What do you do?", "a": [["Fry something", "He is ready. Correct."], ["Call my mother", "She has already called us. Correct."], ["Open a second location", "This one understands business."]]},
+        {"q": "How many samosas make a semester?", "a": [["Twelve", "Correct, and very affordable."], ["Until I cannot feel my hands", "That is the master's programme. Correct."], ["What is a semester?", "Exactly. Correct."]]},
+        {"q": "A customer says it is too spicy. You say:", "a": [["Sorry", "Kind. Correct."], ["It is not", "Tradition. Correct."], ["That is the mild one", "Full marks."]]}
+      ],
+      "cert": {"motto": "Crispy on the outside", "did": "has eaten, understood and digested the whole programme, and is now a", "sign": "Dean Chutney", "role": "Dean, cashier, fryer", "seal": "HOT AND FRESH", "small": "This diploma is slightly transparent. That is oil. That is how you know it is real.", "bg": "#fff1cf", "fg": "#8a4a1f"},
+      "folk": [{"look": "millgrad1", "at": [-4.6, 2.4, 0.4], "say": ["Four years of chemistry back home. Here they let me hold the tongs.", "I came for the degree. I stayed for the tamarind."]}]
+    },
+    "millU": {
+      "kind": "unit", "w": 10.4, "wall": "#b9bfc4", "trim": "#5a636b", "bg": "#24487c", "fg": "#ffffff", "door": "CAMPUS",
+      "sign": "UNIVERSITY OF UNIT 7", "sub": "FORMERLY COLLEGE OF UNIT 6", "posters": ["CAMPUS TOUR:\nYOU JUST\nDID IT", "LIBRARY:\n1 BOOK\n(IT IS OUT)"],
+      "head": {"look": "chancellor", "name": "The Chancellor"},
+      "hello": "Welcome to campus. This is it. Behind you is the parking lot, we call that the Faculty of Parking. Please do not lean on the science building, it is cardboard.",
+      "back": ["The campus has grown since your last visit. We moved a box.", "You are standing in the student residence. It is eleven hundred a month."],
+      "courses": [
+        {"id": "u1", "name": "Diploma in Being Here", "title": "Diplomate of Being Here", "price": 39, "about": "You are here. You have passed. This is the fastest programme in Canada."},
+        {"id": "u2", "name": "Bachelor of Parking", "title": "Bachelor of Parking", "price": 129, "about": "With a minor in sitting in the car for a bit."},
+        {"id": "u3", "name": "Master of Storage", "title": "Master of Storage", "price": 349, "about": "Comes with a padlock. The padlock is the thesis."}
+      ],
+      "quiz": [
+        {"q": "Where is the university?", "a": [["Unit 7", "Correct. Welcome home."], ["Behind the door", "The door is Admissions. Correct."], ["In all of us", "We are putting that on the brochure."]]},
+        {"q": "The roll-up door is stuck. You:", "a": [["Push", "Engineering credit. Correct."], ["Wait for spring", "Local knowledge. Correct."], ["Graduate from outside", "That is how most people do it."]]},
+        {"q": "How many students fit in the lecture hall?", "a": [["Six", "If two of them are thin. Correct."], ["Four hundred", "On paper! Correct!"], ["The lecture hall is a locker", "Shh. Correct."]]},
+        {"q": "What does the clock tower say?", "a": [["Ten past ten", "Always. Correct."], ["It is painted on", "Art history credit. Correct."], ["Time to pay", "This one is going far."]]}
+      ],
+      "cert": {"motto": "Knowledge, by the month", "did": "has stood inside the university, all of it, at the same time, and is now a", "sign": "The Chancellor", "role": "Chancellor, landlord, keys", "seal": "UNIT 7 ONLY", "small": "Diploma is void if the unit is rented to somebody else. The unit has been rented to somebody else.", "bg": "#eef3f8", "fg": "#24487c"},
+      "folk": [{"look": "millgrad2", "at": [-3.6, 2.6, 0.5], "say": ["I asked where the gym is. He pointed at the door. It is a heavy door.", "I live in Unit 8. The commute is great."]}]
+    },
+    "millR": {
+      "kind": "royal", "w": 14.4, "wall": "#efe9da", "trim": "#7a1f3a", "bg": "#7a1f3a", "fg": "#ffe9a8", "door": "ENTRANCE\n(PULL. HARDER.)",
+      "sign": "ROYAL MAPLE COLLEGE OF BUSINESS & HAIR", "sub": "EST. 1842*", "posters": ["*UNIT 1842", "MBA + FADE\nCOMBO"],
+      "head": {"look": "lorddean", "name": "Lord Dean Trevor"},
+      "hello": "Good day. You stand before two hundred years of tradition. Please do not stand behind it, it is plywood. Will it be business, hair, or our famous both?",
+      "back": ["Ah, a returning scholar. And your ends are dry.", "The King sends his regards. Not that king. Dave King, from the print shop."],
+      "courses": [
+        {"id": "r1", "name": "Diploma in Business", "title": "Diplomate in Business", "price": 99, "about": "It covers business."},
+        {"id": "r2", "name": "Bachelor of Business Business", "title": "Bachelor of Business Business", "price": 299, "about": "For those who found Business too specific."},
+        {"id": "r3", "name": "Executive MBA with Fade", "title": "Master of Business and a Low Taper", "price": 999, "about": "Strategy, leadership, line-up."}
+      ],
+      "quiz": [
+        {"q": "What is a synergy?", "a": [["Two things in one meeting", "Correct. Bill them twice."], ["A type of shampoo", "At this college, yes. Correct."], ["I will circle back on that", "Give this man an office."]]},
+        {"q": "The client wants a trim. You sell them:", "a": [["A trim", "Honest. Unusual. Correct."], ["A five-year plan", "Business! Correct!"], ["The chair", "The highest mark ever given here."]]},
+        {"q": "Your company loses a million dollars. This is:", "a": [["Bad", "Correct, technically."], ["A pivot", "Correct, executively."], ["Somebody else's department", "Welcome to management."]]},
+        {"q": "Who founded this college?", "a": [["A king", "It says so on the plywood. Correct."], ["A landlord", "Same thing. Correct."], ["A barber with a printer", "Who told you? Correct."]]}
+      ],
+      "cert": {"motto": "Tradition, since Tuesday", "did": "has walked these noble halls (hall) (it is a hallway), and is hereby made a", "sign": "Lord Dean Trevor", "role": "Lord by mail order", "seal": "VERY ROYAL", "small": "Not affiliated with any crown, king, or maple. Haircut must be used within thirty days.", "bg": "#fbf3e2", "fg": "#7a1f3a"},
+      "folk": [{"look": "millgrad3", "at": [-5.4, 3, 0.6], "say": ["I have an MBA and a skin fade. Only one of them got me an interview.", "I walked around the back. Do not walk around the back."]}]
+    },
+    "millX": {
+      "kind": "express", "w": 14.4, "wall": "#e0402c", "trim": "#ffc83a", "bg": "#c9302c", "fg": "#ffe14d", "door": "WALK-THRU", "car": 1,
+      "sign": "PhD EXPRESS", "sub": "A DOCTOR IN 30 SECONDS OR IT IS FREE*", "posters": ["*IT IS\nNEVER FREE", "WOULD YOU\nLIKE A THESIS\nWITH THAT?"],
+      "head": {"look": "profcombo", "name": "Professor Combo"},
+      "hello": "Welcome to PhD Express, can I take your doctorate? We have small, large and family. Dissertation on the side is two dollars extra.",
+      "back": ["Doctor! The usual?", "Please have your thesis ready at the window. We have not read the last one either."],
+      "courses": [
+        {"id": "x1", "name": "PhD, small", "title": "Doctor of One Thing", "price": 199, "about": "Pick the thing later."},
+        {"id": "x2", "name": "PhD, large", "title": "Doctor of Several Things", "price": 499, "about": "Comes with a lid."},
+        {"id": "x3", "name": "The Family Doctor", "title": "Doctor, and So Is Everyone at Home", "price": 1499, "about": "Doctorates for up to five people. None of them is the useful kind."}
+      ],
+      "quiz": [
+        {"q": "Is there a doctor on the plane?", "a": [["Yes", "Correct! Do not get up!"], ["Not that kind", "The most common answer. Correct."], ["What kind of plane?", "A research question. Correct."]]},
+        {"q": "Please defend your thesis.", "a": [["I did not write it", "Honesty is a method. Correct."], ["It hit me first", "Strong defence. Correct."], ["Next question", "You are ready for a university."]]},
+        {"q": "How many people will read your dissertation?", "a": [["Two", "Optimistic. Correct."], ["My mother", "She will print it. Correct."], ["It has a cover, that is enough", "Peer reviewed. Correct."]]},
+        {"q": "Fries or footnotes?", "a": [["Fries", "Applied science. Correct."], ["Footnotes", "They come in the same box. Correct."], ["Both, large", "Doctor. I mean it this time."]]}
+      ],
+      "cert": {"motto": "Over 9 served", "did": "pulled up to the window, paid, and did not honk, and shall be known as a", "sign": "Professor Combo", "role": "Window 2", "seal": "EXTRA CRISPY", "small": "Do not operate on people. Do not operate on cars. Napkins on request.", "bg": "#fff6cf", "fg": "#b8281f"},
+      "folk": [{"look": "millgrad4", "at": [-5, 2.6, 0.5], "say": ["I am a doctor now. I still work here.", "Mine came with the wrong name. I kept it. Doctor Large Coke."]}]
+    }
+  }
+}

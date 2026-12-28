@@ -68,8 +68,14 @@
     // ---------------------------------------------------------------- doors
     door(p) {
       const G = this.G, R = this.R, W = G.map.places; if (!this.open || G.missions.now || G.player.car) return null; const at = (id) => hop(W[id].door, p) < 2.6;
-      if (at(R.school)) { const n = this.next, D = R.door; if (this.got.length >= R.cards.length && !this.S.flags.graduated) return { label: D.gown, run: () => this.graduate() }; if (n < 0) return { label: D.shut, run: () => G.ui.toast(D.done, 5) }; if (n < this.marked) return { label: say(D.exam, { n: n + 1, t: R.exams[n].title }), run: () => this.exam(n) }; return { label: D.shut, run: () => { G.sound.play('no'); G.ui.toast(say(D.shuttext, { n: (n + 1) * R.every - this.got.length }), 5.5); } }; }
+      if (at(R.school) && this.gown) return { label: R.door.gown, run: () => this.graduate() };
       if (this.next < 0 && !this.S.flags.pr && at(R.office)) return { label: R.apply.label, run: () => this.apply() }; return null;
+    }
+    get gown() { return this.open && this.got.length >= this.R.cards.length && !this.S.flags.graduated; }
+    /** the exam room, at the back of the classroom */
+    desk() {
+      const G = this.G, R = this.R, D = R.door, n = this.next, no = (t) => ({ label: D.shut, run: () => { G.sound.play('no'); G.ui.toast(t, 5.5); } }); if (!this.open) return no(D.early); if (this.gown) return { label: D.gown, run: () => G.campus.out(() => this.graduate()) }; if (n < 0) return no(D.done);
+      if (n < this.marked) return { label: say(D.exam, { n: n + 1, t: R.exams[n].title }), run: () => this.exam(n) }; return no(say(D.shuttext, { n: (n + 1) * R.every - this.got.length }));
     }
     async exam(n) { const G = this.G, X = this.R.exams[n]; if (G.police.stars) { G.ui.toast('The Dean does not let police into the exam room. Lose them first.'); return; } const ok = await EXAMS[X.kind](G, X); if (!ok) return; if (!this.rec.exams.includes(X.id)) this.rec.exams.push(X.id); this.S.respect += 5; G.dirty(); G.store(true); G.phone.note('papers'); if (this.next < 0) { await G.sleep(700); G.ui.toast('Five out of five. The Ministry of Status is waiting for you downtown. It has always been waiting.', 7); } }
     apply() {

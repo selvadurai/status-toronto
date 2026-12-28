@@ -20,8 +20,8 @@
  "all": ["Institute of Excellence", "All fifty. Nobody has ever found all fifty. There is a gown here in your size. There is also a snack."],
  "door": {
   "exam": "Sit exam %n: %t",
-  "shut": "Institute of Excellence",
-  "shuttext": "CLOSED FOR EXCELLENCE. A sign on the door says it opens for %n more lost student cards.",
+  "shut": "Exam room", "early": "Locked. The sign says: EXAMS ARE FOR STUDENTS WHO CAN BE FOUND.",
+  "shuttext": "CLOSED FOR EXCELLENCE. The sign says the exam room opens for %n more lost student cards.",
   "done": "All five exams passed. The Dean has framed your answers and sold the frame.",
   "gown": "Go to your graduation"
  },

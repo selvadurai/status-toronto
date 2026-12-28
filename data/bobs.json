@@ -1,0 +1,124 @@
+{
+  "_about": "Uncle Bob's Trucking School on Steeles Avenue. lesson: what one lesson costs the first time; after you pass it, it is free. bribe: what the licence costs without any lessons. jobs: the five lessons, made of the same steps as missions, places in metres. grades: the prize for one, two or three hubcaps. perk: what the licence does to big trucks. since: the mission after which the flyer comes. Uncle Bob's lines in lessons are in dialogue.json (ts...).",
+  "lesson": 60,
+  "bribe": 100,
+  "since": "m03",
+  "paint": ["UNCLE BOB'S TRUCKING SCHOOL", "STUDENT DRIVER. TEACHER IS ALSO SCARED", "HORN OK PLEASE", "HOW IS MY DRIVING?\nDO NOT CALL", "UNCLE POWER"],
+  "signs": ["UNCLE BOB'S TRUCKING SCHOOL", "18 WHEELS. 1 UNCLE. 0 REFUNDS", "LICENCE IN\n5 LESSONS\nOR YOUR\nSAMOSA BACK", "NOW TEACHING\nLEFT\n(RIGHT COMING SOON)", "NOT UNCLE BOBBY. THAT IS MY BROTHER.", "DRIVE-IN OFFICE", "EXIT\n(ACCIDENTAL)", "DAYS SINCE LAST CONE: 0", "CHAI\nFREE FOR STUDENTS\n$1 FOR INSPECTORS", "TRUCKING SCHOOL", "HONK IF YOU PASSED. HONK IF YOU DID NOT", "BACK IT UP, BETA", "CLOSED\n(SOMEBODY WAS EARLY)"],
+  "park": [-717, -171.6, 1.5708],
+  "perk": {"kick": 1.3, "tough": 0.6, "say": "You have a licence now. The truck feels it. It pulls harder and dents less."},
+  "flyer": ["Uncle Bob", "TRUCK DRIVERS WANTED!! No experience, no problem. No truck, no problem. No brakes, small problem. Uncle Bob's Trucking School, Steeles Avenue. First lesson $60. Or $100 and we say you did all of them", "Is this a job or a school", "yes"],
+  "flyerToast": "Uncle Bob's Trucking School is on your map: Steeles Avenue, in Brampton.",
+  "desk": {
+    "title": "Uncle Bob's Trucking School",
+    "label": "Talk to Uncle Bob",
+    "hello": "Welcome, future trucker! Five lessons, one truck, zero refunds. You are not related to my brother Bobby, are you? Good. Sit. Not there. That is the brake.",
+    "back": ["You came back! Most people only leave.", "The truck remembers you. It asked for somebody else.", "Today we learn. Yesterday we also learned. The insurance company learned the most."],
+    "done": ["My best student! I say that to everybody. With you I say it louder.", "You have the licence, the cap and the truck. All that is left is the back pain."],
+    "later": "Pass the one before it first.",
+    "quick": "The licence, no lessons",
+    "take": "Take the licence",
+    "quickAbout": "Give Uncle Bob $100 and he prints your truck licence right now. He does not ask. You do not ask. Or learn it below, like a hero.",
+    "quickHave": "You have it. It is still warm from the printer.",
+    "quickSay": "“One hundred? Congratulations, you passed everything. Drive safe. Or drive. Take the truck.”",
+    "earn": "You bought the licence. The lessons are still here if you want to earn it: hubcaps, the vest and the honest diploma.",
+    "free": "Again",
+    "best": "Best so far: %g",
+    "wanted": "“You brought police to a trucking school? Come back when they are done with you. I also have to move something.”",
+    "truck": "The school truck",
+    "truckWait": "It is parked in the yard. With a licence you can take it any time.",
+    "truckOk": "It is parked in the yard. Take it any time. Bring it back, or do not. My brother insures it.",
+    "diploma": "Look at your diploma"
+  },
+  "locked": "“Licence first, truck second.” Uncle Bob heard the door from there. Five lessons, or one hundred dollars.",
+  "grades": ["", "Rusty hubcap", "Silver hubcap", "Gold hubcap"],
+  "gradeSay": ["", "A rusty hubcap. It counts. Barely, but it counts.", "A silver hubcap. Uncle Bob nodded. Once.", "A gold hubcap! Uncle Bob had to sit down."],
+  "chat": ["Eighteen wheels. I count them every morning. Sometimes there are seventeen.", "Bobby teaches CARS. A car is a truck that gave up.", "We do not talk about the truck in the wall. The wall is on the truck now.", "My first wife was a truck. My second wife is a dentist. Very happy. Both of them."],
+  "folk": [
+    {"look": "truckstudent1", "at": [-729.6, -170.4, 2.6], "say": ["I passed lesson two. I also passed through the fence.", "He says look in the mirror. I look very tired in the mirror.", "I failed four times. The chai is very good."]},
+    {"look": "truckstudent2", "at": [-726.7, -170.9, -2.2], "say": ["My cousin drives for a living. I drive for sixty dollars. I am the one paying.", "He told me to back it up. I said I already believe you.", "The reversing beep is my ringtone now."]}
+  ],
+  "bought": ["LICENSED TO TRUCK", "PAID IN FULL", "Zero lessons, one hundred dollars, no witnesses"],
+  "boughtText": ["Uncle Bobby", "You PAID him?? One hundred?? I would have done it for NINETY"],
+  "won": ["THE HONEST WAY", "TRUCKER", "Five lessons, one licence, eleven cones in heaven"],
+  "wonTexts": [
+    ["Uncle Bobby", "My BROTHER taught you?? I had a WHOLE school. With a CHAIR. Do not call me. Call me tomorrow"],
+    ["Mom", "A truck licence! Your father told the whole street. The street has asked for a truck."]
+  ],
+  "cert": {
+    "college": "Uncle Bob's Trucking School", "motto": "Forward, mostly", "line": "This is to certify that", "name": "PANKAJ DAHIYA", "did": "has driven a truck, stopped a truck, and one time did both on purpose, and may now call himself a", "title": "Certified Big Truck Person", "sign": "Uncle Bob", "role": "Owner, teacher, cook", "seal": "18 WHEELS OK", "small": "Not valid in reverse. Uncle Bob is not Uncle Bobby. Uncle Bobby is also not a lawyer.", "bg": "#fff3d6", "fg": "#a8431a"
+  },
+  "certPaid": {
+    "college": "Uncle Bob's Trucking School", "motto": "Cash, mostly", "line": "This is to certify that", "name": "PANKAJ DAHIYA", "did": "has met Uncle Bob, shaken his hand, and left one hundred dollars in it, and may now call himself a", "title": "Licensed Big Truck Person", "sign": "Uncle Bob", "role": "Owner, teacher, printer", "seal": "PAID", "small": "If a police officer asks how many lessons, the answer is five. If they ask which five, cough.", "bg": "#e6f3df", "fg": "#2f7f4f"
+  },
+  "say": {
+    "cone": ["That cone had a family of cones.", "Cone down. He was two days from retirement.", "The cone was the easy part.", "Uncle Bob closes one eye."],
+    "coneName": "Cones hit",
+    "coneMiss": "You drove around the gate. The gate is offended.",
+    "coneFail": "There are no cones left to teach you with",
+    "touch": ["That was the wall. The wall was here first.", "Softer. It is a kiss, not a divorce.", "Uncle Bob writes down a number. It is a price."],
+    "touchFail": "The loading dock has asked you to stop",
+    "dockFar": "Back into bay %n, slowly. Hold the brake to go backwards",
+    "dockNose": "Other end first. The door is at the back of the truck",
+    "dockTilt": "Straighten out",
+    "dockSide": "A little to the side. The yellow box",
+    "dockDeep": "Almost. A little more, backwards",
+    "dockOk": "That is it. Stop",
+    "dockName": "To the dock",
+    "cruise": "Keep it between %a and %b km/h",
+    "cruiseName": "Highway manners",
+    "slow": ["A man on a bicycle just waved at you.", "They are honking. In truck language that means hello.", "A tree overtook you."],
+    "fast": ["Slow down. The soup in the back is now a milkshake.", "Uncle Bob is praying to several people.", "The speed limit is not a high score."],
+    "hit": ["That was a car. It was not in the lesson.", "Exchange insurance. Or do not. You are the truck.", "That was somebody's lease."],
+    "cruiseFail": "Too many cars have met you",
+    "cruiseEnd": "You ran out of highway. That is very hard to do here",
+    "back": "Get back in the truck"
+  },
+  "jobs": [
+    {"id": "ts1", "odd": true, "truck": 1, "tag": "Truck school", "title": "Cone Appétit", "sub": "Lesson 1. Do not eat the cones", "about": "Weave between the cones. Leave some for the others.", "reward": 0, "steps": [
+      {"do": "check", "player": [-726.5, -181.4, 1.5708], "cars": [["truck", "bobtruck", -721, -178.4, 1.5708]], "cast": [["bob", "bob", -725, -183.4, 0.2]]},
+      {"do": "chat", "lines": ["ts1_01", "ts1_02", "ts1_03"]},
+      {"do": "enter", "car": "truck", "text": "Get in the school truck"},
+      {"do": "slalom", "car": "truck", "w": 4.7, "max": 6, "text": "Drive between the cones", "gates": [[-704, -178.5], [-689, -174.6], [-674, -178.5], [-659, -175.6]]},
+      {"do": "goto", "at": [-647, -176.4], "r": 5, "stop": true, "in": "truck", "text": "Now stop before the wall. The wall is real"},
+      {"do": "cut", "drop": ["truck"], "player": [-740.6, -183, 0], "cast": [["bob", "bob", -740.6, -180.9, 3.1416]]},
+      {"do": "talk", "lines": ["ts1_04", "ts1_05"]}
+    ]},
+    {"id": "ts2", "odd": true, "truck": 1, "tag": "Truck school", "title": "Back That Truck Up", "sub": "Lesson 2. Beep. Beep. Beep", "about": "Reverse into a loading bay. Everybody will be watching.", "reward": 0, "steps": [
+      {"do": "check", "player": [-677, -183.4, 0.2], "cars": [["truck", "bobtruck", -674, -179.6, -1.5708]], "cast": [["bob", "bob", -650, -184.2, 0.3]]},
+      {"do": "chat", "lines": ["ts2_01", "ts2_02", "ts2_03"]},
+      {"do": "enter", "car": "truck", "text": "Get in the school truck"},
+      {"do": "dock", "car": "truck", "bay": 2, "max": 5},
+      {"do": "cut", "drop": ["truck"], "player": [-740.6, -183, 0], "cast": [["bob", "bob", -740.6, -180.9, 3.1416]]},
+      {"do": "talk", "lines": ["ts2_04", "ts2_05"]}
+    ]},
+    {"id": "ts3", "odd": true, "truck": 1, "tag": "Truck school", "title": "Chai Hard", "sub": "Lesson 3. Forty litres. No lid", "about": "Take forty litres of open chai to the dhaba. Brake like you love it.", "reward": 0, "steps": [
+      {"do": "check", "in": "truck", "player": [-712, -197.6, -1.5708], "cars": [["truck", "bobtruck", -712, -197.6, -1.5708]], "cast": [["bob", "bob", -718, -186, 0]]},
+      {"do": "chat", "lines": ["ts3_01", "ts3_02", "ts3_03"]},
+      {"do": "haul", "car": "truck", "at": [-790, -300.5], "r": 9, "stop": true, "text": "Take the chai to Punjab Da Dhaba", "name": "Chai in the pot", "weak": 1.5, "say": [[80, ["ts3_h1"]], [55, ["ts3_h2"]], [30, ["ts3_h3"]]], "fail": "The chai is on the floor. The floor is very happy", "good": "Not one drop. The dhaba is suspicious.", "bad": "You lost some chai. The road from here to the school is now sticky."},
+      {"do": "cut", "drop": ["truck"], "player": [-740.6, -183, 0], "cast": [["bob", "bob", -740.6, -180.9, 3.1416]]},
+      {"do": "talk", "lines": ["ts3_04", "ts3_05"]}
+    ]},
+    {"id": "ts4", "odd": true, "truck": 1, "tag": "Truck school", "title": "Life in the Slow Lane", "sub": "Lesson 4. Highway 401, on purpose", "about": "Hold a steady speed on the 401 and touch nobody.", "reward": 0, "steps": [
+      {"do": "check", "in": "truck", "player": [-300, -129.5, 1.5708], "cars": [["truck", "bobtruck", -300, -129.5, 1.5708]]},
+      {"do": "chat", "lines": ["ts4_01", "ts4_02", "ts4_03"]},
+      {"do": "cruise", "car": "truck", "sec": 25, "lo": 60, "hi": 82, "max": 5, "far": 1360},
+      {"do": "chat", "lines": ["ts4_04"]},
+      {"do": "cut", "title": "Uncle Bob drives back", "sub": "He uses both lanes. And a third one", "drop": ["truck"], "player": [-740.6, -183, 0], "cast": [["bob", "bob", -740.6, -180.9, 3.1416]]},
+      {"do": "talk", "lines": ["ts4_05", "ts4_06"]}
+    ]},
+    {"id": "ts5", "odd": true, "truck": 1, "tag": "Truck school", "title": "The Whole Bob", "sub": "The road test. There is cake", "about": "The final exam: deliver a wedding cake, come back, and dock in reverse.", "reward": 0, "steps": [
+      {"do": "check", "in": "truck", "player": [-712, -192.4, 1.5708], "cars": [["truck", "bobtruck", -712, -192.4, 1.5708]], "cast": [["bob", "bob", -706, -186, 3.1416]]},
+      {"do": "chat", "lines": ["ts5_01", "ts5_02", "ts5_03"]},
+      {"do": "haul", "car": "truck", "at": [-575, -291], "r": 9, "stop": true, "text": "Take the cake to Flower City Centre", "name": "Wedding cake", "weak": 1.9, "say": [[80, ["ts5_h1"]], [55, ["ts5_h2"]], [30, ["ts5_h3"]]], "fail": "It is now a wedding pancake", "good": "Five floors, five floors. The bride cried. The good kind.", "bad": "It was five floors. Now it is a bungalow."},
+      {"do": "check", "in": "truck", "player": [-546, -293.4, 1.5708], "cars": [["truck", "bobtruck", -546, -293.4, 1.5708]]},
+      {"do": "chat", "lines": ["ts5_04"]},
+      {"do": "goto", "at": [-682, -181], "r": 13, "stop": true, "in": "truck", "text": "Bring the truck back to the school yard"},
+      {"do": "check", "in": "truck", "player": [-676, -178, -1.5708], "cars": [["truck", "bobtruck", -676, -178, -1.5708]], "cast": [["bob", "bob", -650, -184.2, 0.3]]},
+      {"do": "chat", "lines": ["ts5_05"]},
+      {"do": "dock", "car": "truck", "bay": 1, "max": 5},
+      {"do": "cut", "drop": ["truck"], "player": [-740.6, -183, 0], "cast": [["bob", "bob", -740.6, -180.9, 3.1416]]},
+      {"do": "talk", "lines": ["ts5_06", "ts5_07", "ts5_08"]}
+    ]}
+  ]
+}

@@ -43,6 +43,7 @@
     "truck": { "name": "Transport truck", "size": [12.5, 2.5, 3.7], "mass": 9000, "top": 115, "accel": 3, "grip": 5.6, "traffic": 3, "body": "truck", "highway": 1 },
     "bus": { "name": "City bus", "size": [11, 2.5, 3], "mass": 9500, "top": 90, "accel": 3.2, "grip": 5.6, "traffic": 2, "body": "bus", "paint": ["#c9302c"] },
     "streetcar": { "name": "King streetcar", "size": [14.5, 2.5, 3.3], "mass": 22000, "top": 60, "accel": 1.8, "grip": 9, "traffic": 0, "body": "tram", "paint": ["#c9302c"] },
+    "bobtruck": { "name": "school truck", "short": "school truck", "size": [12.5, 2.5, 3.7], "mass": 9000, "top": 150, "accel": 6, "grip": 6.4, "traffic": 0, "body": "truck", "cab": "#f0792b", "paint": ["#f0792b"], "call": "Get in the school truck" },
     "plow": { "name": "Snow plow", "size": [7.4, 2.5, 3], "mass": 11000, "top": 75, "accel": 3, "grip": 8.5, "traffic": 1, "body": "plow", "paint": ["#f0792b"] },
     "sports": { "name": "Forward S", "size": [4.4, 1.9, 1.18], "mass": 1350, "top": 245, "accel": 11.5, "grip": 9.6, "traffic": 0, "body": "car", "hood": 1.5, "trunk": 0.7, "paint": ["#f3b429", "#b9242c", "#2f7f4f", "#26262b", "#f0792b"], "about": "Belongs to someone who says 'automobile'." },
     "luxury": { "name": "Regent Eight", "size": [5.2, 1.94, 1.52], "mass": 2100, "top": 220, "accel": 9.4, "grip": 8.2, "traffic": 0, "body": "car", "hood": 1.6, "trunk": 1.05, "paint": ["#26262b", "#f3f1ea", "#2b3f5a", "#5a2f3a", "#8d9299"], "about": "Seats warmer than your apartment." },

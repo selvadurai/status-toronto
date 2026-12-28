@@ -20,7 +20,7 @@
   ST.gone = gone;
 
   /** walk out of a mission from the pause menu: you are put back where it starts, and it waits */
-  M.drop = async function () { const G = this.G, P = G.player, d = this.now && this.now.def; if (!d || G.busy) return; const p = this.pos(d.start); G.busy = true; await G.ui.wipe('Never mind', 'Nobody needs to know.', () => { this.stop(); G.police.clear(); G.fight.clear(); if (G.indoors) { G.stores.gone(); G.rooms.leave(); } if (P.car) P.leave(true); P.warp(p.x, p.z, p.yaw || 0); G.rig.behind(true); G.settle(); }); G.busy = false; G.store(true); };
+  M.drop = async function () { const G = this.G, P = G.player, d = this.now && this.now.def; if (!d || G.busy) return; const at = P.pos, p = d.start ? this.pos(d.start) : this.now.from || (G.indoors || at.y > 4 ? this.pos('basement.door') : { x: at.x, z: at.z, yaw: P.yaw }); G.busy = true; await G.ui.wipe('Never mind', 'Nobody needs to know.', () => { this.stop(); G.police.clear(); G.fight.clear(); if (G.indoors) { G.stores.gone(); G.rooms.leave(); } if (P.car) P.leave(true); P.warp(p.x, p.z, p.yaw || 0); G.rig.behind(true); G.settle(); }); G.busy = false; G.store(true); };
 
   // ------------------------------------------------------------------ small changes to old verbs
   wrapV('done', function (old) { const G = this.G, { def, replay } = this.now, S = G.save; if (def.sets && !replay) for (const k in def.sets) S[k] = def.sets[k]; old.call(this); G.season(S.season); if (def.sets && def.sets.outfit && !replay) G.wear(S.outfit); else G.dress(); this.eye(0); });

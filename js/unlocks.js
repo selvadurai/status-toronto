@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const T = THREE, ST = window.ST, { clamp, pick, Kit, wrap, damp } = ST, V3 = T.Vector3, PI = Math.PI, STOP = ST.STOP, M = ST.Missions.prototype, hop = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), money = ST.money, esc = ST.esc, hex = (s) => parseInt(s.slice(1), 16), css = (n) => '#' + n.toString(16).padStart(6, '0');
-  const BIG = new Set(['truck', 'bus', 'streetcar', 'plow']);
+  const BIG = new Set(['truck', 'bobtruck', 'bus', 'streetcar', 'plow']);
 
   class Unlocks {
     constructor(G) { this.G = G; this.R = G.data.unlocks; this.air = null; this.t = 0; }

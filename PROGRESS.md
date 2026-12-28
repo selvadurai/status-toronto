@@ -2,6 +2,34 @@
 
 ## Added after Milestone 9, on request
 
+### Uncle Bob's Trucking School
+- **Where:** Steeles Avenue in Brampton, beside the tracks, with its own yard, cones and a loading dock. It has a truck icon on the map and is open from the first day.
+- **Two ways to get a truck licence.** Give Uncle Bob **$100** and he prints it on the spot, no lessons. Or take **five lessons** for $60 each: cones, backing into a dock, forty litres of chai with no lid, Highway 401 at 60 to 82 km/h, and a road test with a wedding cake. If you fail, the lesson starts again and costs nothing. A passed lesson is free to repeat, for a better hubcap (rusty, silver, gold).
+- **With a licence:** the school truck in the yard is yours to take any time, and every truck you drive pulls harder and dents less. It is not needed for any mission.
+- **Only for passing all five:** Uncle Bob's orange vest and cap in your closet, and the honest diploma instead of the paid one.
+- **There is no repeatable paid trucking job.** The lessons pay nothing. The trucking missions are still 22, 30 and 31.
+- Prices, lessons and lines are in `data/bobs.json`; the code is in `js/bobs.js`.
+
+### Four more diploma mills in Brampton
+- **Samosa State University, University of Unit 7, Royal Maple College of Business & Hair** and **PhD Express**, a drive-thru you can use from the car. All four are on or near Queen Street.
+- Each sells three diplomas ($39 to $1,499). You press Buy, answer three questions (every answer is right) and get the paper, which then hangs on the basement wall. Statistics counts them.
+- **All twelve** make you Doctor of Everything, with a purple gown for the closet. They help with nothing, on purpose.
+- Content is in `data/campus.json`; the code is in `js/campus.js`.
+
+### Inside the Institute of Excellence
+- **You can walk in now.** The teacher looks up and says "No class today, go to work and make money". It is a speech bubble with no voice.
+- **The student ID exams moved inside**, to the exam room door in the classroom. The graduation starts there too, or from the street.
+
+### The Skip key in the opening and the endings
+- **Fixed:** the button said "Skip Bksp", but the key and the gamepad button did nothing there. Only a click worked.
+
+### Leaving a side job
+- **Fixed:** "Leave the job" in the pause menu did nothing for odd jobs, flight lessons, street races and bonus jobs. Now it takes you back to where you started the job.
+
+### How these were tested
+- An automatic driver passed all five lessons in a real browser, two of them at phone size. Failing and starting again works. All twelve diplomas, the drive-thru, both kinds of licence, the exams, the graduation and all eight new codes work. A new game and old saves work, no errors in the console.
+- **Not tested:** a person driving the lessons. The gates, the speed limits and the dock may need adjusting after you try them. A real phone was not used either.
+
 ### Shooting people: they die, and you can search them
 - **Somebody you shoot dead stays down.** Their eyes turn to crosses, there are no dizzy stars, and they do not get up. The same goes for explosions, fire, the tank and the jet. This replaces the "cartoon hits only" line in the brief, as asked. **Fists, bats, the taser, snowballs and cars only knock people out**, and they get up as before.
 - **Search the pockets:** stand next to a body and press the button. You can do it once per body. You get cash, what they had in their hand (with what is left in the magazine), and often a belonging. If you can see a gold chain or big headphones on them, that is what you get, and it goes in your closet at home. Food goes straight to your health.

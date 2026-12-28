@@ -9,7 +9,7 @@
     get open() { return this.S.missions.includes(this.R.since); }
     get count() { return this.S.rydr.rides || 0; }
     did(k) { return this.count >= this.R.steps[k][0]; }
-    fit(v = this.G.player.car) { return v && !v.bike && !v.spec.boat && !v.spec.air && !v.spec.ski && !['streetcar', 'bus', 'plow', 'truck', 'tank'].includes(v.id) && !v.id.startsWith('police'); }
+    fit(v = this.G.player.car) { return v && !v.bike && !v.spec.boat && !v.spec.air && !v.spec.ski && !['streetcar', 'bus', 'plow', 'truck', 'bobtruck', 'tank'].includes(v.id) && !v.id.startsWith('police'); }
     get dark() { const h = this.G.world.hour; return h >= 21 || h < 5; }
     clear() { this.over(); }
     over() { const f = this.now, G = this.G; if (!f) return; this.now = null; G.people.dismiss('fare'); G.setGoal(null); if (f.car && !f.car.gone) f.car.keep = false; if (G.offerAct === this.nod) G.offerAct = null; }

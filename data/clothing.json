@@ -26,6 +26,8 @@
     "golf": {"name": "Country club set", "look": "pankaj_golf", "warm": 0.1, "price": 260, "about": "Pink on top, mint below. Somebody will hand you their keys."},
     "army": {"name": "Borrowed uniform", "look": "pankaj_army", "warm": 0.5, "about": "The name tag says BAGGS. You are not Baggs."},
     "robe": {"name": "Casino bathrobe", "look": "pankaj_robe", "warm": 0.3, "about": "LUCKY RAPIDS on the back. You can go anywhere in it."},
+    "trucker": {"name": "Trucker vest and cap", "look": "pankaj_trucker", "warm": 0.45, "about": "UNCLE BOB'S on the back, under the coffee. Other trucks nod at you."},
+    "doctor": {"name": "Gown of a Doctor of Everything", "look": "pankaj_doctor", "warm": 0.3, "about": "Twelve diplomas, one gown. Please do not ask him about your knee."},
     "gown": {"name": "Graduation gown", "look": "pankaj_gown", "warm": 0.3, "about": "One size. Fifty names on the label. One of them is yours."},
     "swag": {"name": "Black tee, gold chain, gold watch", "look": "pankaj_swag", "warm": 0.1, "price": 900, "about": "The watch is a Rolux. The shoes are Air Fierce. Nobody has asked for a receipt."},
     "tee": { "name": "White tee and jeans", "look": "pankaj_tee", "warm": 0.1, "own": 1, "about": "It was in the suitcase, under the pickles. It smells like the pickles." },
