@@ -6,7 +6,7 @@
   "rocky": "Rocky needs things",
   "groups": [["transit", "Transit"], ["water", "Water and hiding"], ["air", "Flying"], ["bikes", "Bikes"], ["clubs", "Clubs"], ["city", "City"], ["side", "Quick money"]],
   "jobs": [
-    {"id": "b01", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m07", "act": 2, "title": "Rush Hour", "sub": "The 5:15. Standing room only.", "text": "Harpreet’s laptop got on a train without him.", "reward": 1800, "tough": 0.6, "police": false,
+    {"id": "b01", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m07", "act": 2, "title": "Rush Hour", "sub": "The 5:15. Standing room only.", "text": "Harpreet’s laptop got on a train without him.", "reward": 1000, "tough": 0.6, "police": false,
       "steps": [
         {"do": "call", "who": "harpreet", "name": "Harpreet", "lines": ["b01_har_01", "b01_pan_02", "b01_har_03", "b01_pan_04", "b01_har_05"]},
         {"do": "world", "from": 16, "to": 18.5, "hour": 17.1},
@@ -22,7 +22,7 @@
         {"do": "talk", "lines": ["b01d_har_01", "b01d_pan_02", "b01d_har_03"]},
         {"do": "give", "relation": {"harpreet": 1}, "banner": ["THE QUIET CAR", "It is very quiet now"]}
       ]},
-    {"id": "b02", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m07", "act": 2, "title": "Last Train", "sub": "It leaves at 1:32. It is never early. It is never late either, tonight.", "text": "Gurnoor has one shoe and three minutes.", "reward": 900, "tough": 0.6, "police": false,
+    {"id": "b02", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m07", "act": 2, "title": "Last Train", "sub": "It leaves at 1:32. It is never early. It is never late either, tonight.", "text": "Gurnoor has one shoe and three minutes.", "reward": 800, "tough": 0.6, "police": false,
       "steps": [
         {"do": "call", "who": "gurnoor", "name": "Gurnoor", "lines": ["b02_gur_01", "b02_pan_02", "b02_gur_03", "b02_pan_04", "b02_gur_05"]},
         {"do": "goto", "at": "vault.stop", "r": 7, "text": "Pick up Gurnoor outside The Vault"},
@@ -39,7 +39,7 @@
         {"do": "outside", "at": "wentB.door", "say": "Three hours later, by night bus", "hour": 4.7},
         {"do": "give", "relation": {"gurnoor": 1}, "banner": ["HOME", "He found the other shoe. It was in his bag."]}
       ]},
-    {"id": "b03", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m12", "act": 2, "title": "Off the Rails", "sub": "A streetcar cannot turn left. You will find a way.", "text": "Ree needs a street closed. You need a streetcar.", "reward": 3200, "tough": 0.6,
+    {"id": "b03", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m12", "act": 2, "title": "Off the Rails", "sub": "A streetcar cannot turn left. You will find a way.", "text": "Ree needs a street closed. You need a streetcar.", "reward": 2200, "tough": 0.6,
       "steps": [
         {"do": "call", "who": "ree", "name": "Ree", "lines": ["b03_ree_01", "b03_pan_02", "b03_ree_03", "b03_pan_04", "b03_ree_05"]},
         {"do": "car", "id": "tram", "type": "streetcar", "at": [790, 396.6, -1.5708]},
@@ -56,7 +56,7 @@
         {"do": "text", "from": "TTS alerts", "text": "King streetcar: delayed by a streetcar."},
         {"do": "give", "relation": {"ree": 1}, "banner": ["SERVICE ALERT", "Regular service was already like this"]}
       ]},
-    {"id": "b04", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m10", "act": 2, "title": "Union Station Drop", "sub": "Everybody here is waiting for something.", "text": "Spot Bobby’s contact before he spots you.", "reward": 2200, "tough": 0.6, "police": false,
+    {"id": "b04", "odd": true, "tag": "Bonus mission", "group": "transit", "since": "m10", "act": 2, "title": "Union Station Drop", "sub": "Everybody here is waiting for something.", "text": "Spot Bobby’s contact before he spots you.", "reward": 1400, "tough": 0.6, "police": false,
       "steps": [
         {"do": "call", "who": "bobby", "name": "Uncle Bobby", "lines": ["b04_bob_01", "b04_pan_02", "b04_bob_03", "b04_pan_04", "b04_bob_05"]},
         {"do": "goto", "at": "union.door", "r": 4, "foot": true, "text": "Go to Union Station"},
@@ -218,7 +218,7 @@
         {"do": "chat", "lines": ["b16c_nad_01"]},
         {"do": "give", "banner": ["GRAND OPENING", "Four hundred guests. One ribbon"]}
       ]},
-    {"id": "b17", "odd": true, "tag": "Bonus mission", "group": "city", "since": "m08", "act": 2, "title": "Something Fishy", "sub": "She is ninety-one. She has never been anywhere.", "text": "Take a very old turtle home.", "reward": 2600, "tough": 0.6, "once": true, "respect": 4, "police": false,
+    {"id": "b17", "odd": true, "tag": "Bonus mission", "group": "city", "since": "m08", "act": 2, "title": "Something Fishy", "sub": "She is ninety-one. She has never been anywhere.", "text": "Take a very old turtle home.", "reward": 850, "tough": 0.6, "once": true, "respect": 4, "police": false,
       "steps": [
         {"do": "call", "who": "aquaclerk", "name": "The ticket desk", "lines": ["b17_aqu_01", "b17_pan_02", "b17_aqu_03", "b17_pan_04", "b17_aqu_05"]},
         {"do": "goto", "at": "aquarium.door", "r": 5, "foot": true, "text": "Go to the aquarium tonight"},
@@ -241,7 +241,7 @@
         {"do": "talk", "lines": ["b17c_aqu_01", "b17c_pan_02", "b17c_aqu_03"]},
         {"do": "give", "flags": {"turtled": 1}, "banner": ["HOME", "She is still leaving. Give her time"]}
       ]},
-    {"id": "b18", "odd": true, "tag": "Bonus mission", "group": "city", "since": "m09", "act": 2, "title": "Smash and Grab", "sub": "Everything must go. Quickly.", "text": "Five glass cases in a busy mall.", "reward": 3000, "tough": 0.6,
+    {"id": "b18", "odd": true, "tag": "Bonus mission", "group": "city", "since": "m09", "act": 2, "title": "Smash and Grab", "sub": "Everything must go. Quickly.", "text": "Five glass cases in a busy mall.", "reward": 1200, "tough": 0.6,
       "steps": [
         {"do": "call", "who": "trunkguy", "name": "The Trunk Guy", "lines": ["b18_tru_01", "b18_pan_02", "b18_tru_03"]},
         {"do": "goto", "at": "queencentre.door", "r": 5, "foot": true, "text": "Go to Queen Centre mall"},
@@ -276,7 +276,7 @@
         {"do": "chat", "lines": ["b19d_gur_01", "b19d_pan_02"]},
         {"do": "give", "relation": {"gurnoor": 2}, "banner": ["HE IS OKAY", "You called. You helped. You stayed."]}
       ]},
-    {"id": "b20", "odd": true, "tag": "Side job", "group": "side", "since": "m10", "act": 2, "title": "Last Call Run", "sub": "Four hundred bottles. One bad road.", "text": "The Vault pays double for bottles, if they are still bottles.", "reward": 1600, "tough": 0.6,
+    {"id": "b20", "odd": true, "tag": "Side job", "group": "side", "since": "m10", "act": 2, "title": "Last Call Run", "sub": "Four hundred bottles. One bad road.", "text": "The Vault pays double for bottles, if they are still bottles.", "reward": 1300, "tough": 0.6,
       "steps": [
         {"do": "call", "who": "nadine", "name": "Nadine", "lines": ["b20_nad_01", "b20_pan_02", "b20_nad_03"]},
         {"do": "world", "from": 19, "to": 21, "hour": 20.2},

@@ -14,14 +14,14 @@
     "go": ["3", "2", "1", "GO"], "bring": "Bring something with a motor", "slow": "This is a race. That is a bicycle.", "stars": "Lose the police first. They are not invited.",
     "starter": "starter", "says": ["Clean race. Whatever that means.", "No shortcuts. There are no shortcuts. It is the 401.", "First one there is first.", "If a cruiser asks, this is a parade."],
     "list": [
-      { "id": "race1", "title": "The Crawl", "sub": "The 401, but moving.", "at": [-660, -62, 3.1416], "need": "m10", "entry": 300, "prize": 2500, "pace": 21, "path": [[-660, -140], [-320, -140], [0, -140], [300, -140], [560, -140]], "rivals": [["Low Battery", "compact"], ["The Intern", "sedan"], ["Aunty Overtake", "minivan"]] },
-      { "id": "race2", "title": "Drop-off Lane", "sub": "He is not late for a flight. He just drives like that.", "at": [440, -60, 3.1416], "need": "m12", "entry": 500, "prize": 4000, "pace": 22, "path": [[440, -140], [90, -140], [-320, -140], [-450, -140], [-450, -300]], "rivals": [["Terminal Three", "taxi"], ["Low Battery", "compact"], ["No Signal", "suv"]] },
-      { "id": "race3", "title": "Gardiner at Night", "sub": "Lake on the left. Concrete everywhere.", "at": [305, 510, 0], "need": "m13", "entry": 600, "prize": 5000, "pace": 22, "stars": 1, "path": [[305, 577], [0, 575], [-250, 572], [-486, 566]], "rivals": [["The Intern", "sedan"], ["Condo Craig", "luxury"], ["No Signal", "suv"]] },
+      { "id": "race1", "title": "The Crawl", "sub": "The 401, but moving.", "at": [-660, -62, 3.1416], "need": "m10", "entry": 300, "prize": 1300, "pace": 21, "path": [[-660, -140], [-320, -140], [0, -140], [300, -140], [560, -140]], "rivals": [["Low Battery", "compact"], ["The Intern", "sedan"], ["Aunty Overtake", "minivan"]] },
+      { "id": "race2", "title": "Drop-off Lane", "sub": "He is not late for a flight. He just drives like that.", "at": [440, -60, 3.1416], "need": "m12", "entry": 500, "prize": 2200, "pace": 22, "path": [[440, -140], [90, -140], [-320, -140], [-450, -140], [-450, -300]], "rivals": [["Terminal Three", "taxi"], ["Low Battery", "compact"], ["No Signal", "suv"]] },
+      { "id": "race3", "title": "Gardiner at Night", "sub": "Lake on the left. Concrete everywhere.", "at": [305, 510, 0], "need": "m13", "entry": 600, "prize": 3200, "pace": 22, "stars": 1, "path": [[305, 577], [0, 575], [-250, 572], [-486, 566]], "rivals": [["The Intern", "sedan"], ["Condo Craig", "luxury"], ["No Signal", "suv"]] },
       { "id": "race4", "title": "The Whole 401", "sub": "Scarborough to Mississauga. People have aged on this road.", "at": [1390, -60, 3.1416], "need": "m20", "entry": 1000, "prize": 9000, "pace": 25, "path": [[1390, -140], [945, -140], [440, -140], [0, -140], [-450, -140], [-630, -140]], "rivals": [["Aunty Overtake", "minivan"], ["Condo Craig", "luxury"], ["Last Exit", "sports"]] },
       { "id": "race5", "title": "Parkway, Not Parked", "sub": "Lakeshore to the 401, all uphill.", "at": [-640, 627, 1.5708], "need": "m21", "entry": 1000, "prize": 8500, "pace": 25, "path": [[-575, 627], [-500, 565], [0, 575], [440, 578], [710, 576], [945, -140], [1100, -140]], "rivals": [["Low Battery", "luxury"], ["Last Exit", "sports"], ["No Signal", "suv"]] },
       { "id": "race6", "title": "The Commute", "sub": "Burlington to Downtown. Nobody has ever made it by nine.", "at": [-770, 1060, 1.5708], "need": "m22", "entry": 1200, "prize": 9000, "pace": 25, "stars": 1, "path": [[-707, 1060], [-712, 860], [-665, 730], [-575, 627], [-500, 565], [-125, 574]], "rivals": [["Terminal Three", "taxi"], ["Condo Craig", "luxury"], ["Last Exit", "sports"]] },
       { "id": "race7", "title": "Steel City Loop", "sub": "Two laps around the mill. Hold your breath.", "at": [-810, 1281, -1.5708], "need": "m23", "entry": 1500, "prize": 11000, "pace": 18.5, "path": [[-980, 1280], [-1200, 1280], [-1200, 1350], [-980, 1350], [-750, 1350], [-750, 1282], [-980, 1280], [-1200, 1280], [-1200, 1350], [-980, 1350], [-750, 1350], [-750, 1300]], "rivals": [["Second Shift", "pickup"], ["Rust Belt Rita", "sedan"], ["Last Exit", "sports"]] },
-      { "id": "race8", "title": "Skyway", "sub": "Over the harbour and down to the falls. It is windy up there.", "at": [-712, 1286, 1.5708], "need": "m24", "entry": 2500, "prize": 18000, "pace": 27, "stars": 1, "path": [[-655, 1290], [-603, 1432], [-515, 1580], [-375, 1677], [-150, 1775], [140, 1828]], "rivals": [["Rust Belt Rita", "luxury"], ["Last Exit", "sports"], ["Nobody", "sports"]] }
+      { "id": "race8", "title": "Skyway", "sub": "Over the harbour and down to the falls. It is windy up there.", "at": [-712, 1286, 1.5708], "need": "m24", "entry": 2500, "prize": 14000, "pace": 27, "stars": 1, "path": [[-655, 1290], [-603, 1432], [-515, 1580], [-375, 1677], [-150, 1775], [140, 1828]], "rivals": [["Rust Belt Rita", "luxury"], ["Last Exit", "sports"], ["Nobody", "sports"]] }
     ]
   },
   "corners": {
@@ -34,7 +34,7 @@
   "sales": {
     "need": "m15", "room": 20, "pack": 5, "kinds": {
       "weed": { "name": "Weed", "about": "The legal store has a loyalty card. This has Gary.", "cost": 40, "sell": 75 },
-      "coke": { "name": "Cocaine", "about": "Popular with people who say “circle back”.", "cost": 220, "sell": 390 },
+      "coke": { "name": "Cocaine", "about": "Popular with people who say “circle back”.", "cost": 220, "sell": 360 },
       "crack": { "name": "Crack", "about": "You feel worse just holding it.", "cost": 130, "sell": 240 }
     },
     "areas": {

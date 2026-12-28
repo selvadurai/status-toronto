@@ -70,7 +70,7 @@
 
     // ---------------------------------------------------------------- shared odds and ends
     get focus() { return this.focusAt || this.player.pos; }
-    get hard() { return this.data.settings.difficulty[this.save.difficulty] || this.data.settings.difficulty.normal; }
+    get hard() { const D = this.data.settings, d = D.difficulty[this.save.difficulty] || D.difficulty.normal, n = this.missions && this.save.difficulty !== 'hard' ? Math.min(D.stuck.most, this.missions.again) : 0; if (!n) return d; const k = D.stuck.softer; return { hurt: d.hurt * k.hurt ** n, time: d.time * k.time ** n, cool: d.cool * k.cool ** n }; }
     get calm() { return this.opt.still ? 0.12 : 1; }
     get stats() { return this.save.stats; }
     /** resolves after some seconds of unpaused play */
