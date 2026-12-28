@@ -2,6 +2,15 @@
 
 ## Added after Milestone 9, on request
 
+### Massage parlours
+- **Happy Endings** on Yonge Street downtown, open from the start. Every visit ends with a bedtime story, and the story ends well. Codes `happyendings`, `massage`.
+- **Release Me** on Honeymoon Hill, open with the rest of Niagara (after Mission 26). You say the two words, a lawyer stamps you out. Code `releaseme`.
+- **What it does:** three massages each, $35 to $150, always with a Buy button. The small one gives 40 or 50 health, the others all of it. The most expensive also makes everything hurt less for 4 or 5 minutes. The clock moves on by 20 to 90 minutes.
+- **The massage is never shown.** A sign hangs on a closed door, a few lines come through, the health bar fills. About 8 to 16 seconds, with a Skip button.
+- Closed to you while the police are after you or during a mission. If your health is low, your cousin texts you about the place once.
+- Names, prices, stories and jokes are in `data/spa.json`, the code in `js/spa.js`, looks in `data/people.json` (`spa_*`).
+- Fixed on the way: one spectator at the basketball courts had a hairstyle that does not exist. On faster computers this gave an error and the spectator was missing.
+
 ### Street basketball, one on one
 - **Two courts:** Dundas Court downtown (open from Milestone 1, your cousin texts about it after Mission 2) and Tower Court at Jane and Finch (when North York opens, Mission 10). Orange ball on the map. Codes `hoops` and `towercourt`.
 - **Five regulars on each court, 9 in the morning to half past midnight.** Walk up and press the action key: play for fun, or for $20 to $500 (two money games a day with each). The champion of a court only plays you after you beat the other four. Beating a champion gives you a Talons jersey.

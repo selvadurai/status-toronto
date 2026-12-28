@@ -102,6 +102,8 @@
     {"codes": ["rakehouse", "rake", "mansion", "oakville"], "at": "rakehouse", "back": 47, "needs": 7, "from": "milestone3", "hour": 14, "title": "Rake House", "text": "The gate, the driveway, the pool. The door opens for people who found his chain."},
     {"codes": ["hoops", "streetball", "court", "dundascourt"], "at": "hoopsT", "spot": [429.3, 224.9, 270], "hour": 15, "title": "Dundas Court", "text": "Street basketball, one on one. Walk up to somebody and play."},
     {"codes": ["towercourt", "janecourt"], "at": "hoopsJ", "needs": 11, "from": "milestone4", "spot": [357.9, 83.4, 0], "hour": 15, "title": "Tower Court", "text": "Jane and Finch. Five regulars. One of them played in Belgium."},
+    {"codes": ["massage", "spa", "happyendings", "happyending"], "at": "spaT", "back": 1.4, "hour": 15, "title": "Happy Endings", "text": "A massage on Yonge Street. Your health comes back. The ending is a story."},
+    {"codes": ["releaseme", "massageniagara"], "at": "spaN", "back": 1.4, "needs": 26, "from": "milestone6", "hour": 15, "title": "Release Me", "text": "Deep tissue, on Honeymoon Hill. You will say it."},
     {"codes": ["janefinch", "janeandfinch", "patties"], "at": "janefinch", "back": 3, "needs": 11, "from": "milestone4", "hour": 14, "title": "Jane and Finch", "text": "Towers, a plaza, and the best patties in the city."},
     {"codes": ["laundry", "sudsys", "hamilton", "lab"], "at": "lab", "back": 3, "needs": 24, "from": "milestone6", "title": "Sudsy's Coin Laundry", "text": "Four dollars a wash. One of the dryers is out of order. Do not ask which."},
     {"codes": ["villa", "villafontana", "banquet"], "at": "villa", "back": 4, "hour": 18, "title": "Villa Fontana", "text": "A banquet hall in Vaughan. It is always a private event."},

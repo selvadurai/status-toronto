@@ -446,6 +446,8 @@
     {"id": "skateB", "name": "Deck Permit", "icon": "skate", "at": [141, 144.75], "yaw": 180, "district": "brampton", "build": "skatepark", "about": "Skate park in Brampton. Boards and scooters are lying around: take one"},
     {"id": "hoopsT", "name": "Dundas Court", "icon": "hoop", "at": [430, 224], "yaw": 0, "district": "downtown", "build": "hoopcourt", "about": "Street basketball, one on one, for fun or for money"},
     {"id": "hoopsJ", "name": "Tower Court", "icon": "hoop", "at": [357.2, 83.8], "yaw": 90, "district": "northyork", "build": "hoopcourt", "about": "Jane and Finch. One on one. Bring your knees"},
+    {"id": "spaT", "name": "Happy Endings", "icon": "spa", "at": [438.3, 249.5], "yaw": 90, "district": "downtown", "build": "spa", "about": "Massage. Gives your health back, and ends with a story"},
+    {"id": "spaN", "name": "Release Me", "icon": "spa", "at": [366.5, 541.7], "yaw": 0, "district": "niagara", "build": "spa", "about": "Deep tissue massage. Gives your health back. You will say it"},
     {"id": "leafD", "name": "Frosted Windows", "icon": "leaf", "at": [412.5, 239], "district": "downtown", "build": "mart", "hours": [9, 23], "about": "Legal joints, blunts and edibles. Nobody can see in. Everybody knows"},
     {"id": "leafB", "name": "Frosted Windows", "icon": "leaf", "at": [102, 136.5], "district": "brampton", "build": "mart", "hours": [9, 23], "about": "Legal joints, blunts and edibles. Your uncle was just looking"},
     {"id": "leafS", "name": "Frosted Windows", "icon": "leaf", "at": [520.5, 208], "district": "scarborough", "build": "mart", "hours": [9, 23], "about": "Legal joints, blunts and edibles. Eight more like it on the same street"},
