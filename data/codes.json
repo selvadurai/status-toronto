@@ -64,6 +64,9 @@
     "text": "No school. No grip either",
     "off": "The snow has apologised"
    },
+   "nomilitary": { "do": "nomil", "toggle": 1, "name": "No military", "text": "The army thinks you work there. Walk in. They will salute", "off": "The army has checked the list. You are not on it" },
+   "tank": { "do": "tank", "name": "Tank", "text": "One tank, slightly used. It is right in front of you" },
+   "fighterjet": { "do": "fighter", "name": "Fighter jet", "text": "You are already flying it. Please look forward" },
    "jetpack": { "do": "jet", "toggle": 1, "name": "Jetpack", "text": "Two jets, no permit. Hold Jump to go up", "off": "You take it off. Your back says thank you" },
       "401": {
     "do": "traffic",
@@ -78,6 +81,7 @@
     {"codes": ["rakeschain", "chain", "rakemission"], "mission": "x_rake", "needs": 13, "from": "milestone4", "title": "Rake's Chain", "text": "Extra story"},
     {"codes": ["wrongplatform", "trainmission", "wrongtrain"], "mission": "x_train", "needs": 15, "from": "milestone4", "title": "Wrong Platform", "text": "Extra story"},
     {"codes": ["badchemistry", "labmission", "chemistry"], "mission": "x_lab", "needs": 24, "from": "milestone6", "title": "Bad Chemistry", "text": "Extra story"},
+    {"codes": ["northwood", "armybase", "military", "militarybase", "cfbnorthwood", "army"], "at": "northwood", "spot": [226.4, 24, 90], "needs": 31, "word": "nomil", "from": "milestone7", "hour": 13, "title": "CFB Northwood", "text": "The gate is in front of you. Inside it is five stars, unless you typed nomilitary."},
     {"codes": ["familymeeting", "mafia", "familymission"], "mission": "x_family", "needs": 30, "from": "milestone7", "title": "Family Meeting", "text": "Extra story"},
     {"codes": ["gym", "gymbrampton", "ironparatha"], "at": "gymB", "back": 1.4, "gift": "gym", "title": "Iron Paratha, Brampton", "text": "Treadmill, dumbbells, bench press, a ring. Your membership is paid. Nobody checked with what."},
     {"codes": ["gymtoronto", "gymking", "sweatlease"], "at": "gymT", "back": 1.4, "gift": "gym", "title": "The Sweat Lease, King Street", "text": "The machines are clean and the mirror is nine metres wide. Your membership is paid."},

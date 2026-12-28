@@ -101,6 +101,8 @@
         case 'zap': for (let i = 0; i < 6; i++) T(1200 + (i % 2) * 700, 0.05, { type: 'sawtooth', vol: 0.09, delay: i * 0.05 }); break;
         case 'flame': if (!this.limit('flame', 120)) H(0.3, { f: 700, to: 420, q: 0.5, vol: 0.2, a: 0.05 }); break;
         case 'rocket': H(0.7, { f: 500, to: 2200, q: 0.6, vol: 0.5, a: 0.04 }); T(120, 0.3, { to: 50, vol: 0.4 }); break;
+        case 'cannon': H(0.9, { f: 700, to: 60, q: 0.4, vol: 1 }); T(74, 0.6, { to: 22, vol: 0.9 }); H(0.07, { f: 3000, vol: 0.6 }); H(0.05, { f: 1500, vol: 0.2, delay: 0.75 }); T(420, 0.05, { vol: 0.05, type: 'square', delay: 1.05 }); break;
+        case 'roar': /* tones only: held down, a hiss would turn into background noise */ T(58, 0.42, { to: 54, type: 'sawtooth', vol: 0.04 * (o.v || 1), a: 0.1 }); T(87, 0.42, { to: 82, type: 'triangle', vol: 0.05 * (o.v || 1), a: 0.12 }); break;
         case 'boom': H(1.1, { f: 420, to: 70, q: 0.4, vol: 0.95 }); T(90, 0.7, { to: 26, vol: 0.7 }); H(0.12, { f: 2400, vol: 0.4 }); break;
         case 'reload': H(0.04, { f: 1900, vol: 0.24 }); T(700, 0.04, { vol: 0.06, type: 'square' }); H(0.04, { f: 1500, vol: 0.24, delay: 0.5 }); H(0.05, { f: 2300, vol: 0.28, delay: 0.95 }); break;
         case 'ratchet': T(1250, 0.018, { type: 'square', vol: 0.035 }); T(980, 0.018, { type: 'square', vol: 0.03, delay: 0.05 }); break;

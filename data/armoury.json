@@ -21,7 +21,7 @@
     "hunting_rifle": { "name": "Hunting rifle", "about": "Five in the clip. Licence in the wallet.", "ammo": 35, "reserve": 15, "act": 1 },
     "crossbow": { "name": "Crossbow", "about": "Quiet as a landlord with a deposit.", "ammo": 20, "reserve": 12, "act": 3 },
     "ak_rifle": { "name": "AK rifle", "about": "", "ammo": 90, "reserve": 90, "act": 3 },
-    "service_rifle": { "name": "Service rifle", "about": "Property of the government.", "ammo": 90, "reserve": 90, "act": 3 },
+    "service_rifle": { "name": "C7 rifle", "about": "Property of the government. Made in Kitchener, like your cousin.", "ammo": 90, "reserve": 90, "act": 3 },
     "sniper_rifle": { "name": "Sniper rifle", "about": "One shot. Think about it.", "ammo": 50, "reserve": 10, "act": 3 },
     "rocket_launcher": { "name": "Rocket launcher", "about": "Four stars, just for using it.", "ammo": 900, "reserve": 3, "act": 3 },
     "flamethrower": { "name": "Flamethrower", "about": "Clears a driveway.", "ammo": 300, "reserve": 200, "act": 3 },

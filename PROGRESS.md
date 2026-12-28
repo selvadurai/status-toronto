@@ -2,6 +2,19 @@
 
 ## Added after Milestone 9, on request
 
+### The army base: troops, a tank and a fighter jet
+- **CFB Northwood has a garrison.** Up to 34 soldiers with C7 rifles (18 or 26 on slower machines): the gate, four towers, a drill squad, patrols, and two people guarding a jet.
+- **Step inside and you have five stars.** Every soldier within 80 m comes for you. Only five shoot at the same time, so you have about ten seconds in the open.
+- **Code `nomilitary`:** walk in, no stars. The soldiers salute, the barrier goes up. You can take the tank, the jet and shoot on the range without anybody phoning. Type it again to switch it off. It lasts until you leave the game.
+- **When the base opens:** with Mission 30, as in the story. With `nomilitary` on it is open in every save, also in Milestone 1. Code `northwood` (or `armybase`) puts you at the gate.
+- **The tank, "The Apology".** Parked near the gate. The mouse, a drag or the right stick turns the gun, up is farther. Click, F, Fire or RB shoots a shell that flies in an arc up to 240 m and blows up everything within 14 m, a new one every 1.5 seconds. It locks on to cars, police and the police helicopter by itself (switch: auto-aim in Settings). It drives over cars. **Nothing can damage it, and nobody can pull you out.** It cannot swim: in the lake it sinks and you get out. Code `tank` puts one in front of you anywhere, from Milestone 1.
+- **The jet, "The Overbudget".** On the apron next to a new runway. Free to steal, no pilot licence, 560 km/h. Missiles follow what the red ring is on, up to 620 m away, and also hit without a lock. The wheels fold in, it flattens out by itself near the ground so holding Down is a safe landing, the engines burn, and there is a parachute under the seat like in every plane. Code `fighterjet`: you are already flying it.
+- **After Mission 30** the tank and the jet are unlocked without a code. During missions they stay parked.
+- A police helicopter that is shot down comes back after 40 seconds.
+- On phones the plane buttons have moved when there is a Fire button: Up is above Go. Before, a phone held sideways had no Up button while a gun was out.
+- Everything you can change is in `data/north.json` (soldiers, posts, how hard they are), `data/army.json` (tank, jet, missiles) and `data/vehicles.json`. Code: `js/north.js`, `js/army.js`.
+- The rifle in the armoury and in Mission 30 is called the C7 now.
+
 ### Massage parlours
 - **Happy Endings** on Yonge Street downtown, open from the start. Every visit ends with a bedtime story, and the story ends well. Codes `happyendings`, `massage`.
 - **Release Me** on Honeymoon Hill, open with the rest of Niagara (after Mission 26). You say the two words, a lawyer stamps you out. Code `releaseme`.
@@ -47,6 +60,8 @@
 - Words and numbers: `data/police.json` "ride". Code: `js/police.js` (`out`, `bring`).
 
 ### Known limits
+- Buildings do not break. A shell or missile leaves a black mark on them and that is all.
+- When the jet flies level, the aiming ring lies over the plane itself on small screens.
 - On a phone-sized window with a keyboard, the name of the area can touch the speed number. On a real phone it does not.
 
 ## Milestone 9: Polish

@@ -1284,7 +1284,7 @@
     "m23_dot_21": ["dot", "Bus.", "calm"],
     "m23_dot_22": ["dot", "Open the long one. It says SOUP, SERVICE.", "calm"],
     "m23_pan_23": ["pankaj", "This is not soup.", "worry"],
-    "m23_dot_24": ["dot", "It is a Service Rifle. It fell off a truck. The truck was on a boat. The boat was on a form.", "calm"],
+    "m23_dot_24": ["dot", "It is a C7. It fell off a truck. The truck was on a boat. The boat was on a form.", "calm"],
     "m23_pan_25": ["pankaj", "I came to this country to study business.", "sad"],
     "m23_dot_26": ["dot", "And? How is business?", "smug"],
     "m23_dot_27": ["dot", "I am at the shed from eight at night. For you, the good price. The good price is not good.", "calm"],
@@ -1583,7 +1583,7 @@
     "m30_roc_60": ["rocky", "MORE soup!", "happy"],
     "m30_ree_61": ["ree", "Crate three.", "calm"],
     "m30_dot_62": ["dot", "...That is not soup.", "shock"],
-    "m30_ree_63": ["ree", "Service rifles. A vest. Now we can drive home.", "smug"],
+    "m30_ree_63": ["ree", "C7 rifles. A vest. Now we can drive home.", "smug"],
     "m30_pan_64": ["pankaj", "The sergeant was a nice man.", "sad"],
     "m30_dot_65": ["dot", "What kind of soup is it?", "calm"],
     "m30_roc_66": ["rocky", "Tomato!", "calm"],
@@ -1783,6 +1783,8 @@
     "m33_pan_64": ["pankaj", "...What time is it at home?", "sad"]
   },
   "street": {
+    "troops": ["Sir. Yes, sir. Whoever you are, sir.", "Nice weather for standing, sir.", "The soup is soup today, sir.", "I have been guarding this fence for six years. It has not moved.", "Do you know when the war is, sir?", "The tank is that way, sir. Please do not touch it, sir."],
+    "drill": ["LEFT! The OTHER left!", "Squad! About... turn. Mostly turn.", "I have seen geese march better!", "Again! From the top! With FEELING!", "Quick march! That was not quick! That was barely march!"],
     "soldiers": ["Halt! ...Please.", "Who goes there? It is always geese.", "Is that a goose?", "Was that a GOOSE?", "Sir. This is a base.", "Did you sign in?", "I heard a thing. I will write it down."],
     "dougs": ["Sir? Sir. The robe area is upstairs.", "Is somebody there? Please do not be there.", "I have eleven minutes left. Please."],
     "bluemad": ["You are a RANCH man! I can smell it!", "Those chips go with BLUE CHEESE!", "This is OUR interstate!", "Pull over and DIP!"],

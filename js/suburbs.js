@@ -78,7 +78,7 @@
       }
     },
     /** open or shut everything to match how far the story has got */
-    open(mission) { for (const e of this.map.edges) if (e.needs) e.shut = mission < e.needs; for (const id in this.shutters) { const s = this.shutters[id], shut = mission < s.d.needs; s.d.shut = shut; s.g.visible = shut; for (const b of s.boxes) b.off = !shut; for (const e of s.edges) e.shut = shut; } for (const n of this.map.nodes) n.quiet = n.edges.filter((o) => !o.shut).length < 3; }
+    open(mission) { for (const e of this.map.edges) if (e.needs) e.shut = mission < e.needs; for (const id in this.shutters) { const s = this.shutters[id], shut = mission < s.d.needs && !(this.guest && this.guest === id); s.d.shut = shut; s.g.visible = shut; for (const b of s.boxes) b.off = !shut; for (const e of s.edges) e.shut = shut; } for (const n of this.map.nodes) n.quiet = n.edges.filter((o) => !o.shut).length < 3; }
   });
   const f2 = (D) => D / 2;
 })();

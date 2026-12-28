@@ -71,7 +71,7 @@
   "chop": {
     "from": "m08", "reach": 5,
     "pay": { "sedan": 160, "compact": 120, "suv": 220, "minivan": 170, "pickup": 240, "taxi": 130, "van": 200, "sports": 620, "luxury": 520, "scooter": 90, "dirtbike": 310, "sportbike": 640 },
-    "no": { "cousin": "Dolly looks at your cousin's car for a long time. “No.”", "hatch": "“That is Bunty's. There is a pillow in it. I am not a monster.”", "ebike": "“That is a bicycle, honey.”", "police": "“That is a POLICE CAR. Take it away. I never saw it. I never saw YOU.”", "bus": "“I do cars. That is a route.”", "truck": "“Where would I even put that?”", "plow": "“It is spring. Come back when it snows. So, next week.”", "streetcar": "“How.”", "policebike": "“It has LIGHTS on it, honey. Blue ones.”", "moto": "“You paid for that one. I saw the receipt. Keep it.”" },
+    "no": { "tank": "“Honey. I buy cars. That is a foreign policy.”", "cousin": "Dolly looks at your cousin's car for a long time. “No.”", "hatch": "“That is Bunty's. There is a pillow in it. I am not a monster.”", "ebike": "“That is a bicycle, honey.”", "police": "“That is a POLICE CAR. Take it away. I never saw it. I never saw YOU.”", "bus": "“I do cars. That is a route.”", "truck": "“Where would I even put that?”", "plow": "“It is spring. Come back when it snows. So, next week.”", "streetcar": "“How.”", "policebike": "“It has LIGHTS on it, honey. Blue ones.”", "moto": "“You paid for that one. I saw the receipt. Keep it.”" },
     "tired": 0.75, "news": { "own": "Sold. By Thursday it will be six other cars.", "list": "That one was on the list. %d of 20.", "all": "TWENTY OUT OF TWENTY. Somebody in another country is crying with joy." }, "bonus": 5000
   },
   "imports": [

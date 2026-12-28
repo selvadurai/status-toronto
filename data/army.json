@@ -1,0 +1,21 @@
+{
+ "_about": "The tank and the jet at CFB Northwood. needs: they unlock after this mission. tank: speed of a shell in metres a second, drop is how fast it falls (more drop, higher arc), near/mid/far is how far you aim as you look up, turn is the turret in radians a second, reload in seconds, blast in metres. jet: speed and bend of a missile, range and cone for locking on, start is how high the code puts you. range: old cars to shoot at, [type, across from the gate, down from the road, turn]. heli: seconds until the police can afford another one.",
+ "needs": 30,
+ "tank": {
+  "label": "Climb into the tank",
+  "locked": "Locked. A note on the hatch says: “Key is with Private Garden. Come back after the thing.”",
+  "took": [
+   "The key was in it. It was on a keychain from Niagara Falls.",
+   "Forty-two tonnes. No signal lights. You have never felt so Brampton.",
+   "The seat is still warm. The radio is on a country station. Change it."
+  ],
+  "flat": "That was a car. Now it is a floor plan.",
+  "speed": 78, "drop": 17, "near": 14, "mid": 75, "far": 240, "turn": 2.9, "reload": 1.5, "blast": 14, "damage": 900, "recoil": 1.6, "hold": 5
+ },
+ "jet": { "speed": 230, "bend": 3.4, "range": 620, "cone": 0.5, "reload": 0.4, "blast": 10, "damage": 600, "start": 150 },
+ "heli": 40,
+ "helidown": "The police helicopter has left the program. Everybody jumped. Everybody is fine.",
+ "notnow": "Not here, and not now. Get outside first, on your own two feet, between missions.",
+ "noroom": "There is no room for forty-two tonnes here. Try a parking lot.",
+ "range": [["compact", 420, 24, 0.7], ["minivan", 470, -26, 2.2], ["sedan", 515, 28, -0.6]]
+}

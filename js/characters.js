@@ -446,6 +446,7 @@
         case 'grip': q1.copy(b.spine.quaternion).invert(); L.set(P.grip[0], P.grip[1] - py, P.grip[2]).applyQuaternion(q1); R.set(-P.grip[0], P.grip[1] - py, P.grip[2]).applyQuaternion(q1); this.poleL.set(1, -0.4, -0.4); this.poleR.set(-1, -0.4, -0.4); rate = 30; break;
         case 'lap': L.set(sh * 0.5, 0.1, 0.24); R.set(-sh * 0.5, 0.1, 0.24); break;
         case 'phone': R.set(-0.1, tH * 0.72, 0.3); this.poleR.set(-0.7, -1, 0); break;
+        case 'salute': R.set(-0.13, tH + 0.3, 0.16); this.poleR.set(-1, 0.1, 0.1); break;
         case 'call': R.set(-0.17, tH + 0.17, 0.07); this.poleR.set(-1, -0.7, 0.2); break;
         case 'cup': R.set(-0.1, tH * 0.72, 0.28); this.poleR.set(-0.7, -1, 0); break;
         case 'hold': L.set(0.14, tH * 0.48, 0.32); R.set(-0.14, tH * 0.48, 0.32); this.poleL.set(1, -0.8, -0.2); this.poleR.set(-1, -0.8, -0.2); break;

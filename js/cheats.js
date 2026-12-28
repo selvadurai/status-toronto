@@ -8,7 +8,7 @@
     get S() { return this.G.save; }
     /** switched-on cheats last until the game is left */
     clear() {}
-    end() { if (this.on.jet) this.G.jet.wear(false); if (this.on.snow) this.snow(false); this.on = {}; this.buf = ''; this.G.traffic.none = false; }
+    end() { if (this.on.jet) this.G.jet.wear(false); if (this.on.snow) this.snow(false); if (this.on.nomil || this.G.city.guest) this.G.north.pass(false); this.on = {}; this.buf = ''; this.G.traffic.none = false; }
     key(e) {
       const G = this.G, T = e.target, k = e.key && e.key.length === 1 ? e.key.toLowerCase() : ''; if (!G.playing || e.repeat || e.metaKey || e.ctrlKey || e.altKey || !/[a-z0-9]/.test(k) || (T && /^(INPUT|TEXTAREA|SELECT)$/.test(T.tagName)) || (G.ui.panelOn && G.ui.panelOn !== 'pause')) return;
       const now = performance.now(), W = Object.keys(this.R.words); let b = now - this.at > 1600 ? k : this.buf + k; while (b && !W.some((w) => w.startsWith(b))) b = b.slice(1); this.at = now; if (b.length === 1) this.was = { hand: this.S.hand, phone: G.phone.on, map: G.maps.on, panel: G.ui.panelOn, stance: G.player.stance }; this.buf = b; if (b.length > 3 || (b.length > 2 && !/[wasd]/.test(k))) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -16,7 +16,7 @@
     }
     /** do what the word says */
     use(w) {
-      const G = this.G, q = this.R.words[w], S = this.S; if (!q || !G.playing) return false; let line = q.text; if (q.toggle) { const on = (this.on[q.do] = !this.on[q.do]); line = on ? q.text : q.off; } this[q.do](!!this.on[q.do]); S.usedCheats = true; G.sound.play(q.toggle && !this.on[q.do] ? 'close' : 'passed'); G.ui.banner(q.toggle && !this.on[q.do] ? this.R.ended : this.R.title, q.name, line, 'done', 4.5); G.dirty(); G.store(true); G.event('cheat', w); return true;
+      const G = this.G, q = this.R.words[w], S = this.S; if (!q || !G.playing) return false; let line = q.text; if (q.toggle) { const on = (this.on[q.do] = !this.on[q.do]); line = on ? q.text : q.off; } if (this[q.do](!!this.on[q.do]) === false) return false; S.usedCheats = true; G.sound.play(q.toggle && !this.on[q.do] ? 'close' : 'passed'); G.ui.banner(q.toggle && !this.on[q.do] ? this.R.ended : this.R.title, q.name, line, 'done', 4.5); G.dirty(); G.store(true); G.event('cheat', w); return true;
     }
     ammo() {}
     lives(on) { if (on) this.G.player.health = 100; }
@@ -29,6 +29,10 @@
     }
     stars() { const P = this.G.police; P.clear(); P.setStars(0); }
     coffee() { const G = this.G, P = G.player; G.stores.eat({ health: 15, fuel: 45 }); if (!P.car && !P.air) { P.char.hold(ST.makeCoffee(), 'L'); setTimeout(() => P.char && P.char.hold(null, 'L'), 5000); } }
+    /** the garrison thinks you belong. If you are standing in the middle of it, it also puts the phone down */
+    nomil(on) { const G = this.G, N = G.north, P = G.player; N.said = false; if (on || !N.at(P.pos)) N.pass(on); if (!on) return; for (const id of N.men) { const a = G.people.actors[id]; if (a && a.mad && !a.ko) N.ease(a); } if (N.at(P.pos)) { G.police.clear(); G.police.setStars(0); } }
+    tank() { return this.G.army.gift('tank'); }
+    fighter() { return this.G.army.gift('jet'); }
     snow(on) { const G = this.G, W = G.world; W.setSeason(on ? 'winter' : this.S.season); W.setWeather(on ? 'storm' : 'clear'); G.weatherT = on ? 240 : 120; }
     jet(on) { this.G.jet.wear(on); }
     traffic(on) { const T = this.G.traffic; T.none = on; if (on) T.clear(); }

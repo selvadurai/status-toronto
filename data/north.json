@@ -1,12 +1,12 @@
 {
- "_about": "CFB Northwood outside of missions: what the loudspeaker says, and what is on the shelves once a week.",
+ "_about": "CFB Northwood outside of missions: what the loudspeaker says, what is on the shelves once a week, and the garrison. posts: who stands where, in metres [across from the gate, down from the main road]; walk is a beat to pace, up is a tower floor, yaw is in quarter turns, drill is how far the squad marches. The first ones are posted first; troops is how many on slow, normal and fast machines. shooters: how many may fire at once.",
  "crate": 4000,
  "alarm": [
   "Halt. Sorry. Halt",
   "That is not a visitor",
   "Attention. A man is here"
  ],
- "alarm2": "Four stars. You waved. They did not wave back.",
+ "alarm2": "Five stars. You waved. They did not wave back.",
  "door": "Try the armoury door",
  "raid": "Raid the armoury",
  "empty": "The shelves are empty. The new soup comes in %n days.",
@@ -45,5 +45,47 @@
    "Ree, by text: “Nineteen sixty something. Everybody in this city can tell you. They cry.”",
    "Ree, by text: “Sixty-SEVEN, Pankaj. One, nine, six, seven.”"
   ]
- }
+ },
+ "welcome": "They think you are inspecting something. Nobody has asked what. Walk like you mean it.",
+ "hp": 60,
+ "power": 6,
+ "shooters": 5,
+ "troops": [18, 26, 34],
+ "posts": [
+  {"look": "soldier", "at": [11, 10.5], "yaw": -1},
+  {"look": "soldier2", "at": [11, -10.5], "yaw": -1},
+  {"look": "soldier4", "at": [15.3, -72.7], "up": 9.8, "yaw": 0.4},
+  {"look": "soldier3", "at": [15.3, 82.7], "up": 9.8, "yaw": 1.6},
+  {"look": "sergeant", "at": [104, -26], "yaw": 2, "boss": 1},
+  {"look": "soldier", "at": [84.0, -40.0], "yaw": 0, "drill": 34},
+  {"look": "soldier3", "at": [86.4, -40.0], "yaw": 0, "drill": 34},
+  {"look": "soldier2", "at": [88.8, -40.0], "yaw": 0, "drill": 34},
+  {"look": "soldier5", "at": [84.0, -42.4], "yaw": 0, "drill": 34},
+  {"look": "soldier4", "at": [86.4, -42.4], "yaw": 0, "drill": 34},
+  {"look": "soldier", "at": [88.8, -42.4], "yaw": 0, "drill": 34},
+  {"look": "soldier5", "walk": [[180, -25], [210, -25]]},
+  {"look": "soldier3", "at": [42, -31], "yaw": -0.7},
+  {"look": "soldier", "walk": [[248, 24], [248, 44]]},
+  {"look": "soldier4", "walk": [[36, 4.2], [232, 4.2]], "pace": 1.5},
+  {"look": "soldier2", "walk": [[36, 5.8], [232, 5.8]], "pace": 1.5},
+  {"look": "soldier5", "at": [307, 17], "yaw": 2},
+  {"look": "soldier", "at": [307, 37], "yaw": -1},
+  {"look": "soldier", "walk": [[30, -79], [240, -79]]},
+  {"look": "soldier2", "walk": [[40, 46], [130, 46]]},
+  {"look": "soldier4", "at": [260.7, -72.7], "up": 9.8, "yaw": -0.4},
+  {"look": "soldier3", "at": [260.7, 82.7], "up": 9.8, "yaw": -1.6},
+  {"look": "soldier3", "at": [178, 54], "yaw": 1},
+  {"look": "soldier5", "at": [180.4, 54.4], "yaw": -1},
+  {"look": "soldier", "walk": [[236, 10], [236, 44], [60, 46], [60, 10]]},
+  {"look": "soldier4", "at": [62, -50], "yaw": 2},
+  {"look": "soldier2", "walk": [[336, 12], [336, 42]]},
+  {"look": "soldier", "at": [40, 56.5], "yaw": 2},
+  {"look": "soldier5", "at": [42.2, 56.2], "yaw": -1},
+  {"look": "soldier3", "at": [86, 56.8], "yaw": 2},
+  {"look": "soldier4", "at": [132, 56.8], "yaw": 2},
+  {"look": "soldier2", "walk": [[30, 88], [240, 88]]},
+  {"look": "soldier", "walk": [[230, -70], [230, -20]]},
+  {"look": "soldier5", "at": [212, -26], "yaw": 0},
+  {"look": "soldier3", "at": [318, 48], "yaw": 2}
+ ]
 }
