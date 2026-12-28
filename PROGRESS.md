@@ -33,9 +33,10 @@ Status: finished, waiting for feedback.
 - The codes `plazaone`, `yorkgate`, `eastgate` and `arena` never got to their place from a new game, and filled all three save slots. They work now.
 - Small games name gamepad buttons (A, B, LB) when you play with a gamepad, not keys.
 - The golf club sign no longer says "Closed until May" in summer.
+- Reloading in the middle of Missions 29 or 30 no longer leaves you in the casino robe or the army uniform. Giving up in a costume gives you your own clothes back.
 
 ### Tested
-- **The whole story from a new game to the end**, played by a test robot with the real controls: phone size from Mission 1 to the credits, both endings watched in full. Desktop size: a new game up to Mission 28, and a second run from Mission 27 up to Mission 32. The last missions on desktop are still being played. No errors from the game so far.
+- **The whole story from a new game to the end**, played by a test robot. When it is stuck for some seconds it is moved to its goal or helped through a puzzle or fight, so this shows that nothing blocks, crashes or loses the save, not that the difficulty is right. Phone size from Mission 1 to the credits, both endings watched in full. Desktop size: the same, from a new game to the end, and both endings watched in full. No errors from the game. The clothes bug above was found this way and fixed near the end; after the fix all 226 checkpoints and the costume missions were tested again, not the whole story.
 - **All 226 mission checkpoints** can be started on their own. **All 71 codes** arrive, also from an empty browser. Saves from Milestones 1, 4, 5, 7 and 8 still load.
 - **Fresh save** on desktop and phone size, with pictures checked: title, first steps, first mission, menus.
 - **Random button mashing:** 39 runs, in the open world and inside missions. Nothing got stuck.
