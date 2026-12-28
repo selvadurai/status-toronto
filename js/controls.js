@@ -10,6 +10,8 @@
     constructor(G) { this.G = G; this.down = new Set(); this.stick = null; this.look = null; this.touchOn = {}; this.runOn = false; this.pad = null; this.was = {}; this.bind(); this.labels(); }
     code(k) { return this.G.opt.keys[k] || KEYS[k][0]; }
     name(k, key) { if (this.pad && !key) return PADNAME[k] || k; const c = this.code(k); return NICE[c] || c.replace(/^(Key|Digit)/, '').replace(/^Numpad/, 'Num '); }
+    /** help that names keys, in the words of a gamepad */
+    help(t) { return this.pad ? this.G.data.settings.padWords.reduce((s, [a, b]) => s.split(a).join(b), t) : t; }
     list() { return Object.entries(KEYS).filter(([k]) => k !== 'pause').map(([k, v]) => [k, v[1]]); }
     listen(k, done) { this.catching = { k, done }; }
     reset() { this.G.opt.keys = {}; this.G.keepOpt(); this.labels(); }

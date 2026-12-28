@@ -11,7 +11,7 @@
  "tired": "Your muscles are done for today. More sets help less. Come back tomorrow.",
  "treadmill": {
   "label": "Run on the treadmill", "title": "Treadmill", "lead": "Left, right, left, right. If you stop, the floor does not.",
-  "help": "Tap left and right in turn (A / D or the arrow keys). Stay off the back edge.", "touch": "Tap the left and right side of the screen in turn. Stay off the back edge.", "back": "BACK EDGE", "front": "FRONT",
+  "help": "Tap left and right in turn (A / D or the arrow keys). Stay off the back edge.", "touch": "Tap the left and right side of the screen in turn. Stay off the back edge.", "pad": "LB and RB in turn, or left and right on the D-pad. Stay off the back edge.", "back": "BACK EDGE", "front": "FRONT",
   "levels": [
    {"name": "Walk", "about": "2 km. Your phone will count it as a wedding.", "km": 2, "sec": 22, "v": [1.7, 2.5], "kg": 0.8, "food": 6, "mus": 0.6},
    {"name": "Run", "about": "5 km. The machine picks the speed. You pick the face.", "km": 5, "sec": 30, "v": [2.3, 3.9], "kg": 1.6, "food": 11, "mus": 1.2},
@@ -21,7 +21,7 @@
  },
  "weights": {
   "label": "Lift weights", "title": "Dumbbells", "lead": "Press when the marker is on the green. Ten good ones. Three bad ones and your arms go home.",
-  "help": "Press Space (or click) when the marker is on the green.", "touch": "Tap when the marker is on the green.", "btn": "LIFT", "reps": 10, "miss": 3,
+  "help": "Press Space (or click) when the marker is on the green.", "touch": "Tap when the marker is on the green.", "pad": "Press A when the marker is on the green.", "btn": "LIFT", "reps": 10, "miss": 3,
   "levels": [
    {"name": "8 kg", "about": "The pink ones. They do not care who is looking.", "kg": 8, "need": 0, "zone": 0.25, "v": 0.85, "mus": 7, "lose": 0.2, "food": 6},
    {"name": "16 kg", "about": "Normal people weights. Nobody here is using them.", "kg": 16, "need": 22, "zone": 0.19, "v": 1.05, "mus": 9, "lose": 0.3, "food": 8},
@@ -31,7 +31,7 @@
  },
  "bench": {
   "label": "Bench press", "title": "Bench press", "lead": "Two hands, two buttons. Hold both to push. Keep the bar level, or the plates leave.",
-  "help": "Hold A and D (or both arrow keys) to push. Let one go for a moment to level the bar.", "touch": "Hold both sides of the screen to push. Let one go for a moment to level the bar.", "reps": 6,
+  "help": "Hold A and D (or both arrow keys) to push. Let one go for a moment to level the bar.", "touch": "Hold both sides of the screen to push. Let one go for a moment to level the bar.", "pad": "Hold LB and RB to push. Let one go for a moment to level the bar.", "reps": 6,
   "levels": [
    {"name": "40 kg", "about": "The bar, two plates and some hope.", "kg": 40, "need": 0, "push": 0.86, "wob": 0.26, "mus": 8, "lose": 0.2, "food": 8},
    {"name": "80 kg", "about": "One of you. On top of you.", "kg": 80, "need": 22, "push": 0.72, "wob": 0.36, "mus": 11, "lose": 0.3, "food": 10},

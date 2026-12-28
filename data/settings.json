@@ -13,7 +13,8 @@
     "sounds": { "siren": "Siren", "shot": "Gunshot", "shotgun": "Gunshot", "rocket": "Rocket", "boom": "Explosion", "crash": "Crash", "glass": "Glass breaking", "horn": "Car horn", "alarm": "Alarm", "trainhorn": "Train horn", "bell": "Bell", "whistle": "Whistle", "ring": "Phone ringing", "buzz": "Message", "knock": "Knock at the door", "dhol": "Dhol", "splash": "Splash", "clap": "Applause", "rotor": "Helicopter", "flame": "Fire" }
   },
   "difficulty": { "easy": { "hurt": 0.55, "time": 1.5, "cool": 0.65 }, "normal": { "hurt": 1, "time": 1, "cool": 1 }, "hard": { "hurt": 1.6, "time": 0.82, "cool": 1.3 } },
-  "stuck": {
+  "padWords": [["Keys: left and right to aim, hold Space for power", "Gamepad: left stick to aim, hold A for power"], ["Keys: left and right to aim", "Gamepad: left stick to aim"], ["Keys: arrows to aim", "Gamepad: left stick to aim"], ["Key: Space", "Gamepad: A"], ["Press Space (or click)", "Press A"], ["Press Space or click", "Press A"], ["Space, click or tap", "Press A"], ["Space or E", "Press A"], ["Arrow keys or WASD", "Use the D-pad"], ["use the arrow keys", "use the left stick"], ["Space", "A"], ["Esc ", "B "]],
+ "stuck": {
     "_about": "Help with a part of a mission that keeps beating you. after: how many failed tries before you may skip it. sec: or this many seconds on the same part (then it is in the pause menu). puzzle: seconds before a puzzle can be skipped. softer: what each failed try does to damage, time and cold food on Easy and Normal, never past most.",
     "after": 3, "sec": 540, "puzzle": 50, "softer": { "hurt": 0.86, "time": 1.12, "cool": 0.86 }, "most": 4,
     "title": "Try number %n",
