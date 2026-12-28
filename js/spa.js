@@ -59,7 +59,7 @@
     get g() { return this.R.spas[this.here]; }
     at(n) { return this.G.rooms.spot(n); }
     actor(id, q, spot) { const G = this.G, p = this.at(spot), a = G.people.actor('sp_' + id, q.look, p.x, p.z, p.yaw, {}); this.cast.push('sp_' + id); a.act = q; return a; }
-    fill() { const g = this.g, c = this.actor('clerk', g.clerk, 'clerk'), w = this.actor('guest', g.guest, 'sit'), r = w.char.root; c.char.pose.arms = 'hands'; w.step = (dt) => { const P = w.char.pose; P.sit = 1; P.speed = 0; P.arms = 'phone'; w.pos.y = 0; r.position.set(w.pos.x, 0, w.pos.z); r.rotation.y = w.yaw; w.t -= dt; }; w.face = () => {}; this.actor('hands', g.therapist, 'idle'); }
+    fill() { const g = this.g, c = this.actor('clerk', g.clerk, 'clerk'), w = this.actor('guest', g.guest, 'sit'), r = w.char.root; c.char.pose.arms = 'hipsy'; w.step = (dt) => { const P = w.char.pose; P.sit = w.char.sit = 1; P.hip = -1.45; P.knee = 1.45; P.speed = 0; P.arms = 'phone'; w.pos.y = 0; r.position.set(w.pos.x, 0.17, w.pos.z - 0.12); r.rotation.y = w.yaw; w.t -= dt; }; w.face = () => {}; this.actor('hands', g.therapist, 'idle').char.pose.arms = 'hipsy'; }
     empty() { for (const id of this.cast) this.G.people.dismiss(id); this.cast = []; }
     clear() { if (this.now) this.up(true); this.empty(); this.here = null; }
 

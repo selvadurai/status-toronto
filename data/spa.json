@@ -86,7 +86,7 @@
     "Honeymoon couples get a discount. They come in holding hands. They leave holding their necks.",
     "Back again. Brenda remembers your spine. She has a name for it."],
    "clerk": {"look": "spa_trevor", "name": "Trevor", "say": ["I am a lawyer. This is the only place in Niagara with enough waivers.", "Page nine says you had a nice time. Initial it now, please. It gets harder to hold a pen.", "The sign is a legal requirement. She does not let go until you say it."]},
-   "therapist": {"look": "spa_brenda", "name": "Brenda", "say": ["Twenty-two years in the ring. Never lost. Then I found out people PAY to lie down.", "I can hear a knot from the parking lot. Yours has an echo.", "I went over the Falls in a barrel once. My shoulders were fine. The barrel was not."]},
+   "therapist": {"look": "spa_brenda", "name": "Brenda", "say": ["Nine years in the ring. Never lost. Then I found out people PAY to lie down.", "I can hear a knot from the parking lot. Yours has an echo.", "I went over the Falls in a barrel once. My shoulders were fine. The barrel was not."]},
    "guest": {"look": "spa_guest2", "say": ["We are on our honeymoon. He is in the other room. I can hear him saying it.", "I only came in to ask for directions. That was an hour ago."]},
    "menu": [
     {"id": "knot", "name": "One Knot", "about": "She finds one. She tells it who is boss.", "min": 20, "price": 45, "health": 50, "lines": 1},
