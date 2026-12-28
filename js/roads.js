@@ -41,7 +41,8 @@
       this.kit = new Kit(); this.R = new Ribbons(); this.rnd = seeded(31);
       this.kinds(); for (const e of map.edges) this.edge(e); for (const n of map.nodes) this.node(n);
       this.gantries(); this.R.build(scene);
-      const g = this.kit.build(); g.traverse((m) => { m.castShadow = false; }); scene.add(g);
+      const g = this.kit.build(), all = []; g.traverse((m) => { m.castShadow = false; if (m.isMesh) all.push(m); }); this.inks = [];
+      for (const m of all) for (const q of ST.tiles(m, 320)) { if (m.material === ST.mat.inkBig) this.inks.push(q); scene.add(q); }
       this.buildLights(); this.pools();
     }
     /** flat layers. Ground-level roads use 1 to 5; elevated decks use 11 to 15 so they really cover what is below. */
@@ -161,8 +162,8 @@
     /** g, y or r for a driver arriving along e */
     state(n, e, t = ST.time.value) { if (n.quiet) return 'g'; const q = (t + n.offset) % 20, me = n.phase ? n.phase.get(e) : 0, k = me ? (q + 10) % 20 : q; return k < 7.4 ? 'g' : k < 9 ? 'y' : 'r'; }
     buildLights() {
-      const im = (this.lightMesh = new T.InstancedMesh(new T.SphereGeometry(0.13, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff }), this.lights.length)), mx = new T.Matrix4(), c = new T.Color(0x302a20);
-      this.lights.forEach((l, i) => { im.setMatrixAt(i, mx.makeTranslation(l.x, l.y, l.z)); im.setColorAt(i, c); }); im.frustumCulled = false; this.scene.add(im);
+      const im = (this.lightMesh = new T.InstancedMesh(new T.SphereGeometry(0.13, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff }), 420));
+      im.setColorAt(0, new T.Color(0x302a20)); im.count = 0; im.frustumCulled = false; this.scene.add(im);
     }
     /** pools of light under the lamps at night */
     pools() {
@@ -183,9 +184,11 @@
     update(dt, cam) {
       const n = ST.night.value; this.pool.visible = n > 0.05; this.pool.material.opacity = n * 0.9;
       this.tick = (this.tick || 0) - dt; if (this.tick > 0) return; this.tick = 0.2;
-      const c = this._c || (this._c = new T.Color()), ON = { r: 0xff3b2f, y: 0xffc02a, g: 0x35e06a }, K = ['r', 'y', 'g']; let ch = false;
-      this.lights.forEach((l, i) => { if (Math.abs(l.x - cam.x) > 260 || Math.abs(l.z - cam.z) > 260) return; const s = this.state(l.n, l.e), on = K[l.i] === s; if (l.on === on) return; l.on = on; this.lightMesh.setColorAt(i, c.set(on ? ON[s] : 0x302a20)); ch = true; });
-      if (ch) this.lightMesh.instanceColor.needsUpdate = true;
+      for (const m of this.inks) { const b = m.geometry.boundingSphere; m.visible = Math.hypot(b.center.x - cam.x, b.center.y - cam.y, b.center.z - cam.z) - b.radius < 260; } /* ink lines are thinner than a pixel beyond this */
+      /* only the traffic lights around you: there are three thousand in all */
+      const c = this._c || (this._c = new T.Color()), ON = { r: 0xff3b2f, y: 0xffc02a, g: 0x35e06a }, K = ['r', 'y', 'g'], im = this.lightMesh, M = im.instanceMatrix.array, m = this._m || (this._m = new T.Matrix4()); let n1 = 0;
+      for (const l of this.lights) { if (n1 >= 420) break; if (Math.abs(l.x - cam.x) > 260 || Math.abs(l.z - cam.z) > 260) continue; const s = this.state(l.n, l.e); m.makeTranslation(l.x, l.y, l.z).toArray(M, n1 * 16); im.setColorAt(n1++, c.set(K[l.i] === s ? ON[s] : 0x302a20)); }
+      im.count = n1; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true;
     }
   }
   ST.Roads = Roads;

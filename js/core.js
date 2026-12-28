@@ -298,6 +298,17 @@
   };
 
   /** Merged toon mesh plus its outline. */
+  /** cut one big mesh into squares, so the graphics card can skip the ones you are not looking at */
+  ST.tiles = (mesh, size) => {
+    const g = mesh.geometry, P = g.attributes.position, I = g.index, A = Object.entries(g.attributes), cells = new Map(), out = [];
+    for (let i = 0; i < I.count; i += 3) { const a = I.getX(i), b = I.getX(i + 1), c = I.getX(i + 2), k = Math.floor((P.getX(a) + P.getX(b) + P.getX(c)) / 3 / size) + ',' + Math.floor((P.getZ(a) + P.getZ(b) + P.getZ(c)) / 3 / size), L = cells.get(k) || cells.set(k, []).get(k); L.push(a, b, c); }
+    for (const L of cells.values()) {
+      const to = new Map(), from = [], idx = L.map((v) => { let n = to.get(v); if (n === undefined) { n = from.length; to.set(v, n); from.push(v); } return n; }), q = new T.BufferGeometry();
+      for (const [k, at] of A) { const w = at.itemSize, src = at.array, arr = new src.constructor(from.length * w); from.forEach((v, n) => { for (let j = 0; j < w; j++) arr[n * w + j] = src[v * w + j]; }); q.setAttribute(k, new T.BufferAttribute(arr, w, at.normalized)); }
+      q.setIndex(idx); q.computeBoundingSphere(); const m = new T.Mesh(q, mesh.material); m.castShadow = mesh.castShadow; m.receiveShadow = mesh.receiveShadow; m.renderOrder = mesh.renderOrder; m.userData = { ...mesh.userData }; out.push(m);
+    }
+    g.dispose(); return out;
+  };
   ST.inked = (parts, o = {}) => {
     const geo = Array.isArray(parts) ? ST.merge(parts) : parts;
     const mesh = new T.Mesh(geo, o.mat || ST.mat.world);
