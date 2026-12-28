@@ -53,7 +53,7 @@
     pack(k) { const g = this.booths && this.booths[k]; if (g) { g.removeFromParent(); delete this.booths[k]; } }
     fold() { for (const k in this.R.sellers) if (this.R.sellers[k].stand || this.R.sellers[k].spot) { this.G.people.dismiss('sell_' + k); this.pack(k); } const s = this.stall; if (!s) return; this.stall = null; const G = this.G; s.g.removeFromParent(); if (!s.v.gone && s.v !== G.player.car) G.fleet.remove(s.v); if (G.people.actors.trunkguy === s.m) G.people.dismiss('trunkguy'); }
     sell(k, s = this.R.sellers[k], bought) {
-      const G = this.G, T = (this.S.trust = this.S.trust || {}), off = Math.min(this.R.trust.most, (T[k] || 0) * this.R.trust.each); G.stores.list(s.name, pick(s.says), s.sells.filter((w) => !(s.later || {})[w] || this.did(s.later[w])), { deal: { mul: s.mul * (1 - off), street: true, bought: () => { T[k] = (T[k] || 0) + 1; if (bought) bought(); } }, more: off ? `<p style="margin-top:8px">Regular customer: ${Math.round(off * 100)}% off.</p>` : '' });
+      const G = this.G, T = (this.S.trust = this.S.trust || {}), off = Math.min(this.R.trust.most, (T[k] || 0) * this.R.trust.each), again = () => this.sell(k, s, bought); G.stores.list(s.name, pick(s.says), s.sells.filter((w) => !(s.later || {})[w] || this.did(s.later[w])), { deal: { mul: s.mul * (1 - off), street: true, bought: () => { T[k] = (T[k] || 0) + 1; if (bought) bought(); } }, more: (off ? `<p style="margin-top:8px">Regular customer: ${Math.round(off * 100)}% off.</p>` : ''), top: G.loot.offer(), wire: () => G.loot.wire(again) }); G.loot.wire(again);
     }
     /** things to do where you stand */
     door(p) {

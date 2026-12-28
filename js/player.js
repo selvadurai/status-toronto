@@ -129,7 +129,9 @@
       const G = this.G, W = G.world; let dx, dy, dz; const reach = (pitch) => { const cp = Math.cos(pitch); dx = -Math.sin(this.yaw) * cp; dz = -Math.cos(this.yaw) * cp; dy = Math.sin(pitch); const shut = (d) => { const x = l.x + dx * d, y = l.y + dy * d, z = l.z + dz * d; return y < W.floorAt(x, z, l.y) + 0.22 || W.blocked(x, y, z, 0.22); }, gap = G.indoors ? 0 : 0.45; let d = 0.6; for (; d < D + gap; d += 0.3) if (shut(d)) { /* outside, walls have trim, steps and signs in front of them: stay clear of those too */ if (gap) { while (d > 0.7 && shut(d - 0.1)) d -= 0.1; d -= gap; } break; } return Math.min(Math.max(d, 0.6), D); };
       // low ceilings and ducts: if it is tight up here, look from lower down
       let d = reach(this.pitch), dip = 0; if (G.indoors && d < 1.9) for (const q of [-0.2, -0.4]) if (reach(q) > d + 0.7) { dip = q - this.pitch; break; } this.dip = G.indoors ? (this.cut ? dip : damp(this.dip || 0, dip, 6, dt)) : 0; d = reach(this.pitch + this.dip);
-      this.d = this.d === undefined || d < this.d ? d : damp(this.d, d, 4, dt); d = Math.max(0.55, this.d - 0.12); this.p.set(l.x + dx * d, l.y + dy * d, l.z + dz * d); }
+      this.d = this.d === undefined || d < this.d ? d : damp(this.d, d, 4, dt); d = Math.max(0.55, this.d - 0.12); this.p.set(l.x + dx * d, l.y + dy * d, l.z + dz * d);
+      // your back is against a wall: look over your head, not into your hair
+      const k = G.indoors || G.player.car ? 0 : clamp((1.3 - d) / 0.6, 0, 1), up = 0.8 * k; if (k) for (const q of [d, 0.4, 0.2, 0.08]) { if (q > d) continue; const x = l.x + dx * q, y = l.y + dy * d + up, z = l.z + dz * q; if (W.blocked(x, y, z, 0.12)) continue; this.p.set(x, y, z); l.x -= dx * 2.4 * k; l.z -= dz * 2.4 * k; l.y -= 0.15 * k; break; } }
   }
   Object.assign(ST, { Player, Rig });
 })();

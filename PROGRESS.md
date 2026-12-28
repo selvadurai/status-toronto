@@ -2,6 +2,29 @@
 
 ## Added after Milestone 9, on request
 
+### Shooting people: they die, and you can search them
+- **Somebody you shoot dead stays down.** Their eyes turn to crosses, there are no dizzy stars, and they do not get up. The same goes for explosions, fire, the tank and the jet. This replaces the "cartoon hits only" line in the brief, as asked. **Fists, bats, the taser, snowballs and cars only knock people out**, and they get up as before.
+- **Search the pockets:** stand next to a body and press the button. You can do it once per body. You get cash, what they had in their hand (with what is left in the magazine), and often a belonging. If you can see a gold chain or big headphones on them, that is what you get, and it goes in your closet at home. Food goes straight to your health.
+- **Things you cannot use** (phones, watches, rings, a police badge) go in your bag. Any gun dealer buys the whole bag: the offer is at the top of the list. Statistics shows what the bag is worth.
+- **Who has what:** people on King Street at night and Sunny's agents carry the most, soldiers the least. Police officers have a pistol, and soldiers have a C7.
+- **Bodies** stay for about a minute and a half, then go when you look away. At most 16 at a time (8 on slow phones).
+- **Police:** a dead officer stays dead, so more have to come. When everybody from a police car is dead, the car stays there and you can take it.
+- **Not everybody can die.** Shopkeepers, the family and people with a job in the story cannot be hurt, as before. Twelve people who fight you and still talk to you later are only knocked out: Ree and two of her friends, the bus stop gang, Chad and one of his team, Dino, Gord Gasket and Bruno Overtime.
+- Who carries what, the prices and the lines are in `data/loot.json`; the code is in `js/loot.js`.
+
+### People on the street can be hurt
+- **People who only stand and chat can now be shot or punched:** The Village, Chinatown, the performers and groups at Yonge and Dundas and at the falls, Honeymoon Hill, the beach, the theme park, the parade crowd and the lines outside the clubs. Before, they were protected and the shots did nothing. Shopkeepers and doormen are still protected.
+
+### No police after you wake up at the hospital
+- **Fixed:** a report that was still on its way when you went down could arrive after you woke up, and give you up to 5 stars at the hospital. The same could happen after "Give up" in a mission. Now everything is dropped when you wake up. A new crime still brings the police.
+
+### Camera with your back to a wall
+- **Fixed:** with your back right against a wall outdoors, the camera sat in the hero's hair and you saw only brown. Now it goes up and looks over the head.
+
+### How these were tested
+- All 226 mission checkpoints load. In nearly every mission fight, everybody was shot dead and the story went on. A new game and old saves work. Desktop and phone size, no errors in the console.
+- **Not tested:** killing the enemies in the helicopter part of Mission 33 and in the drive away from the lab in "Bad Chemistry". The test cannot fly or drive those parts. A real phone was not used either.
+
 ### A closet in every home
 - **Every place you can sleep in has a closet:** the basement (from the first day), Mortgage Drive, the condo, the safehouse, the motel, the loft and the penthouse. It stands open, with clothes, shoes and a sign. Before, the basement had none and you changed clothes at the fridge.
 - **Stand in front of it and open it:** you see the hero in front of a mirror. Tap any outfit to try it on, turn around, then **Wear this** or **Never mind**. Nothing changes until you press the button.

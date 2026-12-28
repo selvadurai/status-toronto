@@ -72,6 +72,7 @@
       if (k === 'closed') line(11, () => g.arc(x, EY + 16, 31, PI * 1.13, PI * 1.87));
       else if (k === 'shut') line(11, () => g.arc(x, EY - 8, 28, PI * 0.15, PI * 0.85));
       else if (k === 'squint') line(11, () => { g.moveTo(x + s * 26, EY - 22); g.lineTo(x - s * 20, EY + 2); g.lineTo(x + s * 26, EY + 24); });
+      else if (k === 'cross') line(12, () => { for (const q of [-1, 1]) { g.moveTo(x - 25, EY - 25 * q); g.lineTo(x + 25, EY + 25 * q); } });
       else if (k === 'spiral') line(7, () => { for (let a = 0; a < 15; a += 0.3) g.lineTo(x + Math.cos(a) * a * 2.4, EY + Math.sin(a) * a * 2.4); });
       else {
         const mean = k === 'mean', wide = k === 'wide', heavy = k === 'tired', big = o.lash ? 1.08 : 1;
@@ -148,7 +149,7 @@
     grit: { brow: 'angry', eyes: 'mean', mouth: 'grit' }, yell: { brow: 'angry', eyes: 'mean', mouth: 'yell' },
     talk: { brow: 'flat', eyes: 'open', mouth: 'talk' }, talkw: { brow: 'sad', eyes: 'open', mouth: 'talk' }, worry: { brow: 'sad', eyes: 'open', mouth: 'frown' }, talkt: { brow: 'flat', eyes: 'tired', mouth: 'talk' }, tired: { brow: 'flat', eyes: 'tired', mouth: 'flat' },
     smug: { brow: 'sly', eyes: 'tired', mouth: 'smirk' }, cold: { brow: 'sad', eyes: 'open', mouth: 'grit' }, shiver: { brow: 'sad', eyes: 'squint', mouth: 'grit' },
-    shock: { brow: 'up', eyes: 'wide', mouth: 'o' }, dizzy: { brow: 'sad', eyes: 'spiral', mouth: 'wobble' },
+    shock: { brow: 'up', eyes: 'wide', mouth: 'o' }, dizzy: { brow: 'sad', eyes: 'spiral', mouth: 'wobble' }, dead: { brow: 'flat', eyes: 'cross', mouth: 'flat' },
     blink: { brow: 'flat', eyes: 'shut', mouth: 'smile' }, blinkg: { brow: 'up', eyes: 'shut', mouth: 'grin' },
   };
   const faceCache = {};

@@ -218,7 +218,7 @@
 
     update(dt) {
       const G = this.G, Q = this.here; if (Q) { if (!G.indoors || G.rooms.now.id !== Q.room) { this.clear(); return; } Q.t += dt; if (this.game) this.eating(dt); if (Q.id === 'sequin') this.show(dt); return; } if ((this.t -= dt) > 0) return; this.t = 0.6; const p = G.focus, a = G.indoors ? null : this.area(p.x, p.z);
-      if (a && !this.seen[a.id] && !G.missions.now && !G.busy) { this.seen[a.id] = 1; if (this.S.playTime > 30) G.ui.toast(a.hello, 6); } const busy = G.indoors || G.missions.now, want = busy ? null : ['chinatown', 'village'].find((id) => { const A = this.areas.find((q) => q.id === id); return p.x > A.x0 - 40 && p.x < A.x1 + 40 && p.z > A.z0 - 40 && p.z < A.z1 + 20; }) || null; if (want === this.folk) return; this.off(); this.folk = want; if (!want) return; for (const f of this.R[want].people) this.actor(f.id, f.look, f.at[0], f.at[1], rad(f.face), f.arms).act = f;
+      if (a && !this.seen[a.id] && !G.missions.now && !G.busy) { this.seen[a.id] = 1; if (this.S.playTime > 30) G.ui.toast(a.hello, 6); } const busy = G.indoors || G.missions.now, want = busy ? null : ['chinatown', 'village'].find((id) => { const A = this.areas.find((q) => q.id === id); return p.x > A.x0 - 40 && p.x < A.x1 + 40 && p.z > A.z0 - 40 && p.z < A.z1 + 20; }) || null; if (want === this.folk) return; this.off(); this.folk = want; if (!want) return; for (const f of this.R[want].people) Object.assign(this.actor(f.id, f.look, f.at[0], f.at[1], rad(f.face), f.arms), { act: f, street: true });
     }
   }
   ST.Quarters = Quarters;
