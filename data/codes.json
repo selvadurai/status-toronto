@@ -119,7 +119,7 @@
  {"codes": ["vault", "thevault", "club", "nightclub"], "at": "vault", "back": 2, "hour": 22.5, "title": "The Vault", "text": "Open from 10 pm to 3 am. Dress like you belong, or pay like you don't."},
  {"codes": ["afterdark", "fallsafterdark"], "at": "afterdark", "back": 2, "hour": 22.5, "needs": 26, "from": "milestone6", "title": "Falls After Dark", "text": "The other club. The bass and the waterfall are on the same schedule."},
  {"codes": ["aquarium", "sharks"], "at": "aquarium", "back": 2, "hour": 13, "title": "Ripplez Aquarium", "text": "Sharks, a glass tunnel, and an octopus with a system."},
- {"codes": ["arena", "basketball", "talons"], "at": "arena", "back": 2, "hour": 18.5, "needs": 8, "from": "milestone3", "title": "Bank Arena", "text": "Talons tickets, courtside if you can pay for it, and a shot at half time."},
+ {"codes": ["arena", "basketball", "talons"], "at": "arena", "back": 2, "hour": 18.5, "needs": 8, "from": "milestone4", "title": "Bank Arena", "text": "Talons tickets, courtside if you can pay for it, and a shot at half time."},
     {"codes": ["fly", "flying", "pilot", "wings", "plane", "helicopter", "island"], "gift": "air", "at": "islandair", "back": 3, "needs": 27, "from": "milestone6", "title": "Pilot", "text": "Wings, a parachute, two planes and a helicopter. They are parked outside. Nobody taught you to land."},
     {"codes": ["loonieair", "flights", "airplane"], "at": "airport", "back": 3, "needs": 27, "from": "milestone6", "flag": "flights", "title": "Loonie Air", "text": "The desk is inside the doors. Buffalo is fifteen seconds away. The snack costs $9."},
   {
@@ -154,9 +154,9 @@
    "text": "The big one. The lift is right in front of you, and the first ride is free."
   },
   {"codes": ["flowercitycentre", "flowermall", "gold"], "at": "flowermall", "back": 3, "title": "Flower City Centre", "text": "Wedding clothes, gold, chaat and an elephant called Baljit."},
-  {"codes": ["plazaone", "foodcourt"], "at": "plazaone", "back": 3, "needs": 8, "from": "milestone3", "title": "Plaza One", "text": "The best food court in the west. Look for the fork."},
-  {"codes": ["yorkgate"], "at": "yorkgate", "back": 3, "needs": 10, "from": "milestone3", "title": "Yorkgate", "text": "Suits, fake fur, and a car you will not win."},
-  {"codes": ["eastgate", "eastgatecentre", "sneakers"], "at": "eastgate", "back": 3, "needs": 20, "from": "milestone4", "title": "Eastgate Centre", "text": "Shoes, hoodies, chains and a haircut."},
+  {"codes": ["plazaone", "foodcourt"], "at": "plazaone", "back": 3, "needs": 8, "from": "milestone4", "title": "Plaza One", "text": "The best food court in the west. Look for the fork."},
+  {"codes": ["yorkgate"], "at": "yorkgate", "back": 3, "needs": 10, "from": "milestone4", "title": "Yorkgate", "text": "Suits, fake fur, and a car you will not win."},
+  {"codes": ["eastgate", "eastgatecentre", "sneakers"], "at": "eastgate", "back": 3, "needs": 20, "from": "milestone5", "title": "Eastgate Centre", "text": "Shoes, hoodies, chains and a haircut."},
   {"codes": ["wonderland", "vaughan", "rides", "rollercoaster", "coaster"], "at": "wonderland", "back": 6, "hour": 11, "needs": 7, "from": "milestone3", "title": "Wonderland North", "text": "Two coasters, a drop tower, a log, and bumper cars. The gate is straight ahead. It closes for the winter."},
   {
    "codes": ["casino", "luckyrapids", "poker", "roulette", "slots"],
