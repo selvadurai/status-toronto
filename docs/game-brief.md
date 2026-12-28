@@ -471,7 +471,7 @@ Fair landlord: low rent, heat, thank-you texts and tips. Slumlord: 8 tenants, tr
 
 | Person | Job | Perk |
 |---|---|---|
-| Simran | ER nurse | Keep weapons when wasted |
+| Simran | ER nurse | Half off the Buffalo hospital bill |
 | Alexis | Paralegal | Lighter penalty when busted |
 | Dani | DJ at The Vault | Free VIP |
 | Maya | Mechanic, Mississauga | Free repairs |
@@ -577,8 +577,8 @@ Starts when you enter a car. Each car remembers its station. Fake ads: Uncle Bob
 | Trigger | An officer holds you for about 1 second on foot, or pulls you from a stopped car | Any damage that empties the health bar, drowning, or an overdose without naloxone |
 | On screen | Slow motion, colour fades, "BUSTED", then a fade to black | Slow motion, colour fades, "WASTED", then a fade to black |
 | You wake up | Outside the nearest police station | Outside the nearest hospital, at full health |
-| Cost | Bail: 10% of carried cash, at least $50, at most $5,000 | Bill: $100 in Act 1, $500 in Act 2, $2,000 in Act 3 |
-| Weapons | Everything you are carrying is taken | Everything you are carrying is lost |
+| Cost | Bail: 10% of carried cash, at least $50, at most $5,000 | Nothing in Canada. Only the Buffalo hospital sends a bill: $2,000 |
+| Weapons | Everything you are carrying is taken | You keep everything |
 | Time | 6 hours pass | 8 hours pass |
 
 - **Stars drop to zero** both times.
@@ -586,7 +586,7 @@ Starts when you enter a car. Each car remembers its station. Fake ads: Uncle Bob
 - **Respawn point** is the nearest one in the same country: H and P icons on the world map. They only count if that district is unlocked.
 - **During a mission:** the mission fails, and the player picks "Retry from checkpoint" (free, weapons returned) or "Give up" (normal respawn).
 - **Your vehicle** is left behind. Cars saved in a garage return to it.
-- **Perks:** Alexis halves bail and gets weapons back. Simran lets you keep weapons when wasted.
+- **Perks:** Alexis halves bail and gets weapons back. Simran halves the Buffalo hospital bill.
 - **First time only:** a short scene. At the station, his cousin pays bail and drives him home in silence. At the hospital, Mom happens to phone.
 - **With no student status**, stations still release him, with a joke about the paperwork being backlogged 14 months.
 - **With the `haryana` cheat**, WASTED never happens. BUSTED still can.
