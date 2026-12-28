@@ -1,4 +1,4 @@
-/* Three small games of summer. Cricket: six balls, one line, hit it on time. Volleyball: the same idea, with sand. The samosa contest: eat fast,
+/* Three small games of summer, and one of them does not wait for summer. Cricket: six balls, one line, hit it on time. Volleyball: the same idea, with sand. The samosa contest: eat fast,
    but not that fast. Words, prices and prizes are in data/summer.json. */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
     async over(L, sum) {
       const G = this.G, C = this.R.cricket, p = G.map.places.park, W = (u, v) => [p.x + u, p.z + v], P = G.player; if (G.busy || this.now) return; G.busy = true; await G.ui.wipe('', '', () => {
         const g = this.begin({ kind: 'cricket', L, n: 0, runs: 0, state: 'wait', t: 1.4, tick: (dt) => this.bowl(dt), after: () => { const q = W(1.6, 6.4); G.player.warp(q[0], q[1], PI); sum.scan = 0; } }, ...W(-0.5, 8.3), 2.2); sum.empty('park'); g.W = W; g.strip = new Strip(G, { ...C, hit: () => this.swing(), quit: () => this.end() }); g.ball = this.round(0.1, 0xc9302c); g.ball.visible = false; P.char.hold(ST.Arms.mesh('cricket_bat', { slot: 'melee' }), 'R'); P.char.pose.arms = 'ready2';
-        g.bowler = this.actor('ck_b', L.look, ...W(0.7, -19), 0, 'swing'); this.actor('ck_u', 'ckump', ...W(1.9, -11), 0, 'hipsy'); this.actor('ck_p', 'ckfield1', ...W(-2.4, -8.4), 0.4, 'lap'); g.men = [[-17, -7, 'ckfield2'], [15, -10, 'guest1'], [-8, -24, 'beachuncle'], [13, 6, 'walk3']].map(([u, v, l], i) => this.actor('ck_f' + i, l, ...W(u, v), Math.atan2(-u, 8 - v), 'hipsy')); this.eye(); this.board();
+        g.bowler = this.actor('ck_b', sum.dressed(L.look), ...W(0.7, -19), 0, 'swing'); this.actor('ck_u', sum.dressed('ckump'), ...W(1.9, -11), 0, 'hipsy'); this.actor('ck_p', sum.dressed('ckfield1'), ...W(-2.4, -8.4), 0.4, 'lap'); g.men = [[-17, -7, 'ckfield2'], [15, -10, 'guest1'], [-8, -24, 'beachuncle'], [13, 6, 'walk3']].map(([u, v, l], i) => this.actor('ck_f' + i, sum.dressed(l), ...W(u, v), Math.atan2(-u, 8 - v), 'hipsy')); this.eye(); this.board();
       }, 160); G.busy = false;
     }
     eye() { const G = this.G, g = this.now, [x, z] = g.W(1.5, 8.3 + 5.4 * this.wide()), [a, b] = g.W(0, -3); G.rig.shot({ from: [x, 2.5, z], to: [x, 2.45, z - 0.3], look: [a, 0.9, b], sec: 30, fov: 50, exact: true }); }
@@ -68,7 +68,7 @@
     beaten() { const G = this.G, g = this.now, C = this.R.cricket; g.strip.at(null); g.state = 'dead'; g.t = 2.3; g.vy = 0; if (g.straight && Math.random() < 0.7) { g.out = 'bowled'; g.fall = 0; g.ball.visible = false; const [x, z] = g.W(0, 9.6); G.sound.play('crash', { v: 0.4 }); G.sound.play('clack'); G.fx.burst(x, 0.5, z, 16, { speed: 3.4, size: 0.12, up: 3, color: 0xe9d9b4 }); g.strip.say(pick(C.say.bowled)); G.player.char.setFace('shock'); G.player.faceT = 2; } else { g.fall = 1; g.strip.say(pick(C.say.dot)); } }
     next() { const g = this.now; g.n++; g.bounced = 0; g.fall = 0; g.ball.visible = false; for (const m of g.men) m.char.pose.arms = 'hipsy'; if (g.out || g.n >= 6) { this.stumps(); return; } g.state = 'wait'; g.t = 0.7; this.eye(); this.board(); }
     stumps() {
-      const G = this.G, g = this.now, C = this.R.cricket, S = this.S, L = g.L, won = g.runs >= L.target, all = g.runs === 36, i = C.levels.indexOf(L), key = 'ck' + i, first = won && !S.flags[key]; this.end(); S.flags.ckBest = Math.max(S.flags.ckBest || 0, g.runs); if (won) { S.flags[key] = 1; G.pay(L.pay + (all ? C.perfectCash : 0)); if (first) S.respect += L.respect; } const [a, b] = all ? C.perfect : won ? C.won : g.out ? C.out : C.lost; G.sound.play(won ? 'passed' : 'failed', { v: 0.7 }); G.ui.banner(a, `${g.runs} off ${g.n}`, b + (won ? ` ${money(L.pay + (all ? C.perfectCash : 0))}.` : '') + (first ? ` Respect +${L.respect}.` : ''), won ? 'done' : '', 6); G.event('cricket', g.runs); G.store(true);
+      const G = this.G, g = this.now, C = this.R.cricket, S = this.S, L = g.L, won = g.runs >= L.target, all = g.runs === 36, i = C.levels.indexOf(L), key = 'ck' + i, first = won && !S.flags[key]; this.end(); S.flags.ckBest = Math.max(S.flags.ckBest || 0, g.runs); if (won) { S.flags[key] = 1; G.pay(L.pay + (all ? C.perfectCash : 0)); if (first) S.respect += L.respect; } const [a, b] = all ? C.perfect : won ? C.won : g.out ? C.out : (G.world.season !== 'summer' && C.lostCold) || C.lost; G.sound.play(won ? 'passed' : 'failed', { v: 0.7 }); G.ui.banner(a, `${g.runs} off ${g.n}`, b + (won ? ` ${money(L.pay + (all ? C.perfectCash : 0))}.` : '') + (first ? ` Respect +${L.respect}.` : ''), won ? 'done' : '', 6); G.event('cricket', g.runs); G.store(true);
     }
 
     // ================================================================ volleyball

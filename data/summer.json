@@ -1,6 +1,6 @@
 {
- "_about": "Summer, which is the last season. sites: beach, festival, patios and the cricket ground. people at = [across, towards the front, which way in quarter turns] from the place. spots: things you can do there. parade: Queens Quay, every afternoon. cricket, volley, eat: the three games.",
- "hello": ["Bunty", "It is summer!! Beach is open. Cricket at the ground by our house, bring your knees. And there is a parade on Queens Quay from noon to 8 that nobody can find the end of."],
+ "_about": "Summer, which is the last season. sites: beach, festival, patios and the cricket ground. all: open the whole year, not only in summer. cold: what they say outside summer. people at = [across, towards the front, which way in quarter turns] from the place. spots: things you can do there. parade: Queens Quay, every afternoon. cricket, volley, eat: the three games. cricket from, after: the text comes this many seconds after that mission.",
+ "hello": ["Bunty", "It is summer!! Beach is open. The uncles took off one sweater each. And there is a parade on Queens Quay from noon to 8 that nobody can find the end of."],
  "poor": "You don't have the money. Summer is free. Everything in it is not.",
  "shutText": "Come back when it is summer.",
  "sites": {
@@ -37,9 +37,10 @@
    "people": [{"look": "patiohost", "at": [5.6, 5.4, 0], "pose": "offer", "call": "Lake view! Partly a parking lot!", "say": ["You can see the lake if you stand on the chair. Do not stand on the chair."]}, {"look": "walk9", "at": [-5.6, -0.6, 1], "sit": 1, "say": ["We bought a boat. Now we sit here and look at other people’s boats."]}, {"look": "walk3", "at": [-3.4, -0.6, -1], "sit": 1, "say": ["The boat has a name. The name is Second Mortgage."]}]
   },
   "park": {
+   "all": 1,
    "hours": [9, 21],
    "near": 90,
-   "people": [{"look": "ckump", "at": [1.9, -10.8, 0], "pose": "hipsy", "call": "Next man in!", "say": ["I have been umpire for thirty years. I have been right for four.", "My finger went up by itself. The decision stands."]}, {"look": "ckbowl1", "at": [-1.6, -12.6, 0], "pose": "swing", "say": ["I was once almost selected. My shoulder still talks about it."]}, {"look": "ckfield1", "at": [-13, -4, 0.6], "pose": "cross", "say": ["I am fielding. It is mostly standing. I am excellent."]}, {"look": "ckfield2", "at": [12, -7, -0.6], "pose": "phone", "say": ["My wife thinks I am at the hardware store. I have been at the hardware store since 2017."]}, {"look": "beachuncle", "at": [20, 30.6, 2], "sit": 1, "say": ["In my time we had no pads. No bat also. We had discipline and one brick."]}, {"look": "guest1", "at": [-20, 30.6, 2], "sit": 1, "say": ["He played for the university. Second team. Third team. He brought the water."]}],
+   "people": [{"look": "ckump", "at": [1.9, -10.8, 0], "pose": "hipsy", "call": "Next man in!", "say": ["I have been umpire for thirty years. I have been right for four.", "My finger went up by itself. The decision stands."], "cold": ["It is minus eleven. The pitch is perfect. The pitch is also the only thing I can see.", "I have shovelled this pitch since six. My wife thinks I am at the gym.", "Bad light does not stop play. Snow does not stop play. Tea stops play."]}, {"look": "ckbowl1", "at": [-1.6, -12.6, 0], "pose": "swing", "say": ["I was once almost selected. My shoulder still talks about it."], "cold": ["The ball swings more in the cold. So does my back.", "I was once almost selected. It was summer then also only in theory."]}, {"look": "ckfield1", "at": [-13, -4, 0.6], "pose": "cross", "say": ["I am fielding. It is mostly standing. I am excellent."], "cold": ["I am fielding. I have not felt my feet since the toss.", "If the ball goes in the snowbank it is six, and it is also gone until April."]}, {"look": "ckfield2", "at": [12, -7, -0.6], "pose": "phone", "say": ["My wife thinks I am at the hardware store. I have been at the hardware store since 2017."], "cold": ["My wife thinks I am buying salt. I have been buying salt since November.", "These are not cricket gloves. These are oven gloves. They are excellent."]}, {"look": "beachuncle", "at": [20, 30.6, 2], "sit": 1, "say": ["In my time we had no pads. No bat also. We had discipline and one brick."], "cold": ["In my time we also played in snow. There was no snow. We imagined it. That is discipline.", "Put a hat on. No, not that hat. That is a decoration."]}, {"look": "guest1", "at": [-20, 30.6, 2], "sit": 1, "say": ["He played for the university. Second team. Third team. He brought the water."], "cold": ["He says one more over. He said it at noon.", "The tea froze. We are calling it dessert."]}],
    "spots": [{"do": "cricket", "at": [1.5, 8.4, 2], "r": 4.2, "label": "Bat one over"}]
   }
  },
@@ -115,6 +116,10 @@
   "band": ["pan1", "pan2"]
  },
  "cricket": {
+  "from": "m01",
+  "after": 75,
+  "text": ["Bunty", "PJ the uncles are playing cricket at the ground by our house. YES in this weather. They play all year. They need one more. Wear two of everything"],
+  "lostCold": ["Not enough", "You hold the coats. There are no coats. Everybody is wearing all of them."],
   "title": "One over before the light goes",
   "lead": "Six balls. Hit the line when the ball reaches the bat. If you get out, you hold the coats.",
   "keys": "Space, click or tap when the ball reaches the white line. Esc to walk off.",
