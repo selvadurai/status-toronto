@@ -47,8 +47,9 @@
       s.buffer = this.noiseBuf; f.type = o.type || 'bandpass'; f.Q.value = o.q || 1; f.frequency.setValueAtTime(o.f || 1200, t); if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + dur);
       g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(o.vol || 0.2, t + (o.a || 0.004)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f).connect(g).connect(o.bus || this.sfx); s.start(t, Math.random()); s.stop(t + dur + 0.02);
     }
-    horn(v) { if (!this.ctx) return; const own = this.G.player.car === v, a = own ? { v: 1, pan: 0 } : this.at(v.pos.x, v.pos.z); if (a.v < 0.03 || (!own && this.limit('horn', 260))) return; const bus = this.out(this.sfx, a.pan); if (v.bike && !v.spec.motor) { for (let i = 0; i < 3; i++) this.tone(2350, 0.12, { delay: i * 0.07, vol: 0.09 * a.v, bus }); return; } if (v.id === 'streetcar') { for (let i = 0; i < 2; i++) this.tone(1240, 0.7, { delay: i * 0.32, vol: 0.12 * a.v, bus }); return; } const song = v.horn && this.G.data.unlocks.horns[v.horn]; if (song) { if (own && this.limit('mysong', 700)) return; for (const [f, at, len] of song.notes) this.tone(f, len, { type: song.type, delay: at, vol: song.vol * a.v, a: 0.012, hold: 0.8, bus }); return; } const big = v.spec.mass > 4000 ? 0.55 : 1, h = v.tune || (v.tune = 0.88 + Math.random() * 0.26), L = own ? 0.34 : 0.18 + Math.random() * 0.5; for (const f of [392, 494]) this.tone(f * h * big, L, { type: 'sawtooth', vol: 0.085 * a.v, a: 0.015, hold: 0.8, bus }); }
+    horn(v) { const own = this.G.player.car === v; if (!own) this.G.ease.hear('horn', { x: v.pos.x, z: v.pos.z }); if (!this.ctx) return; const a = own ? { v: 1, pan: 0 } : this.at(v.pos.x, v.pos.z); if (a.v < 0.03 || (!own && this.limit('horn', 260))) return; const bus = this.out(this.sfx, a.pan); if (v.bike && !v.spec.motor) { for (let i = 0; i < 3; i++) this.tone(2350, 0.12, { delay: i * 0.07, vol: 0.09 * a.v, bus }); return; } if (v.id === 'streetcar') { for (let i = 0; i < 2; i++) this.tone(1240, 0.7, { delay: i * 0.32, vol: 0.12 * a.v, bus }); return; } const song = v.horn && this.G.data.unlocks.horns[v.horn]; if (song) { if (own && this.limit('mysong', 700)) return; for (const [f, at, len] of song.notes) this.tone(f, len, { type: song.type, delay: at, vol: song.vol * a.v, a: 0.012, hold: 0.8, bus }); return; } const big = v.spec.mass > 4000 ? 0.55 : 1, h = v.tune || (v.tune = 0.88 + Math.random() * 0.26), L = own ? 0.34 : 0.18 + Math.random() * 0.5; for (const f of [392, 494]) this.tone(f * h * big, L, { type: 'sawtooth', vol: 0.085 * a.v, a: 0.015, hold: 0.8, bus }); }
     play(k, o = {}) {
+      if (this.G && this.G.ease) this.G.ease.hear(k, o);
       if (!this.ctx) return; let v = o.v === undefined ? 1 : o.v, bus = this.sfx; if (o.x !== undefined) { const a = this.at(o.x, o.z); v *= a.v; if (v < 0.02) return; bus = this.out(bus, a.pan); }
       const T = (f, d, q = {}) => this.tone(f, d, { bus, ...q, vol: (q.vol || 0.2) * v }), H = (d, q = {}) => this.hiss(d, { bus, ...q, vol: (q.vol || 0.2) * v }), seq = (n, st, d, q) => n.forEach((x, i) => T(hz(x), d, { ...q, delay: (q.delay || 0) + i * st }));
       switch (k) {
@@ -112,7 +113,6 @@
         case 'alarm': for (let i = 0; i < 14; i++) T(i % 2 ? 880 : 660, 0.16, { type: 'square', vol: 0.07, delay: i * 0.17 }); break;
         case 'whistle': T(2300, 0.5, { vol: 0.12, type: 'square' }); T(2380, 0.5, { vol: 0.1 }); break;
         case 'eat': for (let i = 0; i < 4; i++) H(0.07, { f: 900 + (i % 2) * 500, q: 1.6, vol: 0.16, delay: i * 0.13 }); T(330, 0.12, { type: 'triangle', to: 440, vol: 0.1, delay: 0.56 }); break;
-        case 'alarm': for (let i = 0; i < 3; i++) { T(1250, 0.1, { type: 'square', vol: 0.05, delay: i * 0.26 }); T(930, 0.1, { type: 'square', vol: 0.05, delay: 0.13 + i * 0.26 }); } break;
         case 'static': H(0.22, { f: 2600, q: 0.4, vol: 0.12 }); T(900, 0.12, { to: 1700, vol: 0.03, delay: 0.05 }); break;
         case 'cuffs': for (let i = 0; i < 6; i++) T(1500 + i * 60, 0.03, { vol: 0.1, type: 'square', delay: i * 0.035 }); H(0.05, { f: 2800, vol: 0.3, delay: 0.24 }); break;
         case 'busted': seq(['C3', 'G2', 'C2'], 0.26, 0.9, { type: 'sawtooth', vol: 0.12 }); T(65, 1.4, { to: 40, vol: 0.4 }); break;
@@ -121,7 +121,6 @@
         case 'jet': T(74, 0.17, { to: 96, type: 'sawtooth', vol: 0.05, a: 0.04 }); T(148, 0.17, { to: 190, type: 'triangle', vol: 0.07, a: 0.04 }); break;
         case 'rotor': H(0.13, { f: 150, to: 70, q: 0.8, vol: 0.5, a: 0.02 }); break;
         case 'star': T(988, 0.1, { type: 'square', vol: 0.08 }); T(1319, 0.2, { type: 'square', vol: 0.08, delay: 0.09 }); break;
-        case 'eat': for (let i = 0; i < 3; i++) H(0.09, { f: 1300 - i * 200, q: 1.4, vol: 0.22, delay: i * 0.2 }); break;
         case 'till': T(1568, 0.08, { type: 'square', vol: 0.07 }); T(2093, 0.3, { type: 'triangle', vol: 0.15, delay: 0.07 }); H(0.12, { f: 3200, vol: 0.12, delay: 0.05 }); break;
         case 'pour': H(0.5, { f: 1800, to: 2600, q: 5, vol: 0.1, a: 0.08 }); break;
       }

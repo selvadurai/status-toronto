@@ -30,7 +30,7 @@
     unpack(code) { try { const m = /^STATUS(\d+)\.(\w+)\.([A-Za-z0-9+/=]+)$/.exec(code.replace(/\s+/g, '')); if (!m) return null; const b = Uint8Array.from(atob(m[3]), (c) => c.charCodeAt(0)), t = new TextDecoder().decode(b); return sum(t) === m[2] ? mend(JSON.parse(t)) : null; } catch (e) { return null; } },
     /** a fresh game with these things laid over it, marked as not earned the long way */
     jump(o) { return mend({ ...fresh(), ...JSON.parse(JSON.stringify(o)), usedCheats: true }); },
-    options() { let o = null; try { o = JSON.parse(get(OPT)); } catch (e) {} return { subs: 1, auto: true, still: matchMedia('(prefers-reduced-motion: reduce)').matches, colour: false, blood: true, north: false, runHold: false, autoaim: true, gfx: 'auto', fps: false, voices: 0.9, music: 0.55, effects: 0.8, sens: 1, flip: false, keys: {}, warned: false, ...o }; },
+    options() { let o = null; try { o = JSON.parse(get(OPT)); } catch (e) {} return { subs: 1, auto: true, still: matchMedia('(prefers-reduced-motion: reduce)').matches, colour: false, blood: true, north: false, runHold: false, aimTap: false, gasTap: false, wheelTap: false, south: false, caps: false, ui: 0, autoaim: true, gfx: 'auto', fps: false, voices: 0.9, music: 0.55, effects: 0.8, sens: 1, flip: false, keys: {}, warned: false, ...o }; },
     keep(o) { put(OPT, JSON.stringify(o)); },
   };
 })();
