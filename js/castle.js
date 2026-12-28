@@ -107,7 +107,7 @@
   };
 
   SETS.castleglass = {
-    name: 'The Glass House', w: 18, d: 18, h: 8, light: [1.04, 1.04, 0.98], cover: true, spots: { door: [-7.2, 0, HALF], exit: [-8.4, 0], pot: [6.4, 5.6, -2.4], bride: [0.7, -4.4, -HALF], groom: [-0.7, -4.4, HALF], priest: [0, -6, 0], planner: [-3.6, 2.2, 1.2], uncle: [3.4, 0.6, -2.6], aunt: [2, 2.6, -2.8], food: [6.2, -1.6, HALF], out: [0, 8.2] },
+    name: 'The Glass House', w: 18, d: 18, h: 8, light: [1.04, 1.04, 0.98], cover: true, spots: { date: [-0.55, -4.6, 0.25], date2: [0.55, -4.6, -0.25], door: [-7.2, 0, HALF], exit: [-8.4, 0], pot: [6.4, 5.6, -2.4], bride: [0.7, -4.4, -HALF], groom: [-0.7, -4.4, HALF], priest: [0, -6, 0], planner: [-3.6, 2.2, 1.2], uncle: [3.4, 0.6, -2.6], aunt: [2, 2.6, -2.8], food: [6.2, -1.6, HALF], out: [0, 8.2] },
     build(k, B, g) {
       const R = ST.game.data.castle.glass, F = [0xe0332b, 0xf5c518, 0xf07ab0, 0xffffff, 0x8f5fd0]; shell(k, 18, 18, 8, 0xbfe6ea, 0xe6dbbf, { ceil: 0xd4f0f2, skirt: 0xf7f2e4 }); for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) if ((i + j) % 2) k.box(-8 + i * 2, 0.002, -8 + j * 2, 2, 0.01, 2, 0xb0533a, { ol: 0 }); for (let i = 0; i <= 9; i++) for (const s of [-1, 1]) { k.box(-9 + i * 2, 0, s * 8.94, 0.14, 8, 0.1, 0xf7f2e4, { ol: 0.4 }); k.box(s * 8.94, 0, -9 + i * 2, 0.1, 8, 0.14, 0xf7f2e4, { ol: 0.4 }); } for (const y of [1, 4.2]) for (const s of [-1, 1]) { k.box(0, y, s * 8.92, 18, 0.14, 0.1, 0xf7f2e4, { ol: 0.4 }); k.box(s * 8.92, y, 0, 0.1, 0.14, 18, 0xf7f2e4, { ol: 0.4 }); }
       k.dome(0, 7.7, 0, 3.4, 0x9fd8f0, { glow: 0.6, r: [PI, 0, 0] }); k.box(-8.9, 0, 0, 0.12, 3.4, 2.4, WOOD); k.sign('GREAT HALL', -8.8, 3.8, 0, 2.6, 0.4, { bg: '#3a332c', fg: '#ffe9a8', ry: HALF });

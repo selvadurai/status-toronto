@@ -2,6 +2,23 @@
 
 ## Added after Milestone 9, on request
 
+### Pyaar Pressure: the dating app, and dates anywhere
+- **The app** is on the phone from the first day (cards with a heart). Swipe or press the buttons: left is no, right is yes. 24 women, each with a job, two photos and a prompt. **Matches depend on three scores you can see on the "You" tab:** looks (weight, gym, hair, clothes), status (missions, respect, homes, mog-offs, bottles) and money. Every woman has her own standard.
+- **A new game gets no matches.** Measured over thousands of swipes: women who would like you back are 0 of 24 until Milestone 3, then about 3 (Milestone 4), 7, 10, 16 and 19 (after the story). Later on some like you first.
+- **After a match** you pick a first message. A bad one can end it. Then she is in Contacts and you can call her.
+- **A date is one of three things.** Eat at a restaurant (30 places on the map, you pay the bill or ask to split it), go sightseeing (16 places, more as the map opens), or **Bollyflix and Chill** at your place (any home you own, the basement included, with roommates) or hers.
+- **Bollyflix and Chill** needs nerve: 60 of 100, from looks, status, money, mog-offs won and good dates. She can say no, wants at least one dinner first, and asking again the same day is refused. It is two people in clothes on a sofa with a blanket, popcorn and a bad film. Then the screen fades and it is morning. Nothing else is shown, on purpose.
+- **If you are late or bring the police,** she leaves and likes you less.
+- **Five full hearts:** she sends soup once a day when you call. It heals you completely.
+- **Mog-offs on King Street:** every win gives you her number, and she can be called and dated like the others. Three new women join after the first five wins. **Numbers never expire.**
+- **Later in the game women walk up to you on the street.** From Mission 16, and only if your scores are good. You can talk, get the number, or walk on.
+- **Bottle service:** the more you spend in one night, the more women come to your table: 1 at $300, 2 at $1,200, up to 8 at $50,000 (at most 5 on slow phones). Big spending also counts for status and makes people on the street friendlier.
+- **Code:** `rizz` gives you perfect taste ratings until midnight.
+- **Tested** in a browser at desktop and phone size, upright and sideways: a new game, the whole app, every sightseeing place, five restaurants, film nights in five homes and at hers, bad answers, a refusal, being late, police, no money, splitting the bill, bottle tables of all sizes, old saves, all mission checkpoints. No errors.
+- **Not tested:** a real phone, and the other 25 restaurants one by one (they share one dining room that changes its sign, colours, food and talk).
+- **The name "Bollyflix"** is also used by real websites that offer pirated films. In the game it is only a joke with its own drawn logo. If you ever share the game, consider another name: it is in `data/match.json`.
+- People, words, numbers and places are in `data/match.json`; the code is in `js/match.js`, `js/sofa.js` and `js/dating.js`.
+
 ### Shooting inside every building
 - **The glitch is fixed.** Your gun is now in your hand in every room, with the ammo count and the weapon wheel (before, it was invisible but still fired). Bullets stop at walls, floors and furniture.
 - **People inside react.** They shout, hide or run for the door. Guards and door staff fight back. Everybody can be hurt and searched, like on the street. Your family, Ree and Grey, and Coach Chisel and Dustin cannot be hurt: they duck and complain.

@@ -31,6 +31,8 @@
     coffee() { const G = this.G, P = G.player; G.stores.eat({ health: 15, fuel: 45 }); if (!P.car && !P.air) { P.char.hold(ST.makeCoffee(), 'L'); setTimeout(() => P.char && P.char.hold(null, 'L'), 5000); } }
     /** the garrison thinks you belong. If you are standing in the middle of it, it also puts the phone down */
     nomil(on) { const G = this.G, N = G.north, P = G.player; N.said = false; if (!on) return; for (const id of N.men) { const a = G.people.actors[id]; if (a && a.mad && !a.ko) N.ease(a); } if (N.at(P.pos)) { G.police.clear(); G.police.setStars(0); } }
+    /** the dating app thinks you are somebody. So does the street */
+    charm() { const G = this.G; this.S.flags.charm = this.S.day; if (this.S.match) this.S.match.dk = -1; G.match.wait = 6; G.phone.note('pyaar'); }
     /** the armoury door, for good, and its shelves are full again. The keypad in Mission 30 gives up too */
     vault() { this.S.flags.vault = 1; delete this.S.flags.raid; }
     tank() { return this.G.army.gift('tank'); }

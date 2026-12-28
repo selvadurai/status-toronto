@@ -49,6 +49,7 @@
     camera: w('<path d="M2 7h5l1.6-3h6.800L17 7h5v13H2Z" fill="#fbf1d8"/><circle cx="12" cy="13" r="4.2" fill="#7fb2cc"/>'),
     gear: w('<path d="M12 2v3.400M12 18.600V22M2 12h3.400M18.6 12H22M4.9 4.900l2.4 2.400M16.7 16.700l2.4 2.400M4.9 19.100l2.4-2.400M16.7 7.300l2.4-2.4" stroke-width="3.6"/><circle cx="12" cy="12" r="6" fill="#b9c0c4"/><circle cx="12" cy="12" r="2"/>'),
     chat: w('<path d="M2 4h20v13H11l-5 4.600V17H2Z" fill="#8fd0a0"/><path d="M7 10.500h.01M12 10.500h.01M17 10.500h.01" stroke-width="3"/>'),
+    match: w('<rect x="3" y="5.4" width="11.6" height="16" rx="2.6" fill="#f5c518" stroke="#2a170c" stroke-width="1.6" transform="rotate(-11 9 13)"/><rect x="8.6" y="4" width="12.2" height="17" rx="2.8" fill="#e0337a" stroke="#2a170c" stroke-width="1.6" transform="rotate(7 14.6 12.4)"/><path d="M14.5 16.8c-6-4-3.6-8 -.3-6 .2.1.4.3.5.5.2-.2.4-.4.7-.5 3.5-1.6 5.2 2.6-.9 6Z" fill="#fff8e6" stroke="#2a170c" stroke-width="1.1"/>'),
     person: w('<circle cx="12" cy="7.6" r="5" fill="#e3a062"/><path d="M2.8 22a9.2 8.6 0 0 1 18.4 0Z" fill="#8f2c3a"/>'),
     stats: w('<path d="M3 21h18"/><path d="M5 21v-7h3.600v7M10.2 21V9h3.600v12M15.4 21V4H19v17" fill="#f3b429"/>'),
     list: w('<rect x="3.6" y="2" width="16.8" height="20" rx="3" fill="#fbf1d8"/><path d="M8 7.400h8M8 12h8M8 16.600h5"/>'),

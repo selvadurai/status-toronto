@@ -65,6 +65,7 @@
     "off": "The snow has apologised"
    },
    "nomilitary": { "do": "nomil", "toggle": 1, "name": "No military", "text": "The army thinks you work there. Walk in. They will salute", "off": "The army has checked the list. You are not on it" },
+   "rizz": { "do": "charm", "name": "Rizz", "text": "Until midnight, everybody has good taste. Open Pyaar Pressure" },
    "openvault": { "do": "vault", "name": "Open vault", "text": "The weapons vault at CFB Northwood is unlocked, and the shelves are full" },
    "tank": { "do": "tank", "name": "Tank", "text": "One tank, slightly used. It is right in front of you" },
    "fighterjet": { "do": "fighter", "name": "Fighter jet", "text": "You are already flying it. Please look forward" },
