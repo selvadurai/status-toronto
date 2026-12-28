@@ -459,7 +459,10 @@
     {"id": "leafS", "name": "Frosted Windows", "icon": "leaf", "at": [520.5, 208], "district": "scarborough", "build": "mart", "hours": [9, 23], "about": "Legal joints, blunts and edibles. Eight more like it on the same street"},
     {"id": "tackleN", "room": "tackleN", "name": "Bait & Debate", "icon": "tackle", "at": [213, 8], "yaw": -90, "district": "chad", "build": "tackle", "hours": [6, 22], "about": "Rods, live bait, lures, hunting rifles and shotguns. Outdoor range beside it"},
     {"id": "tackleG", "room": "tackleG", "name": "The Reel Estate", "icon": "tackle", "at": [399.4, 536], "yaw": -90, "district": "niagara", "build": "tackle", "hours": [6, 22], "about": "Rods, live bait, lures, hunting rifles and shotguns. The river is out the back"},
-    {"id": "chad", "name": "Chad Mountain", "icon": "peak", "at": [210.4, -12.8], "district": "chad", "build": "chalet", "about": "Skis and snowboards in winter, dirt bikes in summer. Lift pass $10"}
+    {"id": "chad", "name": "Chad Mountain", "icon": "peak", "at": [210.4, -12.8], "district": "chad", "build": "chalet", "about": "Skis and snowboards in winter, dirt bikes in summer. Lift pass $10"},
+    {"id": "jerkJ", "name": "Drum Major Jerk", "icon": "food", "at": [369.6, 106], "district": "northyork", "build": "jerk", "hours": [11, 26], "about": "Jerk chicken at Jane and Finch, off the drum. Follow the smoke"},
+    {"id": "jerkY", "name": "Knee Jerk", "icon": "food", "at": [309, 198.9], "yaw": 180, "district": "york", "build": "jerk", "hours": [11, 25], "about": "Jerk chicken and oxtail in York. Order first, think later"},
+    {"id": "jerkS", "name": "Total Jerk", "icon": "food", "at": [584.7, 219.3], "yaw": 180, "district": "scarborough", "build": "jerk", "hours": [11, 26], "about": "Whole jerk chicken in Scarborough. His wife named it"}
   ],
 
   "_works": "Lanes the road crews close when a season has works: k = how far along the road, dir = which side, len in metres.",

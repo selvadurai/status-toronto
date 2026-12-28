@@ -106,6 +106,15 @@
 - Names, prices, stories and jokes are in `data/spa.json`, the code in `js/spa.js`, looks in `data/people.json` (`spa_*`).
 - Fixed on the way: one spectator at the basketball courts had a hairstyle that does not exist. On faster computers this gave an error and the spectator was missing.
 
+### Three jerk chicken spots
+- **Drum Major Jerk** on the corner of Jane and Finch, North York (opens with the area, Mission 10). Desmond marched in a band for 26 years. Code `jerk`.
+- **Knee Jerk** on Lawrence Avenue in York (Mission 5). Nadine, order first, think later. Also oxtail. Code `kneejerk`.
+- **Total Jerk** on Lawrence Avenue East in Scarborough (Mission 20). Winston at the grill, and Lorna, who named the place after him. Code `totaljerk`.
+- Each has two oil drum grills that smoke, a cook who shouts, people to talk to, a parking lot, a picnic table, lights, and something enormous on the roof (a chicken, a drumstick, a hot pepper in sunglasses). Order at the grill or at the door, $2 to $29, a Buy button on every line. Open from 11 a.m. until 1 or 2 a.m.
+- **One drop of the sauce** ($2) makes your ears steam and your feet fast for a while.
+- You cannot go inside, like the other fast food places. During missions the cook is away, but the door still sells food. Rydr passengers can ask to go there.
+- Signs: `data/shops.json`. Menus: `data/stores.json`. People and lines: `data/jerk.json`. Code: `js/jerk.js`.
+
 ### Street basketball, one on one
 - **Two courts:** Dundas Court downtown (open from Milestone 1, your cousin texts about it after Mission 2) and Tower Court at Jane and Finch (when North York opens, Mission 10). Orange ball on the map. Codes `hoops` and `towercourt`.
 - **Five regulars on each court, 9 in the morning to half past midnight.** Walk up and press the action key: play for fun, or for $20 to $500 (two money games a day with each). The champion of a court only plays you after you beat the other four. Beating a champion gives you a Talons jersey.

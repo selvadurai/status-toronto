@@ -17,7 +17,8 @@
     goosehat(k) { k.cyl(0, 0, 0, 0.32, 0.36, 0.78, 0x3a1a4a, { n: 14 }); k.cyl(0, 0.78, 0, 0.5, 0.5, 0.04, 0xf5c518, { n: 18, ol: 0.6 }); k.cyl(0, 0.82, 0, 0.3, 0.3, 0.04, 0x17151b, { n: 16 }); k.cyl(0, 0.86, 0, 0.17, 0.2, 0.34, 0x17151b, { n: 16, open: true }); },
   };
   /** things in the hand */
-  const HOLD = { mega(k) { k.put(ST.g.cyl(0.05, 0.13, 0.32, 12), 0xf7f2e4, { p: [0, 0.02, 0.2], r: [-PI / 2, 0, 0] }); k.box(0, -0.12, 0.08, 0.04, 0.14, 0.05, 0xc9302c, { ol: 0.5 }); } }, made = {};
+  const HOLD = { box(k) { k.rbox(0.1, -0.12, 0.05, 0.27, 0.085, 0.27, 0.03, 0xfff8e6, { ol: 0.5 }); k.ball(0.06, -0.02, 0.06, 0.06, 0xa8501f, { ol: 0.4 }); k.ball(0.15, -0.02, 0.02, 0.055, 0xa8501f, { ol: 0.4 }); }, tongs(k) { for (const s of [-1, 1]) k.bar([s * 0.012, -0.02, 0], [s * 0.035, -0.02, 0.38], 0.01, 0xc4ccd2, { n: 5, ol: 0.5 }); },
+     mega(k) { k.put(ST.g.cyl(0.05, 0.13, 0.32, 12), 0xf7f2e4, { p: [0, 0.02, 0.2], r: [-PI / 2, 0, 0] }); k.box(0, -0.12, 0.08, 0.04, 0.14, 0.05, 0xc9302c, { ol: 0.5 }); } }, made = {};
   const small = (id, fn) => { if (!made[id]) { const k = new ST.Kit(); fn(k); made[id] = k.build(); } return made[id].clone(); };
   /** what a show does while you watch. a: who, o: what the show remembers, near: metres to you */
   const SHOWS = {
@@ -25,6 +26,8 @@
     juggle(a, o, dt) { o.t = (o.t || 0) + dt; if (!o.balls) { o.balls = [0, 1, 2].map((i) => { const m = small('orange' + i, (k) => k.ball(0, 0, 0, 0.075, [0xf0792b, 0xf5c518, 0xc9302c][i], { ol: 0.6 })); a.G.scene.add(m); o.props.push(m); return m; }); } o.balls.forEach((m, i) => { const f = (o.t * 0.95 + i / 3) % 1, s = f < 0.5 ? 1 : -1, u = (f * 2) % 1, x = (u - 0.5) * 0.52 * s, y = 1.12 + Math.sin(u * PI) * 0.95; m.position.set(a.pos.x + Math.cos(a.yaw) * x + Math.sin(a.yaw) * 0.32, a.pos.y + y, a.pos.z - Math.sin(a.yaw) * x + Math.cos(a.yaw) * 0.32); }); },
     dance(a, o, dt) { a.char.pose.bounce = 1; },
     goose(a, o, dt, near, G) { o.t = (o.t || 0) + dt; if (!o.bird) { o.bird = small('hatgoose', (k) => { k.cyl(0, -0.4, 0, 0.055, 0.07, 0.62, 0x1d1a1a, { n: 9 }); k.ball(0, 0.26, 0.02, 0.1, 0x1d1a1a); k.ball(0, 0.22, 0.04, 0.085, 0xf7f2e4, { ol: 0.3 }); k.cone(0, 0.2, 0.17, 0.05, 0.14, 0x3a3a40, { n: 7, r: [PI / 2, 0, 0] }); }); o.bird.position.copy(o.props[0].position); o.bird.rotation.y = a.yaw; G.scene.add(o.bird); o.props.push(o.bird); o.y = o.bird.position.y; } const f = o.t % 6, up = f < 0.4 ? f / 0.4 : f < 3 ? 1 : f < 3.4 ? 1 - (f - 3) / 0.4 : 0; o.bird.position.y = o.y + 0.72 + up * 0.5; o.bird.rotation.y = a.yaw + Math.sin(o.t * 2.4) * 0.7 * up; },
+    /** turning the chicken, one drum and then the other */
+    grill(a, o, dt) { if (!dt) return; o.t = (o.t || 0) + dt; const u = o.t % 9, on = u < 6.5; a.char.pose.arms = on ? 'rod' : a.rest; a.char.pose.lift = on ? 0.25 + Math.abs(Math.sin(o.t * 3.2)) * 0.5 : 0; a.char.pose.crank = 0; a.char.pose.twist = on ? Math.sin(o.t * 0.7) * 0.6 : 0; },
     still(a) { a.char.nextBlink = 9; }, preach() {},
     play(a, o, dt, near, G) { o.b = (o.b || 0) - dt; if (o.b > 0) return; const L = [0, 3, 7, 5, 3, 2, 0, -2, 0, 3, 5, 7, 8, 7, 5, 3]; o.n = ((o.n || 0) + 1) % L.length; o.b = o.n % 4 === 3 ? 0.8 : 0.4; if (near < 22 && G.sound.fiddle) G.sound.fiddle(440 * Math.pow(2, L[o.n] / 12), o.b, 0.1 * (1 - near / 24)); },
   };
@@ -54,7 +57,7 @@
       if (this.say > 0 || !C.length || G.busy || G.player.car && Math.abs(G.player.car.speed) > 9) return; this.say = 3.6; C.sort((a, b) => a[0] - b[0]); const L = C.filter((q) => q[1] !== this.last).slice(0, 3), a = (L.length ? pick(L) : C[0])[1]; this.last = a; a.calls = (a.calls === undefined ? (Math.random() * 3) | 0 : a.calls) + 1; G.ui.bubble(a, a.act.call[a.calls % a.act.call.length], 3.8);
     }
     door(p) {
-      if (this.clip) return null; let a = null, id = '', best = 1.8; for (const i in this.out) for (const n of this.out[i].ids) { const b = this.G.people.actors[n]; if (!b || !b.act || b.ko || b.state !== 'idle') continue; const d = hop(b.pos, p); if (d < best) { best = d; a = b; id = n; } } if (!a) return null; const q = a.act, R = this.R[q.do]; if (R && a.n !== undefined && !((q.do === 'film' || q.do === 'tip') && this.S.flags[q.do + '_' + q.name] === this.S.day)) return { label: R.ask, buy: q.do === 'tip' ? R.price : 0, word: 'Tip', run: () => this[q.do](a, id) }; return this.G.club.talk(a);
+      if (this.clip) return null; let a = null, id = '', best = 1.8; for (const i in this.out) for (const n of this.out[i].ids) { const b = this.G.people.actors[n]; if (!b || !b.act || b.ko || b.state !== 'idle') continue; const d = hop(b.pos, p) - (b.act.order ? 1.3 : 0); if (d < best) { best = d; a = b; id = n; } } if (!a) return null; const q = a.act, R = this.R[q.do]; if (q.order) return { label: `Order from ${q.name}`, run: () => { a.face(this.G.player.pos.x, this.G.player.pos.z); this.G.stores.menu(q.order); } }; if (R && a.n !== undefined && !((q.do === 'film' || q.do === 'tip') && this.S.flags[q.do + '_' + q.name] === this.S.day)) return { label: R.ask, buy: q.do === 'tip' ? R.price : 0, word: 'Tip', run: () => this[q.do](a, id) }; return this.G.club.talk(a);
     }
     // ---------------------------------------------------------------- be in the video
     film(a, id) {

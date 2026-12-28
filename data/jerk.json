@@ -1,0 +1,22 @@
+{
+ "_about": "The three jerk chicken spots. Signs are in data/shops.json (eateries: jerkJ, jerkY, jerkS), menus in data/stores.json. who: look, metres to the side and in front of the restaurant, which way they face (0 = the street), arms, lines, and the rest: name, order (takes your order), hold, call (what they shout when you are near). hot: what happens after one drop of the sauce.",
+ "first": "You smelled this two blocks ago. Your feet turned by themselves.",
+ "hot": ["One drop. You can hear colours. Your feet would like to leave now.", "Your ears are steaming. That is not a figure of speech.", "You asked how hot. This is the answer. It is still answering.", "Somewhere, a smoke detector is worried about you."],
+ "spots": {
+  "jerkJ": {"who": [
+   ["jk_desmond", -5.7, 8.35, 0, "ready", ["Order first. Then we talk."], {"name": "Desmond", "order": 1, "hold": "tongs", "call": ["Twenty-six years in a marching band! Now every drum I own has a chicken in it!", "Next! Who is next? Somebody is always next!", "The smoke is free! The chicken is twelve dollars!", "LEFT, right, LEFT, right, FLIP the chicken!"]}],
+   ["jk_carol", 1.9, 8.9, -60, "hold", ["I drove from Barrie. Ninety minutes. I told my husband I was at the dentist.", "He asked me “how hot?” I said “surprise me.” I am still surprised.", "The city sent an inspector about the smoke. He stayed for three hours. He sends his mother now."], {"name": "Carol", "hold": "box"}],
+   ["jk_ty", 7.2, 9.9, -70, "phone", ["I put my number on the list. I am number eighty-one. They are at nine. I am very happy.", "My landlord raised the rent, so I brought him here to talk about it. He cried. It was the sauce, but it counts."], {"name": "Tyrell"}]
+  ]},
+  "jerkY": {"who": [
+   ["jk_nadine", -5.7, 8.35, 0, "ready", ["Order first. Think later."], {"name": "Nadine", "order": 1, "hold": "tongs", "call": ["Do not think! Order! That is why it is called Knee Jerk!", "Rice and peas or no rice and peas? Wrong! Rice and peas!", "I quit the bank for this! The bank smelled like a bank!", "Extra gravy? You said yes! I saw your face!"]}],
+   ["jk_paulo", 1.9, 8.9, -60, "hold", ["I do construction on the corner. We were supposed to finish in 2019. Then this place opened.", "I came for a sandwich. That was Tuesday."], {"name": "Paulo", "hold": "box"}],
+   ["jk_joy", 7.2, 9.9, -70, "hipsy", ["I ordered before I knew I was hungry. Then I had paid. Then I was happy.", "I am on a diet. This is a different diet."], {"name": "Joy"}]
+  ]},
+  "jerkS": {"who": [
+   ["jk_winston", -5.7, 8.35, 0, "ready", ["Order first."], {"name": "Winston", "order": 1, "hold": "tongs", "call": ["My wife named the place! She says it is about the chicken!", "It is NOT about the chicken!", "You want it mild? The bus to mild is across the street!", "Slow down! Good things take four hours! And I started yesterday!"]}],
+   ["jk_lorna", -1.75, 8.3, 20, "cross", ["I am the wife. Yes, I named it. Look at him. Look at the sign. You see?", "Thirty-one years married. He burned one chicken, in 1998. We still talk about it.", "He gives away the sauce for two dollars. The apology costs nothing, and he still will not give it."], {"name": "Lorna"}],
+   ["jk_dev", 5.3, 7.9, 0, "hold", ["I have eaten at every place on Lawrence Avenue. I rank them. This is one to four.", "I asked for extra hot. I would like to speak to the person I was before."], {"name": "Dev", "hold": "box"}]
+  ]}
+ }
+}
