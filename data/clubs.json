@@ -284,8 +284,8 @@
  ],
  "sober": "The floor has stopped moving. It says you owe it an apology.",
  "drive": {
-  "_about": "Driving drunk. slow: how fast it wears off behind the wheel. late: how quickly the hands answer. drift: how far the car wanders by itself. every, odds: seconds between chances that another driver phones the police.",
-  "slow": 0.6, "late": 5, "drift": 0.15, "every": 22, "odds": 0.35,
+  "_about": "Driving drunk. slow: how fast it wears off behind the wheel. late: how quickly the hands answer. drift: how far the car wanders by itself. high: how much of all that a joint does, 0 to 1. every, odds: seconds between chances that another driver phones the police.",
+  "slow": 0.6, "late": 5, "drift": 0.15, "every": 22, "odds": 0.35, "high": 0.6,
   "text": "A taxi driver knocks on the window. He has done this before. “I take you home. You keep your licence. You drink water.”",
   "warn": "The wheel is late and the road will not sit still. Any police car that sees this will stop you.",
   "calls": ["The driver behind you phoned the police. They said you were driving in cursive.", "Somebody phoned about you. They described the car as “undecided”.", "A man on a balcony phoned it in. He gave your parking a two."]

@@ -1,0 +1,22 @@
+{
+ "_about": "Frosted Windows, the legal cannabis stores: what is on the shelf, what fits in your pocket and what it does. It never helps: colours move, you get hungry, and your hands answer late. items: starts = seconds before anything happens, lasts = seconds, strong = 0 to 1. room: how many fit in the pocket. limit: more seconds than this in one go and you fall asleep. hunger: how fast food leaves you. feet: how much slower you walk. Used by js/high.js.",
+ "room": 10, "limit": 210, "hunger": 0.4, "feet": 0.22, "every": [16, 27],
+ "items": {
+  "joint": {"name": "Joint", "price": 9, "smoke": 1, "starts": 5, "lasts": 70, "strong": 0.6, "about": "Pre-rolled. Like your weekend.", "use": "Light it", "hit": "The streetlight has a colour. It always had a colour. You never said thank you."},
+  "blunt": {"name": "Blunt", "price": 16, "smoke": 1, "big": 1, "starts": 5, "lasts": 110, "strong": 1, "about": "A joint in a winter coat.", "use": "Light it", "hit": "You can hear your shoes thinking."},
+  "gummies": {"name": "Gummies, two in a very large box", "price": 8, "starts": 34, "lasts": 110, "strong": 0.8, "about": "The box is child-proof. It is also you-proof.", "use": "Eat them", "ate": "It tastes like a raspberry signed a form. Nothing is happening.", "hit": "Oh. There it is. There ALL of it is."},
+  "brownie": {"name": "Brownie, legal", "price": 10, "starts": 42, "lasts": 140, "strong": 1, "food": 10, "about": "Your aunty’s are better. Your aunty’s do not do this.", "use": "Eat it", "ate": "Dry. Nothing is happening. You could have another one. Everybody says that.", "hit": "The brownie has arrived. It brought friends."}
+ },
+ "says": ["Welcome in. The windows are frosted so nobody sees you buying what everybody knows we sell.", "I am not allowed to tell you which one is good. I can look at one of them for a long time.", "It is legal. My mother still tells people I work at a candle store.", "Edibles take a while. People never believe the “take a while” part.", "There are nine of us on this street. We do not talk about it. We do not have to."],
+ "carded": "They looked at your ID, at you, at your ID. “Nineteen or older.” You have never looked older.",
+ "bought": "%n. In your pocket. It is in your phone too, under Pocket.",
+ "again": "%n. In your pocket.",
+ "full": "Ten things. That is all your pocket and the law can hold.",
+ "no": {"mission": "Not in the middle of a mission. You need all of your hands.", "room": "Not in here. There is a sign. There are four signs.", "car": "Not in the car. Hands on the wheel.", "wet": "It is wet. You are wet. No."},
+ "thoughts": ["You have been looking at this fire hydrant for a while. It started it.", "If a raccoon wore your coat, would people notice?", "You waved at a mailbox. It was the polite thing to do.", "Somebody said “bus” and you have been laughing since.", "Your hands are so far away. They are doing great.", "The tower is just a very tall straw. For whom?", "You forgot where you were going. You forgot in the right direction.", "“Condo” is a funny word. Condo. Condo."],
+ "hungry": "You could eat a samosa. You could eat the bag the samosa came in.",
+ "sober": "The colours went home. You are very hungry and it is still Tuesday, somehow.",
+ "border": "You threw your pocket into the river. Legal on this side, legal on that side, illegal on the bridge.",
+ "nap": {"title": "Four hours later", "hours": 4, "says": ["That was too many. You argued with a parking meter. The meter won.", "You lay down to look at one cloud. It was a very long cloud.", "Too much. You were a chair for a while. It was a good chair."]},
+ "app": {"title": "Pocket", "lead": "Things you bought at Frosted Windows.", "empty": "Lint. One bus transfer from January. Hope.", "tip": "None of it makes you better at anything. You will be hungry, and slow, and very interested in lamps. Do not drive."}
+}
