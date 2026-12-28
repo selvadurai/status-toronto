@@ -229,6 +229,7 @@
     }
   },
   "wash": {
+    "name": "Car wash",
     "price": 12,
     "start": "Car wash: $12. Windows up. Dignity up.",
     "lost": "The wash took off the salt, the mud and the police.",

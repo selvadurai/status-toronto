@@ -4,6 +4,9 @@
     "since": "m19", "place": "rocky", "name": "Rocky's custom shop", "reach": 7,
     "says": ["Bro. Your car is boring. I say that with love.", "I can do anything. I cannot do brakes.", "Everything is held on with aero tape. Aero means air.", "My dad thinks this is a study group.", "More gold is always an option. It is the first option."],
     "no": { "bike": "“Bro. Four wheels minimum. It is on the sign.”", "big": "“That does not fit in a garage, bro. I tried once. That is why there is no door.”", "police": "“Bro. BRO. Take that somewhere else.”", "hot": "“There are sirens, bro. Come back when there are fewer sirens.”" },
+    "look": "Looking is free.",
+    "each": {"paint": "The dents are included. In the removing sense.", "neon": "Under the car, where the road can see it.", "horn": "Tap to hear it."},
+    "same": "What it has now.",
     "keep": "Park it in a driveway you own, or it will be somebody else's nice car by tomorrow.",
     "paint": { "price": 350, "colors": [["Snow", "#f3f1ea"], ["Midnight", "#26262b"], ["Toonie", "#8d9299"], ["Maple", "#b9242c"], ["Lake", "#2b5a80"], ["Moss", "#3f5a48"], ["Haldi", "#f3b429"], ["Creamsicle", "#f0792b"], ["Purple rain delay", "#6b4a9c"], ["Shaadi pink", "#d8577a"], ["Mint", "#8fd0b4"], ["Rocky gold", "#c49a3a"]] },
     "parts": [

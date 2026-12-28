@@ -89,7 +89,7 @@
     machine(id) { if (!this.m[id]) { const p = this.near[id], m = (this.m[id] = M[p.machine || id].make(this.G, p)); m.g.userData.ride = id; this.G.scene.add(m.g); } return this.m[id]; }
     /** closed for the season? */
     shut(id) { const R = this.R.rides[id], p = this.near[id]; return R.season && !R.season.includes(this.S.season) ? R.shut || this.R.shut : p.park && this.G.park && this.G.park.closed(); }
-    door(p) { const G = this.G; if (G.missions.now || G.player.car) return null; for (const id in this.near) { const q = this.near[id]; if (q.door && hop(q.door, p) < 3.4) { const R = this.R.rides[id]; return { label: `${R.verb || 'Ride'}: ${R.name}${R.price && !this.free(id) ? ' · ' + ST.money(R.price) : ''}`, run: () => this.go(id) }; } } return null; }
+    door(p) { const G = this.G; if (G.missions.now || G.player.car) return null; for (const id in this.near) { const q = this.near[id]; if (q.door && hop(q.door, p) < 3.4) { const R = this.R.rides[id]; return { label: `${R.verb || 'Ride'}: ${R.name}${R.price && !this.free(id) ? ' · ' + ST.money(R.price) : ''}`, buy: this.free(id) ? 0 : R.price, word: 'Buy a ticket', run: () => this.go(id) }; } } return null; }
     free(id) { return this.near[id].park && this.S.flags.wristband === this.S.day; }
     async go(id, o = {}) {
       const G = this.G, S = this.S, R = this.R.rides[id], P = G.player, no = (t) => { G.sound.play('no'); G.ui.toast(t, 5); }; if (G.busy || this.on) return; const shut = this.shut(id); if (shut && !o.free) return no(shut); if (G.police.stars) return no(this.R.stars); const fee = o.free || this.free(id) ? 0 : R.price || 0; if (S.cash < fee) return no(this.R.poor); if (fee) { G.pay(-fee); G.sound.play('coin'); }

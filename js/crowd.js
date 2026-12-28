@@ -54,7 +54,7 @@
       if (this.say > 0 || !C.length || G.busy || G.player.car && Math.abs(G.player.car.speed) > 9) return; this.say = 3.6; C.sort((a, b) => a[0] - b[0]); const L = C.filter((q) => q[1] !== this.last).slice(0, 3), a = (L.length ? pick(L) : C[0])[1]; this.last = a; a.calls = (a.calls === undefined ? (Math.random() * 3) | 0 : a.calls) + 1; G.ui.bubble(a, a.act.call[a.calls % a.act.call.length], 3.8);
     }
     door(p) {
-      if (this.clip) return null; let a = null, id = '', best = 1.8; for (const i in this.out) for (const n of this.out[i].ids) { const b = this.G.people.actors[n]; if (!b || !b.act || b.ko || b.state !== 'idle') continue; const d = hop(b.pos, p); if (d < best) { best = d; a = b; id = n; } } if (!a) return null; const q = a.act, R = this.R[q.do]; if (R && a.n !== undefined && !((q.do === 'film' || q.do === 'tip') && this.S.flags[q.do + '_' + q.name] === this.S.day)) return { label: R.ask, run: () => this[q.do](a, id) }; return this.G.club.talk(a);
+      if (this.clip) return null; let a = null, id = '', best = 1.8; for (const i in this.out) for (const n of this.out[i].ids) { const b = this.G.people.actors[n]; if (!b || !b.act || b.ko || b.state !== 'idle') continue; const d = hop(b.pos, p); if (d < best) { best = d; a = b; id = n; } } if (!a) return null; const q = a.act, R = this.R[q.do]; if (R && a.n !== undefined && !((q.do === 'film' || q.do === 'tip') && this.S.flags[q.do + '_' + q.name] === this.S.day)) return { label: R.ask, buy: q.do === 'tip' ? R.price : 0, word: 'Tip', run: () => this[q.do](a, id) }; return this.G.club.talk(a);
     }
     // ---------------------------------------------------------------- be in the video
     film(a, id) {

@@ -160,12 +160,12 @@
     inside(p) {
       const G = this.G, Q = this.here, S = this.S; if (!Q || G.missions.now) return null; const at = (n, r) => hop(G.rooms.spot(n), p) < r, R = this.R.rake, K = this.R.jane.kitchen; if (at('exit', 2)) return { label: 'Go outside', run: () => this.leave() };
       if (Q.id === 'rakehouse') { if (at('mic', 1.4)) return { label: R.adlib.label, run: () => this.adlib() }; if (at('piano', 1.6)) return { label: 'Play one note', run: () => { if (G.sound.limit('piano', 900)) return; G.sound.play('chime'); G.ui.toast(pick(R.piano), 5); } }; if (at('records', 1.8)) return { label: 'Look at the wall', run: () => G.ui.toast(R.records[(this.n = ((this.n || 0) + 1) % 2)], 7) }; }
-      else if (at('help', 1.6) && S.flags.kitchen !== S.day) return { label: K.help.label, run: () => { if (S.cash < K.help.price) { G.sound.play('no'); return; } G.pay(-K.help.price); S.respect += K.help.respect; S.flags.kitchen = S.day; G.sound.play('goal'); G.ui.toast(pick(K.help.say), 7); G.store(true); } };
+      else if (at('help', 1.6) && S.flags.kitchen !== S.day) return { label: K.help.label, buy: K.help.price, word: 'Pay', run: () => { if (S.cash < K.help.price) { G.sound.play('no'); return; } G.pay(-K.help.price); S.respect += K.help.respect; S.flags.kitchen = S.day; G.sound.play('goal'); G.ui.toast(pick(K.help.say), 7); G.store(true); } };
       for (const id of this.cast) { const a = G.people.actors[id]; if (a && a.act && a.state === 'idle' && hop(a.pos, p) < 1.9) return G.quarters.chat(a); } return null;
     }
     /** one word on a Rake song. The city hears it forever */
     adlib() {
-      const G = this.G, S = this.S, R = this.R.rake.adlib; if (S.flags.adlib) { G.ui.toast(R.again, 6); return; } if (S.cash < R.price) { G.sound.play('no'); return; } G.setPaused(true); G.ui.choice(R.title, R.text, R.words.map(([label, word, text]) => [label, () => { G.setPaused(false); G.pay(-R.price); S.flags.adlib = word; S.respect += R.respect; G.sound.play('goal'); G.ui.toast(text, 7); setTimeout(() => G.playing && G.ui.toast(R.after.replace('%w', word), 6), 2600); G.store(true); }]));
+      const G = this.G, S = this.S, R = this.R.rake.adlib; if (S.flags.adlib) { G.ui.toast(R.again, 6); return; } if (S.cash < R.price) { G.sound.play('no'); return; } G.setPaused(true); G.ui.choice(R.title, R.text, R.words.map(([label, word, text]) => [`${label} · ${ST.money(R.price)}`, () => { G.setPaused(false); G.pay(-R.price); S.flags.adlib = word; S.respect += R.respect; G.sound.play('goal'); G.ui.toast(text, 7); setTimeout(() => G.playing && G.ui.toast(R.after.replace('%w', word), 6), 2600); G.store(true); }]));
     }
   }
   ST.Rake = Rake;

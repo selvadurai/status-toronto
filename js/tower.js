@@ -44,7 +44,7 @@
     }
 
     // ---------------------------------------------------------------- up and down
-    door(p) { const G = this.G, q = this.place, R = this.R; if (G.player.car || this.up || G.missions.now || hop(q.door, p) > 3.6) return null; const n = this.S.flags.tower ? R.price : 0; return { label: n ? `${R.up} · ${ST.money(n)}` : R.free, run: () => this.ride() }; }
+    door(p) { const G = this.G, q = this.place, R = this.R; if (G.player.car || this.up || G.missions.now || hop(q.door, p) > 3.6) return null; const n = this.S.flags.tower ? R.price : 0; return { label: n ? `${R.up} · ${ST.money(n)}` : R.free, buy: this.S.flags.towerban === this.S.day ? 0 : n, word: 'Buy a ticket', run: () => this.ride() }; }
     async ride() {
       const G = this.G, S = this.S, R = this.R, P = G.player, no = (t) => { G.sound.play('no'); G.ui.toast(t, 4); }, n = S.flags.tower ? R.price : 0; if (G.busy) return; if (G.police.stars) return no(R.stars); if (S.flags.towerban === S.day) return no(R.banned); if (S.cash < n) return no(R.poor.replace('%s', ST.money(n))); if (n) { G.pay(-n); G.sound.play('coin'); } const first = !S.flags.tower; S.flags.tower = true; G.busy = true; G.locked = true; if (G.jobs.online && !G.jobs.list.length) G.jobs.clear(); G.sound.play('door');
       const q = this.place, y = R.deck, X = q.x, Z = q.z; this.build(); await G.ui.wipe('', '', () => { P.root.visible = false; this.wide(true); G.ui.hud(false); G.rig.shot({ from: [X + 74, 6, Z + 34], to: [X + 46, y + 14, Z + 30], look: [X, 14, Z], lookTo: [X, y - 2, Z], sec: 6.2, fov: 56 }); }, 150); if (!this.g.parent) G.scene.add(this.g); G.ui.toast(pick(R.lift), 5); G.sound.play('chime'); await G.sleep(6100); if (!G.playing) return this.stopRide();
@@ -69,7 +69,7 @@
     /** what you can do on the deck */
     act(p) {
       const R = this.R, G = this.G; if (hop(this.at(90, R.inner + 0.9), p) < 1.7) return { label: R.down, run: () => this.down() };
-      for (const t of R.scopes) if (hop(this.at(t.a, R.outer - 1.2), p) < 1.5) return { label: `${t.label} · ${ST.money(R.coin)}`, run: () => this.look(t) }; for (const id of this.cast) { const a = G.people.actors[id]; if (a && hop(a.pos, p) < 1.9) return { label: 'Talk', run: () => { if (G.sound.limit('deck', 1200)) return; a.face(p.x, p.z); G.ui.toast(`“${a.line}”`, 5); } }; }
+      for (const t of R.scopes) if (hop(this.at(t.a, R.outer - 1.2), p) < 1.5) return { label: `${t.label} · ${ST.money(R.coin)}`, buy: R.coin, run: () => this.look(t) }; for (const id of this.cast) { const a = G.people.actors[id]; if (a && hop(a.pos, p) < 1.9) return { label: 'Talk', run: () => { if (G.sound.limit('deck', 1200)) return; a.face(p.x, p.z); G.ui.toast(`“${a.line}”`, 5); } }; }
       return this.onGlass ? { label: 'Take a photo', run: () => G.photo(true) } : null;
     }
     // ---------------------------------------------------------------- a dollar for a closer look

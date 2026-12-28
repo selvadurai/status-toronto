@@ -1,5 +1,6 @@
 {
  "_about": "Everything you can buy, and from whom. goods: price in dollars, health when eaten, fuel = seconds of faster running, tough = seconds of hurting less. counters: shops that serve you at the door. inside: stores you can walk into. sells: a goods id, weapon:id, ammo:id or outfit:id. rob: cash = least and most in the till, cams = cameras, fight and alarm = the odds that the clerk does that, stars = what it costs you (one less with a mask or with no cameras left).",
+ "buy": {"yes": "Buy", "no": "Not now", "have": "You have %n.", "poor": "You are %n short."},
  "goods": {
     "beefpatty": {"name": "Beef patty in coco bread", "price": 6, "health": 45, "about": "A patty inside a bread. The bread is a coat. The patty is the sun."},
     "jerkbox": {"name": "Jerk chicken on rice and peas", "price": 14, "health": 80, "about": "It arrives with cabbage, plantain and respect."},

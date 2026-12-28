@@ -3,7 +3,7 @@
  "price": 15, "member": 89, "hungry": 12,
  "desk": {
   "title": "Front desk", "lead": "The day pass is %d. The membership is %m, once, for both gyms. Cancelling is also possible. You go to the head office, in person, on a Tuesday, in 1998.",
-  "day": "Day pass: %d", "all": "Membership: %m", "no": "I am just warm from outside",
+  "day": "Buy a day pass: %d", "all": "Buy a membership: %m", "no": "I am just warm from outside",
   "got": "You are in for today. The towel is extra. The towel is also a sock.", "gotall": "Welcome to the family. The family has your credit card.", "poor": "Your card laughed. It is the only thing here getting abs.",
   "first": "Get a pass at the front desk first.", "label": "Front desk", "in": "You are a member. The clerk scans your card, sighs, and scans it again.", "today": "You have a day pass. It expires at midnight, like a pumpkin."
  },

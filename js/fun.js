@@ -96,8 +96,8 @@
     /** are we on the hill? The crowd gets thicker. */
     get near() { const f = this.G.focus, m = this.G.map; return Math.abs(f.x - m.X(362)) < 190 && Math.abs(f.z - m.Z(546)) < 90 && !this.G.indoors; }
     door(p) {
-      const G = this.G; if (G.player.car || G.missions.now || G.busy) return null; for (const id in this.list) { const q = this.list[id], F = this.R.fronts[id]; if (q.door && hop(q.door, p) < (F.near || 2.8)) return { label: `${F.verb || 'Go in'}: ${q.name}${F.price ? ' · ' + ST.money(F.price) : ''}`, run: () => this.open(id) }; }
-      for (const id of this.street) { const a = G.people.actors[id]; if (a && a.state === 'idle' && hop(a.pos, p) < 2) return { label: a.act.verb || 'Talk', run: () => this.busker(a) }; } return null;
+      const G = this.G; if (G.player.car || G.missions.now || G.busy) return null; for (const id in this.list) { const q = this.list[id], F = this.R.fronts[id]; if (q.door && hop(q.door, p) < (F.near || 2.8)) return { label: `${F.verb || 'Go in'}: ${q.name}${F.price ? ' · ' + ST.money(F.price) : ''}`, buy: F.photo ? 0 : F.price, run: () => this.open(id) }; }
+      for (const id of this.street) { const a = G.people.actors[id]; if (a && a.state === 'idle' && hop(a.pos, p) < 2) return { label: a.act.verb || 'Talk', buy: a.act.tip, word: /^Tip/.test(a.act.verb) ? 'Tip' : '', run: () => this.busker(a) }; } return null;
     }
     open(id) { const G = this.G, F = this.R.fronts[id], S = this.S; if (G.police.stars) { G.sound.play('no'); G.ui.toast(this.R.stars, 5); return; } if (F.photo) { G.photo(true); G.ui.toast(F.photo, 5); return; } if (S.cash < (F.price || 0)) { G.sound.play('no'); G.ui.toast(this.R.poor, 4); return; } if (F.game) { G.arcade.start(F.game, F.price); return; } if (F.price) { G.pay(-F.price); G.sound.play('coin'); } this.enter(F.room); }
     async bus(room = 'houserent') { const P = this.G.player, from = { x: P.pos.x, z: P.pos.z, yaw: P.yaw }; await this.enter(room); if (this.here) this.here.from = from; }

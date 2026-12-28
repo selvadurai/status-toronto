@@ -31,7 +31,7 @@
   ST.Lookout = class {
     constructor(G) { this.G = G; } clear() { this.off && this.off(); }
     update() {}
-    door(p) { const G = this.G, D = G.data.lookout, s = this.off ? null : D.scopes.find((q) => Math.hypot(q[0] - p.x, q[1] - p.z) < 1.5); return s && !G.player.car ? { label: D.look.ask, run: () => this.look(s) } : null; }
+    door(p) { const G = this.G, D = G.data.lookout, s = this.off ? null : D.scopes.find((q) => Math.hypot(q[0] - p.x, q[1] - p.z) < 1.5); return s && !G.player.car ? { label: D.look.ask, buy: D.look.price, run: () => this.look(s) } : null; }
     async look(s) {
       const G = this.G, D = G.data.lookout.look, F = G.city.fallsAt; if (G.busy) return; if (G.save.cash < D.price) { G.sound.play('no'); G.ui.toast(D.poor, 4); return; } G.pay(-D.price); G.sound.play('coin'); G.busy = true; let n = 0, live = true; this.off = () => { live = false; this.off = null; G.rig.release(true); G.ui.hud(true); G.locked = false; G.busy = false; }; await G.ui.wipe('', '', () => { G.locked = true; G.ui.hud(false); }, 160);
       const at = [[F.x - 8, 14, F.z + 40], [F.x + 22, 4, F.z + 30], [530, 3, 1890], [F.x - 34, 12, F.z + 34]]; for (const q of at) { if (!live) return; G.rig.shot({ from: [s[0] + 0.6, 3.4, s[1] + 0.4], to: [s[0] + 0.6, 3.4, s[1] + 0.4], look: q, sec: 60, fov: 22, exact: true, cut: true }); G.ui.toast(D.see[(n++ + (G.save.day || 0)) % D.see.length], 2.8); await G.sleep(2800); } if (!live) return; G.sound.play('clack'); this.off(); G.rig.behind(true); G.ui.toast(D.done, 4); G.store(true);

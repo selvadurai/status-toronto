@@ -127,7 +127,7 @@
     wide(on) { const w = this.G.world; if (on) { const Q = this.G.q; this.wq = { ...Q, fogNear: Q.fogNear * 2, fogFar: Q.fogFar * 1.35 + 150 }; w.q = this.wq; } else if (this.far) w.q = this.G.q; this.far = on; if (!on) this.wq = null; w.setFog(); }
 
     // ---------------------------------------------------------------- getting in
-    door(p) { const G = this.G, P = G.player; if (P.car || G.missions.wants('foot')) return null; const v = G.fleet.nearest(p.x, p.z, p.y, 2.2, (q) => q.spec.air && !q.sunk && !q.aloft && !q.vendor && q.hp > 0); return v ? { label: this.label(v), car: v, run: () => this.take(v) } : null; }
+    door(p) { const G = this.G, P = G.player; if (P.car || G.missions.wants('foot')) return null; const v = G.fleet.nearest(p.x, p.z, p.y, 2.2, (q) => q.spec.air && !q.sunk && !q.aloft && !q.vendor && q.hp > 0); return v ? { label: this.label(v), buy: v.stand && v.stand.free ? 0 : this.price(v), word: 'Rent', car: v, run: () => this.take(v) } : null; }
     price(v) { const b = v.stand; return b && !v.took && !b.own && b.rent && (!b.free || this.wings) && !this.owned(v.id) && !this.G.missions.now ? b.rent : 0; }
     label(v) { const n = this.price(v), b = v.stand; if (b && b.free && !v.took && !this.owned(v.id)) return n ? `The ${v.spec.short}: rent or steal` : `Steal the ${v.spec.short}`; return n ? `Rent the ${v.spec.short}: ${ST.money(n)}` : b && b.steal && !v.took ? `Take the ${v.spec.short}` : `Get in the ${v.spec.short}`; }
     take(v, how) {

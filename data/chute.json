@@ -30,7 +30,7 @@
  "steve": {
   "name": "Steve", "label": "Talk to Steve about jumping", "title": "Steve's Sky School", "sign": "STEVE'S\nSKY SCHOOL", "board": "YOU JUMP.\nI COUNT.", "price": 150, "far": 350, "high": 460, "free": 3,
   "text": "“One plane. One parachute. One Steve. I pack them myself. The price includes the plane, the pilot and the ground.”",
-  "here": "Jump here: %p", "there": "Jump over %n: %p", "no": "I like the floor",
+  "here": "Buy a jump here: %p", "there": "Buy a jump over %n: %p", "no": "I like the floor",
   "poor": "“Gravity is free. The plane is not.”",
   "stars": "“There is a helicopter with a light looking for you. I do not fly near other people's business.”",
   "door": ["The door opens", "Steve counts to three. He skips two."],

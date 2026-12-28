@@ -35,7 +35,7 @@
 
     // ---------------------------------------------------------------- things to do where you stand
     door(p) {
-      const G = this.G, P = G.player; if (G.missions.now || G.indoors) return null; const r = this.races.find((q) => Math.hypot(q.at[0] - p.x, q.at[1] - p.z) < 12); if (r && (!P.car || Math.abs(P.car.speed) < 2.5)) return { label: P.car ? `Race: ${money(r.entry)} to enter` : 'Ask about the race', run: () => (P.car ? this.enter(r) : (G.ui.toast(`“${pick(this.R.races.says)}”`, 4), G.ui.toast(say(this.R.races.entryNote, money(r.entry), money(r.prize)) + ' ' + this.R.races.bring + '.', 6))) }; if (P.car) return null;
+      const G = this.G, P = G.player; if (G.missions.now || G.indoors) return null; const r = this.races.find((q) => Math.hypot(q.at[0] - p.x, q.at[1] - p.z) < 12); if (r && (!P.car || Math.abs(P.car.speed) < 2.5)) return { label: P.car ? `Race: ${money(r.entry)} to enter` : 'Ask about the race', title: r.title, buy: P.car && (P.car.spec.motor || !P.car.bike) ? r.entry : 0, word: 'Enter', run: () => (P.car ? this.enter(r) : (G.ui.toast(`“${pick(this.R.races.says)}”`, 4), G.ui.toast(say(this.R.races.entryNote, money(r.entry), money(r.prize)) + ' ' + this.R.races.bring + '.', 6))) }; if (P.car) return null;
       const f = this.free, C = this.R.corners; if (f && !this.fight && hop(f.p, p) < C.reach) return { label: C.take, run: () => this.take(f) };
       for (const k in this.S.turf || {}) { const q = this.corner(k), t = this.S.turf[k]; if (q && t.box > 0 && hop(q.p, p) < 5) return { label: say(C.collect, money(t.box)), run: () => { G.pay(t.box); G.stats.corners = (G.stats.corners || 0) + t.box; t.box = 0; G.sound.play('till'); G.dirty(); } }; }
       const B = this.R.income.barns, b = this.S.barns; if (this.S.flags[B.flag] && b && b.box > 0 && hop(G.map.places[B.place].door, p) < 5) return { label: say(B.label, money(b.box)), run: () => { G.pay(b.box); b.box = 0; G.sound.play('till'); G.dirty(); } }; return null;
@@ -87,7 +87,7 @@
     }
     /** the last thing on the list of things you could do here */
     offer(p) {
-      const G = this.G, K = this.R.sales, w = this.snitch; if (w && !w.p.gone && hop(w.p.pos, p) < 3) return { label: say(K.pay, money(K.bribe)), run: () => { if (this.S.cash < K.bribe) { G.sound.play('no'); return; } G.pay(-K.bribe); this.snitch = null; w.p.char.setFace('happy'); G.people.bark(w.p, 'dealbribe', true); G.sound.play('coin'); } };
+      const G = this.G, K = this.R.sales, w = this.snitch; if (w && !w.p.gone && hop(w.p.pos, p) < 3) return { label: say(K.pay, money(K.bribe)), buy: K.bribe, word: 'Pay', run: () => { if (this.S.cash < K.bribe) { G.sound.play('no'); return; } G.pay(-K.bribe); this.snitch = null; w.p.char.setFace('happy'); G.people.bark(w.p, 'dealbribe', true); G.sound.play('coin'); } };
       if (!this.stash || G.police.stars || G.missions.now || G.indoors) return null; const q = this.folk(p, 2.6).sort((a, b) => hop(a.pos, p) - hop(b.pos, p))[0]; return q ? { label: K.offer, run: () => this.sell(q) } : null;
     }
     sell(p) {
