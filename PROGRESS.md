@@ -386,7 +386,7 @@ Status: finished.
 - **Missions 3 to 6:** Tuition Due, Guaranteed Pass (buy a fake licence or drive the real test), Bike Gone, Borrowed Not Stolen. All of them have checkpoints, and you can replay them from the phone.
 - **New places:** the York plaza and Oakville, with gates that open at Missions 5 and 6. Corner stores, gas stations, the college, DriveCheck, the farm store.
 - **Fighting:** fists, kicks, blocks, thrown and swung things, guns with aim help, knockdowns. (Blood for gunshots came in Milestone 8.) Weapon wheel, a chest at home for the rest.
-- **Police:** one to five stars, witnesses, patrols, foot and car chases, hiding places, masks, traffic stops, a helicopter at five stars. BUSTED goes to the police station, WASTED goes to the hospital. In a mission you can retry or give up.
+- **Police:** one to five stars, witnesses, patrols, foot and car chases, hiding places, masks, traffic stops, a helicopter at five stars. BUSTED means jail, then your cousin drives you (see "Getting busted" at the top). WASTED goes to the hospital. In a mission you can retry or give up.
 - **Shops and food:** restaurants, drive-thru, Northern Outfitters coats, real gun licence test, stores you can walk into and rob.
 - **People:** Priya (a good delivery zone once a day), Uncle Bobby (boxes to deliver, fake gun licence), Mom's parcel at home after Mission 3 (a belan and three jars of achaar that heal you).
 - **Radio:** four stations of original music. The hosts, ads and news are text on screen only.
