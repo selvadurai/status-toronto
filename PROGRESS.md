@@ -1,5 +1,23 @@
 # Progress
 
+## Added after Milestone 9, on request
+
+### Drunk driving
+- **Allowed.** The taxi still offers a ride home for $35, but **Drive anyway** is now the other button.
+- The steering answers late and the car drifts. Slow driving is possible, fast driving ends in a ditch. It wears off more slowly behind the wheel.
+- **A police car that sees you stops you, at any speed:** breath test, a $1,000 fine and six hours in the drunk tank. Driving off is a chase, as always. Other drivers can phone the police too, which is one star.
+- Numbers and words: `data/clubs.json` "drive", `data/police.json` "stops". Code: `js/clubs.js`, `js/police.js`.
+
+### Frosted Windows, the legal dispensaries
+- **Three shops you can walk into:** Queen Street West downtown and Steeles Avenue in Brampton (both from Milestone 1), and Lawrence Avenue in Scarborough. Green leaf on the map, open 9 to 23. They can be robbed like any other store.
+- **Joint $9, blunt $16, gummies $8, brownie $10.** Up to ten things in your pocket, used from the new **Pocket** app on the phone. The app shows up after the first purchase.
+- **A joint or blunt works in seconds, outdoors only. Edibles do nothing for half a minute, then a lot.** The colours move, you walk slower, you get hungry fast, and you steer late. It never helps. Take too much and you wake up four hours later.
+- Driving high gets the same taxi offer and the same police stop. Taking your pocket over the border costs you the pocket. Nothing can be used in a mission.
+- Code `dispensary` (also `weed`, `edibles`, `joint`, `blunt`). Everything is in `data/high.json` and `js/high.js`.
+
+### Known limits
+- On a phone-sized window with a keyboard, the name of the area can touch the speed number. On a real phone it does not.
+
 ## Milestone 9: Polish
 
 Status: finished, waiting for feedback.
@@ -50,7 +68,7 @@ Status: finished, waiting for feedback.
 - Difficulty is still a guess until people play. The skip button is the safety net.
 
 ### Left out of the brief
-- Taking drugs yourself, addiction and the recovery story (section H). Alcohol works.
+- Taking cocaine or crack yourself, addiction and the recovery story (section H). Alcohol works, and so does legal cannabis now (see the top).
 - The LCB-No back room and safe, tire repair, weekly raids on the army base, and being recognised in a store you robbed twice.
 
 ## Added after Milestone 8, on request
