@@ -11,7 +11,7 @@
     "title": "Livestream camera man", "lead": "“You’re back. He asked for you. He said, ‘the one who did not cry.’” Three victims tonight. You are paid by the viewer: %a to %b. Best so far: %n people.", "first": "“You’re back. He asked for you. He said, ‘the one who did not cry.’” Three victims tonight. You are paid by the viewer: %a to %b.",
     "go": "Film tonight’s stream", "room": "Go upstairs first", "no": "Not tonight"
   },
-  "pay": {"low": 80, "high": 400, "per": 0.042, "most": 500000},
+  "pay": {"low": 80, "high": 400, "per": 0.011, "most": 500000},
   "dustin": ["I’m an intern. It’s unpaid. He says I’m paid in light.", "I have a degree in lighting. He makes me hold the light. So, you know. It worked out.", "He eats fourteen eggs a day. I live in the room next to him. Please help me.", "His real name is Todd. You did not hear that from me."],
   "ui": {
     "live": "LIVE", "handle": "@CoachChisel", "watch": "watching", "battery": "3%", "clip": "CLIP IT!", "start": "Keep him in the picture. Walk next to him.", "aim": "He is over there", "lost": "NOBODY IN THE PICTURE", "clipped": "CLIPPED!", "wrong": "You clipped a lamp post.", "late": "Too slow. It is gone forever.", "phone": "Your phone is busy. It is watching him.",

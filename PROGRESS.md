@@ -14,7 +14,7 @@
 ### Low Angle: the looksmaxxing livestream
 - **Where:** Cheekbone Condos on King Street, Suite 690. Open once Mission 2 is done, as an extra story ("Low Angle") that begins with a Rydr delivery of fourteen boiled eggs from the 24/7 Mart.
 - **What happens:** Coach Chisel offers **$1,000** to film his livestream on King Street at night. You hold the phone: keep him in the frame, stay at the right distance, give him the angle he asks for, and press Clip when something goes wrong for him. He tries to "mog" a fire hydrant, his own phone, a living statue, a hot dog lady, a raccoon and a man called Gary. He loses to all of them. (The job adds a pigeon, a cardboard cutout and a bouncer.)
-- **Camera man job:** after that, go to his door from 8 pm. Three victims a night, picked at random. You are paid by the viewer, $80 to $400. In tests lazy filming made $210 and good filming $400.
+- **Camera man job:** after that, go to his door from 8 pm. Three victims a night, picked at random. You are paid by the viewer, $80 to $400. About 13,000 viewers (steady filming, no clips) is $220; 29,000 or more (all the clips) is the full $400.
 - **Code:** `lowangle` or `livestream` takes you there.
 - Left out on purpose: steroids, starving, and hitting your own face. The joke is on the influencer, never on how people look.
 - All words, victims and pay are in `data/stream.json`; the code is in `js/stream.js`.
