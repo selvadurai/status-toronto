@@ -1,5 +1,5 @@
 {
- "_about": "CFB Northwood outside of missions: what the loudspeaker says, what is on the shelves once a week, and the garrison. posts: who stands where, in metres [across from the gate, down from the main road]; walk is a beat to pace, up is a tower floor, yaw is in quarter turns, drill is how far the squad marches. The first ones are posted first; troops is how many on slow, normal and fast machines. shooters: how many may fire at once. off: missions that bring their own soldiers.",
+ "_about": "CFB Northwood outside of missions: what the loudspeaker says, what is on the shelves once a week, and the garrison. posts: who stands where, in metres [across from the gate, down from the main road]; walk is a beat to pace, up is a tower floor, yaw is in quarter turns, drill is how far the squad marches. The first ones are posted first; troops is how many on slow, normal and fast machines. shooters: how many may fire at once. off: missions that bring their own soldiers. dials: locks in missions that the code openvault opens for you; dialed is what it says then, easy is the line on the way in.",
  "crate": 4000,
  "alarm": [
   "Halt. Sorry. Halt",
@@ -10,6 +10,9 @@
  "alarm3": "The police are busy with your mission. The army is not.",
  "early": "Four digits. You do not know anybody who would know them. Yet.",
  "off": ["m30"],
+ "dials": ["keypad"],
+ "dialed": "It opens by itself. You try to look like you did something.",
+ "easy": "The door was open. Nobody locks soup.",
  "door": "Try the armoury door",
  "raid": "Raid the armoury",
  "empty": "The shelves are empty. The new soup comes in %n days.",
