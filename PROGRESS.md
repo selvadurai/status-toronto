@@ -1,5 +1,12 @@
 # Progress
 
+## Milestone 9: Polish (in progress)
+
+- **New look instead of the overcoat** (`data/clothing.json` "swag", `data/people.json` "pankaj_swag", `js/characters.js`): black T-shirt, chunky gold chain, big gold watch on the left wrist, thick white low-tops. The kada stays on the right wrist. The watch and shoes are made-up brands with no logos. Cousin sends it at the start of summer (after Mission 21), and Missions 32, 33 and the roof ending use it. It is also for sale from the first day, for $900: Threadbare & Sons in Queen Centre, the clothes store on Yonge Street, and two shops in Eastgate Centre. Typing `swag` in the game gives it for free. It skips the line at every club and opens the high-roller room. It is a T-shirt: he shivers in it in winter. Saves that had the coat now have this.
+- **Speed**: a third to two thirds fewer triangles in most places. Roads are cut into tiles, crowds are only drawn where the camera looks, far people are simpler. On Automatic, the game first softens the picture in small steps before it drops a graphics preset, and goes back up when it can (`js/pace.js`, numbers in `data/settings.json`).
+- **Fixed**: station signs came out blank after visiting most of the subway and train stations.
+- **Next**: accessibility, balance, bug hunt, full test.
+
 ## Added after Milestone 8, on request
 
 Status: finished, waiting for feedback.
