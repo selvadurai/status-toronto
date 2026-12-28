@@ -17,7 +17,7 @@
     { "id": "vaughan", "name": "Vaughan", "sub": "Wonderland North", "rect": [225, 75, 122, 48], "also": [[262, 123, 85, 28]], "act": 1, "build": true, "roads": ["Jane Street", "Edgeley Boulevard"] },
     { "id": "mississauga", "name": "Mississauga", "sub": "chop shops", "rect": [96, 215, 88, 52], "act": 3, "opens": "Mission 8", "needs": 8, "build": true, "roads": ["Hurontario Street", "Burnhamthorpe Road"], "gate": [[168, 160, 0, 22], [91, 252.9, 82, 22], [168.9, 267, 0, 24]], "fence": [[96, 215, 165.8, 215], [170.2, 215, 184, 215], [96, 267, 166.4, 267], [171.4, 267, 184, 267], [184, 215, 184, 267], [96, 215, 96, 249.4], [96, 254, 96, 267]] },
     { "id": "caledon", "name": "Caledon", "sub": "Prince Raja", "rect": [70, 6, 110, 38], "act": 0, "opens": "Mission 14", "needs": 14, "build": true, "roads": ["Forks of the Credit Card Road"], "gate": [[122.7, 71.5, 5, 18]] },
-    { "id": "northwood", "name": "CFB Northwood", "sub": "military base", "rect": [225, 6, 122, 38], "act": 4, "opens": "Mission 30", "needs": 30, "build": true, "roads": ["Base Line Road"], "gate": [[210, 65, 0, 20]] },
+    { "id": "northwood", "name": "CFB Northwood", "sub": "military base", "rect": [225, 6, 122, 38], "act": 4, "opens": "Mission 30", "needs": 30, "build": true, "roads": ["Base Line Road"], "gate": [[219.4, 24.3, 90, 20]] },
     { "id": "oakville", "name": "Oakville", "sub": "luxury cars", "rect": [66, 300, 96, 44], "act": 3, "opens": "Mission 6", "needs": 6, "build": true, "roads": ["Trafalgar Road"], "gate": [[77.3, 147.2, 0, 16]] },
     { "id": "burlington", "name": "Burlington", "sub": "truck stop", "rect": [48, 370, 112, 44], "act": 3, "opens": "Mission 22", "needs": 22, "build": true, "gate": [[341, 295.2, 90, 22], [169.2, 270.4, 8, 22], [146, 324.4, 90, 22]] },
     { "id": "hamilton", "name": "Hamilton", "sub": "steel docks", "rect": [48, 420, 112, 44], "act": 3, "opens": "Mission 23", "needs": 23, "build": true, "gate": [[159.6, 399, 6, 24]] },
@@ -43,7 +43,7 @@
     {"name": "Edgeley Boulevard", "type": "avenue", "pts": [[318, 119], [318, 136], [318, 152]]},
     { "name": "Highway 401", "type": "highway", "closed": [1, 1], "pts": [[152, 152], [168, 152], [180, 152], [210, 152], [236, 152], [300, 152], [318, 152], [360, 152], [388, 152], [420, 152], [438, 152], [489, 152], [527, 152], [578, 152], [632, 152]] },
     { "name": "Highway 410", "type": "parkway", "pts": [[210, 152], [210, 121], [210, 95], [210, 68]] },
-    { "name": "Base Line Road", "type": "country", "smooth": true, "pts": [[210, 68], [210, 52], [210, 36], [211, 28], [216, 24.4], [230, 24]] },
+    { "name": "Base Line Road", "type": "country", "smooth": true, "pts": [[211, 28], [216, 24.4], [230, 24]] },
     { "name": "DVP", "type": "parkway", "smooth": true, "pts": [[489, 152], [490, 176], [490, 205], [489.5, 235], [488.5, 260], [487.6, 273], [484.2, 285], [476, 292.6, 4], [464, 294.6, 8], [442, 295.2, 8]] },
     { "name": "Gardiner Expressway", "type": "parkway", "smooth": true, "pts": [[442, 295.2, 8], [422, 295.4, 8], [402, 295.5, 8], [388, 295.6, 8], [374, 295.6, 4], [361, 295.5, 0], [343, 295.2, 0], [322, 295.1], [300, 295], [275, 294.8], [250, 294.5], [225, 294], [200, 293], [192, 298.6], [185, 305.5], [176, 313], [170, 319], [167, 326], [160.5, 339], [157.5, 352], [156.8, 372], [158.5, 392], [161, 408], [164.6, 423], [169, 438], [171.4, 446], [175, 456, 5], [179.4, 466.5, 9], [184, 477, 5], [189, 487], [197, 496], [207, 504], [225, 515.5], [247, 526.6], [270, 535], [300, 541], [330, 546]], "parts": [[6, { "needs": 22 }], [12, { "name": "QEW", "needs": 22 }], [21, { "name": "QEW", "needs": 23 }], [24, { "name": "QEW", "needs": 24 }], [31, { "name": "QEW", "needs": 26 }]] },
     { "name": "Hurontario Street", "type": "avenue", "smooth": true, "needs": 22, "pts": [[168, 252], [168.4, 262], [170.6, 277], [177.4, 293], [185, 305.5]] },
@@ -167,7 +167,7 @@
     { "name": "Yonge Street", "type": "street", "pts": [[442, 206], [442, 228]] },
     { "name": "Bloor Street", "type": "street", "pts": [[383, 206], [442, 206]] },
     { "name": "Spadina Road", "type": "street", "pts": [[383, 206], [383, 228]] },
-    { "name": "Chad Mountain Road", "type": "country", "smooth": true, "pts": [[211, 28], [208.6, 18], [207.4, 8], [208, 0], [208, -6]] }
+    { "name": "Chad Mountain Road", "type": "country", "smooth": true, "plain": true, "pts": [[210, 68], [210, 52], [210, 36], [211, 28], [208.6, 18], [207.4, 8], [208, 0], [208, -6]] }
   ],
 
   "farRoads": [

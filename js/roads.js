@@ -146,11 +146,11 @@
       if (walk) this.R.disc(0, n.x, n.h, n.z, big + walk * 0.55, WALK); this.R.disc(1, n.x, n.h, n.z, big + 0.28, CURB); this.R.disc(2, n.x, n.h, n.z, big, high ? 0x64626a : 0x5a585f, 28);
       // which roads share a green light: those that run the same way
       const a0 = this.map.headingAt(E[0], n); n.phase = new Map(E.map((e) => [e, Math.abs(Math.cos(this.map.headingAt(e, n) - a0)) > 0.7 ? 0 : 1]));
-      for (const e of E) this.signal(n, e);
+      if (n.signal) for (const e of E) this.signal(n, e);
     }
     signal(n, e) {
-      const m = this.map, out = e.a === n ? 1 : -1, s = (e.a === n ? 0 : e.len) + out * n.gap.get(e), right = -out; // drivers coming in keep to their right
-      const off = right * (e.half + (e.walk ? 0.9 : 1.4)); m.at(e, s, off, _p); const face = Math.atan2(_p.tx * out, _p.tz * out), reach = e.half * (e.barrier ? 0.62 : 0.55), y = e.barrier ? 6.4 : 5.4;
+      const m = this.map, out = e.a === n ? 1 : -1, right = -out, mine = (f) => f !== e && n.edges.includes(f); let s = (e.a === n ? 0 : e.len) + out * n.gap.get(e); // drivers coming in keep to their right
+      const off = right * (e.half + (e.walk ? 0.9 : 1.4)); m.at(e, s, off, _p); for (let i = 0; i < 24; i++) { const f = m.nearest(_p.x, _p.z, mine); if (!f || Math.abs(f.d) > f.e.half + 0.5) break; s += out * 1.5; if (s < 2 || s > e.len - 2) return; m.at(e, s, off, _p); } /* never on the other road */ const face = Math.atan2(_p.tx * out, _p.tz * out), reach = e.half * (e.barrier ? 0.62 : 0.55), y = e.barrier ? 6.4 : 5.4;
       const far = n.edges.find((o) => o !== e && n.phase.get(o) !== n.phase.get(e)); const x = _p.x, z = _p.z;
       this.w.circ(x, z, 0.2, y).thin = true;
       this.kit.at(x, n.h, z, face, (k) => { // k faces the arriving driver, +x is to their left... so reach over the road

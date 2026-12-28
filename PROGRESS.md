@@ -28,6 +28,8 @@ Status: finished, waiting for feedback.
 - Station signs came out blank after visiting most of the subway and train stations.
 - If a phone takes the graphics away while you are in another app, the game saves, says so, and carries on when they come back.
 - Sound comes back after a phone call. Older phones can draw round corners. The queue puzzle survives turning the phone.
+- **The ski hill up north (Chad Mountain and the Bait & Debate shop) is really open from Milestone 1.** It was meant to be, but the roadblock of the army base stood across the only road there until Mission 30. The roadblock now stands on the army's own road. Cousin's text about the hill comes 8 seconds after Mission 1.
+- Seven traffic lights stood in the middle of a road (one on the way to the ski hill). All 531 now stand beside it.
 - The codes `plazaone`, `yorkgate`, `eastgate` and `arena` never got to their place from a new game, and filled all three save slots. They work now.
 - Small games name gamepad buttons (A, B, LB) when you play with a gamepad, not keys.
 - The golf club sign no longer says "Closed until May" in summer.

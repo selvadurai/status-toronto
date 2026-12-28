@@ -65,7 +65,7 @@
           const i0 = line.keep[k], i1 = line.keep[k + 1], P = pts.slice(i0, i1 + 1), a = node(...P[0]), b = node(...P[P.length - 1]);
           const cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
           const part = r.parts ? r.parts.filter((q) => q[0] <= k).pop() : null; // one long road can change its name, or open in stages
-          const e = { i: this.edges.length, a, b, pts: P, nor: N.slice(i0, i1 + 1), cum, len: cum[cum.length - 1], type: r.type, name: r.name, needs: r.needs || 0, tracks: r.tracks, half, ...T, ...(part ? part[1] : null) };
+          const e = { i: this.edges.length, a, b, pts: P, nor: N.slice(i0, i1 + 1), cum, len: cum[cum.length - 1], type: r.type, name: r.name, needs: r.needs || 0, tracks: r.tracks, plain: r.plain, half, ...T, ...(part ? part[1] : null) };
           e.high = P.some((p) => p[2] > 0.01);
           e.closedA = !!(r.closed && r.closed[0] && k === 0); e.closedB = !!(r.closed && r.closed[1] && k === line.keep.length - 2);
           this.edges.push(e); a.edges.push(e); b.edges.push(e);
@@ -77,7 +77,7 @@
         n.half = Math.max(...n.edges.map((e) => e.half));
         // how far back from the middle the junction reaches, for each road that meets here
         n.gap = new Map(n.edges.map((e) => [e, n.arms < 3 ? 0 : Math.max(...n.edges.filter((o) => o !== e).map((o) => (Math.abs(this.headingAt(o, n) - this.headingAt(e, n)) % Math.PI < 0.35 || Math.abs(this.headingAt(o, n) - this.headingAt(e, n)) % Math.PI > 2.8 ? 0 : o.half))) + 1.5]));
-        n.signal = n.arms >= 3;
+        n.signal = n.arms >= 3 && !n.edges.some((e) => e.plain); // a plain fork in the country has no lights
         n.offset = (n.i * 3.7) % 16;
       }
     }
