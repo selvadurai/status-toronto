@@ -14,7 +14,7 @@
   class Sound {
     constructor() { this.ctx = null; this.vol = { voices: 0.9, music: 0.55, effects: 0.8 }; this.mood = 'walk'; this.step = 0; this.last = {}; this.duck = 0; }
     unlock() {
-      if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
+      if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); return; }
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return; let c; try { c = this.ctx = new A(); } catch (e) { return; }
       const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; comp.connect(c.destination); this.master = c.createGain(); this.master.gain.value = 0.9; this.master.connect(comp);
       const bus = (v) => { const g = c.createGain(); g.gain.value = v; g.connect(this.master); return g; }; this.sfx = bus(0); this.mus = bus(0);
