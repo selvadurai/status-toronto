@@ -310,3 +310,8 @@ body.skating #teach { top: auto; bottom: calc(var(--b) + 84px); } body.skating #
 #haze { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; opacity: 0; } #haze[hidden] { display: none; }
 #haze::before { content: ''; position: absolute; inset: -60%; background: repeating-linear-gradient(115deg, rgba(255, 92, 170, .34) 0, rgba(255, 196, 60, .3) 17%, rgba(70, 214, 150, .32) 34%, rgba(90, 130, 255, .34) 51%, rgba(255, 92, 170, .34) 68%); will-change: transform; animation: haze 21s linear infinite alternate; }
 #haze.still::before { animation: none; } @keyframes haze { from { transform: translate(-16%, -10%) rotate(-7deg); } to { transform: translate(16%, 10%) rotate(9deg); } }
+
+/* the barber's chair: try it on, then pay */
+.cutsum { margin-top: 12px; } .cutsum b { display: block; font-size: 19px; line-height: 1.15; } .cutsum span { font-weight: 700; } .chair .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .chair .acts .big { margin: 0; font-size: 17px; padding: 9px 8px; text-align: center; } .chair .acts [data-buy] { grid-column: 1 / -1; font-size: 21px; } .chair .acts .big:only-of-type, .chair .acts .big:nth-child(2):last-child { grid-column: 1 / -1; } .chair .acts .big:disabled { opacity: .5; }
+@media (orientation: portrait) { .screen.chair .chips { grid-template-columns: repeat(3, 1fr); } .screen.chair .panel { max-height: 64vh; } .screen.chair .lead { font-size: 15px; } }
+@media (max-height: 520px) { .cutsum { margin-top: 7px; } .cutsum b { font-size: 16px; } .chair .acts .big { font-size: 15px; padding: 6px; } .chair .acts [data-buy] { font-size: 17px; } }
