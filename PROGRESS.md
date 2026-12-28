@@ -5,7 +5,7 @@
 ### Drunk driving
 - **Allowed.** The taxi still offers a ride home for $35, but **Drive anyway** is now the other button.
 - The steering answers late and the car drifts. Slow driving is possible, fast driving ends in a ditch. It wears off more slowly behind the wheel.
-- **A police car that sees you stops you, at any speed:** breath test, a $1,000 fine and six hours in the drunk tank. Driving off is a chase, as always. Other drivers can phone the police too, which is one star.
+- **A police car that sees you stops you, at any speed:** breath test, a $1,000 fine and six hours in the drunk tank. Then your cousin drives you back to the car. Driving off is a chase, as always. Other drivers can phone the police too, which is one star.
 - Numbers and words: `data/clubs.json` "drive", `data/police.json` "stops". Code: `js/clubs.js`, `js/police.js`.
 
 ### Frosted Windows, the legal dispensaries
@@ -14,6 +14,11 @@
 - **A joint or blunt works in seconds, outdoors only. Edibles do nothing for half a minute, then a lot.** The colours move, you walk slower, you get hungry fast, and you steer late. It never helps. Take too much and you wake up four hours later.
 - Driving high gets the same taxi offer and the same police stop. Taking your pocket over the border costs you the pocket. Nothing can be used in a mission.
 - Code `dispensary` (also `weed`, `edibles`, `joint`, `blunt`). Everything is in `data/high.json` and `js/high.js`.
+
+### Getting busted
+- **Your cousin bails you out and drives you.** Caught in Brampton: home. Caught anywhere else: back to the side of the road where it happened, with the car you were caught in at the curb, so nobody has to cross the map again. On a highway it is the nearest street. The drunk tank follows the same rule.
+- Still lost: the bail, six hours, what you were carrying and your open Rydr orders. Caught in America without papers, you are still sent back to the Niagara police station.
+- Words and numbers: `data/police.json` "ride". Code: `js/police.js` (`out`, `bring`).
 
 ### Known limits
 - On a phone-sized window with a keyboard, the name of the area can touch the speed number. On a real phone it does not.

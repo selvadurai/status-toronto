@@ -32,7 +32,10 @@
   }
  },
   "stops": { "over": 32, "fine": 120, "none": 200, "fakeCaught": 0.3, "wait": 13, "weaving": "Police. You are using three lanes and a bit of sidewalk. Pull over and stop.",
-    "tank": { "fine": 1000, "hours": 6, "title": "The drunk tank", "says": ["Six hours on a steel bench. A man named Doug sang the whole time. He knows one song.", "The officer gave you a blanket and a leaflet. The leaflet was warmer.", "You told the wall you loved it. The wall has heard that before."], "done": "Impaired driving: %s. The car is where you left it, more or less. The taxi was $35." } },
+    "tank": { "fine": 1000, "hours": 6, "title": "The drunk tank", "says": ["Six hours on a steel bench. A man named Doug sang the whole time. He knows one song.", "The officer gave you a blanket and a leaflet. The leaflet was warmer.", "You told the wall you loved it. The wall has heard that before."], "done": "Impaired driving: %s. Your cousin drove you back to the car. The taxi was $35.", "home": "Impaired driving: %s. Your cousin drove you home. The taxi was $35." } },
+  "ride": {"_about": "Your cousin bails you out and drives. town: caught in this district means you are taken home. homes: which homes count. Anywhere else you are let out where they caught you, with your car at the curb. far: more metres than this from a road means the exact spot.", "town": "brampton", "homes": ["basement", "house"], "far": 60,
+    "home": {"title": "The drive home", "words": "Forty minutes. Nobody said a word.", "toast": "Your cousin bailed you out and drove you home."},
+    "back": {"title": "The drive back", "words": "“Where were you going?” That was all your cousin said. Then the turn signal, for eleven minutes.", "toast": "Your cousin bailed you out and drove you back to where they caught you."}},
   "busted": ["Six hours of fluorescent light.", "They kept your weapons. And your dignity.", "The bench was bolted to the floor. So were you, nearly.", "You met a guy named Doug. You do not want to talk about Doug."],
   "wasted": ["Eight hours in Emergency. Six were the waiting room.", "The doctor said rest. Then he asked if you could park his car.", "They sewed you up and gave you your weapons back in a clear plastic bag.", "Your health card was from another country. So was the doctor."],
   "lake": "The lake. In Canada. On purpose, apparently."
