@@ -1,0 +1,27 @@
+{
+  "_about": "The bar in the corner: from the basement to King of Toronto. ranks: at is how many points it takes, give is what you get and next is how the bar says it. Kinds of gifts: cash, food and bottles (part of the price), rydr (part more pay), cool (police forget you sooner), hide (part of every hit you do not feel), door (no cover at clubs), daily (cash every morning), outfit, ride. gives: points for each thing you do, counted from the same numbers the game already keeps. start: the most an old save can bring along of each. The rank never goes down.",
+  "ui": {
+    "tab": "Rank", "app": "Hustle", "next": "Next: %s", "top": "Nobody above you", "of": "%a of %b points", "now": "You are here", "got": "Yours", "small": "New rank", "gift": "You get: %s", "old": "Your rank so far", "oldline": "Everything up to here is yours. Next: %s",
+    "lead": "Everybody in this city has a rank. Only you can see yours. It never goes down.",
+    "how": "Missions, deliveries, fish, races, mog-offs, dates, challenges and surprises all count. Crime does not. Crime is a hobby.",
+    "daily": "Morning. Your cut of the city: +%s"
+  },
+  "ranks": [
+    { "name": "Basement", "at": 0, "say": "The rent is $900. The ceiling is not included." },
+    { "name": "Laundry Room", "at": 150, "next": "$300", "give": { "cash": 300 }, "say": "You may now touch the dryer. Not the good setting." },
+    { "name": "Bus Regular", "at": 400, "next": "food is 25% off", "give": { "food": 0.25 }, "say": "The driver nods. Every cook in the city has decided you are too thin." },
+    { "name": "Five-Star Rydr", "at": 800, "next": "Rydr pays 25% more", "give": { "rydr": 0.25 }, "say": "Be your own boss. Your boss is proud of you." },
+    { "name": "Known at the Plaza", "at": 1300, "next": "the velvet tracksuit", "give": { "outfit": "velvet" }, "say": "It is in your closet. The uncles in the parking lot voted. It was close." },
+    { "name": "Group Chat Famous", "at": 1900, "next": "police forget you sooner", "give": { "cool": 0.35 }, "say": "412 aunties now text each other where the police cars are. For you." },
+    { "name": "Downtown Guy", "at": 2600, "next": "your own gold car", "give": { "ride": "gold" }, "say": "It is parked at home. Vik the valet brings it when you call him. You say \u201cI live downtown\u201d. You do not." },
+    { "name": "King Street Regular", "at": 3500, "next": "free entry at every club", "give": { "door": 1 }, "say": "The bouncers know your name. They say it wrong, but they say it first." },
+    { "name": "VIP Section", "at": 4600, "next": "bottles are 25% off", "give": { "bottles": 0.25 }, "say": "A rope. You are on the side of the rope with the chairs." },
+    { "name": "Condo King", "at": 6000, "next": "$2,000 every morning", "give": { "daily": 2000 }, "say": "You own nothing and charge everybody. That is called a business model." },
+    { "name": "Toronto\u2019s Favourite", "at": 7800, "next": "hits hurt 25% less", "give": { "hide": 0.25 }, "say": "People like you so much that they punch you more gently." },
+    { "name": "King of Toronto", "at": 10000, "next": "the crown and $250,000", "give": { "outfit": "king", "cash": 250000 }, "say": "The crown is in your closet. The rent is still $900. The ceiling is now included." }
+  ],
+  "gives": { "missions": 100, "respect": 4, "seen": 1, "deliveries": 10, "rides": 12, "mogs": 40, "races": 40, "chills": 40, "matches": 10, "fish": 10, "sets": 4, "arcade": 8, "sixes": 5, "subways": 3, "flights": 15 },
+  "start": { "respect": 1600, "seen": 500 },
+  "events": { "date": 30, "hoops": 20, "wheel": 5, "basejump": 25 },
+  "valet": { "id": "valet", "name": "Vik the valet", "about": "Brings your gold car", "text": "Vik left the gold car on the street, marked on your map. The seat is still warm. Do not think about it." }
+}

@@ -65,6 +65,7 @@
   };
   const made = {}, prop = (id) => { if (!made[id]) { const k = new Kit(); PROPS[id](k); for (const q of k.parts || []) q.snow = 0; made[id] = k.build(); } return made[id].clone(); }, lamp = () => { const m = prop('light'); m.rotation.x = HALF; return m; };
 
+  ST.streamProp = prop;
   // ================================================================== what goes wrong. r: the stream, a: this act. Gives back seconds to wait
   const DO = {
     /** the hydrant has had enough */

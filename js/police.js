@@ -9,7 +9,7 @@
     /** south of the river everything is a size larger */
     get us() { return !!this.G.border && this.G.border.land === 'us'; }
     get off() { const m = this.G.missions.now; return !!(m && ((m.def.police === false && !m.cops) || (this.G.indoors && this.G.indoors.def.cover))); }
-    get cool() { return this.R.cool[this.stars] * (this.G.missions.now && this.G.missions.now.def.cool ? this.G.missions.now.def.cool : 1); }
+    get cool() { return this.R.cool[this.stars] * (1 - this.G.rank.has('cool')) * (this.G.missions.now && this.G.missions.now.def.cool ? this.G.missions.now.def.cool : 1); }
 
     // ---------------------------------------------------------------- crimes and witnesses
     /** something illegal happened at x, z. Who saw? */

@@ -184,7 +184,7 @@
     /** someone hits the player. from: who, or a place. */
     hurt(n, from, raw) {
       const G = this.G, P = G.player; if (G.locked || G.busy || P.health <= 0 || (G.police && G.police.held) || (P.car && P.car.spec.tank)) return; this.tense = 5; if (from && from.pos && !raw && !P.car) { const a = Math.atan2(from.pos.x - P.pos.x, from.pos.z - P.pos.z); if (this.aim && P.fight === 'block' && Math.abs(wrap(a - P.yaw)) < 1.2) { G.sound.play('block'); G.fx.burst(P.pos.x + Math.sin(a) * 0.5, P.pos.y + 1.3, P.pos.z + Math.cos(a) * 0.5, 4, { size: 0.05, color: 0xffd24a, speed: 2 }); n *= 0.22; G.event('block'); } else { P.push = { x: -Math.sin(a) * 1.8, z: -Math.cos(a) * 1.8, t: 0.12 }; P.char.squash = 0.4; } }
-      P.hurt(n); G.shake = Math.max(G.shake, 0.18); if (P.char.talking <= 0) P.look(P.health < 35 ? 'dizzy' : 'shock', 0.6);
+      n *= 1 - G.rank.has('hide'); P.hurt(n); G.shake = Math.max(G.shake, 0.18); if (P.char.talking <= 0) P.look(P.health < 35 ? 'dizzy' : 'shock', 0.6);
     }
     /** put the right thing in the hand */
     dress() {

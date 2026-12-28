@@ -24,6 +24,8 @@
     "fur": {"name": "White fake fur", "look": "pankaj_fur", "warm": 0.95, "price": 2800, "about": "No animals were harmed. Several people were jealous."},
     "rain": {"name": "Yellow raincoat", "look": "pankaj_rain", "warm": 0.4, "price": 75, "about": "Cars can see you. They will not stop, but they can see you."},
     "golf": {"name": "Country club set", "look": "pankaj_golf", "warm": 0.1, "price": 260, "about": "Pink on top, mint below. Somebody will hand you their keys."},
+    "velvet": {"name": "Velvet tracksuit", "look": "pankaj_velvet", "warm": 0.5, "about": "Purple velvet, gold zip. The uncles voted for it."},
+    "king": {"name": "King of Toronto", "look": "pankaj_king", "warm": 0.8, "about": "Crown included. It is real gold on the outside."},
     "army": {"name": "Borrowed uniform", "look": "pankaj_army", "warm": 0.5, "about": "The name tag says BAGGS. You are not Baggs."},
     "robe": {"name": "Casino bathrobe", "look": "pankaj_robe", "warm": 0.3, "about": "LUCKY RAPIDS on the back. You can go anywhere in it."},
     "trucker": {"name": "Trucker vest and cap", "look": "pankaj_trucker", "warm": 0.45, "about": "UNCLE BOB'S on the back, under the coffee. Other trucks nod at you."},

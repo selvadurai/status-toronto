@@ -35,6 +35,10 @@
     charm() { const G = this.G; this.S.flags.charm = this.S.day; if (this.S.match) this.S.match.dk = -1; G.match.wait = 6; G.phone.note('pyaar'); }
     /** the armoury door, for good, and its shelves are full again. The keypad in Mission 30 gives up too */
     vault() { this.S.flags.vault = 1; delete this.S.flags.raid; }
+    /** something happens to you, now. Not in the middle of something else */
+    fun() { const G = this.G, Q = G.surprise, car = !!G.player.car; if (Q.now || !Q.free) return false; for (let i = 0; i < 12; i++) if (Q.begin(Q.next(car))) return true; return false; }
+    /** one rank up, with what comes with it */
+    rise() { const K = this.G.rank, n = K.R.ranks.find((r) => r.at > K.mem.xp); if (!n) return false; K.add(n.at - K.mem.xp); }
     tank() { return this.G.army.gift('tank'); }
     fighter() { return this.G.army.gift('jet'); }
     snow(on) { const G = this.G, W = G.world; W.setSeason(on ? 'winter' : this.S.season); W.setWeather(on ? 'storm' : 'clear'); G.weatherT = on ? 240 : 120; }

@@ -1,0 +1,65 @@
+{
+  "_about": "Things that happen to you on the street when nothing else is going on. foot and drive: which ones, in the order you meet them the first time; after that it is luck. every: seconds of free time between two. first: seconds before the first one. m: the mission number that opens it, lvl: the rank. cash is times one for every six missions done. xp: points for the rank bar. None of them can kill you, and you can walk away from all of them.",
+  "every": [130, 250], "first": 50, "retry": 6,
+  "foot": ["thief", "raccoon", "goose", "wallet", "mob", "cash", "mugger", "fans"],
+  "drive": ["race", "crossing", "cash", "getaway"],
+  "thief": {
+    "looks": ["quiet1", "night1"], "far": [15, 26], "come": 6.4, "dash": [7.9, 2.6], "pace": 6.3, "stare": 3.1, "sec": 55, "lose": 80, "cash": 60, "xp": 40,
+    "title": "He has your phone", "goal": "Get your phone back", "took": "He took your phone! Run!", "none": "You reach for your phone. He has it. He is ahead of you.",
+    "lines": ["WHY DO YOU HAVE 212 TABS OPEN", "WHO IS \u201cMOM (DO NOT ANSWER)\u201d", "YOUR BATTERY IS AT 14%??", "BRO YOUR SELFIES", "IT IS CRACKED. I WANT A REFUND"], "sorry": ["Ok ok ok. It was slow anyway.", "Take it. Your mom called twice."],
+    "won": "PHONE BACK", "wonline": "He also gave you %n. He said the photos were hard to look at.", "lost": "He is gone. So is your phone. Somewhere, it rings.", "back": "Mom called your phone. He picked up. He has just brought it back, and said sorry, and he has eaten."
+  },
+  "raccoon": {
+    "far": [13, 22], "come": 6.6, "dash": [7.7, 2], "pace": 6.1, "stop": [1.3, 2.6], "sec": 45, "lose": 62, "xp": 40, "health": 35,
+    "title": "Raccoon", "goal": "Get your samosas back", "took": "A raccoon has your samosas. The whole bag. After him!", "stare": ["He is eating one. He is looking at you.", "He stops. He dips it in a puddle. He has standards.", "He offers you one. It is a trick."],
+    "won": "SAMOSAS BACK", "wonline": "Four left out of six. You eat them. You do not ask questions.", "lost": "He is over the fence. He took the chutney too. He said nothing."
+  },
+  "goose": {
+    "far": [10, 15], "stare": 2.6, "pace": 5.8, "bite": 5, "sec": 20, "lose": 34, "bites": 5, "cash": 90, "xp": 45,
+    "title": "Goose", "hint": "A Canada goose. Do not look at it.", "grudge": "That goose. From the road. It remembers.", "go": "You looked at it. RUN!", "goal": "Run. Do not stop",
+    "won": "YOU LIVED", "wonline": "Somebody filmed it and paid you %n. The goose has a lawyer.", "lost": "The goose has won this sidewalk. It has papers.", "car": "It is standing on the hood. You drive away slowly, like a guilty person.", "sign": "Get away from it"
+  },
+  "wallet": {
+    "ahead": [8, 15], "wait": 45, "look": "nervous", "name": "Norm", "owner": [24, 44], "cash": 220, "gift": 60, "xp": 50, "respect": 3,
+    "title": "A wallet", "goal": "There is something on the sidewalk", "label": "Pick up the wallet", "text": "Inside: %n, a library card, and a photo of a hamster in a hat. The name is Norm.",
+    "give": "Give it back", "keep": "Keep the %n", "find": "Norm is near here, patting his own pockets", "hand": "Give Norm his wallet", "thanks": "My hamster! ...and the money. Fine. And the money.",
+    "won": "GOOD MAN", "wonline": "Norm gave you %n and a very long hug.", "kept": "+%n. The hamster watches you from the photo.", "from": "Unknown number", "guilt": "You have my wallet. Keep the money. Please send the hamster photo."
+  },
+  "mob": {
+    "looks": ["dancer1", "infl3", "visitor2", "aunty", "hilltourist", "bro", "stranger"], "far": [9, 16], "wait": 16, "sec": 8, "cash": 120, "xp": 35, "respect": 2,
+    "title": "Flash mob", "hint": "Seven strangers are lining up behind you. Oh no. It is a flash mob.", "goal": "Dance, or walk away like a tax inspector", "label": "Dance", "word": "Dance",
+    "say": ["AND FIVE, SIX, SEVEN, EIGHT", "WE PRACTISED IN A PARKADE"], "won": "THEY FILMED IT", "wonline": "The hat got %n. Your mother got the link.", "left": "They do it without you. It is worse without you. A bit."
+  },
+  "cash": {
+    "ahead": [16, 30], "n": 16, "wide": 9, "sec": 30, "each": 20, "xp": 25,
+    "title": "Money on the road", "hint": "Somebody\u2019s trunk has opened. That is MONEY.", "goal": "Grab it before they do", "goalcar": "Grab it. Drive or run", "meter": "On the road",
+    "won": "%n", "wonline": "Found on the road. The road is a public service.", "none": "All gone. A man with a shopping cart got $900. He had the cart ready. Think about that."
+  },
+  "mugger": {
+    "look": "robber1", "m": 4, "far": [15, 24], "wait": 6, "ask": 50, "hp": 46, "power": 6, "cash": 110, "xp": 40,
+    "title": "A robbery, sort of", "say": ["Give me your money, please. This is a robbery. Sorry.", "Your wallet. Please. I have the whole evening."], "label": "Give him %n", "mad": "I said PLEASE.",
+    "gave": "\u201cThank you. Get home safe, eh.\u201d He held the door of a building you were not going into.", "won": "HE IS SORRY", "wonline": "He had %n on him, and a parking ticket. It is yours now too.", "beat": "\u201cOh no. Are you ok? Sit down.\u201d He took %n and left you half a granola bar.", "run": "He stopped running. He has asthma. He waved."
+  },
+  "fans": {
+    "looks": ["infl1", "bro", "infl3"], "lvl": 4, "far": [10, 18], "wait": 14, "cash": 0, "xp": 35, "respect": 2,
+    "title": "Fans", "hint": "Three people know who you are. Nobody told you either.", "goal": "They want a picture", "label": "Smile", "say": ["IT IS HIM. IT IS THE GUY", "SAY SAMOSA", "CAN YOU DO THE JAW"],
+    "won": "POSTED", "wonline": ["38 likes. One of them is your mother.", "The top comment says \u201cwho is this\u201d.", "They cropped you out. They kept your chain."], "left": "They took a picture of a pigeon instead."
+  },
+  "race": {
+    "ahead": [70, 120], "len": [650, 1250], "wait": 40, "stake": [0.08, 100, 2500], "xp": 0,
+    "names": ["Kyle", "Uncle Speed", "Dev from the gym", "Tiff", "A man in a towel"], "cars": [["compact", "#c9302c"], ["sedan", "#2f6fb0"], ["taxi", null]], "fast": [["sports", "#7a4ac0"], ["luxury", "#26262b"], ["sports", "#2f8f6a"]], "fastm": 9, "pace": [0.43, 12, 24],
+    "title": "Street race", "hint": ["Somebody at the side of the road is revving at you.", "Two honks. That is not a greeting. That is a question."], "goal": "%p wants to race. Pull up alongside", "label": "Race %p for %n", "finish": ["food", "shop", "shirt", "star", "train", "gym", "park"], "grid": "Get ready", "back": "Get back in", "front": "%p is in front", "behind": "%p is behind you", "honour": "Race %p for honour", "place": ["1st of 2", "2nd of 2"], "to": "First to %q", "last": "The finish line", "go": ["3", "2", "1", "GO"],
+    "won": "YOU WON", "wonline": "+%n. %p says it was the tires. The tires were cold.", "lose": "%p WON", "loseline": "\u2212%n. Then %p did a small dance on the roof of the car.", "lost": "You left the race. %p took the %n and your honour.", "gone": "%p got tired of waiting and is racing a bus now."
+  },
+  "crossing": {
+    "n": 6, "guard": "shift2", "wait": 40, "xp": 40, "cash": 1,
+    "title": "Goose crossing", "hint": "Geese. Six of them. They have the right of way, and they know it.", "goal": "Stop and let the geese cross", "sign": "STOP", "wait2": "Waiting for geese",
+    "won": "THE GEESE NOD", "wonline": "One of them left a loonie on your hood. +$1", "bad": "They flew off. Nobody is hurt. But they looked at your licence plate, all six of them.", "horn": "You honked at geese. They have stopped to discuss it."
+  },
+  "getaway": {
+    "look": "robber2", "m": 5, "far": [12, 22], "wait": 14, "stars": 2, "cash": 450, "xp": 50, "respect": 2,
+    "title": "A man with a bag", "say": ["DRIVE! DRIVE! ...please", "LET ME IN! It is a long story! It is a short story! Drive!"], "goal": "Lose the police", "label": "Let him in", "in": "He is in. He has a bag. The bag is beeping.",
+    "won": "HE GOT OUT", "wonline": "+%n. It was 40 library books. They were not overdue. He was just excited.", "lost": "He jumped out. He took your floor mat.", "left": "He got into a taxi. The meter was already at $19."
+  },
+  "scale": 6
+}

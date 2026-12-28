@@ -2,6 +2,18 @@
 
 ## Added after Milestone 9, on request
 
+### Challenges, surprises and a rank
+- **Three daily challenges.** On the phone under **Hustle** (the crown), and as three small boxes on screen. They start after Mission 2: eat three times, deliver without a bump, get 5 stars three times. After that three new ones each morning in the game, picked from 36: win a mog-off, catch a bass, lose the police, honk ten times, and so on. Each one pays $150 to $600 and more as the story goes on. All three give a bonus and a tiffin box with something random in it. You can swap one a day.
+- **Nothing is lost if you stop playing.** The list waits until you finish it, on purpose. The first full set on a real day pays a double bonus.
+- **Eleven surprises on the street,** every 2 to 4 minutes when you have nothing else to do. On foot: a man takes your phone (and you cannot use it until you get it back), a raccoon takes your samosas, a goose attacks, a lost wallet, a flash mob, money on the road, a very polite robber, and fans who want a picture. In a car: a stranger who wants to race for money, geese crossing the road, money on the road, and a man with a bag who needs a lift. Each one can be ignored. They never start during a mission, a job, a date or a chase. There is a switch in Settings under Play.
+- **A rank, always on screen.** Twelve steps from Basement to King of Toronto, with the next reward written on the bar. Almost everything gives points. The rewards: cash, cheaper food, better Rydr pay, a velvet tracksuit, police who forget sooner, a gold car (parked at home, or Vik the valet brings it), free entry at clubs, cheaper bottles, $2,000 a day, less damage, and at the top a crown and $250,000. The whole list is on the Rank tab.
+- **Old saves** get a fair starting rank from what is already done.
+- **Codes:** `surprise` starts one now, `rankup` gives the next rank.
+- **Also fixed:** calling your cousin or Bunty to bring the car always answered "No signal here". The dating, restaurant and massage updates had broken it.
+- **Tested** in a browser at desktop and phone size, upright and sideways: a new game, all 36 challenges, every surprise at least once (races won and lost), all twelve ranks, five old saves, all 237 mission checkpoints, and random play with one surprise after another. No console errors.
+- **Not tested:** a real phone, and how the rewards feel over many hours of play. The points per step are my estimate and are easy to change.
+- Words and numbers are in `data/daily.json`, `data/surprise.json` and `data/rank.json`; the code is in `js/daily.js`, `js/surprise.js` and `js/rank.js`.
+
 ### Pyaar Pressure: the dating app, and dates anywhere
 - **The app** is on the phone from the first day (cards with a heart). Swipe or press the buttons: left is no, right is yes. 24 women, each with a job, two photos and a prompt. **Matches depend on three scores you can see on the "You" tab:** looks (weight, gym, hair, clothes), status (missions, respect, homes, mog-offs, bottles) and money. Every woman has her own standard.
 - **A new game gets no matches.** Measured over thousands of swipes: women who would like you back are 0 of 24 until Milestone 3, then about 3 (Milestone 4), 7, 10, 16 and 19 (after the story). Later on some like you first.

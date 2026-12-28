@@ -28,7 +28,9 @@
     "text": "Unlimited ammo. No reloading. No questions",
     "off": "Ammo costs money again"
    },
-   "ammo": { "do": "ammo", "toggle": 1, "name": "Unlimited ammo", "text": "No reloading. No questions", "off": "Ammo costs money again" },
+   "surprise": { "do": "fun", "name": "Surprise", "text": "You asked for it" },
+      "rankup": { "do": "rise", "name": "Rank up", "text": "One step closer to King of Toronto" },
+      "ammo": { "do": "ammo", "toggle": 1, "name": "Unlimited ammo", "text": "No reloading. No questions", "off": "Ammo costs money again" },
       "haryana": {
     "do": "lives",
     "toggle": 1,
