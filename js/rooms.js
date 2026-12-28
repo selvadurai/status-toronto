@@ -16,7 +16,7 @@
   const SETS = {
     basement: {
       name: 'The basement', w: 11, d: 9.4, h: 2.35, light: [1.0, 0.86, 0.66],
-      spots: { door: [3.6, 2.5, PI], cousin: [2.2, 2.9, -2.7], bunty: [-1.9, 1.2, 0.9], gurnoor: [0.5, 0.6, 0.3], harpreet: [-4.3, 2.2, 1.7], chest: [1.35, -3.3, PI], bed: [3.2, -3.3, -HALF], exit: [3.6, 3.7], fridge: [-3.2, 3.6] },
+      spots: { door: [3.6, 2.5, PI], cousin: [2.2, 2.9, -2.7], bunty: [-1.9, 1.2, 0.9], gurnoor: [0.5, 0.6, 0.3], harpreet: [-4.3, 2.2, 1.7], chest: [1.35, -3.3, PI], bed: [3.2, -3.3, -HALF], exit: [3.6, 3.7], closet: [4.15, -0.55, HALF] },
       build(k, W) {
         shell(k, 11, 9.4, 2.35, 0xcdbb98, 0x8a7766, { ceil: 0xb9ab92, skirt: 0x8a6a4a }); // panelling, like every basement since 1974
         for (let x = -5.2; x < 5.4; x += 0.62) k.box(x, 0, -4.69, 0.03, 2.35, 0.03, 0xa9916a, { ol: 0 }); k.rbox(-1, 0.005, 1.3, 4.6, 0.025, 3.2, 0.5, 0x7a3a3f, { ol: 0.4 }); k.rbox(-1, 0.012, 1.3, 4, 0.025, 2.6, 0.4, 0xb9785a, { ol: 0 });
@@ -35,6 +35,8 @@
         // sofa, television, and Harpreet's office
         k.at(-4.7, 0, 2.4, HALF, (q) => { q.rbox(0, 0.08, 0, 2, 0.36, 0.85, 0.2, 0x8a6a3a); q.rbox(0, 0.4, -0.34, 2, 0.5, 0.26, 0.12, 0x9a7a46); for (const s of [-1, 1]) q.rbox(s * 0.95, 0.1, 0, 0.26, 0.56, 0.86, 0.12, 0x9a7a46); }); W.box(-4.75, 2.4, 0.95, 2.1, 0, 0.44); W.box(-5.1, 2.4, 0.3, 2.1, 0, 0.92);
         k.box(5.2, 0, 1.1, 0.5, 0.5, 1.6, 0x5a3f2c); k.box(5.25, 0.5, 1.1, 0.14, 0.72, 1.2, 0x26232c); k.box(5.17, 0.56, 1.1, 0.02, 0.6, 1.08, 0x5fa8d0, { glow: 0.8, ol: 0 }); W.box(5.2, 1.1, 0.55, 1.6, 0, 1.2); k.cyl(-1.3, 0, 1.5, 0.42, 0.36, 0.38, 0xa9764a); k.cyl(-1.45, 0.38, 1.5, 0.09, 0.08, 0.12, 0xf3f1ea, { ol: 0.6 }); k.box(-1.1, 0.38, 1.4, 0.3, 0.03, 0.22, 0x8d959b, { ol: 0.5 }); W.circ(-1.3, 1.5, 0.42, 0.38);
+        // one closet for five people
+        ST.closet(k, W, 5.17, -0.56, 1.46, -HALF, { h: 1.95, cloth: 0x2f7f4f, sign: 'YOUR SIDE:\n40 CENTIMETRES' });
         // one window, one lightbulb
         k.box(1.6, 1.62, -4.66, 1.1, 0.5, 0.08, 0xf7f2e4, { ol: 0.6 }); k.box(1.6, 1.67, -4.62, 1, 0.4, 0.05, 0x9fc4da, { glow: 0.35, ol: 0 }); k.box(1.6, 1.67, -4.6, 1, 0.24, 0.05, 0xf7fafc, { ol: 0 }); k.sign('PUNJAB 2019\nCALENDAR', -4, 1.5, -4.64, 0.6, 0.66, { bg: '#f0792b', fg: '#fff' }); k.sign('NO SMOKING\nNO COOKING\nNO BREATHING LOUDLY\n- LANDLORD', 5.48, 1.55, 3, 0.9, 0.7, { bg: '#fbf1d8', fg: '#b9242c', ry: -HALF });
         for (const [x, z] of [[-0.6, 1.5], [2.7, -3]]) { k.bar([x, 2.35, z], [x, 2.05, z], 0.012, 0x26232c, { ol: 0.3 }); k.ball(x, 1.99, z, 0.075, 0xffe2a0, { glow: 2.6, ol: 0.5 }); }

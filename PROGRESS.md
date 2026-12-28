@@ -2,6 +2,16 @@
 
 ## Added after Milestone 9, on request
 
+### A closet in every home
+- **Every place you can sleep in has a closet:** the basement (from the first day), Mortgage Drive, the condo, the safehouse, the motel, the loft and the penthouse. It stands open, with clothes, shoes and a sign. Before, the basement had none and you changed clothes at the fridge.
+- **Stand in front of it and open it:** you see the hero in front of a mirror. Tap any outfit to try it on, turn around, then **Wear this** or **Never mind**. Nothing changes until you press the button.
+- **What hangs in it:** everything you bought, won or borrowed, the same in every home. Two outfits are new and free from the first day: a white tee with jeans, and a cricket kit.
+- **On top:** jewellery, dark glasses and headphones you own can go on and off here. The game now remembers pieces you take off. Before, taking them off lost them.
+- **Fixed on the way:** the $240 gold chain was hidden inside the shirt. You can see it now, also over puffer jackets.
+- **Fixed on the way:** on a phone the screen could go dark brown when a wall was right behind you, for example each time you left the basement. The camera went into the wall. Before the fix, 82 of the first 196 views at doors were blocked. Now all 224 doors are clear, except that the hoop at the two basketball courts and the name sign at the two skate parks can still stand in the way until you take a step.
+- The closet does not open during a mission, because you cannot go home then.
+- Content is in `data/clothing.json`; the code is in `js/closet.js`.
+
 ### The army base: troops, a tank and a fighter jet
 - **CFB Northwood has a garrison.** Up to 34 soldiers with C7 rifles (18 or 26 on slower machines): the gate, four towers, a drill squad, patrols, and two people guarding a jet.
 - **Step inside and you have five stars.** Every soldier within 80 m comes for you. Only five shoot at the same time, so you have about ten seconds in the open.

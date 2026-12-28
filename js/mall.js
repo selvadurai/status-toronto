@@ -54,7 +54,7 @@
     clear() { for (const id of this.cast) this.G.people.dismiss(id); this.cast = []; this.here = null; if (this.wheels) { this.wheels.removeFromParent(); this.wheels = null; } }
     actor(id, look, x, z, yaw, o) { const a = this.G.people.actor(id, look, x, z, yaw, o); this.cast.push(id); return a; }
     /** what you wear on top of any outfit, for the look of you */
-    style(look) { const S = this.S; return ST.styled(look, this.trying || S.cut, S.ice); }
+    style(look) { const S = this.S; return ST.styled(look, this.trying || S.cut, this.tryIce || S.ice); }
     door(p) { const G = this.G, q = G.map.places.queencentre; if (G.player.car || G.missions.now || hop(q.door, p) > 3.4) return null; return { label: `Go in: ${q.name}`, run: () => this.enter('queencentre') }; }
 
     async enter(id) {
@@ -84,23 +84,21 @@
 
     // ---------------------------------------------------------------- one thing on top of every outfit
     /** a price list entry for jewellery and headphones */
-    ice(id) { const G = this.G, S = this.S, [name, about, price] = this.R.queencentre.ice[id], L = S.ice || [], on = L.includes(id); return { name, about, price, why: id === 'none' ? (L.length ? '' : 'You are already humble.') : on ? 'You are wearing it.' : '', run: () => { S.ice = id === 'none' ? [] : [...L.filter((k) => !(/chain/.test(k) && /chain/.test(id))), id]; G.dress(); G.dirty(); } }; }
+    ice(id) { const G = this.G, S = this.S, [name, about, price] = this.R.queencentre.ice[id], L = S.ice || [], on = L.includes(id), own = G.closet.jewels; return { name, about, price, why: id === 'none' ? (L.length ? '' : 'You are already humble.') : on ? 'You are wearing it.' : own.includes(id) ? 'It is in your closet at home.' : '', run: () => { S.jewels = id === 'none' ? own : [...own, id]; S.ice = id === 'none' ? [] : [...L.filter((k) => !(/chain/.test(k) && /chain/.test(id))), id]; G.dress(); G.dirty(); } }; }
     /** the chair. Look at every cut on your own head for free, then pay once, or walk out as you came in */
     barber() {
-      const G = this.G, S = this.S, B = this.here.M.barber, W = this.R.queencentre.barber, n = B.price, P = G.player, cam = G.cam, now = () => ({ hair: null, beard: 1, ...S.cut }), same = (a, b) => (a.hair || null) === (b.hair || null) && a.beard === b.beard; let want = now(), say = pick(B.says), paid = false, face = 0;
-      const o = G.rooms.spot('barber'), keep = [cam.position.clone(), cam.fov]; P.vel.set(0, 0, 0); P.pos.set(o.x + 0.2, 0, o.z + 0.4); P.yaw = P.head = 0; P.char.pose.speed = 0; P.char.pose.arms = 'swing'; P.root.position.copy(P.pos); G.ui.hud(false);
+      const G = this.G, S = this.S, B = this.here.M.barber, W = this.R.queencentre.barber, n = B.price, P = G.player, now = () => ({ hair: null, beard: 1, ...S.cut }), same = (a, b) => (a.hair || null) === (b.hair || null) && a.beard === b.beard; let want = now(), say = pick(B.says), paid = false, face = 0;
+      const o = G.rooms.spot('barber'), M = ST.mirror(G, 'barber', { y: 1.5, w: 0.95, h: 1.12, near: 1.9, far: 4.6 }); P.vel.set(0, 0, 0); P.pos.set(o.x + 0.2, 0, o.z + 0.4); P.yaw = P.head = 0; P.char.pose.speed = 0; P.char.pose.arms = 'swing'; P.root.position.copy(P.pos); G.ui.hud(false);
       const show = () => { this.trying = paid || same(want, now()) ? null : want; G.dress(); P.root.rotation.set(0, face, 0); P.char.update(0.4); };
-      /** the head goes in whatever part of the screen the menu left free */
-      const aim = () => { const e = document.querySelector('#panel .panel'); if (!e || G.ui.panelOn !== 'barber') return; const r = e.getBoundingClientRect(), X = innerWidth, Y = innerHeight, A = [[0, r.left, 0, Y], [r.right, X, 0, Y], [0, X, 0, r.top], [0, X, r.bottom, Y]].map(([a, b, c, d]) => ({ x: (a + b) / 2, y: (c + d) / 2, k: Math.min((b - a) / 0.95, (d - c) / 1.12) })).sort((a, b) => b.k - a.k)[0], t = Math.tan(PI / 9), D = Math.min(4.6, Math.max(1.9, Y / (Math.max(60, A.k) * 2 * t))), hh = D * t; cam.fov = 40; cam.updateProjectionMatrix(); cam.position.set(P.pos.x - (A.x / X - 0.5) * 2 * hh * cam.aspect, 1.5 + (A.y / Y - 0.5) * 2 * hh, P.pos.z + D); cam.rotation.set(0, 0, 0); };
-      const leave = () => { removeEventListener('resize', aim); this.trying = null; G.dress(); P.root.rotation.set(0, 0, 0); cam.position.copy(keep[0]); cam.fov = keep[1]; cam.updateProjectionMatrix(); G.rig.behind(true); G.ui.hud(true); G.setPaused(false); };
+      const leave = () => { M.end(); this.trying = null; G.dress(); P.root.rotation.set(0, 0, 0); G.rig.behind(true); G.ui.hud(true); G.setPaused(false); };
       const draw = () => {
         const c = now(), got = same(want, c), poor = S.cash < n, i = B.cuts.findIndex((q) => (q[1] || null) === (want.hair || null)), j = B.beard.findIndex((q) => q[1] === want.beard), name = `${B.cuts[Math.max(0, i)][0]}, ${B.beard[Math.max(0, j)][0].toLowerCase()}`, line = got ? W.same : poor ? W.poor.replace('%n', ST.money(n - S.cash)) : W.ready;
         const p = G.ui.panel(B.title, `<p class="lead">“${esc(say)}”</p>${paid ? '' : `<p>${esc(W.free)}</p>`}<div class="chips">${B.cuts.map(([t, k], q) => `<button data-cut="${q}" class="${(want.hair || null) === k ? 'on' : ''}"><span>${esc(t)}</span></button>`).join('')}</div><div class="chips">${B.beard.map(([t, k], q) => `<button data-beard="${q}" class="${want.beard === k ? 'on' : ''}"><span>${esc(t)}</span></button>`).join('')}</div><div class="cutsum"><b>${esc(name)}</b><span>${esc(paid && got ? '' : line)}</span></div><div class="acts duo"><button class="big" data-buy ${got ? (paid ? '' : 'disabled') : poor ? 'disabled' : ''}>${esc(paid && got ? W.ok : W.buy.replace('%n', ST.money(n)))}</button><button class="big alt" data-turn>${esc(W.turn)}</button>${paid && got ? '' : `<button class="big alt" data-no>${esc(got ? W.leave : W.no)}</button>`}</div><p class="purse">You have ${ST.money(S.cash)}</p>`, { thin: true, clear: true, id: 'barber', onClose: leave }); p.classList.add('side', 'chair');
         const pickOne = (o) => { want = { ...want, ...o }; paid = false; G.sound.play('ui'); show(); draw(); }; p.querySelectorAll('[data-cut]').forEach((b) => (b.onclick = () => pickOne({ hair: B.cuts[+b.dataset.cut][1] }))); p.querySelectorAll('[data-beard]').forEach((b) => (b.onclick = () => pickOne({ beard: B.beard[+b.dataset.beard][1] })));
         p.querySelector('[data-buy]').onclick = () => { if (paid && same(want, now())) { G.ui.close(); return; } if (S.cash < n || same(want, now())) return; G.pay(-n); S.cut = { ...want }; paid = true; G.sound.play('snap'); say = pick(B.done); show(); G.dirty(); draw(); };
-        p.querySelector('[data-turn]').onclick = () => { face = face + HALF; G.sound.play('ui'); show(); }; const x = p.querySelector('[data-no]'); if (x) x.onclick = () => G.ui.close(); aim();
+        p.querySelector('[data-turn]').onclick = () => { face = face + HALF; G.sound.play('ui'); show(); }; const x = p.querySelector('[data-no]'); if (x) x.onclick = () => G.ui.close(); M.aim();
       };
-      addEventListener('resize', aim); show(); draw();
+      show(); draw();
     }
     phones() {
       const G = this.G, S = this.S, X = G.stores, F = this.here.M.phones, B = G.data.stores.buy; let want = S.flags.phonecase || '';

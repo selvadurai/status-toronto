@@ -1,5 +1,20 @@
 {
-  "_about": "Outfits. look: the cast entry in people.json that shows it. warm: 0 to 1. price: what the shop wants for it; no price means you cannot buy it.",
+  "_about": "Outfits. look: the cast entry in people.json that shows it. warm: 0 to 1. price: what the shop wants for it; no price means you cannot buy it. own: 1 means it was in the suitcase, so it hangs in the closet from the first day. closet: what the closet at home says.",
+  "closet": {
+    "title": "Your closet",
+    "label": "Open the closet",
+    "tip": "There is a closet at home. Stand in front of it to change your clothes.",
+    "lead": ["Nothing to wear. Nineteen hangers.", "One of these shirts is Bunty's. Nobody has said anything.", "The mirror is honest. The light bulb is not."],
+    "top": "On top",
+    "shops": "Clothes you buy, win or borrow end up in here, in every home you have.",
+    "wear": "Wear this",
+    "same": "You are wearing this",
+    "turn": "Turn around",
+    "no": "Never mind",
+    "close": "Close",
+    "warm": "Warm enough for this winter.",
+    "cold": "You will shiver in this."
+  },
   "outfits": {
     "sherwani": {"name": "Gold-trim sherwani", "look": "pankaj_sherwani", "warm": 0.55, "price": 900, "about": "Forty buttons. You are nobody's groom. Dress like it anyway."},
     "kurta": {"name": "Festival kurta", "look": "pankaj_kurta", "warm": 0.3, "price": 130, "about": "Teal and gold. Aunties approve. Aunties never approve."},
@@ -13,7 +28,9 @@
     "robe": {"name": "Casino bathrobe", "look": "pankaj_robe", "warm": 0.3, "about": "LUCKY RAPIDS on the back. You can go anywhere in it."},
     "gown": {"name": "Graduation gown", "look": "pankaj_gown", "warm": 0.3, "about": "One size. Fifty names on the label. One of them is yours."},
     "swag": {"name": "Black tee, gold chain, gold watch", "look": "pankaj_swag", "warm": 0.1, "price": 900, "about": "The watch is a Rolux. The shoes are Air Fierce. Nobody has asked for a receipt."},
-    "student": { "name": "Sweater vest", "look": "pankaj", "warm": 0.1, "about": "Mom ironed it. It is minus twenty-two." },
+    "tee": { "name": "White tee and jeans", "look": "pankaj_tee", "warm": 0.1, "own": 1, "about": "It was in the suitcase, under the pickles. It smells like the pickles." },
+    "cricket": { "name": "Cricket kit", "look": "pankaj_cricket", "warm": 0.12, "own": 1, "about": "From the team back home. You batted eleventh. Of eleven." },
+    "student": { "name": "Sweater vest", "look": "pankaj", "warm": 0.1, "own": 1, "about": "Mom ironed it. It is minus twenty-two." },
     "summer": { "name": "Shorts and a loud shirt", "look": "pankaj_summer", "warm": 0.05, "price": 60, "about": "Mom mailed them. The pineapples were her idea." },
     "hoodie": { "name": "Blue hoodie", "look": "pankaj_hoodie", "warm": 0.35, "about": "One size fits most of the basement." },
     "rydr": { "name": "Hoodie and Rydr bag", "look": "pankaj_rydr", "warm": 0.35, "about": "The bag is warmer than you are." },

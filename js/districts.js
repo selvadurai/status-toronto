@@ -30,7 +30,7 @@
     solid(k, x, z, w, d, top = 99, base = -1, thin) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.box(p.x, p.z, w, d, k.yaw, top, base); if (thin) o.thin = true; }
     /** somewhere to wait for the police to lose interest: a dumpster, with the way out along dx, dz */
     hide(k, x, z, dx, dz) { if (!k.dry) return; const p = k.pt(x, 0, z), a = p.x, b = p.z, q = k.pt(x + dx, 0, z + dz); this.hides.push({ x: a, z: b, yaw: Math.atan2(q.x - a, q.z - b) }); }
-    post(k, x, z, r, top = 99, list) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.circ(p.x, p.z, r, top); o.thin = true; if (list) list.push(o); }
+    post(k, x, z, r, top = 99, list) { if (!k.dry) return; const p = k.pt(x, 0, z), o = this.w.circ(p.x, p.z, r, top); o.thin = r < 0.8; if (list) list.push(o); }
     take(x, z, w, d, ry = 0) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; this.occ.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); }
     free(x, z, w, d, ry = 0, pad = 1) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; const a = x - w / 2 - pad, b = x + w / 2 + pad, c = z - d / 2 - pad, e = z + d / 2 + pad; return !this.occ.some((o) => a < o[1] && b > o[0] && c < o[3] && e > o[2]); }
     offRoad(x, z, w, d, ry = 0, pad = 0.5) { if (Math.abs(Math.sin(ry)) > 0.7) [w, d] = [d, w]; for (let i = -1; i <= 1; i += 0.5) for (let j = -1; j <= 1; j += 0.5) if (this.map.onRoad(x + (i * w) / 2, z + (j * d) / 2, pad)) return false; return true; }
