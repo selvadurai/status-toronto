@@ -1,0 +1,44 @@
+{
+  "_about": "Words for saving, save codes and the text file. %s slot number, %g what is in the game, %d date, %f file name.",
+  "menu": "My save code",
+  "why": "Your game is kept in this browser only. If you clear the cache or the history, it is gone. A save code brings it back, on this device or another one.",
+  "state": { "never": "No save code kept yet", "old": "Your save code is %n behind", "ok": "Save code kept" },
+  "out": {
+    "title": "Save code for slot %s", "saved": "Saved in slot %s",
+    "lead": "This code is your whole game: money, missions, weapons, homes, cars, clothes, rank and everything else.",
+    "leadsaved": "Your game is saved in this browser. Now copy your save code too. If you ever clear your cache, the code is the only way back.",
+    "check": "You are in a mission. The code brings you back to its last checkpoint.",
+    "copy": "Copy the code", "file": "Save as a text file", "done": "Done",
+    "copied": "Copied. Now open a text file, a note or an email to yourself. Paste it there and save it.",
+    "nocopy": "Your browser did not allow that. Press and hold the code (or click it), choose Select all, then Copy.",
+    "filed": "Look in your Downloads for %f. No file there? Then use “Copy the code” and paste it into a text file yourself.",
+    "nofile": "No file was saved. Use “Copy the code” and paste it into a text file yourself."
+  },
+  "in": {
+    "title": "Load a save code", "lead": "Paste your save code in the box, or open the text file you saved.", "hold": "Paste your save code here",
+    "file": "Open my text file", "go": "Load this code", "found": "We found your game", "many": "There are %n games in there. Pick one.", "where": "Which slot should it go in?",
+    "here": "Put it here", "replace": "Replace", "sure": "Replace slot %s?", "gone": "The game that is in slot %s now will be gone. Its own save code still works, if you kept one.",
+    "back": "Your game is back", "backline": "It is in slot %s.", "play": "Play now", "more": "Load another code",
+    "err": {
+      "none": "There is no save code in there. It starts with STATUS and a number, and ends with END.",
+      "cut": "Part of the code is missing. Copy all of it, from STATUS to END.",
+      "bad": "A letter in the code has changed, so it cannot be opened. Copy it again from your text file.",
+      "new": "This code comes from a newer version of the game. Reload the page and try again.",
+      "file": "That file could not be read. Open it yourself, copy the code and paste it here."
+    }
+  },
+  "how": {
+    "title": "How to use save codes",
+    "keep": { "name": "Keep your game safe", "steps": ["Pause the game and press My save code.", "Press Copy the code. Then paste it into a text file, a note or an email to yourself, and save it. Or press Save as a text file and the game makes the file for you.", "Do it again after you play. An old code brings back the old game."] },
+    "back": { "name": "Get your game back", "steps": ["Open the game. On the title screen press Load a save code.", "Paste the code in the box. Or press Open my text file and pick your file.", "Check that it is your game, choose a slot and press Play now."] },
+    "note": "Each slot has its own code. Settings and photos on your phone are not in the code. Never change a letter in it."
+  },
+  "remind": { "mission": "Saved. Keep your save code too: pause, then “My save code”.", "sleep": "Good morning. Game saved. To keep it safe, pause and press “My save code”.", "quit": "Your game is saved in this browser. Copy your save code too, in case you clear your cache.", "quitcheck": "You will restart this mission from its last checkpoint. Copy your save code too, in case you clear your cache." },
+  "codes": "Looking for your save code? That has its own page.",
+  "file": {
+    "name": "status-save-slot-%s.txt",
+    "label": "STATUS save code, slot %s (%g):",
+    "head": ["STATUS: A Toronto Story", "Save code for slot %s", "%g", "Made on %d", "", "HOW TO GET YOUR GAME BACK", "1. Open the game. On the title screen press Load a save code.", "2. Press Open my text file and pick this file. Or copy the code below and paste it.", "3. Check that it is your game, choose a slot and press Play now.", "", "Do not change the code. It starts with STATUS and ends with END.", "", "----- SAVE CODE -----"],
+    "foot": ["----- END OF SAVE CODE -----"]
+  }
+}

@@ -2,6 +2,16 @@
 
 ## Added after Milestone 9, on request
 
+### Save codes
+- **Every slot has its own save code.** Pause and press **My save code**, or press **Save code** beside a slot under **Save and load**. The code is the whole game: money, missions, weapons, homes, cars, clothes, rank, phone, and the last checkpoint if you are in a mission.
+- **Two ways to keep it.** **Copy the code** to paste it yourself, or **Save as a text file**. The file holds the code, what is in the game, and how to get it back.
+- **The game tells you to do it.** After **Save here** and after saving at Northern Roast the code is on the screen at once. After a mission, after sleeping and before you quit there is a short reminder. Each slot shows if your code is kept, or how many missions it is behind.
+- **Getting it back.** The title screen has **Load a save code**. Paste the code or open the text file. The game shows what is in it before you choose a slot, and asks before it replaces a game. It also finds a code inside other text, with broken lines, or several codes in one text.
+- **A bad code says what is wrong:** nothing found, a part is missing, a letter changed, or a newer version. Codes from older versions still work.
+- The instructions are in the menu under **Save and load**. All words are in `data/saves.json`, the pages in `js/saves.js`, the code itself in `js/save.js`.
+- Not in the code: the settings, and the photos on the phone. They belong to the browser.
+- In the playable copy on claude.ai the text file goes through claude.ai, which may ask first. **Copy the code** works without it.
+
 ### Challenges, surprises and a rank
 - **Three daily challenges.** On the phone under **Hustle** (the crown), and as three small boxes on screen. They start after Mission 2: eat three times, deliver without a bump, get 5 stars three times. After that three new ones each morning in the game, picked from 36: win a mog-off, catch a bass, lose the police, honk ten times, and so on. Each one pays $150 to $600 and more as the story goes on. All three give a bonus and a tiffin box with something random in it. You can swap one a day.
 - **Nothing is lost if you stop playing.** The list waits until you finish it, on purpose. The first full set on a real day pays a double bonus.
