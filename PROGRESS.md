@@ -2,6 +2,23 @@
 
 ## Added after Milestone 9, on request
 
+### Shooting inside every building
+- **The glitch is fixed.** Your gun is now in your hand in every room, with the ammo count and the weapon wheel (before, it was invisible but still fired). Bullets stop at walls, floors and furniture.
+- **People inside react.** They shout, hide or run for the door. Guards and door staff fight back. Everybody can be hurt and searched, like on the street. Your family, Ree and Grey, and Coach Chisel and Dustin cannot be hurt: they duck and complain.
+- **Police:** after about five seconds somebody calls them. You get 2 stars, 3 if somebody died, 4 for five or more. They wait outside, and the stars do not cool down while you stay in the room. Leaving fast does not help if somebody died. Nobody calls the police in the trap house, the lab, the villa, the two haunted houses or your own homes.
+- **Shops:** a shot clerk leaves the till unguarded, and that counts as a robbery. The farm supply clerk can be shot too, but there is no money in that till. In other rooms nobody serves you until you have left and come back.
+- During missions the story still decides who can be hurt. The shooting range is unchanged.
+- **Also fixed:** the door of Falls After Dark in Niagara could freeze the game.
+- Words and numbers are in `data/ruckus.json`; the code is in `js/ruckus.js` and `js/fight.js`.
+
+### Low Angle: the looksmaxxing livestream
+- **Where:** Cheekbone Condos on King Street, Suite 690. Open once Mission 2 is done, as an extra story ("Low Angle") that begins with a Rydr delivery of fourteen boiled eggs from the 24/7 Mart.
+- **What happens:** Coach Chisel offers **$1,000** to film his livestream on King Street at night. You hold the phone: keep him in the frame, stay at the right distance, give him the angle he asks for, and press Clip when something goes wrong for him. He tries to "mog" a fire hydrant, his own phone, a living statue, a hot dog lady, a raccoon and a man called Gary. He loses to all of them. (The job adds a pigeon, a cardboard cutout and a bouncer.)
+- **Camera man job:** after that, go to his door from 8 pm. Three victims a night, picked at random. You are paid by the viewer, $80 to $400. In tests lazy filming made $210 and good filming $400.
+- **Code:** `lowangle` or `livestream` takes you there.
+- Left out on purpose: steroids, starving, and hitting your own face. The joke is on the influencer, never on how people look.
+- All words, victims and pay are in `data/stream.json`; the code is in `js/stream.js`.
+
 ### Uncle Bob's Trucking School
 - **Where:** Steeles Avenue in Brampton, beside the tracks, with its own yard, cones and a loading dock. It has a truck icon on the map and is open from the first day.
 - **Two ways to get a truck licence.** Give Uncle Bob **$100** and he prints it on the spot, no lessons. Or take **five lessons** for $60 each: cones, backing into a dock, forty litres of chai with no lid, Highway 401 at 60 to 82 km/h, and a road test with a wedding cake. If you fail, the lesson starts again and costs nothing. A passed lesson is free to repeat, for a better hubcap (rusty, silver, gold).

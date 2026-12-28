@@ -19,7 +19,7 @@
       const G = this.G, C = G.people.crowd, i = C.indexOf(p); if (i >= 0) C.splice(i, 1); p.room = G.indoors || null; p.born = G.time; this.list.push(p); if (p.cop) G.police.fallen(p);
       if (this.S && !this.S.flags.pockets) { this.S.flags.pockets = 1; G.ticks.push(((t) => (dt) => { t -= dt; if (t > 0) return false; if (G.playing) G.ui.toast(this.R.first, 7); return true; })(1.6)); }
     }
-    away(p) { const i = this.list.indexOf(p), A = this.G.people.actors; if (i >= 0) this.list.splice(i, 1); if (p.gone) return; if (p.actor && A[p.actor] === p) this.G.people.dismiss(p.actor); else this.G.people.remove(p); }
+    away(p) { const i = this.list.indexOf(p), A = this.G.people.actors; if (i >= 0) this.list.splice(i, 1); if (p.gone) return; if (p.actor && A[p.actor] === p) { if (this.G.indoors && p.room === this.G.indoors) this.G.ruckus.hide(p); else this.G.people.dismiss(p.actor); } else this.G.people.remove(p); }
     clear() { for (const p of this.list.slice()) this.away(p); }
     update(dt) {
       if (!this.list.length || (this.t -= dt) > 0) return; this.t = 0.5; const G = this.G, B = this.R.body, f = G.focus, here = G.indoors || null, M = !!G.missions.now, sees = (p) => G.sees(p.pos.x, p.pos.y + 0.4, p.pos.z);

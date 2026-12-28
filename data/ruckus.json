@@ -1,0 +1,21 @@
+{
+  "_about": "Shooting inside buildings. safe: looks that can never be hurt (family and friends), they duck and complain. tough: looks that fight back when shooting starts, gear: what they grab. quiet: rooms where nobody would ever call the police. stars: how much attention it gets once somebody has called (shots, anybody dead, five or more dead). wait: seconds until the call. run: chance that a person runs for the door instead of hiding. Rooms and people: js/ruckus.js.",
+  "safe": ["bunty", "gurnoor", "harpreet", "ree", "grey", "chisel", "dustin", "simran"],
+  "tough": "guard|door$|bailiff|^dino|^enzo|^parkguard",
+  "gear": "lathi",
+  "quiet": ["trap", "lab", "villa", "castletunnel", "ministryfear", "houserent"],
+  "stars": [2, 3, 4],
+  "works": "^(Go |Leave|Back |Board|Down |Up |Out|Great Hall|Library|Front Street|Climb|Look|Read|Search|Open|Try the big|Take |Shake|The way out|Weapons|What |Put |Pull|“)",
+  "wait": 5,
+  "run": 0.5,
+  "say": {
+    "called": "Somebody in here called the police. They will be outside.",
+    "quiet": ["Nobody in here calls the police. Nobody in here has ever called anybody.", "Not one person reached for a phone. It is that kind of place."],
+    "home": ["The ceiling is not included in the rent. It is now.", "That was the damage deposit.", "Upstairs, somebody knocks twice on the floor. Politely."],
+    "closed": "There is nobody left to serve you.",
+    "closedlabel": "Is anybody working here?",
+    "duck": ["NOT IN THE HOUSE!", "Are you MAD?", "Put that down!", "I will tell Mom!", "My ears!"],
+    "panic": ["GUN!", "I only came in to get warm!", "Get down!", "I have a refund to pick up!", "Is this part of the promotion?", "My shift ends in six minutes!", "I am not even on the lease!"],
+    "tough": ["Not on my shift!", "I get twenty-two dollars an hour for this!", "Drop it!"]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "_about": "Coach Chisel's livestream. The condo on King Street, the room in it, everything he says while you film, and what the chat thinks of it. acts: one thing that goes wrong. beats: c = Chisel says, o = the other one says, d = Dustin the intern says, x = somebody else says, pose, chat, poll (percent), ask (low, close, back, side), do (a trick in js/stream.js), clip (seconds you have to press the button), wait. jobs: the camera man job you can repeat.",
+  "since": "x_chisel",
+  "hours": [20, 27],
+  "tower": {"name": "THE CHEEKBONE", "sub": "Condos with angles", "board": "YOU ARE A 5.\nPAY ME.", "course": "COACH CHISEL\nTHE COURSE  $499\nModule 1: Standing", "lease": "NOW LEASING\n340 sq ft\nMirror included", "buzz": "690: DO NOT\nSMILE AT ME"},
+  "door": {
+    "early": "Buzz Suite 690", "label": "Work as camera man", "up": "Go up to Suite 690", "talk": "Talk to Dustin",
+    "nobody": ["A voice says: “Not now. I am holding my jaw.” You wait. It is still holding.", "“Did you bring eggs? No eggs? Then who are you?” Click.", "“This intercom adds ten pounds. Go away.”"],
+    "day": ["Dustin, on the intercom: “He sleeps until eight at night. On his back. If he rolls over I get fired.”", "Dustin, on the intercom: “Come after eight. He does not work in daylight. Daylight has shadows.”"],
+    "wanted": "Lose the police first. He only films people who are losing to him.",
+    "title": "Livestream camera man", "lead": "“You’re back. He asked for you. He said, ‘the one who did not cry.’” Three victims tonight. You are paid by the viewer: %a to %b. Best so far: %n people.", "first": "“You’re back. He asked for you. He said, ‘the one who did not cry.’” Three victims tonight. You are paid by the viewer: %a to %b.",
+    "go": "Film tonight’s stream", "room": "Go upstairs first", "no": "Not tonight"
+  },
+  "pay": {"low": 80, "high": 400, "per": 0.042},
+  "dustin": ["I’m an intern. It’s unpaid. He says I’m paid in light.", "I have a degree in lighting. He makes me hold the light. So, you know. It worked out.", "He eats fourteen eggs a day. I live in the room next to him. Please help me.", "His real name is Todd. You did not hear that from me."],
+  "ui": {
+    "live": "LIVE", "handle": "@CoachChisel", "watch": "watching", "battery": "3%", "clip": "CLIP IT!", "start": "Keep him in the picture. Walk next to him.", "aim": "He is over there", "lost": "NOBODY IN THE PICTURE", "clipped": "CLIPPED!", "wrong": "You clipped a lamp post.", "late": "Too slow. It is gone forever.", "phone": "Your phone is busy. It is watching him.",
+    "ask": {"low": "LOW ANGLE! Duck down (%k)", "close": "CLOSER! Step up to him", "back": "BACK UP! Give him room", "side": "OTHER SIDE! Walk around him"}, "duckpad": "the Duck button",
+    "fail": ["Zero viewers. Even his mother left", "You filmed a road for a while. The road did better"], "peak": "%n people watched", "stat": "people watched a jaw"
+  },
+  "praise": ["Good. You are not useless.", "YES. That’s the angle. That’s the one.", "Beautiful. I look nine feet tall."],
+  "whine": ["Too late! They saw me from the FRONT!", "My last camera man had ARMS!", "Great. Now I look like a person."],
+  "far": ["Camera man! I’m over HERE! I’m the handsome one!", "Where is my camera man?! I have been handsome for nobody!", "HELLO? This jaw does not film itself!"],
+  "near": ["TOO CLOSE! You can see the glue!", "Back off! That’s inside my nose!"],
+  "walk": [
+    ["c", "Watch the walk, chat. Chest out. I call it The Refrigerator."],
+    ["c", "I have not smiled since 2019. A smile is just a wrinkle with friends."],
+    ["c", "Ask me about my course. Four hundred ninety-nine dollars. Module one: Standing."],
+    ["c", "I do not drink water. I drink ICE. I chew it. It fights back."],
+    ["c", "Breathe through the ears, chat. Through the EARS."],
+    ["c", "People ask, ‘Coach, are you okay?’ That is called respect."],
+    ["c", "My jaw has its own bank account. It is also empty."],
+    ["c", "Look at them looking at me. Fear. Maybe pity. It’s the same face."],
+    ["pole", "Dustin! Light on my FACE! That’s a parking meter, Dustin!"],
+    ["slip", "Notice how I never look down. Kings do not look d—"]
+  ],
+  "names": ["jaw_dad", "eggs4dinner", "mog_inspector", "not_dustin", "DoreenOakville", "sigma_accountant", "gum_enjoyer", "tired_spoon", "raccoon_facts", "five_foot_eleven", "module_two_when", "cheek_to_cheek", "bus_driver_99"],
+  "mom": "todds_mom",
+  "chat": {
+    "idle": ["what is this", "first", "is he ok", "why is he breathing like that", "he looks like a tired spoon", "my dog left the room", "blink twice if you need help", "his neck is holding its breath", "I paid $499 for this man", "the course is 4 pages. 3 are photos of him", "why does he walk like his shoes are wet", "unsubscribed. then subscribed again", "camera man is carrying this", "give the camera man a raise", "is that gum or a tire", "new here. leaving soon. can’t leave", "he has been flexing for 9 minutes", "is this a cooking show"],
+    "mom": ["TODD put on a coat", "Todd your dinner is getting cold", "hi sweetie it’s mom", "Todd who is holding the phone. tell them thank you", "Todd stand up straight", "that is my son. I am so sorry"],
+    "off": ["great video of the road", "10/10 sidewalk", "WHERE IS HE", "camera man pls", "finally, a nice view", "honestly I like this part", "this lamp post is mogging", "did he fall in a hole"],
+    "near": ["too close", "I can smell the gum", "that is one pore", "I can see his thoughts. both of them"],
+    "far": ["is that him or a parking meter", "ZOOM", "he is four pixels", "even his jaw is small now"],
+    "clip": ["CLIPPED", "sending this to everyone I know", "this is art", "I am framing this", "new ringtone", "10 out of 10 no notes"],
+    "miss": ["HOW did you miss that", "camera man was blinking", "noooooo", "somebody tell me what happened"],
+    "low": ["LOW ANGLE LOW ANGLE", "I can see up his nose into tomorrow", "he looks like a building"]
+  },
+  "acts": {
+    "hydrant": {
+      "vs": "a fire hydrant", "beats": [
+        ["c", "Chat. First victim. Look at him. Short. Red. No neck."],
+        ["pose", "jaw", "stone"], ["chat", "sir that is a fire hydrant", "he has better posture than you", "hydrant is six foot in heels", "W hydrant"],
+        ["ask", "low"], ["c", "He won’t even look at me. He KNOWS."],
+        ["poll", ["Coach Chisel", 29], ["Fire hydrant", 71]],
+        ["c", "Seventy-one percent?! WHO is voting for the hydrant?!"],
+        ["pose", "fist", "yell"], ["c", "Say it to my FACE, little man!"],
+        ["do", "spray"], ["chat", "HE IS WASHING HIM", "free bath", "the hydrant said NO", "mom:TODD you will catch a cold"],
+        ["wait", 2.4], ["c", "It’s fine. That was a cold plunge. Very good for the cheeks."], ["d", "Coach, the hydrant has more followers now."]
+      ]
+    },
+    "phone": {
+      "vs": "a man on his phone", "look": "stphone", "arms": "phone", "beats": [
+        ["c", "A real human now. Watch him crumble next to me."],
+        ["pose", "jaw", "stone"], ["wait", 1.4], ["c", "Bro. Look at me."], ["o", "Mm."],
+        ["chat", "he does not see him", "invisible man", "bro is mogging a wifi signal"],
+        ["pose", "flex", "yell"], ["c", "BRO. LEFT CHEEK. THIS IS THE GOOD ONE."], ["o", "Yeah. No. Linda, we need milk."],
+        ["ask", "close"], ["pose", "flail", "yell"], ["c", "LOOK AT MY FAAAACE!"], ["o", "Two percent. The blue one."],
+        ["do", "dollar"], ["o", "Here you go, buddy. Stay warm tonight."], ["chat", "HE GAVE HIM A DOLLAR", "that is more than the course made", "take the dollar todd", "mom:say thank you Todd"],
+        ["wait", 1.6], ["c", "That is a SPONSOR. Chat, I have a sponsor!"]
+      ]
+    },
+    "statue": {
+      "vs": "a man who does not move", "look": "statueman", "arms": "salute", "beats": [
+        ["c", "Look at this one. Grey. Frozen. That’s what fear does."],
+        ["pose", "jaw", "stone"], ["chat", "sir that is a statue", "nobody tell him", "statue has a better course", "did it blink"],
+        ["ask", "side"], ["c", "Forty seconds. He cannot move. I broke him with my face."],
+        ["chat", "IT BLINKED", "it blinked it blinked", "RUN TODD"],
+        ["pose", "hipsy", "smug"], ["c", "I will lean in now. Quiet. This is the finishing move."],
+        ["do", "boo"], ["o", "BOO."], ["c", "MOMMYYYYYY!"], ["chat", "MOMMYYYYY", "new ringtone", "mom:I heard that from HERE"],
+        ["wait", 1.8], ["o", "Two dollars, please."], ["c", "I was not scared. I was stretching my scream."]
+      ]
+    },
+    "hotdog": {
+      "vs": "a hot dog lady", "look": "stlou", "arms": "press", "beats": [
+        ["c", "This hot dog lady has never seen real bone structure. Be gentle, chat."],
+        ["pose", "jaw", "stone"], ["o", "Onions?"], ["c", "I do not eat onions. I eat eggs. Look at my eyes. Hunter eyes."],
+        ["chat", "he wants a hot dog so bad", "just buy one", "hunter eyes: hungry"],
+        ["ask", "close"], ["o", "Strong ones today. From Leamington."],
+        ["do", "onions"], ["c", "I’m not c-crying. My eyes are doing PUSH-UPS."], ["chat", "HE IS CRYING AT A HOT DOG", "hunter eyes: hunted", "give him a hug Lou"],
+        ["wait", 1.2], ["o", "Oh, honey. Here. Extra mustard. No charge."], ["do", "bun"], ["ask", "back"], ["c", "STOP FILMING. Nobody films a man and his hot dog!"],
+        ["c", "It’s warm. It’s so warm. Tell NOBODY about the bun."]
+      ]
+    },
+    "pigeon": {
+      "vs": "nature", "beats": [
+        ["c", "Nature time. Animals can smell a strong jaw."], ["pose", "wide", "smug"],
+        ["do", "pigeon"], ["c", "Nobody move. It chose me."], ["chat", "9/10 pigeon", "4/10 branch", "the pigeon is mogging", "raccoon_facts:this is how it starts"],
+        ["ask", "low"], ["c", "We are one now. It feels my power. It feels my... why is it warm?"],
+        ["do", "egg"], ["d", "Coach. It laid an egg on you."], ["chat", "EGG", "HE HATCHED", "that is one more egg for dinner", "mom:do NOT eat that Todd"],
+        ["wait", 1.4], ["c", "...Protein."], ["wait", 0.8], ["pose", "flail", "shock"], ["c", "Dustin, get it off. Dustin. DUSTIN!"], ["do", "flyoff"]
+      ]
+    },
+    "cutout": {
+      "vs": "himself, in cardboard", "look": "stfan", "arms": "phone", "beats": [
+        ["c", "Now, the final boss. ME. In cardboard. Life size. Ninety dollars."],
+        ["pose", "jaw", "stone"], ["o", "Sorry, could you move? I want a photo with him."], ["c", "I AM him!"], ["o", "He’s nicer."],
+        ["poll", ["Chisel", 12], ["Cardboard", 88]], ["chat", "cardboard is a real one", "flat but fair", "the cardboard blinks less", "he is losing to HIMSELF"],
+        ["ask", "low"], ["pose", "flex", "yell"], ["c", "He has no DEPTH! Look at him from the side! He is NOTHING!"],
+        ["do", "tip"], ["chat", "HE GOT HIM", "one punch cardboard", "self own"], ["c", "HE HIT ME FIRST! You all saw it!"], ["wait", 1.2], ["o", "I’m going to give this one star."]
+      ]
+    },
+    "bouncer": {
+      "vs": "a rope on a sidewalk", "look": "stbounce", "arms": "cross", "beats": [
+        ["c", "Every door on King Street opens for this face. Watch."], ["o", "Name?"], ["c", "Chisel. COACH Chisel."], ["o", "You are not on the list."],
+        ["pose", "wide", "yell"], ["c", "It’s a SIDEWALK!"], ["o", "It is a VIP sidewalk."], ["chat", "THE SIDEWALK SAID NO", "how do you get on the list", "I am on the list"],
+        ["ask", "close"], ["pose", "jaw", "grit"], ["c", "Look at these cheekbones. LOOK at them!"], ["o", "Those are not on the list either."],
+        ["do", "doreen"], ["o", "Good evening, Doreen. Looking sharp."], ["x", "stdoreen", "Doreen", "Thank you, dear."], ["chat", "DOREEN", "queen", "DoreenOakville:that is me", "doreen mogs"],
+        ["wait", 1.6], ["c", "She is EIGHTY-NINE!"], ["o", "She is a ten."]
+      ]
+    },
+    "raccoon": {
+      "vs": "a question from the chat", "beats": [
+        ["c", "Question time! ‘Coach, is your hair real?’"], ["pose", "hipsy", "smug"], ["c", "One hundred percent real. Nobody has EVER touched thi—"],
+        ["do", "steal"], ["chat", "HE IS BALD", "BALD BALD BALD", "THE RACCOON HAS IT", "honestly he looks better", "mom:FINALLY Todd"],
+        ["c", "MY HAIR! THAT IS A SIX HUNDRED DOLLAR HAIR!"], ["c", "FILM THE RACCOON! NOT ME! THE RACCOON!"], ["do", "chase"],
+        ["d", "Coach, it got on the streetcar. It has a transfer."]
+      ]
+    },
+    "gary": {
+      "vs": "Gary, who drives the streetcar", "look": "stgary", "arms": "swing", "beats": [
+        ["o", "Sir. You are on my tracks."], ["c", "Perfect. One last mog. No hair. No fear. Look at this guy. Tired. Old shoes."], ["o", "I’ve been up since three forty in the morning."],
+        ["pose", "jaw", "stone"], ["chat", "who is that", "wait", "WAIT", "camera man go to the driver"],
+        ["do", "glow"], ["chat", "GARY", "GARY GARY GARY", "that jaw has a mortgage", "that is a man who owns a ladder", "mom:Who is THAT", "I would like to buy Gary’s course"],
+        ["poll", ["Coach Chisel", 1], ["Gary", 99]], ["wait", 1.6], ["c", "No. NO! I trained for this! JAW! ATTACK!"], ["ask", "low"],
+        ["do", "yawn"], ["o", "Sorry. Long shift."], ["c", "Don’t yawn! Yawning is contag— aaAAAAAH"],
+        ["do", "stuck"], ["c", "AH. AH AAH. AAAH AH!"], ["d", "Coach says his jaw is stuck."], ["chat", "HE UNLOCKED IT", "module two", "it is a garage door now", "gum_enjoyer:it was the gum"],
+        ["wait", 1], ["do", "shut"], ["o", "Happens to my brother. There you go."], ["do", "hair"], ["o", "The raccoon says sorry. It did something with it."],
+        ["chat", "THE RACCOON COOKED", "hair by raccoon", "mom:very nice Todd"], ["c", "...Thank you, Gary."], ["do", "bell"], ["o", "Get home safe, buddy."]
+      ]
+    }
+  },
+  "intro": [
+    [["c", "We are LIVE. Good evening, losers. I say that with love."], ["d", "Eleven people are watching, Coach."], ["c", "Eleven WARRIORS."]],
+    [["c", "We’re live! Tonight I walk down King Street and make people sad."], ["d", "Your mom is watching, Coach."], ["c", "Hi, mom. I mean, who is that. Block her."]],
+    [["c", "LIVE! Rule one. Never film my shoes. My shoes are resting."], ["d", "Light is on, Coach."], ["c", "That’s my EYE, Dustin."]]
+  ],
+  "outro": [
+    [["c", "Cut the stream. CUT IT."], ["d", "Coach, %n people are watching."], ["c", "...Smash that like button."]],
+    [["c", "That’s the show. Remember. If you feel bad, that’s the product."], ["d", "%n people, Coach. A record. For falling."]],
+    [["c", "Good night, chat. Sleep on your back. Dream of angles."], ["d", "%n people. Most of them asked about the camera man."]]
+  ],
+  "pool": ["hydrant", "phone", "statue", "hotdog", "pigeon", "cutout", "bouncer"],
+  "slots": [[584, 397.4], [597, 397.4], [622, 397.4], [636, 397.4], [650, 397.4]],
+  "run": [[655, 402.6], [660, 397], [664, 403.2], [668, 398], [672, 403], [667, 399.6], [675, 397.4], [679.5, 401.6]],
+  "tram": [690.8, 398.2],
+  "room": {
+    "title": "Suite 690", "out": "Leave",
+    "rules": "HOUSE RULES\n1. No smiling\n2. No soup\n3. Mirrors have\nright of way", "poster": "ARE YOU A 5?\nBECOME A 5.9\n$499", "chart": "MY JAW\nMonday: sharp\nTuesday: sharp\nWednesday: ate soup", "bed": "SLEEP ON\nYOUR BACK\nOR DON’T SLEEP", "cup": "5.9",
+    "talk": ["Do not say hello. Hello uses the wrong muscles.", "You smell like a bus. Respect. Buses have jaws.", "I would offer you a chair, but chairs ruin necks.", "Gary called. He says hi. I have not slept since."],
+    "look": [
+      {"at": [-3.7, -1.2], "r": 1.35, "label": "Look in the mirror", "say": ["Eleven mirrors in 340 square feet. You see eleven of you. They all look tired.", "You: a man with a job. The mirror: impressed."]},
+      {"at": [3.5, 2.3], "r": 1.3, "label": "Look at the ice bath", "say": ["Ice, water, and one rubber duck. The duck has a scarf. The duck knows.", "There is a towel. It says “TODD” on it, in stitching."]},
+      {"at": [-1.5, -3.1], "r": 1.2, "label": "Count the eggs", "say": ["Two hundred and six eggs. One of them is looking at you.", "The egg tower leans to the left. That is his good side."]},
+      {"at": [3.7, -0.6], "r": 1.2, "label": "Read the trophy", "say": ["“5.9. Best Jaw, Runner-up.” There were two people in the contest. The other one was a shovel."]}
+    ]
+  },
+  "jobs": [
+    {"id": "cam1", "odd": true, "stream": 1, "tag": "Camera man", "title": "Livestream: King Street", "sub": "Three victims. One jaw. You hold the phone", "reward": 400, "steps": [
+      {"do": "world", "from": 20, "to": 23.6, "hour": 21.3, "weather": "clear"},
+      {"do": "check", "player": [573, 400.4, 3.1416], "hour": 21.3, "weather": "clear"},
+      {"do": "stream", "pick": 3, "start": [571.5, 397.2]}
+    ]}
+  ],
+  "after": [["Coach Chisel", "I watched it back. I looked incredible until the first second."], ["Coach Chisel", "Same time tomorrow. Bring a lens cloth. And eggs."], ["Dustin (intern)", "He is in the ice bath. He is telling the duck he won."], ["Coach Chisel", "My mom says you have steady hands. BLOCK HER. But thank you."]]
+}

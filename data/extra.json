@@ -2,6 +2,28 @@
  "_about": "Four extra story missions beside the main thirty-three. Each stands on its own marker once `since` is done; `until` is the mission after which it can only be remembered, from the phone. Played by js/missions.js with a few verbs from js/extra.js.",
  "say": {"head": "Extra stories", "late": "It was before your cousin stopped calling. You can still remember it", "open": "An extra story is open: %n. It has its own yellow mark on the map."},
  "missions": [
+  {"id": "x_chisel", "extra": 1, "tag": "Extra story", "since": "m02", "title": "Low Angle", "sub": "Fourteen eggs. One jaw. Eleven viewers.", "reward": 1000, "respect": 5, "start": "mart247D.door", "ask": "A Rydr order for a condo on King Street: fourteen boiled eggs, ice, jaw gum. Pick it up at the 24/7 Mart on King Street", "call": ["Rydr", "Priority order! 14 boiled eggs, 1 ice, 1 jaw gum. Pick up: 24/7 Mart, King Street. Customer note: “Do not look me in the eyes. You will feel bad.”"], "steps": [
+   {"do": "world", "from": 19, "to": 23, "hour": 20.4, "weather": "clear"},
+   {"do": "check", "player": {"at": "mart247D.door", "off": [0, 0.4], "turn": 3.1416}, "hour": 20.4, "weather": "clear", "cast": [["eggclerk", "eggclerk", {"at": "mart247D.door", "off": [1.5, -0.1]}]]},
+   {"do": "talk", "lines": ["xc_clk_01", "xc_pan_02", "xc_clk_03", "xc_pan_04", "xc_clk_05"]},
+   {"do": "order", "food": "Fourteen boiled eggs, ice, jaw gum", "to": "Coach Chisel", "note": "Do not look me in the eyes. You will feel bad.", "cool": 0.2, "pay": 28},
+   {"do": "goto", "at": "cheekbone.door", "r": 3, "foot": true, "text": "Bring the eggs to The Cheekbone, the thin glass tower on King Street"},
+   {"do": "use", "at": "cheekbone.door", "r": 3, "label": "Buzz Suite 690", "text": "Buzz Suite 690", "foot": true, "sound": "buzz"},
+   {"do": "room", "id": "mogpad", "at": "door", "say": "Suite 690"},
+   {"do": "check", "room": "mogpad", "roomAt": "door", "hour": 20.8, "cast": [["chisel", "chisel", "chisel"], ["dustin", "dustin", "dustin"]], "soft": 1},
+   {"do": "talk", "lines": ["xc_dus_06"]},
+   {"do": "deliver", "stars": 3, "tip": 0, "quiet": true, "say": "Dustin counts them. Twice"},
+   {"do": "goto", "at": "room.pj", "r": 1.3, "text": "Go and see Coach Chisel. Do not smile"},
+   {"do": "talk", "lines": ["xc_chi_07", "xc_pan_08", "xc_chi_09", "xc_pan_10", "xc_chi_11", "xc_chi_12", "xc_pan_13", "xc_chi_14", "xc_dus_15"]},
+   {"do": "choice", "title": "$1,000 to hold a phone", "text": "He holds his jaw still while you think. It is shaking a little.", "flag": "x_chisel", "options": [{"label": "For $1,000 I will film anything", "set": "yes"}, {"label": "For $1,000 I will film anything and not laugh", "set": "calm"}]},
+   {"do": "talk", "lines": ["xc_chi_16"]},
+   {"do": "outside", "at": [573, 400.4, 3.1416], "hour": 21.5, "say": "King Street, half past nine"},
+   {"do": "check", "player": [573, 400.4, 3.1416], "hour": 21.5, "weather": "clear"},
+   {"do": "stream", "acts": ["hydrant", "phone", "statue", "hotdog", "raccoon", "gary"], "start": [571.5, 397.2]},
+   {"do": "cut", "title": "Later", "sub": "The phone is at 0%. So is he", "player": [572.4, 392.2, 3.1416], "cast": [["chisel", "chiselhive", 571.2, 390.6, 0.5], ["dustin", "dustin", 573.6, 390.7, -0.5]]},
+   {"do": "talk", "lines": ["xc_chi_17", "xc_pan_18", "xc_dus_19", "xc_pan_20", "xc_chi_21", "xc_chi_22"]}
+   ]
+  },
   {"id": "x_rake", "extra": 1, "tag": "Extra story", "since": "m12", "title": "Rake’s Chain", "sub": "Four pounds of gold. One very sad man.", "reward": 7500, "respect": 15, "tough": 0.35, "cool": 1.2, "hues": {"loan": 9429192}, "start": [-992, 732], "giver": "rakeguard", "stand": [-990.4, 733.4, -2.2], "arms": "cross", "ask": "Rake wants to see you at his gate in Oakville", "call": ["Rake’s people", "Rake would like to see you at Rake House, in Oakville. He is not okay. He is never okay, but today there is a reason."], "after": {"toasts": [[4.8, "Rake House is open to you now. Ring the bell in Oakville any time.", 7], [13, "The grey house at Jane and Finch has a new sign. And an oven. Go and look.", 7]], "texts": [["Rake", "I told everybody about you. By everybody I mean the ceiling."]]}, "steps": [
    {"do": "world", "from": 20, "to": 23, "hour": 21.4, "weather": "clear"},
    {"do": "check", "player": [-992, 732, 0.4], "hour": 21.4, "weather": "clear", "cast": [["rakeguard", "rakeguard", -990.4, 733.4, -2.2]]},
