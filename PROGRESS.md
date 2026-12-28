@@ -1,11 +1,46 @@
 # Progress
 
-## Milestone 9: Polish (in progress)
+## Milestone 9: Polish
 
-- **New look instead of the overcoat** (`data/clothing.json` "swag", `data/people.json` "pankaj_swag", `js/characters.js`): black T-shirt, chunky gold chain, big gold watch on the left wrist, thick white low-tops. The kada stays on the right wrist. The watch and shoes are made-up brands with no logos. Cousin sends it at the start of summer (after Mission 21), and Missions 32, 33 and the roof ending use it. It is also for sale from the first day, for $900: Threadbare & Sons in Queen Centre, the clothes store on Yonge Street, and two shops in Eastgate Centre. Typing `swag` in the game gives it for free. It skips the line at every club and opens the high-roller room. It is a T-shirt: he shivers in it in winter. Saves that had the coat now have this.
-- **Speed**: a third to two thirds fewer triangles in most places. Roads are cut into tiles, crowds are only drawn where the camera looks, far people are simpler. On Automatic, the game first softens the picture in small steps before it drops a graphics preset, and goes back up when it can (`js/pace.js`, numbers in `data/settings.json`).
-- **Fixed**: station signs came out blank after visiting most of the subway and train stations.
-- **Next**: accessibility, balance, bug hunt, full test.
+Status: finished, waiting for feedback.
+
+### New look
+- **Black tee, gold chain, gold watch, white low-tops** instead of the overcoat (`data/clothing.json` "swag", `data/people.json` "pankaj_swag", `js/characters.js`). The kada stays on the right wrist. The watch and shoes are made-up brands with no logos. Cousin sends it at the start of summer (after Mission 21), and Missions 32, 33 and the roof ending use it. It is also for sale from the first day, for $900: Threadbare & Sons in Queen Centre, the clothes store on Yonge Street, and two shops in Eastgate Centre. Typing `swag` in the game gives it for free. It skips the line at every club and opens the high-roller room. It is a T-shirt: he shivers in it in winter. Saves that had the coat now have this.
+
+### Speed
+- A third to two thirds fewer triangles in most places. Roads are cut into tiles, crowds are only drawn where the camera looks, far people are simpler.
+- On Automatic, the game first softens the picture in small steps before it drops a graphics preset, and goes back up when it can (`js/pace.js`, numbers in `data/settings.json`).
+
+### Comfort (Settings, new "Comfort" tab, `js/ease.js`)
+- **Gamepad and arrow keys work everywhere:** title screen, pause menu, settings, phone, map, shops, casino tables, puzzles, dancing, arcade, dates and fishing.
+- **Show sounds as words:** "Siren", "Gunshot" and so on, with an arrow that shows where it comes from.
+- **Bigger words and buttons** in three sizes, next to the subtitle sizes.
+- **Tap instead of hold** for running, aiming, gas and the weapon wheel.
+- **Left-handed buttons** on a phone.
+- Colour-blind safe markers and less shaking and flashing were there already.
+
+### Balance
+- **A part that beats you gets softer** with every failed try (less damage, more time), on Easy and Normal. **After three failed tries you may skip the part**, play it again on Easy, or keep trying. It is also in the pause menu after nine minutes on the same part, so no bug can lock you in. A puzzle can be skipped after 50 seconds. Your pay stays the same (`js/help.js`, words and numbers in `data/settings.json`, "stuck").
+- **Side jobs pay less than the missions of the same time:** early bonus missions, the first three street races, the last race and cocaine sales went down.
+
+### Fixed
+- **After BUSTED or WASTED in a mission, the black screen covered the Retry button.** The buttons worked if you clicked blind. This was wrong since Milestone 2.
+- Station signs came out blank after visiting most of the subway and train stations.
+- If a phone takes the graphics away while you are in another app, the game saves, says so, and carries on when they come back.
+- Sound comes back after a phone call. Older phones can draw round corners. The queue puzzle survives turning the phone.
+- The golf club sign no longer says "Closed until May" in summer.
+
+### Tested
+TESTLINES
+
+### Known limits
+- Tested only in Chromium, on a computer without a graphics card. Not in Safari or Firefox, not on a real phone, not with a real gamepad (a pretend one was used).
+- Nobody has listened to the sound. The levels were measured: nothing is too loud or distorted.
+- Difficulty is still a guess until people play. The skip button is the safety net.
+
+### Left out of the brief
+- Taking drugs yourself, addiction and the recovery story (section H). Alcohol works.
+- The LCB-No back room and safe, tire repair, weekly raids on the army base, and being recognised in a store you robbed twice.
 
 ## Added after Milestone 8, on request
 
@@ -89,7 +124,6 @@ They do not change the numbers of the 33 old ones. Each has its own yellow mark,
 - No real phone, no Safari and no real gamepad. The gamepad code for the jetpack, planes and parachutes is written but untested.
 - Tests have no sound, so nobody has listened to the new club music, drums and violin.
 - While the jetpack or a plane passes over a closed area you can look, but you cannot land there.
-- The golf club sign says "Closed until May", also in summer.
 
 ### Left out on purpose
 - Character voices, background noise and the fall season (your rules).
@@ -384,5 +418,5 @@ Save it as `voices/<line id>.mp3` and add the ID to the `clips` list in `data/cl
 - `js/game.js`: the main loop. `js/missions.js` runs the steps written in `data/missions.json`.
 - `reference/` is ignored by git on purpose: the repo is public and that game is private.
 
-## Next: Milestone 9
-Polish: balance, speed, accessibility and bug fixing. See section 10 of `docs/game-brief.md`.
+## Next
+All nine milestones are built. What comes next is up to the player: play it, and say what is too hard, too easy, too slow or not funny.
