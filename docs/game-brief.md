@@ -48,7 +48,7 @@ Reuse the engine from my own game, **The Adventures of Yhellio**. If this projec
 | Ree | Leader of the Northside Crew | Quiet, serious |
 | Sunny Dhillon | Realtor on every bus bench | Endless enthusiasm |
 
-**Pankaj's outfits by stage:** sweater vest and glasses (day one), hoodie and orange delivery bag (Act 1), black puffer and toque (Act 2), camel coat, chain and shades (Act 3).
+**Pankaj's outfits by stage:** sweater vest and glasses (day one), hoodie and orange delivery bag (Act 1), black puffer and toque (Act 2), black T-shirt, gold chain, gold watch and white low-top sneakers (Act 3).
 
 ## 3. Map
 
@@ -222,7 +222,7 @@ Same rigged body throughout, with swappable clothing parts. Players can re-wear 
 | Day one | Maroon sweater vest over a blue shirt, high khakis, thick glasses, trimmed beard, student ID on a lanyard reading "DAHIYA, PANKAJ", big backpack, suitcase with a maple leaf sticker | Mission 1 |
 | Act 1 | Blue hoodie, jeans, white sneakers, orange delivery bag, glasses | Mission 2 |
 | Act 2 | Black puffer, track pants, cap or toque, no glasses | Mission 7 |
-| Act 3 | Camel overcoat, gold chain, shades | Mission 32 |
+| Act 3 | Black T-shirt, chunky gold chain, big gold watch on the left wrist, fresh white low-top sneakers (made-up brands, no logos) | Mission 22, and on sale from the start |
 
 - The steel kada stays on his right wrist in every outfit.
 - He has no real winter jacket until he buys one, and shivers in Act 1 scenes.
@@ -449,7 +449,7 @@ Fair landlord: low rent, heat, thank-you texts and tips. Slumlord: 8 tenants, tr
 
 **Malls:** Queen Centre (Downtown), Flower City Centre (Brampton, wedding wear and gold), Plaza One (Mississauga, best food court), Eastgate Centre (Scarborough, streetwear), Yorkgate (North York, luxury). Barber, jeweller, phone shop, arcade with a retro version of this game, and security guards on two-wheelers.
 
-**Clubs:** Bhangra, hip-hop and drill, and Latin nights at both. EDM at Niagara only. The vest is refused, the hoodie is "not tonight," the puffer gets in, the coat skips the line. Respect comes from dancing well. Starting a fight means a ban for days.
+**Clubs:** Bhangra, hip-hop and drill, and Latin nights at both. EDM at Niagara only. The vest is refused, the hoodie is "not tonight," the puffer gets in, the gold chain skips the line. Respect comes from dancing well. Starting a fight means a ban for days.
 
 **Bottle service:** buy a booth at The Vault or Falls After Dark, 10 pm to 3 am. Talk to the host at the rope or book ahead by phone.
 
@@ -476,7 +476,7 @@ Fair landlord: low rent, heat, thank-you texts and tips. Slumlord: 8 tenants, tr
 | Dani | DJ at The Vault | Free VIP |
 | Maya | Mechanic, Mississauga | Free repairs |
 
-**Casino limits:** slots $10 to $500 (house edge 8%), blackjack $50 to $10,000 (1%), roulette $50 to $25,000 (2.7%), high-roller poker from $10,000 against Prince Raja and others. High-roller room needs the coat. Unpaid credit after 3 days brings a call from collections. Winning too much gets you asked to leave.
+**Casino limits:** slots $10 to $500 (house edge 8%), blackjack $50 to $10,000 (1%), roulette $50 to $25,000 (2.7%), high-roller poker from $10,000 against Prince Raja and others. High-roller room needs the gold chain (or a suit). Unpaid credit after 3 days brings a call from collections. Winning too much gets you asked to leave.
 
 **BetNorth:** winner, over/under and parlay, 5% edge. Teams: Toronto Talons (basketball), Toronto Maple Blades (hockey), Toronto Bluebirds (baseball), Toronto United (soccer). Rivals: Buffalo Herd, Montreal Moose, Montreal Saints, Ottawa Copper, Vancouver Waves. Results arrive by text, often mid-chase. Its ads are everywhere.
 

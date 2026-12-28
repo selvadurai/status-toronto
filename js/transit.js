@@ -17,7 +17,7 @@
   };
   ST.City.prototype.ttsstop = function (p, id) { const ry = ((p.yaw || 0) * PI) / 180; this.take(p.x, p.z, 9, 9); this.door(id, p.x, p.z, ry, 4.2, 6); this.padAt(p.x, p.z, ry, 9, 10, 0x8b8a90, 0.7); this.w.box(p.x, p.z, 4.4, 5.6, ry, 99); };
 
-  const signs = () => (signs.a = signs.a || new ST.Atlas(1024, 1024)), inkless = (f) => { const a = ST.atlas; ST.atlas = signs(); const k = new Kit(); try { f(k); return k.build(); } finally { ST.atlas = a; } };
+  const signs = () => (signs.a = signs.a || new ST.Atlas(1024, 2048)), inkless = (f) => { const a = ST.atlas; ST.atlas = signs(); const k = new Kit(); try { f(k); return k.build(); } finally { ST.atlas = a; } };
   const TEAL = Train.TEAL, CREAM = Train.CREAM, DARK = Train.DARK, S1 = { bg: '#1d8f7a', fg: '#fff8e6', edge: '#fff8e6' }, S2 = { bg: '#fbf1d8', fg: '#14594d' };
   const bench = (k, x, z, ry, y = 0) => k.at(x, y, z, ry, (q) => { q.box(0, 0.42, 0, 2.2, 0.08, 0.52, 0xa9764a); q.box(0, 0.62, -0.24, 2.2, 0.36, 0.07, 0xa9764a); for (const s of [-0.95, 0.95]) q.box(s, 0, 0, 0.09, 0.44, 0.46, 0x3b3a3d); });
   const machine = (k, x, z, ry, y = 0, c = TEAL) => k.at(x, y, z, ry, (q) => { q.rbox(0, 0, 0, 0.8, 1.8, 0.55, 0.08, c); q.box(0, 1.02, 0.28, 0.56, 0.42, 0.04, 0x17151b, { ol: 0.6 }); q.box(0, 1.06, 0.305, 0.48, 0.34, 0.01, 0x8fd8c4, { glow: 1, ol: 0 }); q.box(-0.12, 0.78, 0.28, 0.28, 0.06, 0.05, 0x17151b, { ol: 0.4 }); q.box(0.2, 0.7, 0.28, 0.12, 0.16, 0.05, 0xf3b429, { ol: 0.4 }); q.sign('TICKETS', 0, 1.62, 0.29, 0.66, 0.2, { bg: '#fff8e6', fg: '#14594d' }); });

@@ -250,7 +250,7 @@ Open **Codes** on the title screen or in the pause menu and type one. It starts 
 | `milestone4` | Mission 15, with Missions 1 to 14 done and $16,070 |
 | `milestone5` | Mission 22, in summer, with Missions 1 to 21 done and $66,070 |
 | `milestone6` | Mission 27, with Missions 1 to 26 done and $171,070 |
-| `milestone7` | After the story: all 33 missions done, $791,070, a coat and a gold helicopter |
+| `milestone7` | After the story: all 33 missions done, $791,070, a gold chain and a gold helicopter |
 | `milestone8` | The same, with the loft, the club, real papers, wings and $1,500,000. Three of the extra stories are still to play |
 | `milestone9` | Everything done, extra stories too, and $2,000,000 |
 

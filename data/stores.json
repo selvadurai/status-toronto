@@ -112,7 +112,7 @@
   "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
   "outfitters": {"says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
   "patties": {"says": "It is hot. I said it is hot. You did not listen. They never listen.", "sells": ["goods:beefpatty", "goods:jerkbox", "goods:sorrel"]},
-    "styleY": {"says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"]}
+    "styleY": {"says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:swag", "outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"]}
  },
  "inside": {
     "lucky8": {"clerk": "marketclerk", "goods": "sacks8", "sells": ["durian", "lychee", "tealeaf", "chips", "energy", "maple"], "rob": {"cash": [300, 700], "cams": 2, "fight": 0.3, "alarm": 0.2, "stars": 2}},

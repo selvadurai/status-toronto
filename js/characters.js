@@ -157,6 +157,27 @@
     return faceCache[key] || (faceCache[key] = ST.canvas(FW * (spec.crowd ? 0.4 : 1), FH * (spec.crowd ? 0.4 : 1), (g, w) => { g.scale(w / FW, w / FW); drawFace(g, { ...(EXPR[name] || EXPR.calm), ...f, cheek: spec.beard ? 0.4 : 0.62, deep: css(shade(spec.skin, 0.62)), lid: css(shade(spec.skin, 0.86)) }); }));
   };
 
+  /** chunky white basketball low-tops: a thick flat sole, a square toe, a padded collar. No logo on them: they are nobody's */
+  const lowtop = (put, F, fy, k) => {
+    const c = F.color, line = F.line || shade(c, 0.8), sole = F.sole || 0xfffaf0, W = 0.077 * k, L = 0.15 * k, z0 = 0.05;
+    const at = (a, w, l, y, z) => { const cs = Math.cos(a), sn = Math.sin(a), zz = soft(sn, 0.66) * l; return [soft(cs, 0.66) * w * (zz < 0 ? 1 - 0.14 * (zz / -l) : 1), fy + y, z + zz]; }; // a rounded-square slice, narrower at the heel
+    const row = (R, t) => { const i = Math.min(R.length - 2, Math.floor(t)), f = t - i; return R[i].map((v, n) => lerp(v, R[i + 1][n], f)); };
+    const stack = (R, col, o) => put(ST.surface((u, v) => at(u * 2 * PI, ...row(R, v * (R.length - 1))), 28, R.length - 1), col, o);
+    // the sole: thick and flat, with one line round it
+    stack([[0.001, 0.001, -0.055, z0], [W * 0.98, L * 0.98, -0.055, z0], [W * 1.03, L * 1.02, -0.047, z0], [W * 1.03, L * 1.02, -0.014, z0], [W * 0.98, L * 0.98, -0.009, z0], [0.001, 0.001, -0.009, z0]], sole, { ol: 0.8 });
+    stack([[W * 1.045, L * 1.03, -0.018, z0], [W * 1.045, L * 1.03, -0.0125, z0]], line, { ol: 0 }); stack([[W * 1.045, L * 1.03, -0.046, z0], [W * 1.045, L * 1.03, -0.0425, z0]], line, { ol: 0 });
+    // the upper: low at the toe, up to the ankle at the back
+    const U = [[W * 0.94, L * 0.94, -0.012, z0], [W * 0.955, L * 0.945, 0.006, z0], [W * 0.92, L * 0.9, 0.018, z0 - 0.002], [W * 0.84, L * 0.74, 0.032, z0 - 0.018], [W * 0.77, L * 0.55, 0.05, z0 - 0.04], [W * 0.7, L * 0.43, 0.072, z0 - 0.054], [W * 0.55, L * 0.32, 0.075, z0 - 0.054], [0.001, 0.001, 0.075, z0 - 0.054]]; stack(U, c, { ol: 0.9 });
+    const up = (y) => { let i = 0; while (i < 4 && U[i + 1][2] < y) i++; return i + clamp((y - U[i][2]) / (U[i + 1][2] - U[i][2]), 0, 1); }, on = (a, y, out = 0.0022) => { const q = row(U, up(y)); return at(a, q[0] + out, q[1] + out, y, q[3]); };
+    const seam = (f, a0, a1, w = 0.0022) => put(ST.surface((u, v) => { const a = lerp(a0, a1, u); return on(a, f((u * 2 - 1)) + (v - 0.5) * 2 * w); }, 22, 1), line, { ol: 0 });
+    seam((t) => 0.027 - 0.03 * t * t, PI * 0.14, PI * 0.86); seam((t) => 0.05 - 0.056 * Math.pow(Math.abs(t), 1.6), PI * 1.1, PI * 1.9); // toe and heel panels
+    put(G.ring(1, 0.17, 6, 18), c, { p: [0, fy + 0.073, z0 - 0.054], r: [PI / 2 - 0.12, 0, 0], s: [W * 0.68, L * 0.43, 0.07], ol: 0.5 }); // the padded collar
+    const top = (z) => { for (let i = 5; i > 1; i--) { const a = U[i][3] + U[i][1], b = U[i - 1][3] + U[i - 1][1]; if (z <= b) return lerp(U[i][2], U[i - 1][2], clamp((z - a) / (b - a), 0, 1)); } return U[1][2]; };
+    put(G.pill(0.027, 0.04, 4, 8), c, { p: [0, fy + top(z0 + 0.012) + 0.012, z0 + 0.012], r: [-0.75, 0, 0], s: [1, 1, 0.4], ol: 0.6 }); // the tongue
+    for (let i = 0; i < 5; i++) { const z = z0 + 0.022 + i * 0.0145; put(G.pill(0.0052, 0.046 - i * 0.003, 2, 6), line, { p: [0, fy + top(z) + 0.0035, z], r: [0, 0, PI / 2], ol: 0.35 }); } // the laces
+    if (F.tag) { const z = z0 + 0.0935; put(G.box(0.022, 0.006, 0.01), F.tag, { p: [0, fy + top(z) + 0.004, z], r: [0.45, 0, 0], ol: 0.4 }); } // the little metal tag on them
+  };
+
   // ---------- body builder ----------
   const BONES = ['root', 'pelvis', 'hips', 'spine', 'head', 'armL', 'foreL', 'armR', 'foreR', 'legL', 'shinL', 'legR', 'shinR'];
   const PARENT = { pelvis: 'root', hips: 'pelvis', spine: 'pelvis', head: 'spine', armL: 'spine', foreL: 'armL', armR: 'spine', foreR: 'armR', legL: 'hips', shinL: 'legL', legR: 'hips', shinR: 'legR' };
@@ -211,6 +232,11 @@
       const hand = X.gloves || S.skin;
       add('fore' + s, G.ball(kr * 1.22, 12, 9), hand, { p: [0, -S.armF - 0.02, 0], s: [0.86, 1.08, 1] });
       add('fore' + s, G.pill(kr * 0.4, kr * 0.6, 3, 7), hand, { p: [-sx * kr * 0.72, -S.armF - 0.005, kr * 0.72], r: [0.7, 0, sx * 0.6], ol: 0.8 });
+      if (s === 'L' && X.watch) { // a big one, on the outside of the wrist
+        const r = kr * (short ? 1.14 : 1.32), y = -S.armF + 0.012, x = r + 0.009, Z = [0, 0, -PI / 2]; add('foreL', G.cyl(r, r, 0.03, 18), X.watch, { p: [0, y, 0], ol: 0.6 }); for (const t of [-1, 1]) add('foreL', G.ring(r, 0.0055, 5, 18), shade(X.watch, 0.78), { p: [0, y + t * 0.009, 0], r: [PI / 2, 0, 0], ol: 0 });
+        add('foreL', G.cyl(0.036, 0.038, 0.022, 18), X.watch, { p: [x, y, 0], r: Z, ol: 0.7 }); add('foreL', G.ring(0.031, 0.006, 6, 18), shade(X.watch, 1.25), { p: [x + 0.011, y, 0], r: [0, PI / 2, 0], ol: 0 }); add('foreL', G.cyl(0.027, 0.027, 0.004, 16), X.dial || 0x17352a, { p: [x + 0.0125, y, 0], r: Z, ol: 0 });
+        add('foreL', G.box(0.003, 0.021, 0.005), 0xfffaf0, { p: [x + 0.0155, y + 0.009, 0], ol: 0 }); add('foreL', G.box(0.003, 0.005, 0.016), 0xfffaf0, { p: [x + 0.0155, y, 0.007], ol: 0 }); add('foreL', G.ball(0.0085, 8, 6), X.watch, { p: [x, y, 0.04], ol: 0.4 });
+      }
       if (s === 'R' && X.kada) add('foreR', G.ring(kr * (short ? 1.12 : 1.3), 0.0085, 6, 20), 0xe6ecf1, { p: [0, -S.armF + 0.006, 0], r: [PI / 2 + 0.12, 0, 0], ol: 0.5 });
     }
     // hips and legs
@@ -223,9 +249,10 @@
       add('shin' + s, G.ball(w * 0.8 * (dress ? 0.7 : wide), 12, 8), col, { ol: 0.15 });
       add('shin' + s, G.cyl(w * 0.8 * (dress ? 0.7 : wide), w * 0.72 * (dress ? 0.7 : wide), shin - 0.07, 14), col, { p: [0, -(shin - 0.07) / 2, 0] });
       const fy = -shin, k = S.foot || 1, F = S.feet;
-      if (F.sock) add('shin' + s, G.cyl(legR * 1.1, legR * 1.1, 0.08, 12), F.sock, { p: [0, fy + 0.085, 0], ol: 0.6 });
+      const sr = F.kind === 'court' ? Math.min(legR * 1.1, w * 0.66) : legR * 1.1; if (F.sock) add('shin' + s, G.cyl(sr, sr, 0.08, 12), F.sock, { p: [0, fy + 0.085, 0], ol: 0.6 });
       if (F.heel) add('shin' + s, G.cyl(0.016, 0.02, 0.075, 8), F.color, { p: [0, fy - 0.045, -0.052], ol: 0.6 });
       if (F.kind === 'boots') add('shin' + s, G.cyl(w * 0.8, w * 0.72, 0.2, 14), F.color, { p: [0, fy + 0.13, 0.004] });
+      if (F.kind === 'court') { lowtop((geo, col, o) => add('shin' + s, geo, col, o), F, fy, k); continue; }
       add('shin' + s, G.ball(1, 14, 10), F.color, { p: [0, fy + 0.018, 0.045], s: [0.069 * k, 0.064, 0.128 * k] });
       add('shin' + s, G.ball(1, 14, 8), F.sole || 0xfffaf0, { p: [0, fy - 0.026, 0.05], s: [0.075 * k, 0.029, 0.139 * k], ol: 0.7 });
     }
@@ -292,7 +319,12 @@
     if (X.apron) add('spine', ST.surface((u, v) => { const y = lerp(0.8, -0.42, v) * tH, a = (u * 2 - 1) * lerp(0.5, 1.15, Math.min(1, v * 1.8)), r = (y < 0 ? rHem * 1.08 : prof(y)) + 0.014; return [Math.sin(a) * r, y, Math.cos(a) * r * flat]; }, 12, 8), X.apron, { ol: 0.5 });
     if (X.badge) add('spine', G.box(0.075, 0.035, 0.012), X.badge, { p: [0.08, tH * 0.72, rChest * flat + 0.004], r: [0, 0.35, 0], ol: 0.3 });
     if (X.necklace) { add('spine', G.ring(rTop * 0.6, 0.009, 6, 24), X.necklace, { p: [0, tH - 0.05, 0.03], r: [PI / 2 + 0.62, 0, 0], ol: 0.4 }); add('spine', G.ball(0.017, 8, 6), X.necklace, { p: [0, tH - 0.115, rChest * flat * 0.86], ol: 0.4 }); }
-    if (X.chain === 2) { add('spine', G.ring(rTop * 0.92, 0.021, 6, 26), 0xf5c518, { p: [0, tH - 0.1, rChest * flat * 0.42], r: [PI / 2 + 0.72, 0, 0], ol: 0.7 }); add('spine', G.cyl(0.05, 0.05, 0.02, 14), 0xf5c518, { p: [0, tH * 0.6, rChest * flat + 0.03], r: [PI / 2, 0, 0], ol: 0.7 }); } else if (X.chain) add('spine', G.ring(rTop * 0.66, 0.014, 6, 24), 0xf5c518, { p: [0, tH - 0.055, 0.035], r: [PI / 2 + 0.6, 0, 0], ol: 0.6 });
+    if (X.chain === 3) { // links you can count from across the street
+      let yS = tH; while (yS > tH * 0.8 && prof(yS) < rTop * 0.66) yS -= 0.002; const rx = rTop * 0.66, off = 0.011, walk = [], drop = 0.165; // over the shoulders, then down the chest, always on the shirt
+      for (let i = 0; i <= 160; i++) { const a = (i / 160) * 2 * PI - PI, c = Math.cos(a), x = Math.sin(a) * rx; if (c > 0) { const y = yS - drop * Math.pow(c, 1.35), r = prof(y); walk.push(new V3(x * (1 + off / rx), y + off * (1 - c), (Math.sqrt(Math.max(0, r * r - x * x)) + off * c) * flat)); } else walk.push(new V3(x * (1 + off / rx), yS + off - c * 0.012, c * rx * flat)); }
+      const len = [0]; for (let i = 1; i <= 160; i++) len.push(len[i - 1] + walk[i].distanceTo(walk[i - 1])); const all = len[160], N = Math.round(all / 0.0305 / 2) * 2, path = (n) => { const q = (((n / N) % 1) + 1) % 1 * all; let k = 1; while (k < 160 && len[k] < q) k++; return walk[k - 1].clone().lerp(walk[k], (q - len[k - 1]) / Math.max(1e-6, len[k] - len[k - 1])); };
+      for (let i = 0; i < N; i++) { const p = path(i), d = path(i + 0.5).sub(path(i - 0.5)).normalize(), out = new V3(p.x * 0.6, p.z > 0.02 ? 0.1 : 0.8, p.z).normalize(), side = d.clone().cross(out).normalize(), m = new T.Matrix4().makeBasis(d, side, d.clone().cross(side)); m.multiply(new T.Matrix4().makeRotationX(i % 2 ? 0.5 : -0.5)).multiply(new T.Matrix4().makeScale(1.3, 1, 1)).setPosition(p); add('spine', G.ring(0.0135, 0.0068, 5, 9), i % 2 ? 0xf5c518 : 0xffd84d, { m, ol: 0.45 }); }
+    } else if (X.chain === 2) { add('spine', G.ring(rTop * 0.92, 0.021, 6, 26), 0xf5c518, { p: [0, tH - 0.1, rChest * flat * 0.42], r: [PI / 2 + 0.72, 0, 0], ol: 0.7 }); add('spine', G.cyl(0.05, 0.05, 0.02, 14), 0xf5c518, { p: [0, tH * 0.6, rChest * flat + 0.03], r: [PI / 2, 0, 0], ol: 0.7 }); } else if (X.chain) add('spine', G.ring(rTop * 0.66, 0.014, 6, 24), 0xf5c518, { p: [0, tH - 0.055, 0.035], r: [PI / 2 + 0.6, 0, 0], ol: 0.6 });
     if (X.plush) { // first prize: far too big. in front (hugged) or on the back (1)
       const c = X.plush[0], s = X.plush[1] ? -1 : 1, z = s * (rChest * flat + 0.21), x = s > 0 ? 0.13 : 0, y = tH * (s > 0 ? 0.34 : 0.5), pl = shade(c, 1.35), q = (geo, col, o) => add('spine', geo, col, o); q(G.ball(1, 14, 10), c, { p: [x, y, z], s: [0.25, 0.27, 0.2] }); q(G.ball(1, 12, 8), pl, { p: [x, y - 0.02, z + s * 0.08], s: [0.16, 0.19, 0.15], ol: 0.4 }); q(G.ball(1, 14, 10), c, { p: [x + (s > 0 ? 0.12 : 0), y + 0.36, z + 0.02], s: [0.21, 0.19, 0.19] });
       const hx = x + (s > 0 ? 0.12 : 0), hy = y + 0.36, hz = z + 0.02; for (const t of [-1, 1]) { q(G.ball(1, 8, 6), c, { p: [hx + t * 0.15, hy + 0.16, hz], s: [0.075, 0.085, 0.04], ol: 0.7 }); q(G.ball(0.026, 8, 6), 0x26262b, { p: [hx + t * 0.075, hy + 0.04, hz + s * 0.18], ol: 0 }); q(G.ball(1, 10, 8), c, { p: [x + t * 0.22, y + 0.08, z + s * 0.06], s: [0.08, 0.15, 0.08], r: [0, 0, t * 0.7], ol: 0.7 }); q(G.ball(1, 10, 8), c, { p: [x + t * 0.13, y - 0.27, z + s * 0.05], s: [0.09, 0.14, 0.1], ol: 0.7 }); } q(G.ball(1, 10, 8), pl, { p: [hx, hy - 0.05, hz + s * 0.17], s: [0.09, 0.07, 0.07], ol: 0.5 }); q(G.ball(0.03, 8, 6), 0x26262b, { p: [hx, hy - 0.02, hz + s * 0.24], ol: 0 });

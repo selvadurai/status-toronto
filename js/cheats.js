@@ -21,6 +21,7 @@
     ammo() {}
     lives(on) { if (on) this.G.player.health = 100; }
     cash() { this.G.pay(100000); }
+    swag() { this.G.wear('swag'); }
     /** every weapon there is, full. The best of each kind goes in your hands, the rest go home */
     arms() {
       const G = this.G, F = G.fight, S = this.S, best = {}; for (const id in F.items) { const d = F.items[id]; if (['fists', 'snowball', 'sold_sign', 'chappal'].includes(id) || !d.slot) continue; if (!F.own(id)) S.armoury.push(id); if (F.clip(id)) S.ammo[id] = d.slot === 'throwable' ? [d.clip, 0] : [d.clip, Math.max(d.reserve || 0, d.clip * 4)]; if (d.special === 'breaks_after_15_hits') S.ammo[id] = 15; const n = d.damage || 0; if (!best[d.slot] || n > best[d.slot][1]) best[d.slot] = [id, n]; }

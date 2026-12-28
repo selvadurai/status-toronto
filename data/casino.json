@@ -44,7 +44,7 @@
     }
   },
   "bar": { "title": "The Splash Bar", "says": ["Water is free. Everything else is on a list you cannot unsee.", "I hear everything. I repeat it for a tip."], "tip": "Tip the bartender $500 for gossip", "tipPrice": 500, "gossip": ["The count room is behind the cashier. Two locks, one camera, and Doug.", "The guards change at four in the morning. For six minutes nobody is anywhere.", "The vault has three doors. The third one sticks. Doug kicks it."], "again": "That was all of it. I also do weather." },
-  "host": { "no": "The high-roller room wants a proper coat. That is a jacket. We can see the jacket.", "ok": "Welcome, sir. We don't know what you do. Please don't tell us.", "coat": ["overcoat", "wedding", "sherwani", "gold", "suit"] },
+  "host": { "no": "The high-roller room wants to see some gold. That is a zipper. We can see the zipper.", "ok": "Welcome, sir. We don't know what you do. Please don't tell us.", "coat": ["swag", "wedding", "sherwani", "gold", "suit"] },
   "signs": ["YOU CAN'T WIN IF YOU LEAVE", "WINNER OF THE MONTH: THE CASINO", "TIME: DO NOT WORRY ABOUT IT", "THE HOUSE ALWAYS SAYS SORRY"],
   "room": {
     "dealers": [["roulette", "dealer1", -3.5, -4.35, 0], ["blackjack", "dealer2", 5, -4.2, 0], ["baccarat", "dealer3", 11.2, -4.2, 0], ["craps", "dealer4", -3.4, 1.55, 0], ["moneywheel", "dealer1b", 5.2, 1.4, 0], ["poker", "dealer3b", 12.4, 1.2, 0]],

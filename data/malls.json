@@ -44,7 +44,7 @@
    "sign": "THREADBARE & SONS",
    "label": "Threadbare & Sons",
    "says": "Everything is forty percent off a number we made up.",
-   "sells": ["outfit:summer", "outfit:varsity", "outfit:denim", "outfit:track", "outfit:trackblack", "outfit:bluepuffer", "outfit:puffer"],
+   "sells": ["outfit:swag", "outfit:summer", "outfit:varsity", "outfit:denim", "outfit:track", "outfit:trackblack", "outfit:bluepuffer", "outfit:puffer"],
    "who": "clerk2"
   },
   "barber": {
@@ -289,8 +289,8 @@
    "out": "Out. You are off every list."
   },
   "shops": [
-   {"sign": "SOLE CUSTODY", "bg": "#26262b", "fg": "#f0792b", "kind": "shoes", "label": "Sole Custody", "says": ["The good ones are in the back. The back is also in the back.", "They are not used. They are experienced.", "You cannot wear them. You can only own them."], "who": "shift2", "sells": ["outfit:drip", "outfit:track"], "floor": "#4a4f57", "wall": "#e6e9ea", "wood": "#26262b"},
-   {"sign": "HOODIE LIFE CRISIS", "bg": "#5a3f9c", "fg": "#8fffd8", "kind": "rack", "label": "Hoodie Life Crisis", "says": ["It is oversized. It is all oversized. You are undersized.", "This drop is limited to four thousand.", "Purple is a personality. Congratulations."], "who": "bro", "sells": ["outfit:drip", "outfit:hoodie", "outfit:trackblack", "outfit:bluepuffer"], "dolls": [["#5a2f86", "#26262b", "#8fffd8"], ["#3f6fa8", "#34435c"]], "poster": "LIMITED DROP\nUNLIMITED REGRET", "pbg": "#26262b", "pfg": "#8fffd8", "floor": "#3a3f49", "wall": "#cfc6ea"},
+   {"sign": "SOLE CUSTODY", "bg": "#26262b", "fg": "#f0792b", "kind": "shoes", "label": "Sole Custody", "says": ["The good ones are in the back. The back is also in the back.", "They are not used. They are experienced.", "You cannot wear them. You can only own them."], "who": "shift2", "sells": ["outfit:swag", "outfit:drip", "outfit:track"], "floor": "#4a4f57", "wall": "#e6e9ea", "wood": "#26262b"},
+   {"sign": "HOODIE LIFE CRISIS", "bg": "#5a3f9c", "fg": "#8fffd8", "kind": "rack", "label": "Hoodie Life Crisis", "says": ["It is oversized. It is all oversized. You are undersized.", "This drop is limited to four thousand.", "Purple is a personality. Congratulations."], "who": "bro", "sells": ["outfit:swag", "outfit:drip", "outfit:hoodie", "outfit:trackblack", "outfit:bluepuffer"], "dolls": [["#5a2f86", "#26262b", "#8fffd8"], ["#3f6fa8", "#34435c"]], "poster": "LIMITED DROP\nUNLIMITED REGRET", "pbg": "#26262b", "pfg": "#8fffd8", "floor": "#3a3f49", "wall": "#cfc6ea"},
    {"sign": "TALON SHOW", "bg": "#8f1f2c", "fg": "#f3b429", "kind": "rack", "label": "Talon Show", "says": ["This is the year. I say it every year. This is the YEAR.", "The jersey does not come with a win.", "Playoffs? Please leave."], "who": "customer3", "sells": ["outfit:jersey", "outfit:varsity", "weapon:hockey_stick"], "dolls": [["#8f1f2c", "#8f1f2c", "#f3b429"], ["#f3b429", "#8f1f2c"]], "poster": "THIS IS\nTHE YEAR", "pbg": "#8f1f2c", "pfg": "#f3b429"},
    {"sign": "CLIP CITY", "bg": "#24587c", "fg": "#ffffff", "kind": "chairs", "label": "Get a haircut", "says": ["Say less. I already started.", "Walk-ins wait two hours. Appointments wait three.", "I will fix what the last guy did. I am the last guy."], "who": "worker2", "do": "barber", "floor": "#c9c0b2", "wall": "#24304a"},
    {"sign": "ICED OUT & OVERDRAWN", "bg": "#17151b", "fg": "#8fd9ff", "kind": "glass", "label": "Iced Out & Overdrawn", "says": ["This one? Eleven carats. All of them orange.", "We finance. We also find you.", "The chain is heavy so you remember it."], "who": "shift2", "sells": ["ice:shades", "ice:chain", "ice:bigchain", "ice:bluestuds", "ice:none"], "cloth": "#2f7f8f", "floor": "#3a3f4a", "wall": "#24304a", "poster": "0% DOWN\n94% LATER"}
