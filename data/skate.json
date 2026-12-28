@@ -1,0 +1,64 @@
+{
+ "parks": {
+  "skateT": {
+   "name": "Bail Court", "sub": "CITY OF TORONTO  •  FALL AT YOUR OWN PACE", "L": 46, "W": 21, "floor": "#b9b7b0", "ramp": "#9fc3c9", "side": "#2f7f8f", "trim": "#f3b429", "paint": "#e0337a",
+   "pieces": [
+    {"t": "quarter", "foot": -17.6, "dir": -1, "b": [-9, 9], "h": 2.4, "r": 3, "end": 22.6},
+    {"t": "quarter", "foot": 18, "dir": 1, "b": [-9, 9], "h": 1.9, "r": 2.5, "end": 22.6},
+    {"t": "box", "a": [-6.4, -2.8, 0.4, 4], "b": [-3.4, 3.4], "bank": 1.3, "h": 1.05},
+    {"t": "spine", "at": 11, "b": [2.6, 9], "h": 1.5, "r": 2, "top": 0.3},
+    {"t": "kick", "a": [8, 10.4], "dir": 1, "b": [-8, -4.4], "h": 1}, {"t": "bank", "a": [13.2, 16], "dir": -1, "b": [-8, -4.4], "h": 1}
+   ],
+   "rails": [{"k": "rail", "p": [-9, 7.2, 0.5], "q": [1.5, 7.2, 0.5]}, {"k": "ledge", "p": [-9, -7, 0.45], "q": [0.5, -7, 0.45]}, {"k": "rail", "p": [-2.8, 0, 1.5], "q": [0.4, 0, 1.5]}],
+   "letters": [[-20, 3, 4.6], [-1.2, 1.7, 3], [-3.6, 7.2, 1.7], [11, 5.6, 3.7], [11.8, -6.2, 2.6], [20, -3, 4]],
+   "spots": [[-12, 0], [-12, 6], [7, 0], [15.5, -1], [-3, -5.2]],
+   "rides": [["board", "#e0337a", -13.5, 4.2, 0.5], ["board", "#2f9bd0", -11.6, -4.6, 2.1], ["scooter", "#f0792b", -12.6, 8.6, 1.2], ["board", "#4d9a55", 6.6, 5.4, 1.1], ["scooter", "#7a4ac0", 7.4, -2.6, 2.6], ["board", "#f3b429", 15.6, 1.6, 0.2], ["scooter", "#2f7f6f", 15.2, 8, 2.9], ["board", "#c9302c", -14.8, -7.6, 1.7]],
+   "npc": [["walk2", "board", -1.7], ["walk5", "scooter", 5.2]],
+   "watch": [["walk7", -6, 12.1, 3.14, "cross"], ["walk3", -4.9, 12.2, 2.9, "phone"], ["walk8", 7, 12, -2.9, "hipsy"]],
+   "board": [["Tony Shawarma", 90000], ["Knee Pad Nadia", 45000], ["Darren, 46", 18000], ["Two Ankles Tariq", 5000]]
+  },
+  "skateB": {
+   "name": "Deck Permit", "sub": "CITY OF BRAMPTON  •  APPLICATION PENDING SINCE 2011", "L": 46, "W": 21, "floor": "#c2beb4", "ramp": "#d8b888", "side": "#8f2c3a", "trim": "#f3b429", "paint": "#2f7f6f",
+   "pieces": [
+    {"t": "quarter", "foot": -17.4, "dir": -1, "b": [-9, 9], "h": 2.6, "r": 3.1, "end": 22.6},
+    {"t": "plat", "a": [11.5, 22.6], "b": [-9, 9], "h": 1.3},
+    {"t": "bank", "a": [7.4, 11.5], "dir": 1, "b": [3.2, 9], "h": 1.3}, {"t": "bank", "a": [7.4, 11.5], "dir": 1, "b": [-9, -3.2], "h": 1.3},
+    {"t": "stairs", "a": [9, 11.5], "dir": 1, "b": [-2.6, 2.6], "h": 1.3, "n": 6},
+    {"t": "quarter", "foot": 17.8, "dir": 1, "b": [-9, 9], "base": 1.3, "h": 1.7, "r": 2.3, "end": 22.6},
+    {"t": "cone", "at": [-6, -3], "r": [4.3, 1], "h": 1.15},
+    {"t": "kick", "a": [0.6, 2.8], "dir": 1, "b": [1.6, 4.6], "h": 0.85}
+   ],
+   "rails": [{"k": "rail", "p": [8.7, -2.9, 0.62], "q": [11.6, -2.9, 1.9]}, {"k": "ledge", "p": [8.7, 2.9, 0.5], "q": [11.6, 2.9, 1.78], "w": 0.45}, {"k": "rail", "p": [-10, 6, 0.5], "q": [-1.5, 6, 0.5]}, {"k": "ledge", "p": [-1, -7.6, 0.45], "q": [5.6, -7.6, 0.45]}],
+   "letters": [[-20, -2.6, 4.9], [-6, -3, 2.9], [-5.6, 6, 1.7], [5, 3.1, 2.5], [9.6, -2.9, 2.6], [19.6, 4, 5]],
+   "spots": [[-12.5, 1], [-12.5, 7], [4, 0], [14.6, 0], [2, -4.5]],
+   "rides": [["board", "#c9302c", -13.6, 5, 0.6], ["scooter", "#2f9bd0", -12, 8.6, 1.4], ["board", "#7a4ac0", -13.2, -7.4, 2.2], ["scooter", "#e0337a", 4.6, 7.6, 0.4], ["board", "#4d9a55", 5.4, -1.2, 1.9], ["board", "#f3b429", 14.4, -5, 2.7], ["scooter", "#4d9a55", 14.6, 6.2, 1.1]],
+   "npc": [["walk4", "board", 7.6], ["walk1", "scooter", -5.9]],
+   "watch": [["walk8", -5.4, 12.1, 3.14, "phone"], ["walk6", -4.3, 12.2, 2.9, "cross"], ["walk3", 8, 12, -2.9, "hipsy"]],
+   "board": [["Tony Shawarma", 75000], ["Harpreet, Back Foot First", 38000], ["The bylaw officer", 15000], ["A man on his lunch", 4000]]
+  }
+ },
+ "physics": {"g": 6.6, "ga": 9, "top": 8.8, "cruise": 5.4, "push": 5.5, "rub": 0.22, "drag": 0.012, "brake": 8, "turn": 2.7, "pop": 3.5, "lip": 1.7, "spin": 6.6, "sloppy": 0.62, "bail": 1.08},
+ "tricks": {
+  "board": {
+   "n": ["Kickflip", 120, 0.5, 0, 1, 0], "l": ["Heelflip", 130, 0.5, 0, -1, 0], "r": ["Pop shove-it", 110, 0.46, 0.5, 0, 0], "u": ["Impossible", 220, 0.62, 0, 0, 1], "d": ["360 flip", 300, 0.68, 1, 1, 0],
+   "grab": {"n": ["Indy", "grabR"], "l": ["Melon", "grabL"], "r": ["Mute", "grabR"], "u": ["Nosegrab", "grabL"], "d": ["Tailgrab", "grabR"]}, "grind": ["50-50", "Nosegrind", "5-0", "Boardslide"], "manual": "Manual"
+  },
+  "scooter": {
+   "n": ["Tailwhip", 140, 0.52, 1, 0, 0], "l": ["Barspin", 120, 0.44, 0, 1, 0], "r": ["Heelwhip", 160, 0.52, -1, 0, 0], "u": ["Front flip", 420, 0.95, 0, 0, 1], "d": ["Backflip", 380, 0.92, 0, 0, -1],
+   "grab": {"n": ["No-hander", "up"], "l": ["One-hander", "wide"], "r": ["Invert", "grabR"], "u": ["Superman", "grip"], "d": ["Tuck no-hander", "cross"]}, "grind": ["50-50", "Toothpick", "Feeble", "Boardslide"], "manual": "Manual"
+  }
+ },
+ "points": {"spin": [0, 80, 240, 520, 900, 1500, 2300, 3300, 4500], "air": 90, "grab": 260, "grind": 260, "manual": 170, "ollie": 30, "transfer": 350, "stale": 0.55, "chain": 1.05, "most": 20, "clean": 1.25},
+ "run": {"seconds": 120, "medals": [6000, 20000, 50000], "cash": [60, 150, 400], "respect": [2, 4, 10], "letters": 120},
+ "say": {
+  "board": "Grab the skateboard", "scooter": "Grab the scooter", "off": "Get off", "start": "2-minute run", "flip": "Flip", "grab": "Grab", "ollie": "Ollie", "combo": "Combo", "time": "%t", "park": "Boards stay at the park. So do most of the injuries.", "wanted": "Not with the police behind you.",
+  "teach": ["Push forward to roll. Hold {jump}, then let go to ollie.", "In the air: {left} and {right} spin, {hit} flips or whips it, hold {run} to grab.", "Ride up a ramp, go off the top, and land straight. Land on a rail to grind it.", "Hold back when you land for a manual. It keeps the combo alive."],
+  "teachT": ["Push the stick forward to roll. Hold [Ollie], then let go.", "In the air: stick left and right spins, [Flip] flips it, hold [Grab] to grab.", "Ride up a ramp, go off the top, and land straight. Land on a rail to grind it.", "Hold the stick back when you land for a manual. It keeps the combo alive."],
+  "teachP": ["Push the stick forward to roll. Hold A, then let go to ollie.", "In the air: the stick spins, RT flips the board, hold B to grab.", "Ride up a ramp, go off the top, and land straight. Land on a rail to grind it.", "Hold back when you land for a manual. It keeps the combo alive."],
+  "bail": ["The ground is still undefeated.", "Concrete: 1. You: a shape.", "Somebody filmed that. Everybody filmed that.", "Walk it off. In a minute. When walking is back.", "Your helmet has filed a complaint. You are not wearing one.", "OHIP covers this. Emotionally, no."],
+  "stairs": "Stairs. The part of the building that hits back.", "wall": "That was the side of the ramp. The other sides are better.", "sloppy": "Sloppy", "clean": "Clean!", "transfer": "Spine transfer", "switch": "Switch", "big": "Big air", "left": "Combo lost", "banked": "+%n",
+  "letters": "S-T-A-T-U-S! Every letter. +%p", "lettersfree": "S-T-A-T-U-S again. Now you are just showing off.", "nine": "NINE HUNDRED. Somewhere, a man in his fifties just stood up.",
+  "go": "GO", "over": "TIME", "result": "%n points", "best": "Best run: %n", "bestcombo": "Best combo: %n", "new": "New best run!", "medal": ["No medal", "Bronze", "Silver", "Gold"], "next": "%n more for %m.", "again": "Go again", "enough": "Keep riding", "you": "You", "lead": "Two minutes. Everything you land counts.", "cheer": ["OHHHH!", "Do that again, I blinked!", "No way. No WAY.", "My knees hurt just watching.", "That one was for the parents.", "Run it back!"],
+  "sign": ["NO LOITERING\n(loiter)", "HELMETS\nare free. Skulls are not", "THIS RAMP WAS\nAPPROVED BY A GUY", "KNEES: 2 PER VISIT"], "know": "New on your map: skate parks, downtown and in Brampton."
+ }
+}

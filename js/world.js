@@ -121,12 +121,14 @@
     }
     /** what you would stand on here: ground, road deck, or the top of something low. y: your feet now. */
     ground(x, z, y = 0) {
-      const isle = this.map.isle(x, z); let h = this.map.inLake(x, z) ? -3.2 : isle === null ? 0 : isle; const d = this.map.deck(x, z, y); if (d !== null && d > h) h = d; if (z < this.map.foot) { const q = this.map.peak.height(x, z); if (q !== null && q > h) h = q; }
+      const isle = this.map.isle(x, z); let h = this.map.inLake(x, z) ? -3.2 : isle === null ? 0 : isle; const d = this.map.deck(x, z, y); if (d !== null && d > h) h = d; if (z < this.map.foot) { const q = this.map.peak.height(x, z); if (q !== null && q > h) h = q; } h = this.yard(x, z, h);
       for (const o of this.near(x, z)) { if (o.off) continue; const t = o.top === 99 ? (o.r === undefined ? 13 : 8) : o.top; if (t > h && t <= y + 0.45 && World.inside(o, x, z, 0.12)) h = t; }
       return h;
     }
+    /** the ramps of a skate park */
+    yard(x, z, h) { const L = this.map.yards; if (L) for (const y of L) { const dx = x - y.x, dz = z - y.z; if (dx * dx + dz * dz < 700) { const q = y.height(x, z); if (q !== null && q > h) h = q; } } return h; }
     /** ground height for the camera: roads and land only */
-    floorAt(x, z, y) { if (z < this.map.foot) return this.map.peak.height(x, z) || 0; const d = this.map.deck(x, z, y); return Math.max(d === null ? -1.1 : d, this.map.inLake(x, z) ? -1.1 : Math.max(0, this.map.isle(x, z) || 0)); }
+    floorAt(x, z, y) { if (z < this.map.foot) return this.map.peak.height(x, z) || 0; const d = this.map.deck(x, z, y); return this.yard(x, z, Math.max(d === null ? -1.1 : d, this.map.inLake(x, z) ? -1.1 : Math.max(0, this.map.isle(x, z) || 0))); }
     /** lowest thing over your head */
     ceiling(x, z, y, r = 0.25) { let h = 99; for (const o of this.near(x, z)) if (!o.off && o.base > y + 0.3 && o.base < h && World.inside(o, x, z, r)) h = o.base; return h; }
     /** push a circle out of anything solid. Returns the last collider touched, or null. */
