@@ -28,6 +28,8 @@ Status: finished, waiting for feedback.
 - Station signs came out blank after visiting most of the subway and train stations.
 - If a phone takes the graphics away while you are in another app, the game saves, says so, and carries on when they come back.
 - Sound comes back after a phone call. Older phones can draw round corners. The queue puzzle survives turning the phone.
+- The codes `plazaone`, `yorkgate`, `eastgate` and `arena` never got to their place from a new game, and filled all three save slots. They work now.
+- Small games name gamepad buttons (A, B, LB) when you play with a gamepad, not keys.
 - The golf club sign no longer says "Closed until May" in summer.
 
 ### Tested
