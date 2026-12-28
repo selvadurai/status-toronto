@@ -166,7 +166,7 @@
     // ---------------------------------------------------------------- every frame
     tick(dt) {
       const G = this.G, r = this.run, R = this.R, P = G.player, U = R.ui; if (!r || r.over) return; if (G.busy || G.paused) return; r.t += dt; P.root.visible = false; for (const f of r.fx.slice()) if (f(dt)) { const i = r.fx.indexOf(f); if (i >= 0) r.fx.splice(i, 1); if (this.run !== r) return; }
-      const q = (r.q_ = this.look()); r.good = q >= 2 ? (r.good || 0) + dt : 0; r.out = q ? Math.max(0, r.out - dt * 2.2) : r.out + dt; r.V = q >= 2 ? r.V + (r.V * (q > 2 ? 0.034 : 0.021) + (q > 2 ? 9 : 5)) * dt : q === 1 ? r.V : Math.max(0, r.V - (r.V * 0.075 + 3) * dt); r.peak = Math.max(r.peak, r.V); if (r.out > r.hard || r.V < 1) { r.dead = r.over = true; return; }
+      const q = (r.q_ = this.look()); r.good = q >= 2 ? (r.good || 0) + dt : 0; r.out = q ? Math.max(0, r.out - dt * 2.2) : r.out + dt; r.V = q >= 2 ? this.more(r.V, (q > 2 ? 0.034 : 0.021) * dt, (q > 2 ? 9 : 5) * dt) : q === 1 ? r.V : Math.max(0, r.V - (r.V * 0.075 + 3) * dt); r.peak = Math.max(r.peak, r.V); if (r.out > r.hard || r.V < 1) { r.dead = r.over = true; return; }
       if (r.d_ < 1.15 && !G.sound.limit('st_near', 8000)) { this.say('c', pick(R.near), 1.8); this.crowd(R.chat.near, 2); } if (r.d_ > 8 && !r.main && !G.sound.limit('st_far', 9000)) this.crowd(R.chat.far, 2);
       this.direct(dt); this.demand(dt, q); if (r.clipT > 0 && (r.clipT -= dt) <= 0) { r.clipT = 0; this.crowd(R.chat.miss, 2, true); this.hint(U.late, 2.4); } this.paint(dt, q);
       // they look at each other, but they know where the phone is
@@ -199,13 +199,13 @@
     want(k) { const r = this.run, U = this.R.ui, P = r.c.pos, me = this.G.player.pos; if (k === 'low' && this.G.player.stance) return; r.ask = { k, t: 9, ok: 0, side: Math.sign(me.z - P.z) || 1 }; const key = this.G.touch ? U.duckpad : this.G.controls.name('duck'); this.e.ask.textContent = put(U.ask[k], { k: key }); this.e.ask.hidden = false; this.G.sound.play('beep'); }
     demand(dt, q) {
       const r = this.run, A = r.ask, G = this.G, R = this.R; if (!A) return; A.t -= dt; const P = G.player, c = r.c.pos, d = hop(P.pos, c), ok = q >= 2 && (A.k === 'low' ? P.stance >= 1 : A.k === 'close' ? d < 2.5 : A.k === 'back' ? d > 4.3 : (Math.sign(P.pos.z - c.z) || 1) !== A.side && Math.abs(P.pos.z - c.z) > 0.7); A.ok = ok ? A.ok + dt : Math.max(0, A.ok - dt); this.e.ask.classList.toggle('ok', ok);
-      if (A.ok > 0.9) { r.V = r.V * 1.16 + 25; r.asks = (r.asks || 0) + 1; r.q.unshift(['c', pick(R.praise)]); this.crowd(A.k === 'low' ? R.chat.low : R.chat.clip, 1, true); this.G.sound.play('ding'); this.hearts(5); } else if (A.t <= 0) { r.V *= 0.92; r.q.unshift(['c', pick(R.whine)]); } else return; r.ask = null; this.e.ask.hidden = true; if (A.k === 'low') r.fx.push(this.later(1.6, () => P.stance && P.rise()));
+      if (A.ok > 0.9) { r.V = this.more(r.V, 0.16, 25); r.asks = (r.asks || 0) + 1; r.q.unshift(['c', pick(R.praise)]); this.crowd(A.k === 'low' ? R.chat.low : R.chat.clip, 1, true); this.G.sound.play('ding'); this.hearts(5); } else if (A.t <= 0) { r.V *= 0.92; r.q.unshift(['c', pick(R.whine)]); } else return; r.ask = null; this.e.ask.hidden = true; if (A.k === 'low') r.fx.push(this.later(1.6, () => P.stance && P.rise()));
     }
     // ---------------------------------------------------------------- the button
     clipOn(sec) { const r = this.run; r.clipT = sec; r.chances++; }
     act() { const r = this.run; return r && r.clipT > 0 && !r.over ? { label: this.R.ui.clip, run: () => this.clip() } : null; }
     clip() {
-      const G = this.G, r = this.run, R = this.R; if (!r || !(r.clipT > 0)) return; r.clipT = 0; if (!r.q_) { r.V = r.V * 1.03; G.sound.play('no'); this.hint(R.ui.wrong, 3); this.crowd(R.chat.off, 2, true); return; } r.clips++; r.V = r.V * (r.job ? 1.42 : 1.5) + 90; G.snap && G.snap(true); this.flash(); this.crowd(R.chat.clip, 3, true); this.hearts(12); this.hint(R.ui.clipped, 1.6); G.sound.play('clap'); this.rec.clips++;
+      const G = this.G, r = this.run, R = this.R; if (!r || !(r.clipT > 0)) return; r.clipT = 0; if (!r.q_) { r.V = r.V * 1.03; G.sound.play('no'); this.hint(R.ui.wrong, 3); this.crowd(R.chat.off, 2, true); return; } r.clips++; r.V = this.more(r.V, r.job ? 0.42 : 0.5, 90); G.snap && G.snap(true); this.flash(); this.crowd(R.chat.clip, 3, true); this.hearts(12); this.hint(R.ui.clipped, 1.6); G.sound.play('clap'); this.rec.clips++;
     }
     phone() { if (!this.G.sound.limit('st_phone', 1500)) { this.G.sound.play('no'); this.hint(this.R.ui.phone, 2.6); } }
     wow() { const G = this.G, L = G.people.list.filter((p) => !p.actor && hop(p.pos, G.player.pos) < 14).slice(0, 3); for (const p of L) { p.char.pose.arms = 'cheer'; p.char.setFace('happy'); } }
@@ -230,6 +230,8 @@
     }
 
     // ---------------------------------------------------------------- the door, when nobody is filming
+    /** the crowd grows by itself, but there are only so many people awake */
+    more(V, k, n) { return V + (V * k + n) * Math.max(0, 1 - V / this.R.pay.most); }
     get pay() { const r = this.last, R = this.R.pay; return r ? Math.round(clamp(R.low + r.peak * R.per, R.low, R.high) / 5) * 5 : R.low; }
     passed(run) { const G = this.G, R = this.R, r = this.last, q = this.rec; if (!r) return; q.best = Math.max(q.best, Math.round(r.peak)); q.n++; setTimeout(() => G.playing && G.ui.toast(put(R.ui.peak, { n: num(r.peak) }), 6), 1500); if (run && run.def.id === R.since && !run.replay) R.after.forEach(([w, t], i) => setTimeout(() => G.playing && !G.missions.now && G.phone.text(w, t, i > 1), 6000 + i * 9000)); G.dirty(); }
     door(p) {
