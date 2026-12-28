@@ -2,7 +2,7 @@
   "_about": "How the police think. crimes: heat = how much trouble it adds (one point is about one star), least = at least this many stars once reported, loud = everyone nearby phones, seen = only counts if somebody sees it. care: the odds that a witness bothers. cool: seconds out of sight before they give up, by stars. cars and foot: how many come, by stars. view: how far an officer sees, in metres.",
   "crimes": {
     "dent": { "heat": 0.2 }, "prank": { "heat": 0.06 }, "fight": { "heat": 0.32 }, "crew": { "heat": 0.1 }, "steal": { "heat": 0.75, "least": 1 }, "jack": { "heat": 1, "least": 1 }, "hitrun": { "heat": 0.55, "least": 1 }, "cop": { "heat": 0.7, "least": 2, "sure": true },
-    "gun": { "heat": 0.6, "least": 1, "look": true }, "noise": { "heat": 0, "look": true }, "spotted": { "heat": 0.9, "least": 1 }, "shoot": { "heat": 0.7, "least": 2, "loud": true }, "boom": { "heat": 1.2, "least": 3, "loud": true, "sure": true }, "rob": { "heat": 1, "least": 2, "sure": true }, "fake": { "heat": 1, "least": 2, "sure": true }, "run": { "heat": 0.8, "least": 1, "sure": true }
+    "gun": { "heat": 0.6, "least": 1, "look": true }, "noise": { "heat": 0, "look": true }, "spotted": { "heat": 0.9, "least": 1 }, "shoot": { "heat": 0.7, "least": 2, "loud": true }, "boom": { "heat": 1.2, "least": 3, "loud": true, "sure": true }, "rob": { "heat": 1, "least": 2, "sure": true }, "fake": { "heat": 1, "least": 2, "sure": true }, "run": { "heat": 0.8, "least": 1, "sure": true }, "drunk": { "heat": 0.6, "least": 1, "sure": true }
   },
   "shots": {
     "_about": "A gunshot that hits nobody and that no officer sees. hear: metres. ask: how many people think about phoning. care: the odds for each of them, by district (road = between districts). areas: exceptions, as world x from, to and z from, to, with hours. calls within seconds: when it stops being a visit and becomes a chase. stay: seconds they look around. near: how close to the place you can be seen, in metres.",
@@ -31,7 +31,8 @@
    "half": "Buffalo hospital bill: −%p. Simran phoned them and got you half off. You still have your weapons. %h hours lost."
   }
  },
-  "stops": { "over": 32, "fine": 120, "none": 200, "fakeCaught": 0.3, "wait": 13 },
+  "stops": { "over": 32, "fine": 120, "none": 200, "fakeCaught": 0.3, "wait": 13, "weaving": "Police. You are using three lanes and a bit of sidewalk. Pull over and stop.",
+    "tank": { "fine": 1000, "hours": 6, "title": "The drunk tank", "says": ["Six hours on a steel bench. A man named Doug sang the whole time. He knows one song.", "The officer gave you a blanket and a leaflet. The leaflet was warmer.", "You told the wall you loved it. The wall has heard that before."], "done": "Impaired driving: %s. The car is where you left it, more or less. The taxi was $35." } },
   "busted": ["Six hours of fluorescent light.", "They kept your weapons. And your dignity.", "The bench was bolted to the floor. So were you, nearly.", "You met a guy named Doug. You do not want to talk about Doug."],
   "wasted": ["Eight hours in Emergency. Six were the waiting room.", "The doctor said rest. Then he asked if you could park his car.", "They sewed you up and gave you your weapons back in a clear plastic bag.", "Your health card was from another country. So was the doctor."],
   "lake": "The lake. In Canada. On purpose, apparently."
