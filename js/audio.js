@@ -104,6 +104,9 @@
         case 'boom': H(1.1, { f: 420, to: 70, q: 0.4, vol: 0.95 }); T(90, 0.7, { to: 26, vol: 0.7 }); H(0.12, { f: 2400, vol: 0.4 }); break;
         case 'reload': H(0.04, { f: 1900, vol: 0.24 }); T(700, 0.04, { vol: 0.06, type: 'square' }); H(0.04, { f: 1500, vol: 0.24, delay: 0.5 }); H(0.05, { f: 2300, vol: 0.28, delay: 0.95 }); break;
         case 'ratchet': T(1250, 0.018, { type: 'square', vol: 0.035 }); T(980, 0.018, { type: 'square', vol: 0.03, delay: 0.05 }); break;
+        case 'dribble': T(150, 0.09, { to: 74, vol: 0.34 }); T(310, 0.035, { to: 190, vol: 0.09, type: 'triangle' }); break;
+        case 'swish': H(0.2, { f: 5200, to: 2400, vol: 0.13, a: 0.02 }); break;
+        case 'rim': for (const f of [412, 655, 1090]) T(f, 0.28, { vol: 0.09, type: 'triangle' }); T(120, 0.12, { to: 70, vol: 0.2 }); break;
         case 'zing': { const p = o.p || 1; for (let i = 0; i < 4; i++) T(1500 * p + i * 160, 0.035, { type: 'triangle', vol: 0.075, delay: i * 0.035, to: 2300 * p }); break; }
         case 'click': H(0.03, { f: 2600, vol: 0.2 }); break;
         case 'ping': T(1900 + Math.random() * 700, 0.12, { to: 1200, vol: 0.09, type: 'triangle' }); break;

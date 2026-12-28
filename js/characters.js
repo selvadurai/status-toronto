@@ -492,6 +492,11 @@
         case 'jaw': R.set(-0.07, tH + 0.07 + Math.sin(t * 1.6) * 0.025, 0.2); this.poleR.set(-1, -0.5, 0.2); L.set(sh + 0.01, 0.08, 0.05); this.poleL.set(1, 0, -0.4); break;
         case 'collar': L.set(0.09, tH * 0.86, 0.22); R.set(-0.09, tH * 0.86, 0.22); this.poleL.set(1, -0.2, 0.2); this.poleR.set(-1, -0.2, 0.2); break;
         case 'curl': { const l = P.lift || 0; for (const [H, g] of [[L, 1], [R, -1]]) H.set(g * (sh + 0.045), lerp(tH - 0.085 - reach * 0.93, tH - 0.13, l), 0.08 + Math.sin(l * PI) * 0.2 + l * 0.08); this.poleL.set(0.3, -1, -0.5); this.poleR.set(-0.3, -1, -0.5); rate = 30; break; }
+        case 'drib': { const g = P.side || -1, l = P.lift || 0, H = g > 0 ? L : R, O = g > 0 ? R : L; H.set(g * (sh + 0.1), lerp(-0.08, tH * 0.34, l), 0.32); O.set(-g * (sh + 0.17), tH * 0.62, 0.25); this.poleL.set(1, -0.7, -0.4); this.poleR.set(-1, -0.7, -0.4); rate = 38; break; }
+        case 'shoot': { const l = P.lift || 0; R.set(-0.1, lerp(tH * 0.55, tH + 0.27, l), lerp(0.33, 0.2, l)); L.set(0.13, lerp(tH * 0.55, tH + 0.24, l), lerp(0.33, 0.22, l)); this.poleL.set(1, -0.6, 0.2); this.poleR.set(-0.7, -0.6, 0.5); rate = 34; break; }
+        case 'follow': R.set(-0.04, tH + reach * 0.84, 0.24); L.set(0.22, tH + 0.2, 0.2); this.poleL.set(1, -0.5, 0); this.poleR.set(-1, -0.2, 0.2); rate = 38; break;
+        case 'dunk': R.set(-0.08, tH + reach * 0.92, 0.2); L.set(sh + 0.26, tH * 0.8, 0.12); this.poleL.set(0.6, -1, 0); this.poleR.set(-1, 0, 0.2); rate = 30; break;
+        case 'reach': R.set(-0.02, tH * 0.34, reach * 0.95); L.set(sh + 0.24, tH * 0.72, 0.1); this.poleL.set(0.4, -1, 0); rate = 38; break;
         case 'press': { const l = P.lift || 0, y = tH - 0.05; for (const [H, g] of [[L, 1], [R, -1]]) H.set(g * (sh + 0.09), y, lerp(0.12, reach * 0.9, l)); this.poleL.set(1, -0.5, -0.4); this.poleR.set(-1, -0.5, -0.4); rate = 30; break; }
         case 'dance': L.set(sh + 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.sin(t * 9)) * 0.14, 0.1); R.set(-sh - 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.cos(t * 9)) * 0.14, 0.1); this.poleL.set(1, 0, 0.1); this.poleR.set(-1, 0, 0.1); rate = 26; break;
       }

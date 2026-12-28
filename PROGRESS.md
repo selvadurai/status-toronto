@@ -2,6 +2,23 @@
 
 ## Added after Milestone 9, on request
 
+### Street basketball, one on one
+- **Two courts:** Dundas Court downtown (open from Milestone 1, your cousin texts about it after Mission 2) and Tower Court at Jane and Finch (when North York opens, Mission 10). Orange ball on the map. Codes `hoops` and `towercourt`.
+- **Five regulars on each court, 9 in the morning to half past midnight.** Walk up and press the action key: play for fun, or for $20 to $500 (two money games a day with each). The champion of a court only plays you after you beat the other four. Beating a champion gives you a Talons jersey.
+- **Half a court, first to 7, 9 or 11.** One point inside the line, two outside. After a basket the other side gets the ball. A stolen ball or a rebound has to go back past the line first. 16 seconds to shoot.
+- **Controls:** hold Jump and let go in the green to shoot, tap it to fake, run at the hoop for a layup or a dunk, Hit is a crossover. On defence Hit steals and Jump blocks. Phone buttons and the gamepad change their names while you play (gamepad: A shoot, X cross or steal, B leave).
+- Take the ball on the ground to shoot around alone. It counts your best row.
+- Losing to somebody makes them a little softer next time. Easy helps too.
+- Everything you can change is in `data/hoops.json`. Code: `js/court.js` (the cage), `js/hoops.js` (the game), looks in `data/people.json` (`hoop_*`).
+
+### Buying things
+- **Nothing is charged until you press a button that says Buy** (or Pay, Rent, Tip) with the price on it. Quick purchases on the street open a small card first: "Buy · $15" or "Not now". While the police chase you there is no card, there is no time.
+- **Barber:** try every hairstyle and beard on in the mirror for free. **Buy** pays, **OK** closes, and leaving without buying gives you your old hair back. Rocky's shop and the phone case shop work the same way.
+- Words: `data/stores.json` "buy". Code: `buy` in `js/ui.js`, `act` in `js/game.js`.
+
+### Cricket from the start
+- The cricket ground is open from the first day, all year, with three bowlers. Code `cricket`.
+
 ### Drunk driving
 - **Allowed.** The taxi still offers a ride home for $35, but **Drive anyway** is now the other button.
 - The steering answers late and the car drifts. Slow driving is possible, fast driving ends in a ditch. It wears off more slowly behind the wheel.
