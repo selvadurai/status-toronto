@@ -40,7 +40,7 @@
       p.querySelector('[data-copy]').onclick = () => { const ok = () => { kept(); say(R.copied); }, no = () => { all(); let done = false; try { done = document.execCommand('copy'); } catch (e) {} if (done) ok(); else { G.sound.play('no'); say(R.nocopy, true); } }; try { navigator.clipboard.writeText(text).then(ok, no); } catch (e) { no(); } };
       p.querySelector('[data-file]').onclick = async () => {
         const F = this.SR.file, o = { s: i, g: `${g} · ${this.whats(s)}`, d: new Date().toLocaleString() }, body = [...F.head.map((l) => fill(l, o)), code, ...F.foot].join('\r\n') + '\r\n'; try {
-          if (get) { const d = await get; if (!d) throw 0; await d.save({ filename: name, data: body }); } else { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([body], { type: 'text/plain' })); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); } if (this.panelOn !== 'savecode') return; kept(); say(fill(R.filed, { f: name }));
+          if (get) { const d = await Promise.race([get, new Promise((r) => setTimeout(r, 6000))]); if (!d) throw 0; await d.save({ filename: name, data: body }); } else { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([body], { type: 'text/plain' })); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); } if (this.panelOn !== 'savecode') return; kept(); say(fill(R.filed, { f: name }));
         } catch (e) { if (this.panelOn !== 'savecode') return; G.sound.play('no'); say(R.nofile, true); }
       };
       p.querySelector('[data-done]').onclick = () => this.close();
