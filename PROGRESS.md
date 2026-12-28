@@ -35,7 +35,13 @@ Status: finished, waiting for feedback.
 - The golf club sign no longer says "Closed until May" in summer.
 
 ### Tested
-TESTLINES
+- **The whole story from a new game to the end**, played by a test robot with the real controls: phone size from Mission 1 to the credits, both endings watched in full. Desktop size: a new game up to Mission 28, and a second run from Mission 27 up to Mission 32. The last missions on desktop are still being played. No errors from the game so far.
+- **All 226 mission checkpoints** can be started on their own. **All 71 codes** arrive, also from an empty browser. Saves from Milestones 1, 4, 5, 7 and 8 still load.
+- **Fresh save** on desktop and phone size, with pictures checked: title, first steps, first mission, menus.
+- **Random button mashing:** 39 runs, in the open world and inside missions. Nothing got stuck.
+- **Gamepad (a pretend one):** driving, fishing, gym, ski run, skateboard, arcade, vault reels, cricket.
+- **Ski hill from Milestone 1** and the **two tackle shops** on desktop and phone size.
+- All texts spell-checked. All 531 traffic lights stand beside the road.
 
 ### Known limits
 - Tested only in Chromium, on a computer without a graphics card. Not in Safari or Firefox, not on a real phone, not with a real gamepad (a pretend one was used).
