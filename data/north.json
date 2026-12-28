@@ -1,5 +1,5 @@
 {
- "_about": "CFB Northwood outside of missions: what the loudspeaker says, what is on the shelves once a week, and the garrison. posts: who stands where, in metres [across from the gate, down from the main road]; walk is a beat to pace, up is a tower floor, yaw is in quarter turns, drill is how far the squad marches. The first ones are posted first; troops is how many on slow, normal and fast machines. shooters: how many may fire at once.",
+ "_about": "CFB Northwood outside of missions: what the loudspeaker says, what is on the shelves once a week, and the garrison. posts: who stands where, in metres [across from the gate, down from the main road]; walk is a beat to pace, up is a tower floor, yaw is in quarter turns, drill is how far the squad marches. The first ones are posted first; troops is how many on slow, normal and fast machines. shooters: how many may fire at once. off: missions that bring their own soldiers.",
  "crate": 4000,
  "alarm": [
   "Halt. Sorry. Halt",
@@ -7,6 +7,9 @@
   "Attention. A man is here"
  ],
  "alarm2": "Five stars. You waved. They did not wave back.",
+ "alarm3": "The police are busy with your mission. The army is not.",
+ "early": "Four digits. You do not know anybody who would know them. Yet.",
+ "off": ["m30"],
  "door": "Try the armoury door",
  "raid": "Raid the armoury",
  "empty": "The shelves are empty. The new soup comes in %n days.",

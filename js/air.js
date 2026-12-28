@@ -83,7 +83,7 @@
     get school() { return this.S.mission >= this.R.needs; }
     get wings() { return !!this.S.flags.wings; }
     get spots() { if (this.list) return this.list; const m = this.G.map, L = []; this.R.spots.forEach((b, i) => { const p = m.places[b.place]; if (!p) return; let q; if (b.apron !== undefined) q = p.apron[b.apron]; else if (b.pad) q = p.pad; else { const y = p.yaw || 0, s = Math.sin(y), c = Math.cos(y), [u, v, r] = b.at; q = { x: p.x + u * c + v * s, z: p.z - u * s + v * c, yaw: y + (r || 0) }; } L.push({ i, ...b, x: q.x, z: q.z, yaw: q.yaw, y: q.y }); }); return (this.list = L); }
-    open(b) { const S = this.S; return (S.mission >= (b.needs || this.R.needs) || (b.place === 'northwood' && this.G.north.open)) && (!b.flag || S.flags[b.flag]) && (!b.own || (S.hangar || []).includes(b.type)) && !(this.G.missions.now && this.G.missions.now.def.noplanes); }
+    open(b) { const S = this.S; return S.mission >= (b.needs || this.R.needs) && (!b.flag || S.flags[b.flag]) && (!b.own || (S.hangar || []).includes(b.type)) && !(this.G.missions.now && this.G.missions.now.def.noplanes); }
     clear() { for (const k in this.parked) { const v = this.parked[k]; if (v && !v.gone && v !== this.G.player.car) this.G.fleet.remove(v); } this.parked = {}; this.loose = []; this.ping = 0; this.land_(); this.wide(false); }
     /** a code: wings, a parachute and something to fly */
     gift() { const S = this.S; S.flags.wings = 1; S.flags.school = 6; S.items.chute = 1; S.hangar = [...new Set([...(S.hangar || []), 'prop', 'stunt', 'heli'])]; }

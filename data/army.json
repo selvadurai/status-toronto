@@ -1,6 +1,6 @@
 {
- "_about": "The tank and the jet at CFB Northwood. needs: they unlock after this mission. tank: speed of a shell in metres a second, drop is how fast it falls (more drop, higher arc), near/mid/far is how far you aim as you look up, turn is the turret in radians a second, reload in seconds, blast in metres. jet: speed and bend of a missile, range and cone for locking on, start is how high the code puts you. range: old cars to shoot at, [type, across from the gate, down from the road, turn]. heli: seconds until the police can afford another one.",
- "needs": 30,
+ "_about": "The tank and the jet at CFB Northwood. Both are there from the first day, except during missions. tank: speed of a shell in metres a second, drop is how fast it falls (more drop, higher arc), near/mid/far is how far you aim as you look up, turn is the turret in radians a second, reload in seconds, blast in metres. jet: speed and bend of a missile, range and cone for locking on, start is how high the code puts you. range: old cars to shoot at, [type, across from the gate, down from the road, turn]. heli: seconds until the police can afford another one.",
+
  "tank": {
   "label": "Climb into the tank",
   "locked": "Locked. A note on the hatch says: “Key is with Private Garden. Come back after the thing.”",

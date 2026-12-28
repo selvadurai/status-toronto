@@ -1,5 +1,5 @@
-/* CFB Northwood: a fence, a tank, a runway, an armoury full of soup, and a garrison that takes its job seriously. After Mission 30 the whole
-   place is five stars on sight, unless you typed the word that makes them polite. Who stands where, and the words, are in data/north.json.
+/* CFB Northwood: a fence, a tank, a runway, an armoury full of soup, and a garrison that takes its job seriously. Open from the
+   first day, and five stars on sight, unless you typed the word that makes them polite. Who stands where, and the words, are in data/north.json.
    The tank and the jet themselves are in js/army.js. */
 (function () {
   'use strict';
@@ -73,12 +73,8 @@
   class North {
     constructor(G) { this.G = G; this.R = G.data.north; this.men = []; this.line = []; this.t = 0; this.in = 0; this.fireT = 0; }
     get S() { return this.G.save; }
-    get here() { return this.S.mission > 30 || (this.S.mission === 30 && !!this.G.missions.now); }
     /** the word was typed: they salute, and nobody phones anybody */
     get calm() { return !!this.G.cheats.on.nomil; }
-    /** the story lets you in after Mission 30, the word at any time. A word taken back still lets you out */
-    get open() { return this.S.mission > 30 || this.calm || !!this.G.city.guest; }
-    pass(on) { const C = this.G.city; C.guest = on ? 'northwood' : null; if (this.S) C.open(this.S.mission); }
     /** is this inside the fence? */
     at(p) { const c = this.G.city.camp; return !!c && p.x > c.x0 && p.x < c.x1 && p.z > c.z0 && p.z < c.z1; }
     clear() { for (const id of this.men) this.G.people.dismiss(id); this.men = []; this.line = []; this.in = 0; this.legT = 0; }
@@ -86,10 +82,10 @@
     arm(on) { const b = this.G.city.bar; if (b) b.want = on ? 1 : 0; }
     update(dt) {
       const G = this.G, P = G.player, c = G.city.camp, b = G.city.bar; if (!c || G.indoors) return; if (b) { b.v += (b.want - b.v) * Math.min(1, dt * 3); b.m.rotation.x = -b.v * 1.35; b.box.off = b.v > 0.5 || b.broke; if (!b.broke && P.car && Math.abs(P.car.speed) > (P.car.spec.tank ? 1 : 6) && P.car.gap(b.box.x, clamp(P.pos.z, b.box.z - 7, b.box.z + 7)) < 0.8 + Math.abs(P.car.speed) * 0.08 && b.v < 0.5) { b.broke = true; b.m.visible = false; G.sound.play('crash', { v: 0.8 }); G.fx.burst(b.box.x, 1.2, b.box.z, 16, { size: 0.2, speed: 6, up: 3, color: 0xc9302c }); } if (b.broke && hop(P.pos, b.box) > 160) { b.broke = false; b.m.visible = true; } }
-      if (G.missions.now) { if (this.men.length) this.clear(); return; } if (!this.open) { if (this.men.length) this.clear(); return; } const q = P.car ? P.car.pos : P.pos, d = Math.max(c.x0 - q.x, q.x - c.x1, c.z0 - q.z, q.z - c.z1), inn = this.at(q) && q.y < 60, calm = this.calm;
-      this.t -= dt; if (this.t <= 0) { this.t = 0.6; if (d < 150 && !this.men.length) this.post(); else if (d > 240 && this.men.length) this.clear(); if (this.men.length) this.arm(calm && hop(q, c.gate) < 34); }
+      if (G.missions.now && this.R.off.includes(G.missions.now.id)) { if (this.men.length) this.clear(); return; } const q = P.car ? P.car.pos : P.pos, d = Math.max(c.x0 - q.x, q.x - c.x1, c.z0 - q.z, q.z - c.z1), inn = this.at(q) && q.y < 60, calm = this.calm;
+      this.t -= dt; if (this.t <= 0) { this.t = 0.6; if (d < 150 && !this.men.length && q.z > c.z0 - 30) this.post(); /* not for skiers: the hill is right behind the fence */ else if (d > 240 && this.men.length) this.clear(); if (this.men.length) this.arm(calm && hop(q, c.gate) < 34); }
       if (this.line.length && (this.lineT = (this.lineT || 0) - dt) <= 0) { this.lineT = 0.05; this.stand(this.line.shift()); }
-      const mad = !calm && inn && this.in > 1.2; if (inn) { this.in += dt; if (mad && !this.said) { this.said = true; G.ui.banner('CFB NORTHWOOD', pick(this.R.alarm), this.R.alarm2, '', 4); G.sound.play('alarm'); } if (mad && G.police.stars < 5) G.police.atLeast(5); if (calm && this.in > 1.2 && !this.said) { this.said = true; G.ui.toast(this.R.welcome, 6); } } else { this.in = 0; if (d > 60) { this.said = false; if (!calm && G.city.guest) this.pass(false); } }
+      const mad = !calm && inn && this.in > 1.2; if (inn) { this.in += dt; if (mad && !this.said) { this.said = true; G.ui.banner('CFB NORTHWOOD', pick(this.R.alarm), G.police.off ? this.R.alarm3 : this.R.alarm2, '', 4); G.sound.play('alarm'); } if (mad && G.police.stars < 5) G.police.atLeast(5); if (calm && this.in > 1.2 && !this.said) { this.said = true; G.ui.toast(this.R.welcome, 6); } } else { this.in = 0; if (d > 60) this.said = false; }
       if (this.men.length) this.duty(dt, q, mad); }
     /** what the garrison does with itself */
     duty(dt, q, mad) {
@@ -113,7 +109,7 @@
       if (q.walk) { let k = 0; const go = () => { if (a.gone || a.mad) return; k = (k + 1) % q.walk.length; a.go(X(q.walk[k][0]), Z(q.walk[k][1]), { speed: q.pace || 1.3, near: 0.6, then: go }); }; a.duty = go; go(); } else a.duty = () => { if (!a.tower) a.go(X(u), Z(v), { speed: 1.5, then: () => { a.head = (q.yaw || 0) * HALF; } }); };
     }
     /** once a week the shelves are full again */
-    door(p) { const G = this.G, q = G.map.places.northwood; if (!q || !q.door || G.player.car || G.missions.now || this.S.mission <= 30 || hop(q.door, p) > 2.6) return null; const R = this.R, S = this.S, wait = S.flags.raid === undefined ? 0 : 7 - (S.day - S.flags.raid); return wait > 0 ? { label: R.door, run: () => { G.sound.play('no'); G.ui.toast(R.empty.replace('%n', wait), 5); } } : { label: R.raid, run: () => this.raid() }; }
+    door(p) { const G = this.G, q = G.map.places.northwood; if (!q || !q.door || G.player.car || G.missions.now || hop(q.door, p) > 2.6) return null; if (this.S.mission <= 30) return { label: this.R.door, run: () => { G.sound.play('no'); G.ui.toast(this.R.early, 5); } }; const R = this.R, S = this.S, wait = S.flags.raid === undefined ? 0 : 7 - (S.day - S.flags.raid); return wait > 0 ? { label: R.door, run: () => { G.sound.play('no'); G.ui.toast(R.empty.replace('%n', wait), 5); } } : { label: R.raid, run: () => this.raid() }; }
     async raid() { const G = this.G; if (G.busy) return; G.busy = true; G.sound.play('door'); await G.ui.wipe(R_(this).wipe, R_(this).wipe2, () => { this.clear(); G.rooms.enter('armoury', 'door'); this.got = {}; for (const m of SETS.armoury.big) m.visible = true; }, 500); G.busy = false; }
     inside(p) { const G = this.G, R = this.R, N = G.rooms.now; if (!N || N.def !== SETS.armoury || G.missions.now || !this.got) return null; const at = (n, d = 1.5) => hop(G.rooms.spot(n), p) < d, S = this.S, F = G.fight; if (at('door')) return { label: R.out, run: () => this.leave() };
       const take = (k, label, fn) => (this.got[k] ? null : { label, run: () => { this.got[k] = 1; S.flags.raid = S.day; G.sound.play('grab'); fn(); G.dirty(); } });

@@ -51,7 +51,6 @@
   class Army {
     constructor(G) { this.G = G; this.R = G.data.army; this.shots = []; this.aim = null; this.cool = 0; this.t = 0; this.marksT = []; this.lock = null; this.burn = 0; }
     get S() { return this.G.save; }
-    get open() { return this.S.mission > this.R.needs || this.G.north.open; }
     clear() { for (const o of this.shots) this.G.scene.remove(o.m); this.shots = []; this.aim = this.lock = null; for (const q of this.marksT) q.visible = false; }
     update(dt) {
       const G = this.G, v = G.player.car; this.cool -= dt; this.park(dt); if (this.shots.length) this.fly(dt); for (const q of this.marksT) if (q.visible && (q.t -= dt) < 0) q.visible = false; this.aim = null; if (!v || !G.playing || G.indoors) { this.lock = null; return; }
@@ -66,10 +65,10 @@
       if (t && (t.gone || !L.includes(t) || (t.took && hop(t.pos, p.tank) > 40))) this.tank = null; if (this.tank && d > 420 && !this.tank.took) { G.fleet.remove(this.tank); this.tank = null; }
       if (!this.tank && d < 300 && !L.some((o) => hop(o.pos, p.tank) < 6) && !(d < 70 && G.sees(p.tank.x, 1, p.tank.z) && this.was)) { this.tank = G.fleet.spawn('tank', { ...p.tank }); this.tank.keep = this.tank.hold = true; this.tank.stand = 1; } this.was = d < 300;
       // three cars that failed their emissions test, at the far end of the range
-      this.wrecks = (this.wrecks || []).filter((v) => !v.gone && L.includes(v)); if (d > 420 && this.wrecks.length) { for (const v of this.wrecks) G.fleet.remove(v); this.wrecks = []; this.dug = 0; } else if (d < 300 && !this.dug && this.open && !G.missions.now) { this.dug = 1; const c = G.city.camp; for (const [type, x, z, yaw] of this.R.range) { const v = G.fleet.spawn(type, { x: c.x0 + x, z: c.gate.z + z, yaw }); v.keep = v.hold = v.vendor = true; this.wrecks.push(v); } }
+      this.wrecks = (this.wrecks || []).filter((v) => !v.gone && L.includes(v)); if (d > 420 && this.wrecks.length) { for (const v of this.wrecks) G.fleet.remove(v); this.wrecks = []; this.dug = 0; } else if (d < 300 && !this.dug && !G.missions.now) { this.dug = 1; const c = G.city.camp; for (const [type, x, z, yaw] of this.R.range) { const v = G.fleet.spawn(type, { x: c.x0 + x, z: c.gate.z + z, yaw }); v.keep = v.hold = v.vendor = true; this.wrecks.push(v); } }
     }
     door(p) {
-      const G = this.G, P = G.player; if (P.car || G.missions.wants('foot')) return null; const v = G.fleet.nearest(p.x, p.z, p.y, 1.8, (q) => !!q.tur && !q.sunk && Math.abs(q.speed) < 6); if (!v) return null; if (v.stand && (!this.open || G.missions.now)) return { label: this.R.tank.label, run: () => { G.sound.play('no'); G.ui.toast(this.R.tank.locked, 6); } }; return { label: this.R.tank.label, car: v, run: () => this.board(v) };
+      const G = this.G, P = G.player; if (P.car || G.missions.wants('foot')) return null; const v = G.fleet.nearest(p.x, p.z, p.y, 1.8, (q) => !!q.tur && !q.sunk && Math.abs(q.speed) < 6); if (!v) return null; if (v.stand && G.missions.now) return { label: this.R.tank.label, run: () => { G.sound.play('no'); G.ui.toast(this.R.tank.locked, 6); } }; return { label: this.R.tank.label, car: v, run: () => this.board(v) };
     }
     board(v) { const G = this.G; v.took = true; v.keep = false; v.stand = 0; G.player.enter(v); if (!v.told) { v.told = 1; G.ui.toast(pick(this.R.tank.took), 5); setTimeout(() => G.player.car === v && G.tip('tank', 8), 1200); } }
 
