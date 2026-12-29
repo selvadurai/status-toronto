@@ -6,7 +6,7 @@
 
   Object.assign(M, {
     /** steps can belong to one side of a choice: "when": ["m04", "buy"] */
-    fits(s) { return !s.when || this.G.save.flags[s.when[0]] === s.when[1]; },
+    fits(s) { return (!s.when || this.G.save.flags[s.when[0]] === s.when[1]) && (s.snow === undefined || s.snow === (this.G.world.season === 'winter')); },
     async do_choice(s) { const G = this.G; let got = null; await this.sleep(0.2); G.ui.choice(s.title, s.text, s.options.map((o) => [o.label, () => (got = o)])); await this.until(() => got); G.save.flags[s.flag] = got.set; G.dirty(); },
     /** money leaves. You pay what you have; nobody gets stuck for being poor. */
     async do_bill(s) { const G = this.G, n = this.now.replay ? 0 : Math.min(G.save.cash, s.amount); G.pay(-n); G.sound.play('coin'); G.ui.banner('', `−${ST.money(s.amount)}`, s.text, '', 3); if (s.flag && !this.now.replay) G.save.flags[s.flag] = (G.save.flags[s.flag] || 0) + s.amount; await this.sleep(2.2); document.getElementById('banner').hidden = true; },

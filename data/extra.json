@@ -1,5 +1,5 @@
 {
- "_about": "Four extra story missions beside the main thirty-three. Each stands on its own marker once `since` is done; `until` is the mission after which it can only be remembered, from the phone. Played by js/missions.js with a few verbs from js/extra.js.",
+ "_about": "Six extra story missions beside the main thirty-three. Each stands on its own marker once `since` is done; `until` is the mission after which it can only be remembered, from the phone. Played by js/missions.js with a few verbs from js/extra.js.",
  "say": {"head": "Extra stories", "late": "It was before your cousin stopped calling. You can still remember it", "open": "An extra story is open: %n. It has its own yellow mark on the map."},
  "missions": [
   {"id": "x_chisel", "extra": 1, "tag": "Extra story", "since": "m02", "title": "Low Angle", "sub": "Fourteen eggs. One jaw. Eleven viewers.", "reward": 1000, "respect": 5, "start": "mart247D.door", "ask": "A Rydr order for a condo on King Street: fourteen boiled eggs, ice, jaw gum. Pick it up at the 24/7 Mart on King Street", "call": ["Rydr", "Priority order! 14 boiled eggs, 1 ice, 1 jaw gum. Pick up: 24/7 Mart, King Street. Customer note: “Do not look me in the eyes. You will feel bad.”"], "steps": [
@@ -22,6 +22,20 @@
    {"do": "stream", "acts": ["hydrant", "phone", "statue", "hotdog", "raccoon", "gary"], "start": [571.5, 397.2]},
    {"do": "cut", "title": "Later", "sub": "The phone is at 0%. So is he", "player": [572.4, 392.2, 3.1416], "cast": [["chisel", "chiselhive", 571.2, 390.6, 0.5], ["dustin", "dustin", 573.6, 390.7, -0.5]]},
    {"do": "talk", "lines": ["xc_chi_17", "xc_pan_18", "xc_dus_19", "xc_pan_20", "xc_chi_21", "xc_chi_22"]}
+   ]
+  },
+  {"id": "x_jester", "extra": 1, "tag": "Extra story", "since": "x_chisel", "title": "Jestermaxxing", "sub": "One jaw. One speaker. No rhythm.", "reward": 1200, "respect": 6, "start": [728.6, 259.2, 1.2], "ask": "Coach Chisel is done with the jaw. Now he is funny, he says. Meet him at Yonge and Dundas, by day", "call": ["Coach Chisel", "New science. Nobody watches my jaw. They watch me FALL. So now I am JESTERMAXXING. Yonge and Dundas, by day. Bring your steady hands. I hired a man who wears a speaker."], "steps": [
+   {"do": "world", "from": 11, "to": 17.5, "hour": 14, "weather": "clear"},
+   {"do": "check", "player": [728.6, 259.2, 1.25], "hour": 14, "weather": "clear", "cast": [["chisel", "chisel", 730.6, 259.9, -1.8], ["speakerboy", "speakerboy", 731.7, 258.4, -1.7], ["dustin", "dustin", 731.0, 261.5, -2.2], ["bunty", "bunty", 727.6, 257.9, 1.3]]},
+   {"do": "talk", "lines": ["xj_pan_01", "xj_chi_02", "xj_dus_03", "xj_chi_04", "xj_pan_05", "xj_chi_06", "xj_pan_07", "xj_spk_08"]},
+   {"do": "talk", "snow": true, "lines": ["xj_pan_09", "xj_spk_10"]},
+   {"do": "talk", "lines": ["xj_chi_11", "xj_spk_12", "xj_chi_13", "xj_bun_14", "xj_pan_15", "xj_bun_16", "xj_chi_17"]},
+   {"do": "check", "player": [728.6, 259.2, 1.25], "hour": 14.2, "weather": "clear", "dismiss": ["chisel", "speakerboy", "dustin", "bunty"], "cast": []},
+   {"do": "stream", "show": "jester", "acts": ["hmm", "link", "goose", "hat"], "start": [731.6, 260.6], "from": [732.2, 264.8]},
+   {"do": "check", "player": [741.5, 267.6, 0], "hour": 14.6, "weather": "clear"},
+   {"do": "stream", "show": "jester", "part": "dance"},
+   {"do": "cut", "title": "Later", "sub": "Everybody’s knees are closed", "player": [741.2, 268.8, 2.6], "cast": [["speakerboy", "speakerboy", 742.6, 266.8, -0.75], ["chisel", "chisel", 741.1, 266.3, 0.05], ["dustin", "dustin", 739.7, 266.9, 0.7], ["bunty", "bunty", 739.6, 268.6, 1.4]]},
+   {"do": "talk", "lines": ["xj_spk_28", "xj_dus_18", "xj_chi_19", "xj_dus_20", "xj_chi_21", "xj_spk_22", "xj_chi_23", "xj_spk_24", "xj_bun_25", "xj_pan_26", "xj_spk_27"]}
    ]
   },
   {"id": "x_rake", "extra": 1, "tag": "Extra story", "since": "m12", "title": "Rake’s Chain", "sub": "Four pounds of gold. One very sad man.", "reward": 7500, "respect": 15, "tough": 0.35, "cool": 1.2, "hues": {"loan": 9429192}, "start": [-992, 732], "giver": "rakeguard", "stand": [-990.4, 733.4, -2.2], "arms": "cross", "ask": "Rake wants to see you at his gate in Oakville", "call": ["Rake’s people", "Rake would like to see you at Rake House, in Oakville. He is not okay. He is never okay, but today there is a reason."], "after": {"toasts": [[4.8, "Rake House is open to you now. Ring the bell in Oakville any time.", 7], [13, "The grey house at Jane and Finch has a new sign. And an oven. Go and look.", 7]], "texts": [["Rake", "I told everybody about you. By everybody I mean the ceiling."]]}, "steps": [

@@ -1,4 +1,4 @@
-/* Five extra story missions that sit beside the main thirty-three, each with its own marker, and what they leave behind: a lab that pays
+/* Six extra story missions that sit beside the main thirty-three, each with its own marker, and what they leave behind: a lab that pays
    and a family that remembers. The missions are data (data/extra.json); this file finds them, starts them, and adds the few verbs they need. */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
     /** a code brought you here */
     begin(id) { const G = this.G; if (G.player.car) G.player.leave(true); G.rooms.leave(); G.missions.start(id, this.did(id)); }
     /** the list in the phone */
-    rows(now) { const R = this.R.say; return `<h3>${esc(R.head)}</h3>` + this.R.missions.map((m) => { const s = this.state(m), on = now && now.id === m.id; return `<div class="item ${on ? 'hot' : ''}"><div><b>${esc(m.title)}</b><span>${on ? 'Under way' : s === 'done' ? `Done. ${m.paid || `${ST.money(m.reward)} earned`}` : s === 'open' ? esc(m.ask) : s === 'late' ? esc(R.late) : `Opens after Mission ${+m.since.slice(1)}`}</span></div>${now ? '' : s === 'done' ? `<button class="small" data-again="${m.id}">Replay</button>` : s === 'open' ? `<button class="small" data-show="${m.id}">Show me</button>` : s === 'late' ? `<button class="small" data-late="${m.id}">Remember</button>` : ''}</div>`; }).join(''); }
+    rows(now) { const R = this.R.say; return `<h3>${esc(R.head)}</h3>` + this.R.missions.map((m) => { const s = this.state(m), on = now && now.id === m.id; return `<div class="item ${on ? 'hot' : ''}"><div><b>${esc(m.title)}</b><span>${on ? 'Under way' : s === 'done' ? `Done. ${m.paid || `${ST.money(m.reward)} earned`}` : s === 'open' ? esc(m.ask) : s === 'late' ? esc(R.late) : m.since[0] === 'x' ? `Opens after “${esc(this.R.missions.find((q) => q.id === m.since).title)}”` : `Opens after Mission ${+m.since.slice(1)}`}</span></div>${now ? '' : s === 'done' ? `<button class="small" data-again="${m.id}">Replay</button>` : s === 'open' ? `<button class="small" data-show="${m.id}">Show me</button>` : s === 'late' ? `<button class="small" data-late="${m.id}">Remember</button>` : ''}</div>`; }).join(''); }
     wire(e, phone) { const G = this.G; e.querySelectorAll('[data-show]').forEach((b) => (b.onclick = () => { const m = this.open.find((q) => q.id === b.dataset.show); phone.close(); if (m) G.maps.pin(m.x, m.z); })); e.querySelectorAll('[data-late]').forEach((b) => (b.onclick = () => { phone.close(); if (G.police.stars) { G.ui.toast('Lose the police first.'); return; } this.begin(b.dataset.late); })); }
   }
   ST.Extra = Extra;

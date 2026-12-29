@@ -2,6 +2,16 @@
 
 ## Added after Milestone 9, on request
 
+### Jestermaxxing: an extra story at Yonge and Dundas
+- **Where:** Yonge and Dundas, by day (11 to 5:30). Open once "Low Angle" (Coach Chisel's first story) is done. Pays $1,200. The code `jestermaxxing` starts it from any save.
+- **First half, you film.** Coach Chisel has given up on his jaw. He is funny now, on purpose. His jester is **Speaker Boy**, who wears a 31-kilo speaker on his head and dances much better than he does. Keep both in the picture, press on the beat while they dance, and clip the disasters: a dentist who will not laugh, a speaker that connects to the wrong phone, a dance battle against a goose, and Chisel wearing the speaker.
+- **Second half, you dance.** The chat wants the camera man. You hand the phone to **Bunty**, your sleepy roommate, and copy Speaker Boy's steps on the beat (arrow keys, WASD, the pad or four big buttons). Bunty films his thumb, himself, the ground while he sleeps, and the goose.
+- **Afterwards** Speaker Boy dances in the square every day from noon. Dance with him for tips, $40 to $160, as often as you like.
+- Speaker Boy has the clothes, the speaker and the pose from the photo, but his own cartoon face, because the photo shows a real person.
+- **Both livestreams are kinder at the start:** in the first ten seconds you lose viewers more slowly when you look the wrong way.
+- **Tested** in a browser at desktop and phone size, upright and sideways: both halves to the reward, failing and trying again in both halves, quitting in the middle, the daily dance job, the King Street stream, and five old saves. **Not tested:** a real phone or a real controller.
+- Words, music and numbers are in `data/jester.json`, the code is in `js/jester.js`.
+
 ### Save codes
 - **Every slot has its own save code.** Pause and press **My save code**, or press **Save code** beside a slot under **Save and load**. The code is the whole game: money, missions, weapons, homes, cars, clothes, rank, phone, and the last checkpoint if you are in a mission.
 - **Two ways to keep it.** **Copy the code** to paste it yourself, or **Save as a text file**. The file holds the code, what is in the game, and how to get it back.
@@ -499,7 +509,7 @@ Open **Codes** on the title screen or in the pause menu and type one. It starts 
 | `milestone6` | Mission 27, with Missions 1 to 26 done and $171,070 |
 | `milestone7` | After the story: all 33 missions done, $791,070, a gold chain and a gold helicopter |
 | `milestone8` | The same, with the loft, the club, real papers, wings and $1,500,000. Three of the extra stories are still to play |
-| `milestone9` | Everything done, extra stories too, and $2,000,000 |
+| `milestone9` | Everything done, all six extra stories too, and $2,000,000 |
 
 The codes live in `data/codes.json`. When a milestone is finished, add the next code there and raise `built`. The eight cheat words go in the same box.
 

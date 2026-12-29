@@ -65,7 +65,7 @@
   };
   const made = {}, prop = (id) => { if (!made[id]) { const k = new Kit(); PROPS[id](k); for (const q of k.parts || []) q.snow = 0; made[id] = k.build(); } return made[id].clone(); }, lamp = () => { const m = prop('light'); m.rotation.x = HALF; return m; };
 
-  ST.streamProp = prop;
+  ST.streamProp = prop; ST.streamLamp = lamp;
   // ================================================================== what goes wrong. r: the stream, a: this act. Gives back seconds to wait
   const DO = {
     /** the hydrant has had enough */
@@ -167,13 +167,16 @@
     // ---------------------------------------------------------------- every frame
     tick(dt) {
       const G = this.G, r = this.run, R = this.R, P = G.player, U = R.ui; if (!r || r.over) return; if (G.busy || G.paused) return; r.t += dt; P.root.visible = false; for (const f of r.fx.slice()) if (f(dt)) { const i = r.fx.indexOf(f); if (i >= 0) r.fx.splice(i, 1); if (this.run !== r) return; }
-      const q = (r.q_ = this.look()); r.good = q >= 2 ? (r.good || 0) + dt : 0; r.out = q ? Math.max(0, r.out - dt * 2.2) : r.out + dt; r.V = q >= 2 ? this.more(r.V, (q > 2 ? 0.034 : 0.021) * dt, (q > 2 ? 9 : 5) * dt) : q === 1 ? r.V : Math.max(0, r.V - (r.V * 0.075 + 3) * dt); r.peak = Math.max(r.peak, r.V); if (r.out > r.hard || r.V < 1) { r.dead = r.over = true; return; }
+      const q = (r.q_ = this.look()); r.good = q >= 2 ? (r.good || 0) + dt : 0; const soft = r.t < 10; r.out = q ? Math.max(0, r.out - dt * 2.2) : r.out + dt * (soft ? 0.5 : 1); r.V = q >= 2 ? this.more(r.V, (q > 2 ? 0.034 : 0.021) * dt, (q > 2 ? 9 : 5) * dt) : q === 1 ? r.V : Math.max(soft ? 2 : 0, r.V - (r.V * 0.075 + 3) * dt); r.peak = Math.max(r.peak, r.V); if (r.out > r.hard || r.V < 1) { r.dead = r.over = true; return; }
       if (r.d_ < 1.15 && !G.sound.limit('st_near', 8000)) { this.say('c', pick(R.near), 1.8); this.crowd(R.chat.near, 2); } if (r.d_ > 8 && !r.main && !G.sound.limit('st_far', 9000)) this.crowd(R.chat.far, 2);
       this.direct(dt); this.demand(dt, q); if (r.clipT > 0 && (r.clipT -= dt) <= 0) { r.clipT = 0; this.crowd(R.chat.miss, 2, true); this.hint(U.late, 2.4); } this.paint(dt, q);
       // they look at each other, but they know where the phone is
       { const a = r.acts[r.i], b = r.mode === 'act' && !r.main && a && this.rival(a), turn = (p, to) => { if (p.state !== 'idle') return; const x = to.x - p.pos.x, z = to.z - p.pos.z, n = Math.hypot(x, z) || 1, u = P.pos.x - p.pos.x, v = P.pos.z - p.pos.z, m = Math.hypot(u, v) || 1; p.head = Math.atan2(x / n + (u / m) * 0.75, z / n + (v / m) * 0.75); }; if (b) { turn(r.c, b); if (a.o && a.id !== 'cutout' && a.id !== 'statue') turn(a.o, r.c.pos); } else if (r.mode !== 'walk' && !r.main) r.c.face(P.pos.x, P.pos.z); }
-      // the intern, one step behind, with the light
-      const c = r.c, d = r.d; if (d.state !== 'down' && d.state !== 'rise') { const s = r.main ? 3 : 1.9, tx = c.pos.x + (r.mode === 'act' ? -1.5 : -Math.sin(c.yaw) * s + 0.2), tz = c.pos.z - 1.1; if (Math.hypot(tx - d.pos.x, tz - d.pos.z) > 0.7) { if (d.state !== 'go' || !G.sound.limit('st_dust', 400)) d.go(tx, tz, { speed: Math.max(1.8, Math.min(4, Math.hypot(tx - d.pos.x, tz - d.pos.z) * 1.5)), near: 0.35 }); } else if (d.state === 'idle') d.face(c.pos.x + Math.sin(c.yaw) * 0.6, c.pos.z + Math.cos(c.yaw) * 0.6); d.char.pose.arms = 'hold'; }
+      this.crew(r);
+    }
+    /** the intern, one step behind, with the light */
+    crew(r) {
+      const G = this.G, c = r.c, d = r.d; if (d.state !== 'down' && d.state !== 'rise') { const s = r.main ? 3 : 1.9, tx = c.pos.x + (r.mode === 'act' ? -1.5 : -Math.sin(c.yaw) * s + 0.2), tz = c.pos.z - 1.1; if (Math.hypot(tx - d.pos.x, tz - d.pos.z) > 0.7) { if (d.state !== 'go' || !G.sound.limit('st_dust', 400)) d.go(tx, tz, { speed: Math.max(1.8, Math.min(4, Math.hypot(tx - d.pos.x, tz - d.pos.z) * 1.5)), near: 0.35 }); } else if (d.state === 'idle') d.face(c.pos.x + Math.sin(c.yaw) * 0.6, c.pos.z + Math.cos(c.yaw) * 0.6); d.char.pose.arms = 'hold'; }
     }
     /** what happens next */
     direct(dt) {
@@ -214,7 +217,7 @@
     // ---------------------------------------------------------------- the screen
     overlay(on) {
       if (!this.e) { const d = document.createElement('div'); d.id = 'live'; d.hidden = true; const U = this.R.ui; d.innerHTML = `<div class="bez"></div><div class="top"><b class="dot">${esc(U.live)}</b><span class="n"><b></b> ${esc(U.watch)}</span><span class="at">${esc(U.handle)}</span><span class="bat">${esc(U.battery)}</span></div><div class="ask" hidden></div><div class="fr"><i></i><i></i><i></i><i></i></div><div class="arr" hidden><i></i><span>${esc(U.aim)}</span></div><div class="poll" hidden></div><div class="chat"></div><div class="hearts"></div><div class="hint" hidden></div><div class="cap" hidden></div><div class="fl"></div>`; document.body.append(d); const q = (s) => d.querySelector(s); this.e = { d, n: q('.n b'), ask: q('.ask'), fr: q('.fr'), arr: q('.arr'), poll: q('.poll'), chat: q('.chat'), hearts: q('.hearts'), hint: q('.hint'), cap: q('.cap'), fl: q('.fl'), dot: q('.dot') }; }
-      const e = this.e; e.d.hidden = !on; e.chat.textContent = ''; e.hearts.textContent = ''; for (const k of ['ask', 'arr', 'poll', 'hint', 'cap']) e[k].hidden = true;
+      const e = this.e; e.d.hidden = !on; e.d.querySelector('.at').textContent = this.R.ui.handle; e.chat.textContent = ''; e.hearts.textContent = ''; for (const k of ['ask', 'arr', 'poll', 'hint', 'cap']) e[k].hidden = true;
     }
     hint(t, sec) { this.e.hint.textContent = t; this.e.hint.hidden = false; if (this.run) this.run.hintT = sec; }
     flash() { const f = this.e.fl; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
@@ -256,8 +259,8 @@
 
   // ================================================================== the mission engine learns to hold a camera
   M.do_stream = async function (s) {
-    const G = this.G, X = G.stream, run = this.now; if (G.indoors) G.rooms.leave(); const r = X.begin(s, run), end = this.later(() => X.end()); G.setGoal(null); G.ui.goal(); try { await this.until((dt) => { X.tick(dt); return r.over; }); } finally { end(); } X.last = { peak: r.peak, clips: r.clips, chances: r.chances }; if (r.dead) { this.fail(pick(X.R.ui.fail)); throw STOP; } if (run.def.stream) run.cut = 1 - X.pay / run.def.reward; if (this.now) this.now.cut = run.cut; run.filmed = 1; if (this.now) this.now.filmed = 1;
+    const G = this.G, X = s.show ? G.jester : G.jester.night_, run = this.now; if (G.indoors) G.rooms.leave(); const r = X.begin(s, run), end = this.later(() => X.end()); G.setGoal(null); G.ui.goal(); try { await this.until((dt) => { X.tick(dt); return r.over; }); } finally { end(); } X.last = { peak: r.peak, clips: r.clips, chances: r.chances }; if (r.dead) { this.fail(pick(X.R.ui.fail)); throw STOP; } if (run.def.stream) run.cut = 1 - X.pay / run.def.reward; if (this.now) this.now.cut = run.cut; run.filmed = X; if (this.now) this.now.filmed = X;
   };
-  const doneS = M.done; M.done = function () { const n = this.now; doneS.call(this); if (n && n.filmed) this.G.stream.passed(n); };
+  const doneS = M.done; M.done = function () { const n = this.now; doneS.call(this); if (n && n.filmed) n.filmed.passed(n); };
   const hitS = ST.Fight.prototype.press; ST.Fight.prototype.press = function () { if (this.G.stream && this.G.stream.run) { this.G.stream.clip(); return; } return hitS.call(this); };
 })();

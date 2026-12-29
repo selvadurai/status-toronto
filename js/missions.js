@@ -4,7 +4,7 @@
   'use strict';
   const T = THREE, ST = window.ST, { clamp } = ST, PI = Math.PI, STOP = { stop: true };
   class Missions {
-    constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs, ...G.data.bonus.jobs, ...G.data.air.jobs, ...G.data.bobs.jobs, ...G.data.stream.jobs, ...G.data.extra.missions, ...ST.raceDefs(G.data.streets)].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
+    constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs, ...G.data.bonus.jobs, ...G.data.air.jobs, ...G.data.bobs.jobs, ...G.data.stream.jobs, ...G.data.jester.jobs, ...G.data.extra.missions, ...ST.raceDefs(G.data.streets)].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
     // ---------------------------------------------------------------- before a mission
     get next() { const s = this.G.save; return Object.values(this.defs).find((m) => m.number === s.mission && !s.missions.includes(m.id)) || null; }
     /** the mission standing on a corner somewhere, waiting for you */

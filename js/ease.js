@@ -4,7 +4,7 @@
   'use strict';
   const ST = window.ST, { clamp } = ST, $ = (id) => document.getElementById(id);
   const PICK = 'button, input, select, textarea, [tabindex="0"]', KEY = { Escape: 'Escape', Enter: 'Enter', Space: ' ', KeyE: 'e', KeyV: 'v', ArrowUp: 'ArrowUp', ArrowDown: 'ArrowDown', ArrowLeft: 'ArrowLeft', ArrowRight: 'ArrowRight' };
-  const WAY = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }, GAMES = ['dance', 'strip', 'date', 'roll'];
+  const WAY = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }, GAMES = ['dance', 'jdance', 'strip', 'date', 'roll'];
   const seen = (e) => { if (e.disabled || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== 'hidden'; };
 
   class Ease {
