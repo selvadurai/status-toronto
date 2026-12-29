@@ -167,7 +167,7 @@
 - **What it does:** three massages each, $35 to $150, always with a Buy button. The small one gives 40 or 50 health, the others all of it. The most expensive also makes everything hurt less for 4 or 5 minutes. The clock moves on by 20 to 90 minutes.
 - **The massage is never shown.** A sign hangs on a closed door, a few lines come through, the health bar fills. About 8 to 16 seconds, with a Skip button.
 - Closed to you while the police are after you or during a mission. If your health is low, your cousin texts you about the place once.
-- Pearl (the desk in Toronto), Brenda (the hands in Niagara) and the customer there are glamorous now, in neat uniforms and everyday clothes. Walter and Trevor are the two men.
+- **Only attractive women work there, no men:** Pearl at the desk and Paige, the massage therapist, in Toronto; Sue at the desk and Brenda, the massage therapist, in Niagara. Neat uniforms, all grown up. The waiting customers are women too.
 - Names, prices, stories and jokes are in `data/spa.json`, the code in `js/spa.js`, looks in `data/people.json` (`spa_*`).
 - Fixed on the way: one spectator at the basketball courts had a hairstyle that does not exist. On faster computers this gave an error and the spectator was missing.
 

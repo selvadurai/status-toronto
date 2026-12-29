@@ -1,5 +1,5 @@
 {
- "_about": "Two massage parlours. The names sound like something else. They are not. The massage itself is never shown: a door closes, a sign hangs on it, a few lines come through, your health comes back. The jokes are about backs, rent and forms. spas: how each place looks and who works there. menu: min = minutes on the game clock, health = points back (100 = all of it), tough = seconds of taking less damage after, lines = how many lines you hear through the door. cue = what you say before the end. hang = the sign on the door. talk = what comes through it. ends = the last line, one is picked.",
+ "_about": "Two massage parlours. The names sound like something else. They are not. The massage itself is never shown: a door closes, a sign hangs on it, a few lines come through, your health comes back. The jokes are about backs, rent and forms. spas: how each place looks and who works there. Everybody who works there is an attractive grown woman in a neat uniform, no men. menu: min = minutes on the game clock, health = points back (100 = all of it), tough = seconds of taking less damage after, lines = how many lines you hear through the door. cue = what you say before the end. hang = the sign on the door. talk = what comes through it. ends = the last line, one is picked.",
  "stars": "Not with the police behind you. They want to relax you too.",
  "poor": "You are %p short. Your back will have to be brave.",
  "label": "Book a massage",
@@ -38,8 +38,8 @@
     "Welcome back. Your back called ahead.",
     "We take cash, cards and most kinds of sighing."],
    "clerk": {"look": "spa_pearl", "name": "Pearl", "say": ["We changed the sign four times. People still wink. I wink back. It confuses them.", "Forty percent of our clients are movers. The rest have an office chair.", "The city sent an inspector. He cried at chapter three."]},
-   "therapist": {"look": "spa_walter", "name": "Walter", "say": ["I was a librarian. Then the library got condos.", "Every back is a story. Yours is a horror.", "Lie down. The prince is waiting. He has back pain too."]},
-   "guest": {"look": "spa_guest1", "say": ["I came here by mistake. I expected something else. I have never missed a Tuesday since.", "Do not tell me how the story ends. I am only on the left shoulder."]},
+   "therapist": {"look": "spa_paige", "name": "Paige", "say": ["I was a librarian. Then the library got condos. Yes, a librarian named Paige.", "Every back is a story. Yours is a horror.", "Lie down. The prince is waiting. He has back pain too."]},
+   "guest": {"look": "spa_guest1", "say": ["I move fridges for a living. I came in to deliver one. I have never missed a Tuesday since.", "Do not tell me how the story ends. I am only on the left shoulder."]},
    "menu": [
     {"id": "short", "name": "The Short Story", "about": "Shoulders only. It has a beginning and an invoice.", "min": 20, "price": 35, "health": 40, "lines": 1},
     {"id": "novel", "name": "The Novel", "about": "The whole back, cover to cover.", "min": 60, "price": 85, "health": 100, "lines": 2},
@@ -62,7 +62,7 @@
     "…and the deposit came back. All of it. With interest. The end."],
    "hang": ["DO NOT DISTURB", "STORY IN PROGRESS"],
    "noise": "whoosh",
-   "last": "Walter"
+   "last": "Paige"
   },
   "spaN": {
    "sign": "RELEASE ME",
@@ -85,7 +85,7 @@
     "Welcome to Release Me. Sign the release. No, the other release. That one releases us.",
     "Honeymoon couples get a discount. They come in holding hands. They leave holding their necks.",
     "Back again. Brenda remembers your spine. She has a name for it."],
-   "clerk": {"look": "spa_trevor", "name": "Trevor", "say": ["I am a lawyer. This is the only place in Niagara with enough waivers.", "Page nine says you had a nice time. Initial it now, please. It gets harder to hold a pen.", "The sign is a legal requirement. She does not let go until you say it."]},
+   "clerk": {"look": "spa_sue", "name": "Sue", "say": ["I am a lawyer named Sue. My mother planned ahead. This is the only place in Niagara with enough waivers.", "Page nine says you had a nice time. Initial it now, please. It gets harder to hold a pen.", "The sign is a legal requirement. She does not let go until you say it."]},
    "therapist": {"look": "spa_brenda", "name": "Brenda", "say": ["Nine years in the ring. Never lost. Then I found out people PAY to lie down.", "I can hear a knot from the parking lot. Yours has an echo.", "I went over the Falls in a barrel once. My shoulders were fine. The barrel was not."]},
    "guest": {"look": "spa_guest2", "say": ["We are on our honeymoon. He is in the other room. I can hear him saying it.", "I only came in to ask for directions. That was an hour ago."]},
    "menu": [
@@ -107,7 +107,7 @@
    "cue": ["You", "Release me."],
    "hang": ["DO NOT DISTURB", "SPINE UNDER REPAIR"],
    "noise": "thud",
-   "last": "Trevor"
+   "last": "Sue"
   }
  }
 }
