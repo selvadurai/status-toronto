@@ -2,6 +2,16 @@
 
 ## Added after Milestone 9, on request
 
+### What the game needs (read from the code and measured)
+- **WebGL 2.** Needed for buildings and people. **Known bug:** with only WebGL 1 the game starts, but buildings are black and people are missing. It should show a message instead. With no WebGL at all it says so.
+- **Browser:** Chrome or Edge 105, Firefox 121, Safari 15.4 or newer (the style sheet uses `:has()`). Must come from a web server, not from a double-clicked file.
+- **Memory:** 0.8 to 0.9 GB on the title screen, 1.2 GB (Low) to 1.4 GB (High) after many areas. About 0.3 to 0.4 GB of it is graphics memory: seven sign sheets (31 million pixels) and 90 to 125 MB of shapes.
+- **Processor:** the game's own work takes 3 to 4 ms a frame on Low and 5 to 8 ms on High on one 2.1 GHz server core (drawing switched off). 60 frames a second leaves 16.7 ms.
+- **Drawing:** up to about 950,000 triangles on Low and 4.7 million on High (Yonge and Dundas).
+- **Not needed:** sound, saved data in the browser (without it nothing is kept), internet after loading, a separate graphics card.
+- Automatic starts on High with 8 cores and 8 GB, on Medium on other computers, on Low on phones with up to 4 cores or 3 GB. It steps down if a computer stays below 46 frames a second, a phone below 27.
+- Measured in Chromium without a graphics card. Not measured on a real phone or graphics card.
+
 ### The SKS rifle
 - **Sold only over a legal counter:** Northern Outfitters in Brampton and Hamilton, Liberty Guns & Groceries in Buffalo, and the two tackle shops, Bait & Debate and The Reel Estate. $2,200, and $30 for 10 rounds. No dealer, crew or van has it, and nobody drops it.
 - **Needs a real gun licence.** Uncle Bobby's fake one is refused, everywhere. A player with the fake one can now buy the safety course and swap it for a real one ($250, at Northern Outfitters or a tackle shop).
