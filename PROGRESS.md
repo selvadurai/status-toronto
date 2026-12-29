@@ -2,6 +2,15 @@
 
 ## Added after Milestone 9, on request
 
+### Wait, and a code that sets the clock
+- **Wait:** pause and press **Wait**, press **L**, or tap the clock on a phone. Set the time with the slider (hours), the − and + buttons (15 minutes) or Morning, Noon, Evening and Night. Up to 24 hours. Then the sky goes over in a few seconds. Any key, button or tap stops it early.
+- Waiting gives some health back and makes you hungry, like sleeping. A drunk or high hero is sober after an hour. After midnight it is the next day, with new daily challenges.
+- **You cannot wait** in a mission, with police stars, while somebody attacks you, with a Rydr order or a passenger, when a date is waiting, in the air, in water or in a moving car. The game says why. Waiting in a parked car or inside works.
+- **The clock code:** put a time in the **Codes** box: `10:30 pm`, `22:30`, `7 am`, `midnight`, `noon`, `sunrise` or `sunset`. It is that time at once, on the same day. While playing you can also just type `time2230` or `time7am`. This works in a mission too.
+- Rent from a house you own and house payments go by real playing time, so waiting does not pay you.
+- **Tested** in a browser with keyboard, touch and a simulated controller, at desktop and phone size, upright and sideways. **Not tested:** a real phone or a real controller.
+- Words and numbers are in `data/wait.json`, the code is in `js/wait.js`.
+
 ### Jestermaxxing: an extra story at Yonge and Dundas
 - **Where:** Yonge and Dundas, by day (11 to 5:30). Open once "Low Angle" (Coach Chisel's first story) is done. Pays $1,200. The code `jestermaxxing` starts it from any save.
 - **First half, you film.** Coach Chisel has given up on his jaw. He is funny now, on purpose. His jester is **Speaker Boy**, who wears a 31-kilo speaker on his head and dances much better than he does. Keep both in the picture, press on the beat while they dance, and clip the disasters: a dentist who will not laugh, a speaker that connects to the wrong phone, a dance battle against a goose, and Chisel wearing the speaker.

@@ -1,0 +1,46 @@
+{
+ "_about": "Waiting, and setting the clock. Waiting: pause menu, the L key, or a tap on the clock on a phone. sec: how long the time-lapse takes, a start plus so much an hour, and never more than most. You get hungry, as when you sleep. heal: health per hour, up to what comes back by itself anyway. chips: quick times of day. no: why you cannot wait just now. says: after waiting (%n = how long). words: what the code box understands beside numbers. Played by js/wait.js.",
+ "title": "Wait",
+ "now": "It is %t now",
+ "min": "15 minutes",
+ "less": "Fifteen minutes earlier",
+ "more": "Fifteen minutes later",
+ "slider": "Hours to wait",
+ "today": "today",
+ "tomorrow": "tomorrow",
+ "go": "Wait until %t",
+ "cancel": "Never mind",
+ "stop": "Press anything to stop",
+ "stoptouch": "Tap to stop",
+ "chips": [["Morning", 8], ["Noon", 12], ["Evening", 18], ["Night", 22]],
+ "sec": {"base": 1.2, "hour": 0.34, "most": 6.2},
+ "heal": 12,
+ "no": {
+  "mission": "You are in the middle of something. It does not wait, so you cannot either.",
+  "stars": "The police are looking for you. Standing still is their favourite.",
+  "fight": "Somebody wants to hit you. Deal with that first.",
+  "food": "You are holding somebody’s dinner. Bring it first.",
+  "date": "Somebody is already waiting. For YOU.",
+  "ride": "You have a passenger. They are also looking at the clock.",
+  "air": "Not up here. Land first.",
+  "water": "You cannot wait in water. You can only sink slowly.",
+  "moving": "Stop the car first.",
+  "busy": "Finish this first."
+ },
+ "says": [
+  "You waited %n. A pigeon watched the whole time.",
+  "You waited %n. Nobody noticed. It’s Toronto.",
+  "You waited %n. Still faster than the streetcar.",
+  "You waited %n. Two condos were built behind you.",
+  "You waited %n. Your rent did not wait.",
+  "You waited %n. A man asked if you were in line. You said yes.",
+  "You waited %n. Your cousin calls this “networking”."
+ ],
+ "set": {
+  "small": "Clock set",
+  "line": ["The sun did not ask questions.", "Every clock in the city agrees.", "Somewhere, a man missed his bus.", "Your phone says it was always like this."],
+  "wrong": "There is no such time. Try 10:30 pm, 22:30 or 7 am.",
+  "help": "A time sets the clock, like 10:30 pm, 22:30 or 7 am. Midnight, noon, sunrise and sunset work too."
+ },
+ "words": {"midnight": 0, "sunrise": "up", "morning": 8, "noon": 12, "afternoon": 15, "sunset": "down", "evening": 18, "night": 22}
+}

@@ -11,8 +11,13 @@
     end() { if (this.on.jet) this.G.jet.wear(false); if (this.on.snow) this.snow(false); this.on = {}; this.buf = ''; this.G.traffic.none = false; }
     key(e) {
       const G = this.G, T = e.target, k = e.key && e.key.length === 1 ? e.key.toLowerCase() : ''; if (!G.playing || e.repeat || e.metaKey || e.ctrlKey || e.altKey || !/[a-z0-9]/.test(k) || (T && /^(INPUT|TEXTAREA|SELECT)$/.test(T.tagName)) || (G.ui.panelOn && G.ui.panelOn !== 'pause')) return;
-      const now = performance.now(), W = Object.keys(this.R.words); let b = now - this.at > 1600 ? k : this.buf + k; while (b && !W.some((w) => w.startsWith(b))) b = b.slice(1); this.at = now; if (b.length === 1) this.was = { hand: this.S.hand, phone: G.phone.on, map: G.maps.on, panel: G.ui.panelOn, stance: G.player.stance }; this.buf = b; if (b.length > 3 || (b.length > 2 && !/[wasd]/.test(k))) { e.preventDefault(); e.stopImmediatePropagation(); }
-      if (this.R.words[b]) { this.buf = ''; const u = this.was || {}; if (G.phone.on && !u.phone) G.phone.close(); if (G.maps.on && !u.map) G.ui.close(); if (G.ui.panelOn && !u.panel) { G.ui.shut(); G.setPaused(false); } if (this.S.hand !== u.hand) G.fight.equip(u.hand, true); G.player.stance = u.stance; G.controls.clear(); if (G.ui.panelOn === 'pause') { G.ui.shut(); G.setPaused(false); } this.use(b); }
+      const now = performance.now(), W = Object.keys(this.R.words); let b = now - this.at > 1600 ? k : this.buf + k; while (b && !W.some((w) => w.startsWith(b)) && !ST.TIMEWORD.test(b)) b = b.slice(1); this.at = now; if (b.length === 1) this.was = { hand: this.S.hand, phone: G.phone.on, map: G.maps.on, panel: G.ui.panelOn, stance: G.player.stance }; this.buf = b; if (b.length > 3 || (b.length > 2 && !/[wasd]/.test(k))) { e.preventDefault(); e.stopImmediatePropagation(); }
+      if (/^time\d{1,4}/.test(b)) { clearTimeout(this.late); const go = () => { if (this.buf !== b || !G.playing || G.busy) return; const at = G.wait.read(b); this.back(); if (at === null || at < 0) { G.sound.play('no'); G.ui.toast(G.data.wait.set.wrong, 5); } else G.wait.set(at); }; if (/m$/.test(b)) go(); else this.late = setTimeout(go, 1100); }
+      if (this.R.words[b]) { this.back(); this.use(b); }
+    }
+    /** the letters of the word also pressed keys: undo that */
+    back() {
+      const G = this.G; this.buf = ''; const u = this.was || {}; if (G.phone.on && !u.phone) G.phone.close(); if (G.maps.on && !u.map) G.ui.close(); if (G.ui.panelOn && !u.panel) { G.ui.shut(); G.setPaused(false); } if (this.S.hand !== u.hand) G.fight.equip(u.hand, true); G.player.stance = u.stance; G.controls.clear(); if (G.ui.panelOn === 'pause') { G.ui.shut(); G.setPaused(false); }
     }
     /** do what the word says */
     use(w) {
