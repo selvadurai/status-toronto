@@ -1,4 +1,4 @@
-/* What the 36 weapons look like, in the hand and on the wheel. Each is built pointing along +x with the grip at the middle of the world. */
+/* What the 37 weapons look like, in the hand and on the wheel. Each is built pointing along +x with the grip at the middle of the world. */
 (function () {
   'use strict';
   const T = THREE, ST = window.ST, G = ST.g, part = ST.part, H = Math.PI / 2;
@@ -27,6 +27,8 @@
     micro_smg: () => [b(0.05, 0.03, 0, 0.24, 0.062, 0.04, DARK), r(0.17, 0.23, 0.035, 0.012, GREY), grip(0.02), slab(0.02, -0.12, 0.028, 0.12, 0.024, -0.02, GREY), b(-0.12, 0.04, 0, 0.12, 0.012, 0.012, GREY)],
     pump_shotgun: () => [...longgun({ to: 0.62, stock: BROWN, metal: DARK }), r(0.1, 0.56, 0.018, 0.012, GREY), r(0.24, 0.42, 0.018, 0.026, BROWN)],
     hunting_rifle: () => longgun({ to: 0.74, stock: WOOD, fore: WOOD, metal: GREY, sight: 1 }),
+    /** the SKS: one long piece of old red wood, ten in a box that does not come off, and the bayonet folded away underneath */
+    sks_rifle: () => { const Q = 0x94482a; return [r(0.1, 0.74, 0.045, 0.011, DARK), b(0.05, 0.044, 0, 0.25, 0.046, 0.036, DARK), slab(-0.07, 0.002, 0.16, 0.052, 0.034, 0.2, Q), slab(-0.225, -0.034, 0.2, 0.09, 0.036, 0.13, Q), slab(-0.327, -0.049, 0.016, 0.1, 0.038, 0.13, DARK), b(0.25, 0.012, 0, 0.42, 0.048, 0.042, Q), r(0.2, 0.43, 0.072, 0.017, Q), r(0.43, 0.51, 0.072, 0.009, GREY), slab(0.105, -0.035, 0.12, 0.062, 0.03, 0.16, DARK), part(G.ring(0.026, 0.005, 6, 12), DARK, { p: [0.0, -0.022, 0], ol: 0.35 }), b(0.565, 0.018, 0, 0.27, 0.014, 0.009, STEEL, { ol: 0.35 }), b(0.68, 0.032, 0, 0.022, 0.04, 0.022, GREY), b(0.71, 0.075, 0, 0.012, 0.045, 0.012, DARK), part(G.ring(0.016, 0.004, 6, 12), DARK, { p: [0.71, 0.1, 0], r: [0, H, 0], ol: 0.3 }), b(0.16, 0.078, 0, 0.05, 0.014, 0.018, DARK)]; },
     crossbow: () => [b(0.12, 0.02, 0, 0.5, 0.045, 0.04, BROWN), grip(-0.02, BROWN), slab(-0.2, -0.01, 0.2, 0.075, 0.034, 0.12, BROWN), part(G.box(1, 1, 1), DARK, { p: [0.34, 0.03, 0.11], s: [0.03, 0.03, 0.24], r: [0, 0.5, 0], ol: 0.5 }), part(G.box(1, 1, 1), DARK, { p: [0.34, 0.03, -0.11], s: [0.03, 0.03, 0.24], r: [0, -0.5, 0], ol: 0.5 }), r(0.02, 0.44, 0.056, 0.006, PALE), slab(0.34, 0.09, 0.02, 0.12, 0.02, 0, DARK), r(0, 0.14, 0.1, 0.018, DARK)],
     ak_rifle: () => longgun({ to: 0.6, stock: 0xa86a34, fore: 0xa86a34, mag: GREY, curve: 0.4 }),
     /** the C7: black metal, green furniture, a round sight on a carrying handle, thirty in the box */
@@ -59,6 +61,8 @@
   ST.Arms = {
     has: (id) => !!SHAPE[id], two: (id) => TWO.has(id), isGun: (d) => !!d && GUN.has(d.slot),
     geo(id) { return geo[id] || (geo[id] = ST.merge(SHAPE[id]())); },
+    /** as part of a room: hung up at x, y, z, muzzle to the left, S times as big */
+    onto(k, id, x, y, z, S = 1) { k.at(x, y, z, Math.PI, (q) => { for (const e of SHAPE[id]()) q.put(e.geo, e.color, { p: e.p.map((v) => v * S), r: e.r, s: Array.isArray(e.s) ? e.s.map((v) => v * S) : e.s * S, ol: e.ol }); }); },
     /** something to put in a hand */
     mesh(id, d) { const g = new T.Group(), m = ST.inked(this.geo(id), { ink: ST.mat.inkThin, mat: ST.mat.car }); m.applyMatrix4(HOLD[this.isGun(d) && id !== 'dhol' ? 'gun' : d.slot === 'melee' ? 'melee' : 'thing']); g.add(m); g.userData.id = id; return g; },
     /** a long gun, carried across the chest */

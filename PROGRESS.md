@@ -2,6 +2,13 @@
 
 ## Added after Milestone 9, on request
 
+### The SKS rifle
+- **Sold only over a legal counter:** Northern Outfitters in Brampton and Hamilton, Liberty Guns & Groceries in Buffalo, and the two tackle shops, Bait & Debate and The Reel Estate. $2,200, and $30 for 10 rounds. No dealer, crew or van has it, and nobody drops it.
+- **Needs a real gun licence.** Uncle Bobby's fake one is refused, everywhere. A player with the fake one can now buy the safety course and swap it for a real one ($250, at Northern Outfitters or a tackle shop).
+- Ten shots, one per press or steady while you hold the button. Between the hunting rifle and the AK: 42 damage, 100 metres. It shares its place on the wheel with the hunting rifle and the crossbow, so the other one goes home.
+- The cheat `allguns` still gives every weapon, this one too.
+- Numbers in `data/weapons.json` (`legalOnly`), words in `data/armoury.json`, the shape in `js/arms.js`.
+
 ### Wait, and a code that sets the clock
 - **Wait:** pause and press **Wait**, press **L**, or tap the clock on a phone. Set the time with the slider (hours), the − and + buttons (15 minutes) or Morning, Noon, Evening and Night. Up to 24 hours. Then the sky goes over in a few seconds. Any key, button or tap stops it early.
 - Waiting gives some health back and makes you hungry, like sleeping. A drunk or high hero is sober after an hour. After midnight it is the next day, with new daily challenges.

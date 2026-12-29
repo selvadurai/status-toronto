@@ -113,11 +113,11 @@
     "bunrise": {"says": "Take a tray. Take tongs. Click the tongs twice. It is the law.", "sells": ["goods:pinebun", "goods:eggtart", "goods:porkbun", "goods:mooncake"]},
   "fudgeN": {"says": "Free sample? It is one sample. We remember faces.", "sells": ["goods:fudgemaple", "goods:fudgeplain", "goods:fudgepoutine", "goods:choco"]},
   "mapleN": {"says": "Everything is maple. The magnets are maple. I am maple.", "sells": ["goods:maple", "goods:magnet", "goods:snowglobe", "goods:perfume", "outfit:summer"]},
-  "libertyBF": {"says": "Welcome! Milk on the left, everything else on the right. Do you have ID? For the milk.", "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:hunting_rifle", "ammo:hunting_rifle", "goods:chips", "goods:helmet"]},
+  "libertyBF": {"says": "Welcome! Milk on the left, everything else on the right. Do you have ID? For the milk.", "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:sks_rifle", "ammo:sks_rifle", "goods:chips", "goods:helmet"]},
   "dutyfree": {"says": "Lockers are free. Perfume is $90. We make it back on the perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"]},
   "bikesO": {"says": "Nobody NEEDS a motorcycle. That is the whole business model.", "sells": ["goods:helmet", "ride:scooter", "ride:dirtbike", "ride:sportbike"]},
-  "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
-  "outfitters": {"says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle"], "pal": true},
+  "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:sks_rifle", "ammo:sks_rifle"], "pal": true},
+  "outfitters": {"says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:sks_rifle", "ammo:sks_rifle"], "pal": true},
   "patties": {"says": "It is hot. I said it is hot. You did not listen. They never listen.", "sells": ["goods:beefpatty", "goods:jerkbox", "goods:sorrel"]},
     "styleY": {"says": "Everything is final sale. Everything is polyester.", "sells": ["outfit:swag", "outfit:track", "outfit:trackblack", "outfit:bluepuffer", "goods:mask"]}
  },
@@ -181,6 +181,7 @@
   "range": {"seconds": 45, "targets": 8, "hits": 6, "rounds": 25},
   "flag": 0.2,
   "ban": 14,
+  "realonly": "Needs a REAL gun licence. This one is laminated twice.",
   "flagged": "The computer says your licence belongs to a horse in Sudbury. She pressed the button.",
   "quiz": [{"q": "Where do you point it?", "a": ["Downrange. Always.", "At whoever is talking.", "At the ceiling, for flair."]}, {"q": "It is not loaded. You are sure. So you…", "a": ["Treat it as loaded.", "Look down the barrel.", "Juggle."]}, {"q": "Where does it live at home?", "a": ["Locked up, bullets locked up somewhere else.", "Under one of seven mattresses.", "Behind the achaar."]}, {"q": "A moose is standing in front of a highway. You…", "a": ["Do nothing. There is a highway behind it.", "Shoot. It is a big moose.", "Honk."]}, {"q": "Your finger is…", "a": ["Off the trigger until you mean it.", "On the trigger. It is cold out.", "Frozen. Send help."]}]
  }

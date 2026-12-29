@@ -1,5 +1,5 @@
 {
-  "_about": "Everything about weapons that weapons.json leaves out: names, what they say on the wheel, where they turn up, and what a refill costs. ammo: price of one clip. reserve: spare rounds you get with a new one. reach: metres, for things you swing. act: the part of the story it can be bought or found in.",
+  "_about": "Everything about weapons that weapons.json leaves out: names, what they say on the wheel, where they turn up, and what a refill costs. ammo: price of one clip. reserve: spare rounds you get with a new one. reach: metres, for things you swing. act: the part of the story it can be bought or found in. The SKS is sold only over a legal counter (legalOnly in weapons.json): never put it in a dealer’s list.",
   "fists": { "name": "Fists", "about": "They came with you.", "damage": 9, "speed": 0.42, "reach": 1.15 },
   "slots": { "melee": "Close up", "pistol": "Pistol", "smg": "SMG", "shotgun": "Shotgun", "rifle": "Rifle", "assault": "Assault", "sniper": "Sniper", "heavy": "Heavy", "throwable": "Throw", "gadget": "Gadget" },
   "props": { "sold_sign": { "name": "SOLD sign", "reach": 1.9, "damage": 12, "speed": 0.6 } },
@@ -19,6 +19,7 @@
     "micro_smg": { "name": "Micro SMG", "about": "Works from a car window.", "ammo": 60, "reserve": 96, "act": 2 },
     "pump_shotgun": { "name": "Pump shotgun", "about": "", "ammo": 40, "reserve": 24, "act": 2 },
     "hunting_rifle": { "name": "Hunting rifle", "about": "Five in the clip. Licence in the wallet.", "ammo": 35, "reserve": 15, "act": 1 },
+    "sks_rifle": { "name": "SKS rifle", "about": "Ten shots, one old wooden stock. Real licence only. Uncle Bobby’s does not count.", "ammo": 30, "reserve": 20, "act": 1 },
     "crossbow": { "name": "Crossbow", "about": "Quiet as a landlord with a deposit.", "ammo": 20, "reserve": 12, "act": 3 },
     "ak_rifle": { "name": "AK rifle", "about": "", "ammo": 90, "reserve": 90, "act": 3 },
     "service_rifle": { "name": "C7 rifle", "about": "Property of the government. Made in Kitchener, like your cousin.", "ammo": 90, "reserve": 90, "act": 3 },
