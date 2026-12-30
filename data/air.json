@@ -175,6 +175,25 @@
    ["“Those are the Falls. We are going to go around them.”", "“Please fasten your seat belts. This country is about to become another one.”"]
   ]
  },
+ "landing": {
+  "_about": "Easy landing. runways: which ones the Land button and the rings know, how wide, what they are called in a sentence. say: one piece of advice at a time, %k is the key or button. The code is js/landing.js.",
+  "runways": {"airport": {"name": "Pearson", "w": 24}, "islandair": {"name": "the island", "w": 12}, "airfieldBF": {"name": "Buffalo", "w": 24}, "northwood": {"name": "Northwood", "w": 20}},
+  "auto": "Landing itself",
+  "title": "Runway: %n",
+  "say": {"down": "Hold %k. It lines up by itself.", "good": "Good. Keep holding %k", "now": "Nearly there. Keep holding %k", "low": "Too low. Hold %k", "fast": "Let go of %k. Too fast.", "off": "Let go of left and right. It lines up by itself.", "past": "Too far. Go around, or press %k"},
+  "touch": {"duck": "Down", "hand": "Up", "up": "Go", "land": "Land"},
+  "go": "The plane is landing at %n by itself.",
+  "here": ["Coming down right here.", "Down it goes. Gently. It has done this before."],
+  "school": ["Captain Lorraine looks at the button. “In my day we had fear.”", "Captain Lorraine writes something down. It is not a compliment."],
+  "take": {"key": "Steer to take over.", "touch": "Steer to take over."},
+  "yours": "You are flying again.",
+  "again": "Not lined up. It goes around once more.",
+  "down": "You are already on the ground. That was the easy way.",
+  "none": "There is nowhere to land around here.",
+  "place": "the ground", "mark": "the mark", "somewhere": "the ground",
+  "done": ["Landed at %n. Some passengers clapped. You were the passengers.", "Down at %n. The plane says: you are welcome.", "You touched %n like butter. The button did, but still.", "Welcome to %n. Please act like you did that."],
+  "tip": {"key": "Landing made easy: press %k and the plane lands itself.", "touch": "Landing made easy: tap Land and the plane lands itself."}
+ },
  "bag": {
   "who": "nervous",
   "title": "Carry-On",

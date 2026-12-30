@@ -38,7 +38,7 @@
     kept(i) { try { return JSON.parse(get(KEPT))[i] || null; } catch (e) { return null; } }, keepcode(i, s) { let o = null; try { o = JSON.parse(get(KEPT)); } catch (e) {} o = o || {}; if (s) o[i] = { t: s.playTime, n: (s.missions || []).length }; else delete o[i]; put(KEPT, JSON.stringify(o)); },
     /** a fresh game with these things laid over it, marked as not earned the long way */
     jump(o) { return mend({ ...fresh(), ...JSON.parse(JSON.stringify(o)), usedCheats: true }); },
-    options() { let o = null; try { o = JSON.parse(get(OPT)); } catch (e) {} return { subs: 1, auto: true, still: matchMedia('(prefers-reduced-motion: reduce)').matches, colour: false, blood: true, surprise: true, north: false, runHold: false, aimTap: false, gasTap: false, wheelTap: false, south: false, caps: false, ui: 0, autoaim: true, gfx: 'auto', fps: false, voices: 0.9, music: 0.55, effects: 0.8, sens: 1, flip: false, keys: {}, warned: false, ...o }; },
+    options() { let o = null; try { o = JSON.parse(get(OPT)); } catch (e) {} return { subs: 1, auto: true, still: matchMedia('(prefers-reduced-motion: reduce)').matches, colour: false, blood: true, surprise: true, north: false, runHold: false, aimTap: false, gasTap: false, wheelTap: false, south: false, caps: false, ui: 0, autoaim: true, land: true, gfx: 'auto', fps: false, voices: 0.9, music: 0.55, effects: 0.8, sens: 1, flip: false, keys: {}, warned: false, ...o }; },
     keep(o) { put(OPT, JSON.stringify(o)); },
   };
 })();

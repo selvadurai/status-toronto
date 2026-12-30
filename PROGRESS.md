@@ -2,6 +2,17 @@
 
 ## Added after Milestone 9, on request
 
+### Easy landing
+- **The plane lands itself:** press **G** in the air, tap **Land** on a phone, or press down on the cross of a gamepad. It flies to the nearest open runway (Pearson, the island, Buffalo or Northwood), lines up, comes down and stops. Steer, climb, dive or brake and you are flying again. The same button also stops it. In flight school and the bonus flights it goes to the runway the mission asks for.
+- **Helicopters** come down where they are, or on the nearest flat dry spot.
+- **Doing it yourself:** yellow rings lead to the runway in front of you, with one short piece of advice. Hold Down and the plane lines up, slows down and follows the rings.
+- **Soft touch:** holding Down can no longer break an aircraft on flat ground. Before, it cost the prop plane 11 health, the stunt plane 47 and the jet 4. Slow no longer stalls the plane, and it brakes by itself after touching down.
+- **Off switch:** Settings, Play, "Help me land planes". It turns off the soft touch, the rings and the lining up. The Land button stays.
+- It only uses runways you may use: not Northwood without `nomilitary`, not Buffalo without papers, nothing in a closed area.
+- **Fixed on the way:** summer sailboats stopped a plane flying over them at any height, trains pushed a plane above them sideways, and the car wash could catch a hovering helicopter.
+- **Tested:** the button from 11 places in five aircraft (53 landings, all down), from streets between the towers, and a player who only follows the advice (24 of 24). Also all six flight and bonus missions with a landing step, keyboard, touch, simulated controller, night, start of the game. **Known limits:** started very low between towers, it can still scrape a wall before it climbs out. **Not tested:** a real phone or controller.
+- Words and numbers are in `data/air.json` under `landing`, the code is in `js/landing.js`.
+
 ### What the game needs (read from the code and measured)
 - **WebGL 2.** Needed for buildings and people. **Known bug:** with only WebGL 1 the game starts, but buildings are black and people are missing. It should show a message instead. With no WebGL at all it says so.
 - **Browser:** Chrome or Edge 105, Firefox 121, Safari 15.4 or newer (the style sheet uses `:has()`). Must come from a web server, not from a double-clicked file.
