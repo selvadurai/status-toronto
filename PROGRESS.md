@@ -15,7 +15,7 @@
 - A helicopter hovering 45 metres over the chop shop or Rocky's garage was offered a sale. "The The Executive Decision" lost one "The".
 - A mission step that was still behind the curtain when its mission stopped could go on without a mission and fail in every frame. Seen only in tests.
 
-**How it was checked:** all 241 checkpoints of all missions; every door in and out; every one of the 39 vehicles in, driven and out; all 81 "go there" codes; about 140 shop windows, menus and phone apps at two phone sizes; the screen in play at nine sizes, with the largest text too; all 1,859 lines of dialogue and the names, places, looks and things in `data/`; flying over every place; 19 runs with random input in seven milestones. **Not checked:** a real phone, a real graphics card, Safari, Firefox, a real controller.
+**How it was checked:** all 241 checkpoints of all missions; every door in and out; every one of the 39 vehicles in, driven and out; all 81 "go there" codes; about 140 shop windows, menus and phone apps at two phone sizes; the screen in play at nine sizes, with the largest text too; all 1,859 lines of dialogue and the names, places, looks and things in `data/`; flying over every place; 20 runs with random input, spread over the milestones. **Not checked:** a real phone, a real graphics card, Safari, Firefox, a real controller.
 
 ### Easy landing
 - **The plane lands itself:** press **G** in the air, tap **Land** on a phone, or press down on the cross of a gamepad. It flies to the nearest open runway (Pearson, the island, Buffalo or Northwood), lines up, comes down and stops. Steer, climb, dive or brake and you are flying again. The same button also stops it. In flight school and the bonus flights it goes to the runway the mission asks for.
