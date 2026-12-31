@@ -26,7 +26,18 @@
     get autoName() { const a = this.pace.id; return a[0].toUpperCase() + a.slice(1); }
     setGfx() { this.pickQuality(); this.world.setQuality(this.q); this.city.q = this.q; this.resize(); this.fpsT = this.fpsN = 0; }
     keepOpt() { ST.Save.keep(this.opt); this.maps && (this.maps.tv = null); $('fps').hidden = !this.opt.fps; }
-    resize() { const w = innerWidth, h = innerHeight, r = Math.min(devicePixelRatio || 1, this.q.ratio) * (this.opt.gfx === 'auto' ? this.pace.sharp : 1); this.gl.setPixelRatio(r); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.px = h * r; this.ui && this.ui.look(); }
+    /** how many real pixels go into one: the graphics setting decides, but never so few that it turns to mush, and more of them while somebody's face fills the screen */
+    ratio() {
+      const S = this.data.settings.sharp, px = innerWidth * innerHeight, real = devicePixelRatio || 1, base = Math.max(Math.min(real, this.q.ratio) * (this.opt.gfx === 'auto' ? this.pace.sharp : 1), Math.sqrt(S.least / px)); if (!this.near) return Math.min(real, base);
+      return Math.min(real, Math.max(base, Math.min(Math.max(1, Math.sqrt(S.close / px)), Math.sqrt(S.most / px)) * this.nearK));
+    }
+    resize() { const w = innerWidth, h = innerHeight; this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.sharpen(); this.ui && this.ui.look(); }
+    sharpen() { const r = this.ratio(); this.gl.setPixelRatio(r); this.gl.setSize(innerWidth, innerHeight, false); this.px = innerHeight * r; }
+    /** people are talking: sharpen the picture. If this machine cannot keep up, take some of it back */
+    closeUp(real) {
+      const S = this.data.settings.sharp, on = this.locked && this.rig.kind === 'shot' && !!(this.dlg && this.dlg.lock); if (on) this.nearT = 0.6; else if (this.near && (this.nearT -= real) <= 0) { this.near = false; this.sharpen(); this.fpsT = this.fpsN = 0; return; } if (on && !this.near) { this.near = true; this.nearK = Math.min(1, (this.nearK || 1) * 1.25); this.sharpen(); this.slowT = this.slowN = 0; return; }
+      if (!this.near) return; this.slowT += real; this.slowN++; if (this.slowT > 1.2) { if (this.slowN / this.slowT < S.slow && this.nearK > 0.5 && document.hasFocus()) { this.nearK *= 0.8; this.sharpen(); } this.slowT = this.slowN = 0; }
+    }
 
     // ---------------------------------------------------------------- the title screen
     front() {
@@ -177,13 +188,13 @@
     // ---------------------------------------------------------------- every frame
     loop(t) {
       requestAnimationFrame((q) => this.loop(q)); const real = Math.min(0.4, (t - this.last) / 1000); if (real <= 0) return; this.last = t; if (this.lost) return; try { this.frame(real); } catch (e) { console.error(e); if (++this.bad > 40) throw e; }
-      this.fpsT += real; this.fpsN++; if (this.fpsT > 3) { const f = this.fpsN / this.fpsT; this.fps = f; this.fpsT = this.fpsN = 0; if (this.opt.fps) $('fps').textContent = Math.round(f) + ' fps · ' + this.qid; if (this.opt.gfx === 'auto' && this.playing && !this.paused && !this.busy && document.hasFocus()) { const was = this.pace.id; if (this.pace.see(f, 3)) { this.opt.pace = this.pace.i; ST.Save.keep(this.opt); if (this.pace.id === was) this.resize(); else this.setGfx(); } } }
+      this.fpsT += real; this.fpsN++; if (this.fpsT > 3) { const f = this.fpsN / this.fpsT; this.fps = f; this.fpsT = this.fpsN = 0; if (this.opt.fps) $('fps').textContent = Math.round(f) + ' fps · ' + this.qid; if (this.opt.gfx === 'auto' && this.playing && !this.paused && !this.busy && !this.near && document.hasFocus()) { const was = this.pace.id; if (this.pace.see(f, 3)) { this.opt.pace = this.pace.i; ST.Save.keep(this.opt); if (this.pace.id === was) this.resize(); else this.setGfx(); } } }
     }
     frame(real, first) {
       const live = !this.paused && !this.photoOn; for (const s of this.sleeps.slice()) { if (this.paused && !s.hard) continue; s.t -= real; if (s.t <= 0) { this.sleeps.splice(this.sleeps.indexOf(s), 1); s.ok(); } }
-      if (live) { const n = Math.min(6, Math.ceil(real / 0.05)), dt = Math.min(0.05, real / Math.max(1, n)); const k = this.wheel && this.wheel.on ? 0.2 : this.slowmo || 1; for (let i = 0; i < n; i++) this.step(dt * k); if (first) this.step(0.016); } else if (this.photoOn) { this.controls.poll(real); this.rig.lens = +$('ph-zoom').value; this.rig.update(real); } else this.controls && this.controls.poll(real); this.draw(); if (this.playing && !this.paused) { this.maps.update(real); this.ui.tick(real); this.ease.update(real); }
+      if (live) { const n = Math.min(6, Math.ceil(real / 0.05)), dt = Math.min(0.05, real / Math.max(1, n)); const k = this.wheel && this.wheel.on ? 0.2 : this.slowmo || 1; for (let i = 0; i < n; i++) this.step(dt * k); if (first) this.step(0.016); } else if (this.photoOn) { this.controls.poll(real); this.rig.lens = +$('ph-zoom').value; this.rig.update(real); } else this.controls && this.controls.poll(real); if (live) this.closeUp(real); this.draw(); if (this.playing && !this.paused) { this.maps.update(real); this.ui.tick(real); this.ease.update(real); }
     }
-    draw() { const c = this.cam.position; this.fleet.draw(c); this.throng && this.throng.paint(this.cam); this.gl.render(this.scene, this.cam); }
+    draw() { const c = this.cam.position; this.fleet.draw(c); if (this.dialogue) this.dialogue.veil(); this.throng && this.throng.paint(this.cam); this.gl.render(this.scene, this.cam); }
     step(dt) {
       this.time += dt; const P = this.player, W = this.world; this.controls.read(dt); if (this.club) this.club.weave(this.I, dt); if (!this.playing && this.tallTitle !== this.cam.aspect < 0.8) this.titleShot(); for (const f of this.ticks.slice()) if (f(dt)) { const i = this.ticks.indexOf(f); if (i >= 0) this.ticks.splice(i, 1); } if (this.playing) this.fight.update(dt); P.update(dt, this.I); this.I.jump = false; this.traffic.update(dt); this.people.update(dt); this.dialogue.update(dt); if (this.playing) { this.missions.update(dt); this.jobs.update(dt); this.free(dt); this.count(dt); this.police.update(dt); this.stores.update(dt); this.crews.update(dt); this.homes.update(dt); this.unlocks.update(dt); for (const e of this.extras) e.update(dt); this.radio.update(dt); }
       this.rooms.update(dt); this.rig.update(dt); const c = this.cam.position, F = this.focus; if (!this.indoors) { this.city.update(c, F.x, F.z); this.roads.update(dt, c); this.works.update(this); this.city.roar(c, W, dt); } W.update(dt, c, F, this.px); if (this.indoors) W.flakes.visible = false; else W.flakes.visible = true; this.fx.update(dt); this.showMarker(); const a = this.playing ? this.action : null; if (this.playing) this.ui.prompt(this.phone.on ? null : a); this.noise(dt);

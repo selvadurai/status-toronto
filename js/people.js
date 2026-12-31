@@ -80,7 +80,7 @@
     constructor(G) { this.G = G; this.list = []; this.crowd = []; this.actors = {}; this.scan = 0; this.lastShout = {}; this.puffT = 0; }
     get want() { const G = this.G, h = G.world.hour, d = G.map.districtAt(G.focus.x, G.focus.z), k = !d || !d.build || d.id === 'caledon' || d.id === 'chad' ? 0 : d.id === 'downtown' ? 1 : d.id === 'niagara' && G.fun && G.fun.near ? 1.35 : d.id === 'brampton' || d.id === 'northyork' ? 0.6 : 0.5; return G.indoors ? 0 : Math.round(G.q.people * k * (h < 6 ? 0.25 : h < 8 || h > 22 ? 0.5 : 1) * (G.world.weather === 'storm' ? 0.6 : 1)); }
     /** a named person for a mission */
-    actor(id, look, x, z, yaw, o = {}) { this.dismiss(id); const p = new Person(this.G, look, x, z, yaw, { solidGuy: true, actor: id, ...o }); this.actors[id] = p; this.list.push(p); if (ST.CAST[look] && ST.CAST[look].carry) { p.char.hold(ST.makeCoffee(), 'R'); p.char.hold(ST.makeDonuts(), 'L'); p.char.pose.arms = 'cup'; } return p; }
+    actor(id, look, x, z, yaw, o = {}) { this.dismiss(id); if (x || z) for (let i = 0; i < 6 && Object.values(this.actors).some((q) => !q.gone && Math.hypot(q.pos.x - x, q.pos.z - z) < 0.3 && Math.abs(q.pos.y - (o.y === undefined ? q.pos.y : o.y)) < 0.5); i++) { x += 0.55; /* that spot is taken */ } const p = new Person(this.G, look, x, z, yaw, { solidGuy: true, actor: id, ...o }); this.actors[id] = p; this.list.push(p); if (ST.CAST[look] && ST.CAST[look].carry) { p.char.hold(ST.makeCoffee(), 'R'); p.char.hold(ST.makeDonuts(), 'L'); p.char.pose.arms = 'cup'; } return p; }
     dismiss(id) { const p = this.actors[id]; if (!p) return; delete this.actors[id]; this.remove(p); }
     remove(p) { for (const l of [this.list, this.crowd]) { const i = l.indexOf(p); if (i >= 0) l.splice(i, 1); } p.dispose(); }
     clear() { for (const p of this.crowd.slice()) this.remove(p); }
@@ -96,7 +96,7 @@
 
     /** someone nearby reacts out loud. Three voices at most, and nobody repeats themselves straight away. */
     bark(p, kind, force) {
-      const G = this.G, L = G.data.dialogue.street[kind]; if (!L || p.dead || (p.quiet > 0 && !force)) return; const P = p.pos, d = Math.hypot(P.x - G.focus.x, P.z - G.focus.z); if (d > 42) return; let n = (Math.random() * L.length) | 0; if (n === this.lastShout[kind]) n = (n + 1) % L.length; this.lastShout[kind] = n; p.quiet = 5;
+      const G = this.G, L = G.data.dialogue.street[kind]; if (!L || p.dead || (p.quiet > 0 && !force) || (G.dlg && G.dlg.lock)) return; const P = p.pos, d = Math.hypot(P.x - G.focus.x, P.z - G.focus.z); if (d > 42) return; let n = (Math.random() * L.length) | 0; if (n === this.lastShout[kind]) n = (n + 1) % L.length; this.lastShout[kind] = n; p.quiet = 5;
       const mood = { hello: 'happy', cold: 'cold', weather: 'tired', laugh: 'laugh', thanks: 'happy', snow: 'laugh', gun: 'shock', witness: 'worry', ouch: 'shock', chappal: 'shock', robbed: 'shock' }[kind] || 'mean', sec = G.voice.bark(p, kind, n, L[n], mood, d); if (sec && p.char) p.char.speak(sec, mood);
     }
     /** from inside a car */
@@ -107,8 +107,8 @@
       if (this.scan <= 0) { this.scan = 0.4; for (const p of this.crowd.slice()) { const d = Math.hypot(p.pos.x - P.x, p.pos.z - P.z); if (d > 96 || (d > 40 && this.crowd.length > this.want && !G.sees(p.pos.x, 1, p.pos.z))) this.remove(p); } if (this.crowd.length < this.want) this.spawn(); }
       const cars = G.fleet.list, foot = !pl.car && !G.indoors; this.i = (this.i || 0) + 1;
       for (let i = 0; i < this.list.length; i++) {
-        const p = this.list[i], d = Math.hypot(p.pos.x - G.cam.position.x, p.pos.z - G.cam.position.z), far = d > 34; p.char.root.visible = d < 110 && (d > (p.nigh || 1.5) || !!G.dlg); const skip = far && (i + this.i) % 2; p.acc = (p.acc || 0) + dt; if (skip) continue; const h = Math.min(0.1, p.acc); p.acc = 0; p.step(h); p.char.detail(d < 40); if (d < 90 && !(p.deadT > 4)) p.char.update(h);
-        if (p.state === 'down' || p.state === 'rise') continue; if (p.foe && foot) { const dx = p.pos.x - pl.pos.x, dz = p.pos.z - pl.pos.z, q = Math.hypot(dx, dz); if (q < 0.7) { p.pos.x += (dx / (q || 1)) * (0.7 - q); p.pos.z += (dz / (q || 1)) * (0.7 - q); } for (const o of this.list) if (o !== p && o.foe && o.state === 'fight') { const ex = p.pos.x - o.pos.x, ez = p.pos.z - o.pos.z, w = Math.hypot(ex, ez); if (w < 0.9 && w > 0.01) { p.pos.x += (ex / w) * (0.9 - w) * 0.5; p.pos.z += (ez / w) * (0.9 - w) * 0.5; } } } if (p.solidGuy && !p.foe) continue;
+        const p = this.list[i], d = Math.hypot(p.pos.x - G.cam.position.x, p.pos.z - G.cam.position.z), far = d > 34; p.char.root.visible = d < 110 && (d > (p.nigh || 1.5) || !!G.dlg); const skip = far && (i + this.i) % 2; p.acc = (p.acc || 0) + dt; if (skip) continue; const h = Math.min(0.1, p.acc); p.acc = 0; p.step(h); p.char.detail(d < 40, d < (p.char.fine ? 3 : 2.4)); if (d < 90 && !(p.deadT > 4)) p.char.update(h);
+        if (p.state === 'down' || p.state === 'rise') continue; if (d < 30) this.space(p, h, foot); if (p.foe && foot) { const dx = p.pos.x - pl.pos.x, dz = p.pos.z - pl.pos.z, q = Math.hypot(dx, dz); if (q < 0.7) { p.pos.x += (dx / (q || 1)) * (0.7 - q); p.pos.z += (dz / (q || 1)) * (0.7 - q); } for (const o of this.list) if (o !== p && o.foe && o.state === 'fight') { const ex = p.pos.x - o.pos.x, ez = p.pos.z - o.pos.z, w = Math.hypot(ex, ez); if (w < 0.9 && w > 0.01) { p.pos.x += (ex / w) * (0.9 - w) * 0.5; p.pos.z += (ez / w) * (0.9 - w) * 0.5; } } } if (p.solidGuy && !p.foe) continue;
         // the player walks into them
         if (foot && !p.foe) { const dx = p.pos.x - pl.pos.x, dz = p.pos.z - pl.pos.z, q = Math.hypot(dx, dz); if (q < 0.62 && Math.abs(p.pos.y - pl.pos.y) < 1.4) { const v = Math.hypot(pl.vel.x, pl.vel.z), k = (0.62 - q) / (q || 1); p.pos.x += dx * k; p.pos.z += dz * k; if (v > 6) { p.fall(pl.vel.x * 0.5, pl.vel.z * 0.5, 2.2); G.sound.play('thud'); this.bark(p, 'bump', true); } else if (v > 1.5) this.bark(p, 'bump'); } else if (q < 2.4 && Math.random() < 0.0012) this.bark(p, Math.random() < 0.5 ? 'hello' : G.world.season === 'winter' ? 'cold' : G.world.season); }
         // cars
@@ -119,6 +119,15 @@
       // breath in the cold
       this.puffT -= dt; if (this.puffT <= 0 && G.world.temperature < 4 && !G.indoors) { this.puffT = 0.5; for (const c of [foot && pl.char, ...this.list.filter((p) => p.char.root.visible).map((p) => p.char)]) if (c && Math.random() < 0.34) { c.headPos(_v); if (_v.distanceTo(G.cam.position) > 16) continue; const y = c.root.rotation.y; G.fx.puff(_v.x + Math.sin(y) * 0.22, _v.y - 0.2, _v.z + Math.cos(y) * 0.22, Math.sin(y) * 0.4, -0.05, Math.cos(y) * 0.4, 0.04, 0.8, 0xffffff, 0.5); } }
     }
+    /** nobody stands inside anybody else. People who can move make room; the ones a mission put somewhere stay, and the player goes round them */
+    space(p, h, foot) {
+      const G = this.G, P = G.player, fixed = (o) => o.solidGuy && !o.foe, off = (o) => o.gone || o.mount || o.ghost || o.dead || o.state === 'down' || o.state === 'rise' || o.char.sit > 0.4 || o.char.pose.sit; if (off(p)) return; const talk = !!(G.dlg && G.dlg.lock);
+      if (fixed(p)) { if (foot && !talk && !G.locked && !P.busy && P.vel.x * P.vel.x + P.vel.z * P.vel.z > 0.3 && Math.abs(P.pos.y - p.pos.y) < 0.9) { const dx = P.pos.x - p.pos.x, dz = P.pos.z - p.pos.z, w = Math.hypot(dx, dz); if (w < 0.5 && w > 0.01) { const m = Math.min(0.5 - w, 1.3 * h); this.ease(P.pos, (dx / w) * m, (dz / w) * m); } } return; }
+      let x = 0, z = 0; const from = (o, y, r, k) => { const dx = p.pos.x - o.x, dz = p.pos.z - o.z; if (dx > r || dx < -r || dz > r || dz < -r || Math.abs(y - p.pos.y) > 0.9) return; const w = Math.hypot(dx, dz); if (w >= r) return; const a = w < 0.02 ? this.list.indexOf(p) * 2.4 : 0; x += (w < 0.02 ? Math.sin(a) : dx / w) * (r - w) * k; z += (w < 0.02 ? Math.cos(a) : dz / w) * (r - w) * k; };
+      for (const o of this.list) { if (o === p || off(o)) continue; const s = fixed(o); from(o.pos, o.pos.y, talk && s && !p.foe ? 1.1 : 0.5, s ? 1 : 0.6); } if (!G.indoors) G.throng.each((q) => from(q, q.y, 0.47, 1)); if (talk && !p.foe && foot) from(P.pos, P.pos.y, 1.1, 1);
+      const l = Math.hypot(x, z); if (l < 1e-4) return; const m = Math.min(l, 2.4 * h) / l; this.ease(p.pos, x * m, z * m);
+    }
+    ease(at, x, z) { const W = this.G.world; if (!W.blocked(at.x + x, at.y + 0.6, at.z + z, 0.2)) { at.x += x; at.z += z; } }
     /** a horn or a crash: people look, and some of them say so */
     startle(x, z, kind) { for (const p of this.crowd) { const d = Math.hypot(p.pos.x - x, p.pos.z - z); if (d < 13 && p.state === 'walk' && Math.random() < 0.5) { this.bark(p, kind); break; } } }
   }

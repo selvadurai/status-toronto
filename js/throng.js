@@ -29,6 +29,15 @@
     const geo = new T.BufferGeometry(), A = (k, a, n) => geo.setAttribute(k, new T.Float32BufferAttribute(a, n)); A('position', pos, 3); A('normal', nor, 3); A('onormal', onr, 3); A('color', col, 3); A('limb', lim, 3); A('uv', uv, 2); geo.setIndex(idx); C.dispose(); return { geo, body };
   };
 
+  const ROOM = 0.47, TURN = 0.8;
+  /** where the hands are, seen from above, for the arms that stick out: sideways (left is plus), forwards */
+  const FRONT = [[-0.14, 0.34]], BOTH = [[-0.14, 0.34], [0.14, 0.34]], SIDES = [[0.36, 0.1], [-0.36, 0.1]], HANDS = { talk: FRONT, phone: FRONT, cup: FRONT, fist: FRONT, hold: BOTH, offer: BOTH, hands: BOTH, cross: [[0, 0.26]], point: [[-0.4, 0.38]], wide: [[0.5, 0.2], [-0.5, 0.2]], wave: [[-0.4, 0.1]], cheer: SIDES, up: SIDES, dance: SIDES, flex: SIDES };
+  /** a loop, w to one side of the line, with the corners worked out */
+  const ring = (P, w) => {
+    const n = P.length, D = P.map((a, i) => { const b = P[(i + 1) % n], d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; }), Q = P.map((p, i) => { const a = D[(i + n - 1) % n], b = D[i], k = w / Math.max(0.35, 1 + a[0] * b[0] + a[1] * b[1]); return [p[0] - (a[1] + b[1]) * k, p[1] + (a[0] + b[0]) * k]; });
+    const seg = Q.map((a, i) => { const b = Q[(i + 1) % n], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6; return { a, d, x: (b[0] - a[0]) / d, z: (b[1] - a[1]) / d }; }); return seg.some((g, i) => g.x * D[i][0] + g.z * D[i][1] < 0.5) ? null : { seg, L: seg.reduce((a, g) => a + g.d, 0), w: 0 };
+  };
+
   class Area {
     constructor(G, R) { this.G = G; this.R = R; this.box = R.box; this.kinds = null; this.slots = []; this.real = new Map(); this.t = 0; this.think = 0; this.on = false; this.holes = []; this.vis = []; }
     /** the first time you come here: bake everybody. People dress for the season, so a new season means new people */
@@ -53,23 +62,43 @@
         const w = Math.round((L * 2) / R.gap); for (let i = 0; i < w; i++) add({ k: who(this.movers, n * 57 + i * 3.1), bl, walk: 1, s: (i + (hash(n * 9 + i) - 0.5) * 0.5) * ((L * 2) / w), ph: hash(i * 7 + n) * 6.28, rank: hash(i * 1.7 + n * 3.3) });
         for (const off of [S.wall, S.curb]) for (let u = -3; u < L + 3; u += R.group * (0.75 + hash(u * 3 + off + n) * 0.5)) { const [x, z] = at(u, off); group(x, z, 2 + ((hash(u * 5 + off * 3 + n) * 3) | 0), x * 1.3 + z * 0.7 + off); }
       }
-      for (const [li, l] of (R.loops || []).entries()) { const P = l.pts, seg = P.map((a, i) => { const b = P[(i + 1) % P.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]); return { a, d, x: (b[0] - a[0]) / d, z: (b[1] - a[1]) / d }; }), lp = { seg, L: seg.reduce((a, b) => a + b.d, 0), w: l.w || 1.4 }; for (let i = 0; i < l.n; i++) add({ k: who(this.movers, li * 31 + i * 2.7), lp, walk: 1, s: ((i + hash(i * 5 + li) * 0.7) / l.n) * lp.L, side: (hash(i * 11 + li) - 0.5) * lp.w, dir: i % 2 ? 1 : -1, pace: 0.9 + hash(i * 17 + li) * 0.4 }); }
+      this.paths = []; for (const [li, l] of (R.loops || []).entries()) { // side by side, one way on one side and back on the other, so nobody walks through anybody
+        const w = l.w || 1.4, k = Math.max(1, Math.floor(w / 1.1 + 0.15)), lanes = []; for (let j = 0; j < k; j++) for (const dir of [1, -1]) { const lp = ring(l.pts, dir * (0.29 + j * 0.56)); if (lp) { lp.dir = dir; lanes.push(lp); this.paths.push(lp); } }
+        lanes.forEach((lp, j) => { const m = Math.min(Math.round(l.n / lanes.length), Math.floor(lp.L / 0.8)), pace = 0.9 + hash(j * 17 + li) * 0.4; for (let i = 0; i < m; i++) add({ k: who(this.movers, li * 31 + j * 7 + i * 2.7), lp, walk: 1, s: ((i + hash(i * 5 + li + j) * 0.35) / m) * lp.L, side: 0, dir: lp.dir, pace }); });
+      }
       for (const [i, t] of (R.stands || []).entries()) for (let j = 0; j < t.n; j++) { const f = (j + 0.5) / t.n, a = ((t.arc[0] + (t.arc[1] - t.arc[0]) * f + (hash(j * 3 + i) - 0.5) * 9) * PI) / 180, r = t.r[0] + (t.r[1] - t.r[0]) * ((j * 0.618) % 1), x = t.at[0] + Math.sin(a) * r, z = t.at[1] + Math.cos(a) * r; if (free(x, z, 0.24)) add({ k: who(this.idlers, i * 41 + j * 2.9), x, z, y: W.ground(x, z, 0), yaw: a + PI + (hash(j * 7 + i) - 0.5) * 0.3, dance: t.dance && hash(j + i) < t.dance ? 0.4 : 0 }); }
       for (const [i, t] of (R.lines || []).entries()) for (let j = 0; j < t.n; j++) { const f = (j + hash(j * 3 + i) * 0.8) / t.n, back = (hash(j * 5 + i) * (t.deep || 0.8)), a = (t.face * PI) / 180, x = t.a[0] + (t.b[0] - t.a[0]) * f - Math.sin(a) * back, z = t.a[1] + (t.b[1] - t.a[1]) * f - Math.cos(a) * back; if (free(x, z, 0.24)) add({ k: who(this.idlers, i * 23 + j * 4.3), x, z, y: W.ground(x, z, 0), yaw: a + (hash(j * 9 + i) - 0.5) * (hash(j * 13) < 0.2 ? 5 : 0.7), dance: 0 }); }
       for (const [i, t] of (R.fields || []).entries()) for (let x = t.box[0]; x < t.box[2]; x += t.step) for (let z = t.box[1]; z < t.box[3]; z += t.step) { const h = hash(x * 1.9 + z * 3.1 + i); if (h < (t.full || 0.8)) group(x + (hash(x + z) - 0.5) * t.step * 0.8, z + (hash(x * 2 + z) - 0.5) * t.step * 0.8, 1 + ((hash(h * 77) * 3.4) | 0), x + z * 1.7); }
-      for (const q of this.slots) { if (!q.walk) q.home = [q.x, q.z, q.yaw]; }
+      this.tidy(free); for (const q of this.slots) { if (!q.walk) q.home = [q.x, q.z, q.yaw]; }
       for (const q of this.slots) q.dye = q.k.dyes[(hash(q.i * 1.31) * q.k.dyes.length) | 0];
+    }
+    /** how far this spot is from the nearest line somebody walks along */
+    way(x, z) {
+      let d = 9; for (const b of this.blocks) { const u = b.u(x, z), off = b.off(x, z); if (u < -0.6 || u > b.L + 0.6 || off < 0 || off > 40) continue; const i = Math.max(0, Math.min(b.lanes[0].length - 1, Math.round(u))); for (const row of b.lanes) d = Math.min(d, Math.abs(off - row[i])); if (u < 0.9 || u > b.L - 0.9) { const lo = Math.min(b.lanes[0][i], b.lanes[1][i]), hi = Math.max(b.lanes[0][i], b.lanes[1][i]); if (off > lo && off < hi) d = 0; } }
+      for (const l of this.paths) for (const g of l.seg) { const dx = x - g.a[0], dz = z - g.a[1], u = Math.max(0, Math.min(g.d, dx * g.x + dz * g.z)); d = Math.min(d, Math.hypot(dx - g.x * u, dz - g.z * u)); } return d;
+    }
+    /** nobody stands inside somebody else, with a hand in somebody else, or where people walk: turn a little, step aside a little, and if there is no room, they stayed home */
+    tidy(free) {
+      const M = new Map(), key = (x, z) => Math.floor(x) + ',' + Math.floor(z), near = (x, z, r, f) => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const o of M.get(key(x + i, z + j)) || []) if (f(o, r)) return true; return false; };
+      const hands = (x, z, yaw, arms) => (HANDS[arms] || []).map(([u, v]) => [x + Math.cos(yaw) * u + Math.sin(yaw) * v, z - Math.sin(yaw) * u + Math.cos(yaw) * v]), ok = (x, z) => !near(x, z, 0, (o) => Math.hypot(o.x - x, o.z - z) < ROOM) && this.way(x, z) >= ROOM;
+      const fits = (x, z, yaw, arms) => { const H = hands(x, z, yaw, arms); return !near(x, z, 0, (o) => o.H.some((h) => Math.hypot(h[0] - x, h[1] - z) < 0.27) || H.some((h) => Math.hypot(h[0] - o.x, h[1] - o.z) < 0.27)) && !H.some((h) => this.way(h[0], h[1]) < 0.27); };
+      this.slots = this.slots.filter((q) => {
+        if (q.walk) return true; const A = q.k.arms; let p = null; const look = (x, z) => { if (!ok(x, z)) return; for (const t of [0, 0.4, -0.4, 0.8, -0.8, 1.3, -1.3, 1.9, -1.9]) if (fits(x, z, q.yaw + t, A)) { p = [x, z, q.yaw + t]; return; } };
+        look(q.x, q.z); for (const r of [0.2, 0.38, 0.56, 0.75, 0.95]) for (let i = 0; i < 10 && !p; i++) { const a = q.yaw + PI + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.628, x = q.x + Math.sin(a) * r, z = q.z + Math.cos(a) * r; if (free(x, z, 0.24)) look(x, z); }
+        if (!p) return false; [q.x, q.z, q.yaw] = p; q.H = hands(q.x, q.z, q.yaw, A); const c = key(q.x, q.z); if (!M.has(c)) M.set(c, []); M.get(c).push(q); return true;
+      }); for (const q of this.slots) q.H = undefined; this.slots.forEach((q, i) => (q.i = i));
     }
     /** where a walker is now */
     place(q) {
       if (q.lp) { const l = q.lp; let s = (((q.s + this.t * q.pace * q.dir) % l.L) + l.L) % l.L; q.now = s; for (const g of l.seg) { if (s > g.d) { s -= g.d; continue; } const t = Math.min(s, g.d - s), w = q.side; q.x = g.a[0] + g.x * s - g.z * w; q.z = g.a[1] + g.z * s + g.x * w; q.y = q.y === undefined ? this.G.world.ground(q.x, q.z, 0) : q.y; const yaw = Math.atan2(g.x * q.dir, g.z * q.dir); q.yaw = q.seen === undefined ? yaw : q.yaw + Math.atan2(Math.sin(yaw - q.yaw), Math.cos(yaw - q.yaw)) * 0.12; q.seen = 1; void t; break; } return; }
-      const b = q.bl, L = b.L, s = (((q.s + this.t * b.pace) % (L * 2)) + L * 2) % (L * 2), up = s < L, u = up ? s : L * 2 - s, row = b.lanes[up ? 0 : 1], i = Math.min(row.length - 2, u | 0), f = u - i, off = row[i] + (row[i + 1] - row[i]) * f, dir = up ? 1 : -1, bend = (row[i + 1] - row[i]) * dir; [q.x, q.z] = b.at(u, off); q.off = off; q.y = b.y; q.dir = dir; q.yaw = Math.atan2(b.dx * dir + b.nx * bend, b.dz * dir + b.nz * bend); const t = Math.min(s, Math.abs(s - L), L * 2 - s); if (t < 0.6) q.yaw += (up === s < L * 0.5 ? 1 : -1) * (0.6 - t) * 1.6;
+      const b = q.bl, L = b.L, s = (((q.s + this.t * b.pace) % (L * 2)) + L * 2) % (L * 2), up = s < L, u = up ? s : L * 2 - s, row = b.lanes[up ? 0 : 1], i = Math.min(row.length - 2, u | 0), f = u - i, dir = up ? 1 : -1, bend = (row[i + 1] - row[i]) * dir, t = Math.min(s, Math.abs(s - L), L * 2 - s), o = b.lanes[up ? 1 : 0], k = t < TURN ? 1 - t / TURN : 0; let off = row[i] + (row[i + 1] - row[i]) * f, fx = dir, fn = bend;
+      if (k) { /* round in a half circle to the other lane */ const mid = (off + o[i] + (o[i + 1] - o[i]) * f) / 2, sg = Math.sign(b.lanes[1][i] - b.lanes[0][i]) * (Math.abs(s - L) < TURN ? 1 : -1), c = 1 - Math.cos((k * PI) / 2); fn = sg * Math.sin((k * PI) / 2); fx = dir * Math.cos((k * PI) / 2); off += (mid - off) * c; } [q.x, q.z] = b.at(u, off); q.off = off; q.y = b.y; q.dir = dir; q.yaw = Math.atan2(b.dx * fx + b.nx * fn, b.dz * fx + b.nz * fn);
     }
     clear() { for (const [q, p] of this.real) { this.G.people.remove(p); q.real = null; } this.real.clear(); if (this.group) this.group.visible = false; this.on = false; for (const q of this.slots) { q.run = null; q.gone = 0; } }
     get here() { const G = this.G, R = this.R, f = G.focus; if (this.pit) return !G.indoors; const h = G.world.hour, b = this.box, m = R.near_ || 80; return !G.indoors && !(R.park && G.park.closed()) && !(R.needs && G.save.mission < R.needs) && (R.from <= R.to ? h >= R.from && h < R.to : h >= R.from || h < R.to) && f.x > b[0] - m && f.x < b[2] + m && f.z > b[1] - m && f.z < b[3] + m; }
     update(dt) {
       const G = this.G; if (!this.here) { if (this.on) this.clear(); return; } if (this.kinds && this.season !== G.world.season) this.unmake(); if (!this.kinds) this.make(); if (!this.on) { this.on = true; this.group.visible = true; } this.t += dt; uT.value = G.time;
-      const R = this.R, q0 = G.q.people, lv = q0 < 8 ? 0 : q0 < 12 ? 1 : 2, reach = R.reach[lv], thick = R.thick[lv] * (G.missions.now && !G.stream.run ? R.mission : 1), f = G.focus, now = G.time, V = this.vis, eye = G.cam.position; V.length = 0; if ((this.think -= dt) <= 0) { this.think = 0.7; this.holes = Object.keys(G.people.actors).map((k) => G.people.actors[k]).filter((a) => a.pos.x > this.box[0] - 14 && a.pos.x < this.box[2] + 14 && a.pos.z > this.box[1] - 14 && a.pos.z < this.box[3] + 14).map((a) => [a.pos.x, a.pos.z, G.stream.run ? 3.4 : G.missions.now ? 7 : a.room || 1.1]); }
+      const R = this.R, q0 = G.q.people, lv = q0 < 8 ? 0 : q0 < 12 ? 1 : 2, reach = R.reach[lv], thick = R.thick[lv] * (G.missions.now && !G.stream.run ? R.mission : 1), f = G.focus, now = G.time, V = this.vis, eye = G.cam.position; V.length = 0; const talk = !!(G.dlg && G.dlg.lock); if ((this.think -= dt) <= 0 || talk !== this.talk) { this.talk = talk; this.think = 0.7; this.holes = Object.keys(G.people.actors).map((k) => G.people.actors[k]).filter((a) => a.pos.x > this.box[0] - 14 && a.pos.x < this.box[2] + 14 && a.pos.z > this.box[1] - 14 && a.pos.z < this.box[3] + 14).map((a) => [a.pos.x, a.pos.z, G.stream.run ? 3.4 : G.missions.now ? 7 : a.room || (talk ? 1.6 : 1.1)]); if (talk) this.holes.push([G.player.pos.x, G.player.pos.z, 1.6]); }
       for (const q of this.slots) {
         q.hid = true; if (q.real || q.rank > thick) continue; if (q.gone) { if (now < q.gone) continue; if (Math.abs((q.walk ? f.x : q.x) - f.x) < 40 && !q.walk && G.sees(q.x, 1, q.z)) continue; q.gone = 0; } if (q.run) this.flee(q, dt); else if (q.walk) this.place(q); if (q.gone) continue; q.d = Math.hypot(q.x - f.x, q.z - f.z); if (q.d > reach || Math.hypot(q.x - eye.x, q.z - eye.z) < 2.3) continue; if (this.pit && (q.mob ? this.G.between(q.x, q.z) : Math.hypot(q.x - this.pit.x, q.z - this.pit.z) < this.pit.R)) continue; if (!q.run && !q.mob && this.holes.some((h) => Math.abs(h[0] - q.x) < h[2] && Math.abs(h[1] - q.z) < h[2])) continue; q.hid = false; V.push(q);
       }
@@ -78,7 +107,7 @@
     /** just before the picture is drawn: only the people this camera can see, simpler the further away they are */
     paint(fr) {
       if (!this.on || !this.kinds) return; const R = this.R, V = this.vis, ink = R.ink[this.lv || 0], mid = ink * 1.35 + 9, ball = this.ball || (this.ball = new T.Sphere(new V3(), 1.7)), c = Math.cos, s = Math.sin; for (const k of this.kinds) for (const q of k.sets) q.n = 0;
-      for (const q of V) { if (q.real) continue; ball.center.set(q.x, q.y + 1, q.z); if (!fr.intersectsSphere(ball)) continue; const k = q.k.sets[q.d < ink ? 0 : q.d < mid ? 1 : 2], i = k.n; if (i >= R.each) continue; k.n++; const e = k.m.instanceMatrix.array, o = i * 16, C = c(q.yaw), S = s(q.yaw), h = 0.95 + (q.ph / 6.28) * 0.1; e[o] = C * h; e[o + 1] = 0; e[o + 2] = -S * h; e[o + 3] = 0; e[o + 4] = 0; e[o + 5] = h; e[o + 6] = 0; e[o + 7] = 0; e[o + 8] = S * h; e[o + 9] = 0; e[o + 10] = C * h; e[o + 11] = 0; e[o + 12] = q.x; e[o + 13] = q.y; e[o + 14] = q.z; e[o + 15] = 1; k.dye.array[i * 3] = q.dye.r; k.dye.array[i * 3 + 1] = q.dye.g; k.dye.array[i * 3 + 2] = q.dye.b; k.gait.array[i * 2] = q.ph; k.gait.array[i * 2 + 1] = q.run ? 1.9 : q.walk ? 1 : -q.dance; }
+      const out = this.G.dialogue.out; for (const q of V) { if (q.real || (out && out(q.x, q.y, q.z))) continue; ball.center.set(q.x, q.y + 1, q.z); if (!fr.intersectsSphere(ball)) continue; const k = q.k.sets[q.d < ink ? 0 : q.d < mid ? 1 : 2], i = k.n; if (i >= R.each) continue; k.n++; const e = k.m.instanceMatrix.array, o = i * 16, C = c(q.yaw), S = s(q.yaw), h = 0.95 + (q.ph / 6.28) * 0.1; e[o] = C * h; e[o + 1] = 0; e[o + 2] = -S * h; e[o + 3] = 0; e[o + 4] = 0; e[o + 5] = h; e[o + 6] = 0; e[o + 7] = 0; e[o + 8] = S * h; e[o + 9] = 0; e[o + 10] = C * h; e[o + 11] = 0; e[o + 12] = q.x; e[o + 13] = q.y; e[o + 14] = q.z; e[o + 15] = 1; k.dye.array[i * 3] = q.dye.r; k.dye.array[i * 3 + 1] = q.dye.g; k.dye.array[i * 3 + 2] = q.dye.b; k.gait.array[i * 2] = q.ph; k.gait.array[i * 2 + 1] = q.run ? 1.9 : q.walk ? 1 : -q.dance; }
       for (const k of this.kinds) { k.l.count = k.sets[0].n; k.l.visible = k.sets[0].n > 0; for (const q of k.sets) { q.m.count = q.n; q.m.visible = q.n > 0; if (q.n) { q.m.instanceMatrix.needsUpdate = true; q.gait.needsUpdate = q.dye.needsUpdate = true; } } }
     }
     /** the closest few become people, and go back to being a crowd when you leave them */
@@ -120,6 +149,8 @@
     update(dt) { for (const a of this.list) a.update(dt); }
     paint(cam) { if (!this.list.some((a) => a.on)) return; const f = this.f || (this.f = new T.Frustum()), m = this.m || (this.m = new T.Matrix4()); cam.updateMatrixWorld(); f.setFromProjectionMatrix(m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); for (const a of this.list) a.paint(f); }
     clear() { for (const a of this.list) a.clear(); }
+    /** everybody in the crowds who can be seen now and is only drawn */
+    each(f) { for (const a of this.list) if (a.on) for (const q of a.vis) if (!q.real) f(q); }
     panic(x, z) { for (const a of this.list) a.panic(x, z); }
     ray(a, b, c) { for (const q of this.list) q.ray(a, b, c); }
     blast(x, z, r) { for (const a of this.list) a.blast(x, z, r); }

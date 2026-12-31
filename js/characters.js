@@ -153,9 +153,12 @@
     blink: { brow: 'flat', eyes: 'shut', mouth: 'smile' }, blinkg: { brow: 'up', eyes: 'shut', mouth: 'grin' },
   };
   const faceCache = {};
-  const faceTexture = (spec, name) => {
-    const f = spec.face || {}, key = name + '|' + JSON.stringify(f) + spec.skin;
-    return faceCache[key] || (faceCache[key] = ST.canvas(FW * (spec.crowd ? 0.4 : 1), FH * (spec.crowd ? 0.4 : 1), (g, w) => { g.scale(w / FW, w / FW); drawFace(g, { ...(EXPR[name] || EXPR.calm), ...f, cheek: spec.beard ? 0.4 : 0.62, deep: css(shade(spec.skin, 0.62)), lid: css(shade(spec.skin, 0.86)) }); }));
+  /** fine: nearly full size, also for somebody from the crowd, for when they come up close. Only the last few of those are kept */
+  const fineOnes = [];
+  const faceTexture = (spec, name, fine) => {
+    const f = spec.face || {}, small = !spec.crowd ? 1 : fine ? 0.85 : 0.4, key = (spec.crowd ? (fine ? 'f' : 'c') : '') + name + '|' + JSON.stringify(f) + spec.skin; if (faceCache[key]) return faceCache[key];
+    if (small === 0.85) { fineOnes.push(key); if (fineOnes.length > 28) { const o = fineOnes.shift(); faceCache[o].dispose(); delete faceCache[o]; } }
+    return (faceCache[key] = ST.canvas(FW * small, FH * small, (g, w) => { g.scale(w / FW, w / FW); drawFace(g, { ...(EXPR[name] || EXPR.calm), ...f, cheek: spec.beard ? 0.4 : 0.62, deep: css(shade(spec.skin, 0.62)), lid: css(shade(spec.skin, 0.86)) }); }));
   };
 
   /** chunky white basketball low-tops: a thick flat sole, a square toe, a padded collar. No logo on them: they are nobody's */
@@ -378,6 +381,7 @@
   };
 
   // ---------- the character ----------
+  const RAISED = new Set(['up', 'cheer', 'wave', 'dance', 'call']), BIGHAIR = new Set(['long', 'curly', 'diva', 'beehive', 'marge', 'bob', 'braid']);
   let blinkSeed = 0;
   class Character {
     constructor(spec) {
@@ -406,11 +410,11 @@
       for (const s in held) this.hold(held[s], s);
       const f = this.face; this.face = null; this.setFace(f || spec.mood || 'calm');
     }
-    setFace(name) { if (this.face === name) return; this.face = name; this.faceMat.map = faceTexture(this.spec, name); this.faceMat.needsUpdate = true; }
+    setFace(name) { if (this.face === name) return; this.face = name; this.faceMat.map = faceTexture(this.spec, name, this.fine); this.faceMat.needsUpdate = true; }
     /** put something in a hand (L or R) or on the back (B). null empties it. */
     hold(mesh, side = 'R') { if (this.held[side]) this.held[side].removeFromParent(); delete this.held[side]; if (!mesh) return; this.held[side] = mesh; const b = side === 'B' ? this.b.spine : this.b['fore' + side]; b.add(mesh); if (side !== 'B') { mesh.position.set(0, -this.spec.armF - 0.03, 0.03); } }
     /** cheaper drawing for people far away */
-    detail(near) { this.inked = near; this.line.visible = near; this.faceMesh.visible = near || !this.spec.crowd; }
+    detail(near, face) { if (this.spec.crowd && face !== undefined && !!this.fine !== face) { this.fine = face; const f = this.face; this.face = null; this.setFace(f); } this.inked = near; this.line.visible = near; this.faceMesh.visible = near || !this.spec.crowd; }
     get height() { return this.built.top * this.root.scale.y; }
     headPos(out) { return this.b.head.getWorldPosition(out).setY(out.y + 0.2); }
     update(dt) {
@@ -513,6 +517,9 @@
         // somebody else is telling the hands where to go (js/jester.js)
         case 'free': L.set(P.hl[0], tH + P.hl[1], P.hl[2]); R.set(P.hr[0], tH + P.hr[1], P.hr[2]); this.poleL.set(...(P.pl || [1, -0.3, -0.3])); this.poleR.set(...(P.pr || [-1, -0.3, -0.3])); rate = P.rate || 20; break;
         case 'dance': L.set(sh + 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.sin(t * 9)) * 0.14, 0.1); R.set(-sh - 0.06 + Math.sin(t * 9) * 0.08, tH + 0.2 + Math.abs(Math.cos(t * 9)) * 0.14, 0.1); this.poleL.set(1, 0, 0.1); this.poleR.set(-1, 0, 0.1); rate = 26; break;
+      }
+      if (RAISED.has(P.arms) && BIGHAIR.has(S.hair && S.hair.style)) { // big hair: arms go up in front of it, not through it
+        if (P.arms === 'call') R.x += 0.05; else if (P.arms !== 'wave') { L.x += 0.09; L.z += 0.2; this.poleL.set(1, -0.55, 0.75); } R.x -= 0.09; R.z += 0.2; this.poleR.set(-1, -0.55, 0.75);
       }
       if (P.air > 0.5 && P.arms === 'swing') { L.set(sh + 0.24, tH * 0.72, 0.06); R.set(-sh - 0.24, tH * 0.72, 0.06); }
       const f = 1 - Math.exp(-rate * dt); this.handL.lerp(L, f); this.handR.lerp(R, f);
