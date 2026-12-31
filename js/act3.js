@@ -99,7 +99,7 @@
     async do_dress(s) { const G = this.G, S = G.save; if (!s.id) { const w = S.wore || (S.outfit === 'robe' && S.wardrobe.find((o) => o !== 'robe')); if (w) G.wear(w); delete S.wore; return; } if (S.outfit !== s.id) S.wore = S.outfit; if (!S.wardrobe.includes(s.id)) S.wardrobe.push(s.id); G.wear(s.id); if (s.keep) delete S.wore; },
 /** a car pulled over, somebody sitting on the curb beside it, and you standing next to them */
     async do_curb(s) {
-      const G = this.G, P = G.player, v = this.cars[s.car], m = G.map; G.busy = true; await G.ui.wipe(s.title || '', s.sub || '', () => {
+      const G = this.G, P = G.player, v = this.cars[s.car], m = G.map; G.busy = true; await this.wipe(s.title || '', s.sub || '', () => {
         const n = m.nearest(v.pos.x, v.pos.z, (e) => !e.high && !e.barrier && e.len > 40), at = (a, out) => m.at(n.e, clamp(n.s, 16, n.e.len - 16) + a * n.side, n.side * (n.e.half + out), {}), q = at(0, -1.05), yaw = Math.atan2(q.tx * n.side, q.tz * n.side), put = (c, p) => { G.clearSpot(p.x, p.z, 5); c.place(p.x, p.z, yaw); }; if (P.car) P.leave(true); put(v, q); const mine = this.cars[s.mine]; if (mine && !mine.gone) put(mine, at(-8, -1.05));
         const a = at(4.6, 0.75), b = at(5.9, 1.35), r = at(4.6, -4), p = G.people.actor(s.id, s.look, a.x, a.z, Math.atan2(r.x - a.x, r.z - a.z)), A = p.char.pose; p.wise = true; A.sit = p.char.sit = 1; A.hip = -1.3; A.knee = 1.5; A.lean = 0.16; A.arms = 'lap'; P.warp(b.x, b.z, Math.atan2(a.x - b.x, a.z - b.z)); G.rig.behind(true); G.settle();
       }, 700); G.busy = false; if (!this.now || this.now.dead) throw STOP;

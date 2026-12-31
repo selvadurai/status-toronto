@@ -344,10 +344,14 @@
       const key = [text, shape, o.bg, o.fg, o.edge, o.border].join('|');
       if (this.memo.has(key)) return this.memo.get(key);
       let px = o.px || (h < 1.3 ? Math.max(96, 46 / h) : 40); while (w * px > 340 || h * px > 124) px *= 0.9;
-      const W = Math.max(16, Math.round(w * px)), H = Math.max(12, Math.round(h * px));
+      let W = Math.max(16, Math.round(w * px)), H = Math.max(12, Math.round(h * px));
       let row = this.rows.find((q) => q.h >= H && q.h < H * 1.35 + 6 && q.x + W + 4 <= this.size);
       if (!row) { if (this.y + H + 4 > this.tall) row = this.rows.find((q) => q.h >= H && q.x + W + 4 <= this.size); else { row = { x: 0, y: this.y, h: H + 2 }; this.y += H + 6; this.rows.push(row); } }
-      if (!row) { console.warn('Sign atlas is full:', text); return [0, 0, 0.01, 0.01]; }
+      if (!row) { // no room at this size: paint it smaller, wherever the most of it fits
+        const left = this.tall - this.y - 6; if (left > 14) { row = { x: 0, y: this.y, h: left + 2 }; this.y = this.tall; this.rows.push(row); }
+        let s = 0; row = null; for (const q of this.rows) { const f = Math.min(1, (q.h - 2) / H, (this.size - 4 - q.x) / W); if (f > s + 0.02 || (f > s - 0.02 && row && q.h < row.h)) { s = f; row = q; } }
+        if (s < 0.12) { console.warn('Sign atlas is full:', text); return [0, 0, 0.01, 0.01]; } W = Math.max(8, Math.floor(W * s)); H = Math.max(6, Math.floor(H * s));
+      }
       const g = this.g, x = row.x, y = row.y;
       g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, W, H); g.clip(); paintSign(g, text, W, H, o); g.restore();
       row.x += W + 4; this.tex.needsUpdate = true;

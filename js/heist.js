@@ -79,7 +79,7 @@
       B.gambit = null; G.setGoal(null); G.save.flags[s.flag] = hot || G.police.stars > 1 ? 'hot' : 'clean'; G.sound.play('goal');
     },
     /** the casino floor, by day or by night */
-    async do_casino(s) { const G = this.G; G.busy = true; await G.ui.wipe(s.say || '', s.sub || '', () => { for (const id in G.people.actors) G.people.dismiss(id); if (s.hour) G.world.setHour(s.hour); G.casino.enter(s.at || 'door', { mission: 1, now: true, ...(s.o || {}) }); G.rig.behind(true); if (s.cast) this.putCast(s.cast, true); }, 700); G.busy = false; },
+    async do_casino(s) { const G = this.G; G.busy = true; await this.wipe(s.say || '', s.sub || '', () => { for (const id in G.people.actors) G.people.dismiss(id); if (s.hour) G.world.setHour(s.hour); G.casino.enter(s.at || 'door', { mission: 1, now: true, ...(s.o || {}) }); G.rig.behind(true); if (s.cast) this.putCast(s.cast, true); }, 700); G.busy = false; },
     /** look at a few things without looking like it */
     async do_clues(s) {
       const G = this.G, P = G.player, L = s.list.map((q) => ({ ...q, p: this.pos(q.at) })); let busy = false; for (const q of L) if (q.known && G.save.flags[q.known]) { q.got = true; G.ui.toast(q.knew, 6); }

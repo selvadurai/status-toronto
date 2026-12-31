@@ -77,6 +77,6 @@
     /** no cars on this street for a while */
     async do_quiet() { const T = this.G.traffic; T.off = true; T.clear(); this.later(() => (T.off = false)); },
     /** put everybody on the roof (or back on the street) behind a wipe */
-    async do_roof(s) { const G = this.G; G.busy = true; await G.ui.wipe(s.title || '', s.sub || '', null, 300); for (const n of s.floors || []) await G.ui.wipe(n[0], n[1], null, 700); await G.ui.wipe(s.last || '', '', () => { for (const id in G.people.actors) G.people.dismiss(id); G.rooms.leave(); if (s.hour) G.world.setHour(s.hour); const p = this.pos(s.player); G.player.warp(p.x, p.z, p.yaw, p.y || undefined); G.rig.behind(true); G.settle(); if (s.cast) this.putCast(s.cast, true); }, 300); G.busy = false; },
+    async do_roof(s) { const G = this.G; G.busy = true; await this.wipe(s.title || '', s.sub || '', null, 300); for (const n of s.floors || []) await this.wipe(n[0], n[1], null, 700); await this.wipe(s.last || '', '', () => { for (const id in G.people.actors) G.people.dismiss(id); G.rooms.leave(); if (s.hour) G.world.setHour(s.hour); const p = this.pos(s.player); G.player.warp(p.x, p.z, p.yaw, p.y || undefined); G.rig.behind(true); G.settle(); if (s.cast) this.putCast(s.cast, true); }, 300); G.busy = false; },
   });
 })();
