@@ -2,6 +2,21 @@
 
 ## Added after Milestone 9, on request
 
+### Bug hunt over the whole game
+**Fixed, reported by the player**
+- **Blurry when people talk.** On phones the picture was drawn at a quarter to a third of the screen's real sharpness. Now every close-up (missions, dates, mog-offs, the barber, the closet) is sharp: 2.13 instead of 1.0 on a phone with a 3x screen. If a device cannot keep up, it takes some of it back by itself. Faces in the crowd are painted larger when they are close. Numbers: `sharp` in `data/settings.json`.
+- **People with three arms.** It was two people in one place: walkers went through standing people, and strangers stood inside or right behind the speaker with an arm up. Now nobody stands inside anybody, walkers keep to their lane and turn round at the end of the block, strangers step out of the picture during a talk, and raised arms no longer grow out of big hair.
+
+**Fixed, found on the way**
+- Mission titles, messages and speech bubbles covered faces during talks. They wait, or sit at the edge.
+- On phones, message cards, lesson cards, meters and the mission card covered each other or the buttons. One small arranger (`js/tidy.js`) now finds a free place for each of them, at any screen size.
+- Old graphics (WebGL 1 only): the game started with black buildings and no people. Now a clear message.
+- Signs and T-shirts could go blank after a lot of travelling (the sheet they are painted on was full). Now they are painted a little smaller instead.
+- A helicopter hovering 45 metres over the chop shop or Rocky's garage was offered a sale. "The The Executive Decision" lost one "The".
+- A mission step that was still behind the curtain when its mission stopped could go on without a mission and fail in every frame. Seen only in tests.
+
+**How it was checked:** all 241 checkpoints of all missions; every door in and out; every one of the 39 vehicles in, driven and out; all 81 "go there" codes; about 140 shop windows, menus and phone apps at two phone sizes; the screen in play at nine sizes, with the largest text too; all 1,859 lines of dialogue and the names, places, looks and things in `data/`; flying over every place; 19 runs with random input in seven milestones. **Not checked:** a real phone, a real graphics card, Safari, Firefox, a real controller.
+
 ### Easy landing
 - **The plane lands itself:** press **G** in the air, tap **Land** on a phone, or press down on the cross of a gamepad. It flies to the nearest open runway (Pearson, the island, Buffalo or Northwood), lines up, comes down and stops. Steer, climb, dive or brake and you are flying again. The same button also stops it. In flight school and the bonus flights it goes to the runway the mission asks for.
 - **Helicopters** come down where they are, or on the nearest flat dry spot.
@@ -14,7 +29,7 @@
 - Words and numbers are in `data/air.json` under `landing`, the code is in `js/landing.js`.
 
 ### What the game needs (read from the code and measured)
-- **WebGL 2.** Needed for buildings and people. **Known bug:** with only WebGL 1 the game starts, but buildings are black and people are missing. It should show a message instead. With no WebGL at all it says so.
+- **WebGL 2.** Needed for buildings and people. With less than that, the game says so and does not start.
 - **Browser:** Chrome or Edge 105, Firefox 121, Safari 15.4 or newer (the style sheet uses `:has()`). Must come from a web server, not from a double-clicked file.
 - **Memory:** 0.8 to 0.9 GB on the title screen, 1.2 GB (Low) to 1.4 GB (High) after many areas. About 0.3 to 0.4 GB of it is graphics memory: seven sign sheets (31 million pixels) and 90 to 125 MB of shapes.
 - **Processor:** the game's own work takes 3 to 4 ms a frame on Low and 5 to 8 ms on High on one 2.1 GHz server core (drawing switched off). 60 frames a second leaves 16.7 ms.
@@ -238,8 +253,6 @@
 
 ### Known limits
 - Buildings do not break. A shell or missile leaves a black mark on them and that is all.
-- When the jet flies level, the aiming ring lies over the plane itself on small screens.
-- On a phone-sized window with a keyboard, the name of the area can touch the speed number. On a real phone it does not.
 
 ## Milestone 9: Polish
 
