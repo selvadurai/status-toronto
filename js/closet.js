@@ -22,13 +22,13 @@
   /** looking at yourself while a menu is open. Puts the camera in front of you, in whatever part of the screen the menu left free.
       o: y is the height to look at, w and h the size in metres that has to fit, near and far the limits */
   ST.mirror = (G, id, o) => {
-    const cam = G.cam, P = G.player, keep = [cam.position.clone(), cam.fov];
+    const cam = G.cam, P = G.player, keep = [cam.position.clone(), cam.fov]; G.inMirror = true;
     const aim = () => {
       const e = document.querySelector('#panel .panel'); if (!e || G.ui.panelOn !== id) return; const r = e.getBoundingClientRect(), X = innerWidth, Y = innerHeight;
       const A = [[0, r.left, 0, Y], [r.right, X, 0, Y], [0, X, 0, r.top], [0, X, r.bottom, Y]].map(([a, b, c, d]) => ({ x: (a + b) / 2, y: (c + d) / 2, k: Math.min((b - a) / o.w, (d - c) / o.h) })).sort((a, b) => b.k - a.k)[0], D = Math.min(o.far, Math.max(o.near, Y / (Math.max(o.min || 60, A.k) * 2 * TAN)));
       cam.fov = FOV; cam.position.set(P.pos.x, o.y, P.pos.z + D); cam.rotation.set(0, 0, 0); cam.setViewOffset(X, Y, X / 2 - A.x, Y / 2 - A.y, X, Y); // slides the picture, so the camera never has to go through the floor
     };
-    addEventListener('resize', aim); return { aim, end() { removeEventListener('resize', aim); cam.position.copy(keep[0]); cam.fov = keep[1]; cam.clearViewOffset(); cam.updateProjectionMatrix(); } };
+    addEventListener('resize', aim); return { aim, end() { G.inMirror = false; removeEventListener('resize', aim); cam.position.copy(keep[0]); cam.fov = keep[1]; cam.clearViewOffset(); cam.updateProjectionMatrix(); } };
   };
 
   class Closet {

@@ -373,6 +373,8 @@
     });
   };
   ST.paintSign = paintSign;
+  /** "the truck", but "The Apology" stays as it is */
+  ST.the = (n) => (/^the /i.test(n) ? n : 'the ' + n);
 
   // ---------- shared geometry shortcuts ----------
   const cache = {}, memo = (k, f) => cache[k] || (cache[k] = f());
