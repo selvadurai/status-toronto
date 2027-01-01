@@ -149,7 +149,10 @@
   "slogan": "We land most days.",
   "closed": "Loonie Air starts flying to Buffalo after Mission 28. They are still painting the plane. It is still flying.",
   "wanted": "The computer says you are wanted. By everyone. No boarding pass.",
-  "nopapers": "No papers, no boarding pass. They gave you your money back. Then they apologized. Then they called someone.",
+  "nopapers": "This flight leaves the country. I need a PR card, a US visa, or a very good story. We do not accept stories.",
+  "refund": ["Forget the flight", "They give you your money back, and then they apologize."],
+  "refunded": "No flight, no hard feelings. The plane will miss you.",
+  "visanote": "Buffalo is another country: you need a PR card or a US visa. Visas are sold at every Loonie Air desk and at the visa desk in Pearson Airport.",
   "hello": ["It is a domestic flight. Please stop asking.", "Window, aisle or wing?", "Your bag is fine. Your bag is judging us.", "The pilot has slept. Mostly."],
   "tickets": [
    {"name": "Basic", "price": 180, "about": "Middle seat. No bag. The pretzel is $9.", "board": "You are in the middle. Both elbows are taken."},

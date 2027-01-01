@@ -119,7 +119,7 @@
 
     /** over there, somebody is watching a green screen */
     radar(v, dt) {
-      const G = this.G, B = G.border, S = this.S, R = this.R.radar, over = v.aloft && B.abroad(v.pos.x, v.pos.z); if (!over || S.flags.pr || B.off || G.missions.now) { if (this.ping) { this.ping = 0; G.missions.meter(); } if (over && S.flags.pr && !this.hello) { this.hello = 1; G.ui.toast(R.legal, 5); } if (!over) this.hello = 0; return; }
+      const G = this.G, B = G.border, S = this.S, R = this.R.radar, over = v.aloft && B.abroad(v.pos.x, v.pos.z); if (!over || B.legal || B.off || G.missions.now) { if (this.ping) { this.ping = 0; G.missions.meter(); } if (over && B.legal && !this.hello) { this.hello = 1; G.ui.toast(R.legal, 5); } if (!over) this.hello = 0; return; }
       if (!this.hello) { this.hello = 1; G.ui.toast(R.warn, 6); } const hi = v.height > R.low; this.ping = clamp(this.ping + (hi ? dt : -dt * 1.5), 0, R.sec); if (this.ping > 0) G.missions.meter('Radar', hi ? `Get under ${R.low} m` : 'Losing you', this.ping / R.sec, hi); else G.missions.meter(); if (hi && !G.sound.limit('ping1', 900)) G.sound.play('beep', { v: 0.5 });
       if (this.ping >= R.sec) { this.ping = R.sec * 0.5; if (G.police.stars < 3) { G.ui.banner('RADAR', R.seen[0], R.seen[1], '', 4); G.sound.play('alarm'); } G.police.atLeast(3); }
     }

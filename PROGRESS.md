@@ -2,6 +2,16 @@
 
 ## Added after Milestone 9, on request
 
+### A US visa you can buy
+- **The rule now:** to enter the United States you show a real PR card or a **US visa**. The visa works there and back, by bridge and by plane, and never runs out.
+- **Where:** $2,500 at the new visa desk in Pearson's check-in hall, or at any Loonie Air desk. $3,500 at the Rainbow Bridge, from the officer at the US booth or inside Duty Free-ish next to it.
+- You can buy it from the start of the game, and the desk says when it becomes useful: the United States opens with Mission 26, the flights to Buffalo after Mission 28.
+- With a visa there are no questions at the booth, US radar leaves your own plane alone, and an arrest in America no longer sends you back to Canada. Guns or a stolen car can still get you searched, the same as with a PR card.
+- The fake card, the envelope and driving through the barrier still work for anybody without papers.
+- A flight without papers now offers the visa or your money back. Before, it just cancelled the ticket.
+- Code: `visa`. Words and prices: `visa` in `data/border.json`. Code for it: `js/border.js` (`sell`, `stamp`).
+- **Fixed on the way:** the door of Duty Free-ish opened only its perfume shop outside missions, so nobody could reach the free lockers there.
+
 ### Inside Pearson Airport
 - You can walk into the terminal from the start of the game (after Mission 1), through any of its three front doors. Files: `js/terminal.js`, words, prices and people in `data/terminal.json`. Code: `airport`.
 - **Check-in hall:** a desk and three kiosks for Loonie Air, a desk and three kiosks for Beta Airways, a big departures board, two places to eat.
@@ -477,7 +487,7 @@ Status: finished. The whole story can be played, from the airport to either endi
 - **Niagara Falls** opens at Mission 26: the big Falls, a train stop on the WENT line, the casino, the Rainbow Bridge and Honeymoon Hill.
 - **Lucky Rapids casino:** slots, roulette, blackjack, poker, baccarat, craps, video poker and a money wheel. In-game money only. The odds are the real ones, so the house wins in the end.
 - **Honeymoon Hill:** haunted houses and museums you walk into, a mirror maze, a wheel and other rides you sit on, fairground games and photo spots.
-- **The border:** cross with real papers, with the fake card, with a bribe, or straight through the barrier. **Real papers** come from the Institute in Brampton and the Ministry: three small exams, a form, $1,365 and three days.
+- **The border:** cross with real papers, with a US visa, with the fake card, with a bribe, or straight through the barrier. **Real papers** come from the Institute in Brampton and the Ministry: three small exams, a form, $1,365 and three days.
 - **The other side:** Niagara Falls NY, the I-190 and Buffalo, with miles, American police and wing places.
 - **Aircraft:** a flight school on the Toronto island, planes, helicopters, a parachute, and Loonie Air flights to Buffalo.
 - **A Niagara motel** to sleep in.
@@ -545,6 +555,7 @@ All of this is open from the start of the game, as soon as Mission 1 is done. It
 | `union` | Takes you to Union |
 | `queencentre` or `mall` | Takes you to Queen Centre |
 | `airport` | Takes you to the doors of Pearson Airport |
+| `visa` | Gives you a US visa |
 | `sonipat` | Takes you to the Beta Airways ticket kiosk, with the story far enough for the flight to Haryana |
 | `cntower` or `tower` | Takes you to The 6 Tower |
 

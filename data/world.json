@@ -384,7 +384,7 @@
     {"id": "borderUS", "name": "US customs", "icon": "pin", "at": [436, 508], "side": "us", "district": "nyfalls", "build": "customs", "about": "Purpose of visit?"},
     {"id": "motel", "name": "The Heart Tub Inn", "icon": "house", "at": [366, 565.6], "yaw": 180, "district": "niagara", "build": "motel", "about": "Vacancy. So much vacancy"},
     {"id": "motelF", "name": "Falls View Motel", "at": [383, 565.6], "yaw": 180, "district": "niagara", "build": "motel", "about": "View of falls: no"},
-    {"id": "dutyfree", "name": "Duty Free-ish", "icon": "shop", "at": [392.6, 516], "yaw": -90, "district": "niagara", "build": "dutyfree", "about": "Perfume, chocolate, free lockers"},
+    {"id": "dutyfree", "name": "Duty Free-ish", "icon": "shop", "at": [392.6, 516], "yaw": -90, "district": "niagara", "build": "dutyfree", "about": "Perfume, chocolate, free lockers, US visas"},
     {"id": "skylook", "name": "The Skylook", "icon": "tower", "at": [378, 509], "district": "niagara", "build": "skylook", "about": "It turns. The food does not"},
     {"id": "wentN", "name": "Niagara Falls Station", "icon": "train", "at": [331, 522.4], "track": {"yaw": 180}, "district": "niagara", "build": "went", "about": "WENT trains, all the way from Union"},
     {"id": "policeNY", "name": "Niagara Falls NY police", "icon": "police", "at": [438, 517.6], "district": "nyfalls", "build": "police"},

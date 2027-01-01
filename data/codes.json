@@ -192,7 +192,8 @@
    "text": "The free casino bus. Slots, roulette, blackjack, poker, craps and five other ways to say goodbye to money."
   },
   {"codes": ["sonipat", "flyhome", "betaairways"], "at": "kiosk", "back": 1.2, "needs": 22, "from": "milestone5", "title": "Beta Airways", "text": "Buy a ticket for $1,299, go inside, through security, and board at gate B2. Your mother is already cooking."},
-  {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The border guards will still look at your trunk."},
+  {"codes": ["visa", "usvisa", "usavisa"], "gift": "border", "title": "US visa", "text": "There and back, for good. Show it at the Rainbow Bridge, or fly from Pearson."},
+    {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The border guards will still look at your trunk."},
   {
    "codes": ["niagara", "niagarafalls"],
    "at": "wentN",

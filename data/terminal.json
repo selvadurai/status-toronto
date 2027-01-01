@@ -28,6 +28,12 @@
     "go": "Gate B2. Go through security, then right.",
     "bought": "Ticket printed. Gate B2. Go through security, then right."
   },
+  "visa": {
+    "sign": "US VISAS\nSmile. Not like that",
+    "desk": "Buy a US visa",
+    "goal": "Get a US visa for your flight",
+    "say": ["Take a number. You are number one. Please wait for number one."]
+  },
   "gateA": {
     "sign": "GATE A1\nBUFFALO",
     "board": "Board Loonie Air",
@@ -94,6 +100,7 @@
   "staff": {
     "loonie": ["airloonie", ["Your flight is on time. I am as surprised as you are.", "First class is the same seat with a curtain. It is a nice curtain."]],
     "beta": ["airbeta", ["@beta"]],
+    "visa": ["visaclerk", ["@visa"]],
     "gateA": ["airloonie2", ["@gateA"]],
     "gateB": ["airbeta2", ["@gateB"]]
   },

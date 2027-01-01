@@ -114,7 +114,7 @@
   "fudgeN": {"says": "Free sample? It is one sample. We remember faces.", "sells": ["goods:fudgemaple", "goods:fudgeplain", "goods:fudgepoutine", "goods:choco"]},
   "mapleN": {"says": "Everything is maple. The magnets are maple. I am maple.", "sells": ["goods:maple", "goods:magnet", "goods:snowglobe", "goods:perfume", "outfit:summer"]},
   "libertyBF": {"says": "Welcome! Milk on the left, everything else on the right. Do you have ID? For the milk.", "sells": ["weapon:pistol_9mm", "ammo:pistol_9mm", "weapon:pump_shotgun", "ammo:pump_shotgun", "weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:sks_rifle", "ammo:sks_rifle", "goods:chips", "goods:helmet"]},
-  "dutyfree": {"says": "Lockers are free. Perfume is $90. We make it back on the perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"]},
+  "dutyfree": {"opens": ["border", "locker"], "says": "Lockers are free. Perfume is $90. We make it back on the perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"]},
   "bikesO": {"says": "Nobody NEEDS a motorcycle. That is the whole business model.", "sells": ["goods:helmet", "ride:scooter", "ride:dirtbike", "ride:sportbike"]},
   "outfittersH": {"says": "Steel toes on the left. Loud things on the right. Same licence, same frown.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:sks_rifle", "ammo:sks_rifle"], "pal": true},
   "outfitters": {"says": "Coats on the left. Things that go bang on the right. Licence, please.", "sells": ["outfit:parka", "outfit:puffer", "outfit:plaid", "weapon:hunting_rifle", "ammo:hunting_rifle", "weapon:sks_rifle", "ammo:sks_rifle"], "pal": true},

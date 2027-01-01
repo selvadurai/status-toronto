@@ -948,7 +948,7 @@
         {"do": "world", "from": 7, "to": 19, "hour": 10, "weather": "clear"},
         {"do": "check", "player": [463.6, 1693.5, 0.8], "hour": 10, "weather": "clear", "cast": [["dot", "dot", 466, 1691.6, -1]]},
         {"do": "talk", "lines": ["m27_dot_01", "m27_pan_02", "m27_dot_03", "m27_dot_04", "m27_pan_05", "m27_dot_06", "m27_pan_07", "m27_dot_08"]},
-        {"do": "choice", "flag": "m27", "title": "How do we cross?", "text": "Two thousand bags of all-dressed chips. One bridge.", "options": [{"label": "The hockey trailer. Slow. Nobody will search it", "set": "trailer"}, {"label": "The plain van. Then a card, an envelope or the gas pedal", "set": "van"}]},
+        {"do": "choice", "flag": "m27", "title": "How do we cross?", "text": "Two thousand bags of all-dressed chips. One bridge.", "options": [{"label": "The hockey trailer. Slow. Nobody will search it", "set": "trailer"}, {"label": "The plain van. Then a card, a visa, an envelope or the gas pedal", "set": "van"}]},
         {"do": "talk", "when": ["m27", "trailer"], "lines": ["m27_dot_09", "m27_pan_10", "m27_dot_11"]},
         {"do": "talk", "when": ["m27", "van"], "lines": ["m27_dot_12", "m27_pan_13", "m27_dot_14"]},
         {"do": "check", "player": [463.6, 1693.5, 0.8], "hour": 10.2, "weather": "clear", "cast": [["dot", "dot", 466, 1691.6, -1]]},

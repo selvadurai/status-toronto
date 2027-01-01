@@ -9,6 +9,8 @@
     "hello": ["Papers. And turn the music down. It is good, but turn it down.", "Welcome to the United States of Paperwork. Papers.", "Engine off. Hat off. Is that hair? Papers.", "Purpose of papers?"],
     "real": ["Buddy, Canadian PR doesn't work for the US.", "He holds it up to the light. It is a very good light.", "“...But my wife is from Mississauga, and this is the nicest thing anybody has shown me all week. Go. GO.”"],
     "again": ["“You again. With the card that does not work here.” He waves you through.", "“Still Canadian? Still permanent? Still wrong country. Go ahead.”", "“Bring me a double-double next time.” The arm goes up."],
+    "visa": ["He holds the visa next to your face. He holds it next to his own face.", "“This is real. I have not seen a real one since Tuesday.”", "“Welcome to the United States. The wings are straight ahead. Everything here is straight ahead.”"],
+    "visaagain": ["“Real visa. Love it. Go.”", "“Wings again?” The arm is already going up.", "“You know you can also just live your life over there, right? Go ahead.”"],
     "pass": ["He looks at the card. He looks at you. He looks at his lunch. The arm goes up.", "“Have a blessed day and do not litter.”", "“Fine. FINE. Next.”"],
     "caught": ["He turns the card over. The back says SAMPLE.", "He scratches the corner. The maple leaf comes off.", "“This says you were born in Ontario, the lake.”"],
     "bribed": ["He looks at the envelope. He looks at his snowblower brochure. The arm goes up.", "“I did not see that. I did not see you. I saw a snowblower.”"],
@@ -22,6 +24,8 @@
     "hello": ["Hi there, sorry, hello. Papers, please. Sorry.", "Bonjour hello. Anything to declare? Cheese counts.", "Welcome home, or welcome. Which one is it?", "Sorry for the wait. It is going to continue."],
     "real": ["Officer Tremblay reads the card. Twice.", "“Permanent. Resident.” Something is in the officer's eye.", "“Welcome home. Sorry it took so long. Officially, it was the printer.”"],
     "again": ["“Welcome home.” You will never get tired of that.", "“Welcome back. Any cheese? No? Any cheese at ALL?”", "“Go on through. Drive safe. The 406 is closed. All of it.”"],
+    "visa": ["“A US visa. This is Canada, sorry. But it does say there AND back.”", "Officer Tremblay finds the word “back”. It is in very small print.", "“They let you out, and we let you in. Sorry. Welcome home.”"],
+    "visaagain": ["“There and back. And this is the back. Welcome home.”", "“Any cheese? I have to ask. I do not have to, but I do.”", "“Sorry for the wait. There was no wait. Sorry anyway.”"],
     "pass": ["“That seems... yep. That is a card. Sorry to bother you.”", "“Okay. Okay! Enjoy the construction.”", "“You are good. We think. Sorry.”"],
     "caught": ["“Sorry, this expired. Before you were born. Sorry.”", "The card is laminated. The officer peels it. There is a library card underneath.", "“The photo is winking. Sorry, but the photo is winking.”"],
     "bribed": ["“I cannot take this. I can, however, hold it for a very long time.”", "“Is this for the hockey team? Let us say it is for the hockey team.”"],
@@ -30,18 +34,36 @@
     "crash": "YOU BROKE CANADA A LITTLE", "crashsub": "The arm said sorry as it broke.", "walk": "You walked around the booth. Somebody blew a very polite whistle.",
     "in": ["WELCOME TO CANADA", "Current wait: you"]
   },
+  "visa": {
+    "_about": "The US visa. price: at the airport (and every Loonie Air desk) and at the bridge, where they can tell you are in a hurry. opens: the mission from which the United States can be reached.",
+    "price": { "air": 2500, "bridge": 3500 }, "opens": 26,
+    "title": "US visas", "name": "US visa",
+    "about": "There and back, by bridge or by plane. Pay once. It never runs out.",
+    "say": ["“Purpose of your trip? Wings. Everybody says wings. Nobody has ever said museums.”", "“The form has forty questions. Thirty-nine of them are your name.”", "“Interviews are in eleven months. Or you can pay here. I also think it is strange.”", "“Smile for the photo. Not like that. Not like that either. We will use the sad one.”"],
+    "buy": ["Buy a US visa", "There and back, for good. He keeps them next to the brochure."],
+    "soon": "The United States opens with Mission 26, and the flights to Buffalo after Mission 28. The visa does not mind waiting. It was made by people who wait.",
+    "have": "You have one. There and back, for good.",
+    "nopr": "You do not need one. Your PR card gets you over, and nobody on either side can explain why.",
+    "orcard": "Your status card may also work. “May” is doing a lot of work there.",
+    "app": "None yet. Sold at Pearson Airport for %a and at the Rainbow Bridge for %b.",
+    "won": "APPROVED",
+    "yes": ["“Approved. That took four minutes. The other one took you two years.”", "“Congratulations. You may now pay more for the same gas.”", "“Approved. Do not laminate it. A man laminated his. We still talk about him.”"],
+    "done": "Put it away carefully", "next": "Carry on", "hand": "Hand it to the officer",
+    "card": { "title": "UNITED STATES VISA", "rows": [["Name", "Pankaj Dahiya"], ["Purpose", "Wings"], ["Entries", "As many as you like"], ["Photo", "Yes, that is you"]], "stamp": "APPROVED" }
+  },
   "ways": {
     "real": ["Show your PR card", "The real one. It has a hologram and everything."],
+    "visa": ["Show your US visa", "A real one. It still smells like the printer."],
     "fake": ["Flash the status card", "Quickly. Do not let them turn it over."],
     "bribe": ["Hand over an envelope", "%s. For the snowblower fund."],
     "back": ["Reverse, slowly, whistling", "Nobody has ever looked less suspicious."],
-    "nope": ["No papers yet", "Find the lost student cards, pass the exams, apply, wait."]
+    "nope": ["No PR card yet", "The long way: find the lost student cards, pass the exams, apply, wait."]
   },
   "search": {
     "title": "Secondary inspection", "say": "Your papers are fine. Your trunk is having a different day. “Pull over there, please.”", "armed": "They found the weapons. The lockers at Duty Free-ish are free, by the way.", "stolen": "They ran the plate. It is not your plate.",
     "pay": ["Hand it over and pay the fine", "%s, and whatever is in the trunk stays here."], "run": ["Drive", "Two stars. Your papers stay real. Your evening does not."]
   },
-  "locker": { "title": "Duty Free-ish", "say": "Lockers are free. Perfume is $90. We make it back on the perfume.", "in": "Put your weapons in a locker", "inn": "They will be here when you come back. Nobody asks.", "out": "Get your weapons back", "outn": "%s, exactly as you left them. A bit perfumed.", "none": "Nothing on you that a locker would want.", "shop": "Look around", "shopn": "Syrup, chocolate, the other perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"], "done": "Locker 43. The key smells of lavender.", "back": "You feel heavier. In a good way." },
+  "locker": { "title": "Duty Free-ish", "label": "Duty Free-ish: lockers and US visas", "say": "Lockers are free. Perfume is $90. We make it back on the perfume.", "in": "Put your weapons in a locker", "inn": "They will be here when you come back. Nobody asks.", "out": "Get your weapons back", "outn": "%s, exactly as you left them. A bit perfumed.", "none": "Nothing on you that a locker would want.", "shop": "Look around", "shopn": "Syrup, chocolate, the other perfume.", "sells": ["goods:maple", "goods:perfume", "goods:choco", "goods:chips"], "done": "Locker 43. The key smells of lavender.", "back": "You feel heavier. In a good way." },
   "sneak": { "us": "You are in the United States. Nobody stamped anything.", "ca": "Back in Canada. The geese saw you. Only the geese." },
   "deport": ["DEPORTED", "They walked you back across the bridge. It took nine minutes. Nobody spoke."],
   "mid": "You are now in neither country. Rent here is still $900.",
