@@ -3,24 +3,31 @@
 Status: **a plan only. Nothing is built yet.** Map: `docs/maps/haryana.svg`.
 
 ## The idea in one line
-You finally got your PR, so now you can go home. Everybody at home wants to leave for Canada, and they think you are a movie star.
+The ministry's computer says you are approved, so now you can go home. Everybody at home wants to leave for Canada, and they think you are a movie star.
 
 ## 1. Getting there
 
 **Where:** a ticket kiosk outside the doors of Pearson Airport. It belongs to **Beta Airways** ("Still testing."). It stands there from the first day of the game, so you walk past it, try it, and get refused.
 
-**When it opens:** only with your **real PR**, the letter from the Ministry of Status. Before that the kiosk shows the flight, but it has no Buy button. What it says depends on how far you are:
+**When it opens:** right after **Mission 21, "Processing Times May Vary"**, when you break into the Ministry of Status and approve yourself. You walk out with a card that says APPROVED on one side and PROCESSING ERROR on the other. The kiosk only reads one side. The ministry takes your approval back later, but the airline's computer updates every six to eight years, so the kiosk stays open for good.
+
+Before that the kiosk shows the flight, but it has no Buy button. What it says depends on how far you are:
 
 | You are | The kiosk says |
 |---|---|
 | A new student | "Checking status... STUDENT. If you leave now, we cannot promise the door will still be there." |
 | Banned | "Checking status... still checking... please do not make eye contact with the kiosk." |
-| Holding the fake card | "This card says PERMNENT. So close." |
-| Waiting for the letter | "Your file is in progress. So is this kiosk." |
 | Wanted by police | "You are very popular with the police today. Try again when you are less popular." |
-| **A permanent resident** | **"WELCOME, PERMANENT RESIDENT. You may now leave."** |
+| **Holding the hacked card** | **"Checking status... APPROVED. Please do not turn the card over."** |
+| **A real permanent resident** | **"WELCOME, PERMANENT RESIDENT. You may now leave."** |
 
-**What PR takes in the game now:** 50 lost student cards, 5 exams, a $1,365 application and a wait of 72 game hours. Some cards are in Niagara and Buffalo, so the earliest is after Mission 26. When the letter comes, Mom texts: "Now you can visit. I already started cooking."
+Right after Mission 21, Mom texts: "The ministry says APPROVED?? Come home. I already started cooking." The kiosk gets an icon on the map.
+
+**Why here:** it is about two thirds into the story, everybody who plays the story gets there, and it comes just as summer starts.
+
+**Coming back to Canada:** an officer at Pearson looks at your card. With the hacked card you get a short, funny, sweaty moment, and he always lets you in, so nobody gets stuck. With real PR he says "Welcome home."
+
+**Real PR still matters:** Mom frames the letter and hangs it over the television, Dad lowers his newspaper for a full second, and the billboard over the roundabout loses its "Not typical".
 
 **The ticket:** $1,299 return, with a button that says `Buy $1,299`. The flight home is already paid, so you can never get stuck.
 
@@ -104,19 +111,19 @@ These are estimates from areas of this size in the game now.
 - The game saves in Haryana as well. Old saves keep working.
 - The phone works: messages, music, map (of the town), save.
 - Cheats that bring tanks, jets or the jetpack stay in Toronto.
-- New code **`sonipat`**: gives you PR and puts you at the kiosk, for testing. The word `haryana` is already the unlimited lives cheat. The codes `milestone8` and `milestone9` already have PR.
+- New code **`sonipat`**: puts you at the kiosk right after Mission 21, for testing. The word `haryana` is already the unlimited lives cheat. The codes `milestone5` to `milestone9` all start after Mission 21, so the kiosk works there too.
 - **Fix on the way:** the brief says Pankaj is from Sonipat, Haryana, but a few lines in the game say Jalandhar or Ludhiana, which are in Punjab. They need to match before he goes home.
 
 ## 9. Building it, step by step
 
 Each step is tested and saved before the next one.
 
-1. **The trip:** kiosk, PR check, ticket, locker, flight, arrival, flight home. The town is only roads and ground.
+1. **The trip:** kiosk, status check, ticket, locker, flight, arrival, flight home. The town is only roads and ground.
 2. **The town:** houses, bazaar, clock tower, fields, light, map screen.
 3. **Rickshaws and people:** the new vehicle, traffic on the left, the crowd.
 4. **Mom's house:** the room, the food, what she says.
 5. **Visa Bazaar:** all the signs, the billboard, Uncle Lucky, the photo studio, "Mom knows".
-6. **Test everything:** new game, old saves, no PR, fake PR, real PR, phone and desktop, memory before and after. Then notes and the playable copy.
+6. **Test everything:** new game, old saves, before and after Mission 21, hacked card, real PR, phone and desktop, memory before and after. Then notes and the playable copy.
 
 **The two hardest parts:** driving on the left (all traffic in the game keeps right today), and clearing the town out of memory cleanly when you leave.
 
