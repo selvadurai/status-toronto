@@ -392,7 +392,7 @@ They do not change the numbers of the 33 old ones. Each has its own yellow mark,
 
 ### Left out on purpose
 - Character voices, background noise and the fall season (your rules).
-- Haryana.
+- Haryana. Not built. There is a plan, waiting for a yes: `docs/haryana-plan.md`.
 - The mansion has one room you can enter. The studio and the pool are outside.
 
 ### Where things are
