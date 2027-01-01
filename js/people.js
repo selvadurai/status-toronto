@@ -78,7 +78,7 @@
 
   class People {
     constructor(G) { this.G = G; this.list = []; this.crowd = []; this.actors = {}; this.scan = 0; this.lastShout = {}; this.puffT = 0; }
-    get want() { const G = this.G, h = G.world.hour, d = G.map.districtAt(G.focus.x, G.focus.z), k = !d || !d.build || d.id === 'caledon' || d.id === 'chad' ? 0 : d.id === 'downtown' ? 1 : d.id === 'niagara' && G.fun && G.fun.near ? 1.35 : d.id === 'brampton' || d.id === 'northyork' ? 0.6 : 0.5; return G.indoors ? 0 : Math.round(G.q.people * k * (h < 6 ? 0.25 : h < 8 || h > 22 ? 0.5 : 1) * (G.world.weather === 'storm' ? 0.6 : 1)); }
+    get want() { const G = this.G, h = G.world.hour, d = G.map.districtAt(G.focus.x, G.focus.z), k = !d || !d.build || d.id === 'caledon' || d.id === 'chad' ? 0 : d.id === 'downtown' ? 1 : d.id === 'haryana' ? 1.1 : d.id === 'niagara' && G.fun && G.fun.near ? 1.35 : d.id === 'brampton' || d.id === 'northyork' ? 0.6 : 0.5; return G.indoors ? 0 : Math.round(G.q.people * k * (h < 6 ? 0.25 : h < 8 || h > 22 ? 0.5 : 1) * (G.world.weather === 'storm' ? 0.6 : 1)); }
     /** a named person for a mission */
     actor(id, look, x, z, yaw, o = {}) { this.dismiss(id); if (x || z) for (let i = 0; i < 6 && Object.values(this.actors).some((q) => !q.gone && Math.hypot(q.pos.x - x, q.pos.z - z) < 0.3 && Math.abs(q.pos.y - (o.y === undefined ? q.pos.y : o.y)) < 0.5); i++) { x += 0.55; /* that spot is taken */ } const p = new Person(this.G, look, x, z, yaw, { solidGuy: true, actor: id, ...o }); this.actors[id] = p; this.list.push(p); if (ST.CAST[look] && ST.CAST[look].carry) { p.char.hold(ST.makeCoffee(), 'R'); p.char.hold(ST.makeDonuts(), 'L'); p.char.pose.arms = 'cup'; } return p; }
     dismiss(id) { const p = this.actors[id]; if (!p) return; delete this.actors[id]; this.remove(p); }
@@ -87,7 +87,7 @@
     spawn(near) {
       const G = this.G, m = G.map, P = G.focus; for (let i = 0; i < 12; i++) {
         const e = pick(m.edges); if (!e.walk || e.high) continue; const s = lerp(8, e.len - 8, Math.random()), side = Math.random() < 0.5 ? -1 : 1, off = e.half + e.walk * (0.38 + Math.random() * 0.4); m.at(e, s, side * off, _p); const d = Math.hypot(_p.x - P.x, _p.z - P.z); if (d < (near ? 8 : 24) || d > 78) continue; if (!near && d < 60 && G.sees(_p.x, _p.y + 1, _p.z)) continue;
-        const n = (Math.random() * G.data.people.crowd.count) | 0, p = new Person(G, G.crowd.walker(e, _p) || 'walk' + n, _p.x, _p.z, 0, { state: 'walk' }); p.after = 'walk'; p.e = e; p.s = s; p.side = side; p.off = off; p.dir = Math.random() < 0.5 ? 1 : -1; p.goalS = 1; p.pace = 1.15 + Math.random() * 0.6; if (Math.random() < 0.16) p.char.pose.arms = 'phone'; else if (Math.random() < 0.12) p.char.pose.arms = 'cup'; this.crowd.push(p); this.list.push(p); return p;
+        const n = (Math.random() * G.data.people.crowd.count) | 0, p = new Person(G, (G.away ? G.hary.walker() : G.crowd.walker(e, _p)) || 'walk' + n, _p.x, _p.z, 0, { state: 'walk' }); p.after = 'walk'; p.e = e; p.s = s; p.side = side; p.off = off; p.dir = Math.random() < 0.5 ? 1 : -1; p.goalS = 1; p.pace = 1.15 + Math.random() * 0.6; if (Math.random() < 0.16) p.char.pose.arms = 'phone'; else if (Math.random() < 0.12) p.char.pose.arms = 'cup'; this.crowd.push(p); this.list.push(p); return p;
       }
     }
     /** the driver you just inconvenienced */
@@ -96,7 +96,7 @@
 
     /** someone nearby reacts out loud. Three voices at most, and nobody repeats themselves straight away. */
     bark(p, kind, force) {
-      const G = this.G, L = G.data.dialogue.street[kind]; if (!L || p.dead || (p.quiet > 0 && !force) || (G.dlg && G.dlg.lock)) return; const P = p.pos, d = Math.hypot(P.x - G.focus.x, P.z - G.focus.z); if (d > 42) return; let n = (Math.random() * L.length) | 0; if (n === this.lastShout[kind]) n = (n + 1) % L.length; this.lastShout[kind] = n; p.quiet = 5;
+      const G = this.G, L = (G.away && G.hary.R.street[kind]) || G.data.dialogue.street[kind]; if (!L || p.dead || (p.quiet > 0 && !force) || (G.dlg && G.dlg.lock)) return; const P = p.pos, d = Math.hypot(P.x - G.focus.x, P.z - G.focus.z); if (d > 42) return; let n = (Math.random() * L.length) | 0; if (n === this.lastShout[kind]) n = (n + 1) % L.length; this.lastShout[kind] = n; p.quiet = 5;
       const mood = { hello: 'happy', cold: 'cold', weather: 'tired', laugh: 'laugh', thanks: 'happy', snow: 'laugh', gun: 'shock', witness: 'worry', ouch: 'shock', chappal: 'shock', robbed: 'shock' }[kind] || 'mean', sec = G.voice.bark(p, kind, n, L[n], mood, d); if (sec && p.char) p.char.speak(sec, mood);
     }
     /** from inside a car */

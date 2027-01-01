@@ -12,7 +12,7 @@
     /** 'open', 'done', 'late' (the story moved on without you) or 'shut' */
     state(m) { return this.did(m.id) ? 'done' : !this.did(m.since) ? 'shut' : m.until && this.did(m.until) ? 'late' : 'open'; }
     /** the ones standing on a corner somewhere, right now */
-    get open() { const Q = this.G.missions; if (Q.now) return []; const L = []; for (const m of this.R.missions) if (this.state(m) === 'open') { const p = (this.spots = this.spots || {})[m.id] || (this.spots[m.id] = Q.pos(m.start)); L.push({ ...m, x: p.x, z: p.z }); } return L; }
+    get open() { const Q = this.G.missions; if (Q.now || this.G.away) return []; const L = []; for (const m of this.R.missions) if (this.state(m) === 'open') { const p = (this.spots = this.spots || {})[m.id] || (this.spots[m.id] = Q.pos(m.start)); L.push({ ...m, x: p.x, z: p.z }); } return L; }
     clear() {}
     update(dt) {
       const G = this.G; if ((this.t -= dt) > 0) return; this.t = 1; if (G.busy || G.missions.now || G.scene_) return; const P = G.focus, L = G.indoors ? [] : this.open; const here = new Set();

@@ -111,9 +111,9 @@
 
   class Vehicle {
     constructor(fleet, id, o) {
-      const S = (this.spec = fleet.data.types[id]), paints = S.paint || fleet.data.paint; this.fleet = fleet; this.w = fleet.w; this.id = id; this.bike = !!S.bike; this.open = !!(S.bike || S.boat); this.color = o.color !== undefined ? o.color : hex(paints[(Math.random() * paints.length) | 0]);
+      const S = (this.spec = fleet.data.types[id]), paints = S.paint || fleet.data.paint; this.fleet = fleet; this.w = fleet.w; this.id = id; this.bike = !!S.bike; this.open = !!(S.bike || S.boat || S.cart); this.color = o.color !== undefined ? o.color : hex(paints[(Math.random() * paints.length) | 0]);
       this.root = new T.Group(); this.chassis = new T.Group(); this.root.add(this.chassis); this.geo = bodyGeo(id, S, this.color); this.mesh = new T.Mesh(this.geo, ST.mat.car); this.line = new T.Mesh(this.geo, this.bike ? ST.mat.inkThin : ST.mat.inkCar); this.mesh.castShadow = this.mesh.receiveShadow = true; this.chassis.add(this.mesh, this.line);
-      if (!this.open) { const s = new T.Mesh(G.box(1, 0.02, 1), Vehicle.shadowMat || (Vehicle.shadowMat = new T.MeshBasicMaterial({ color: 0x1a1420, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -40 }))); s.scale.set(S.size[1] * 0.95, 1, S.size[0] * 0.95); s.position.y = 0.03; s.renderOrder = 1; this.root.add(s); this.shade = s; } if (S.air) ST.airframe(this); if (S.tank) ST.turret(this);
+      if (!this.open || S.cart) { const s = new T.Mesh(G.box(1, 0.02, 1), Vehicle.shadowMat || (Vehicle.shadowMat = new T.MeshBasicMaterial({ color: 0x1a1420, transparent: true, opacity: 0.34, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -40 }))); s.scale.set(S.size[1] * 0.95, 1, S.size[0] * 0.95); s.position.y = 0.03; s.renderOrder = 1; this.root.add(s); this.shade = s; } if (S.air) ST.airframe(this); if (S.tank) ST.turret(this);
       this.wheels = WHEELS(S); this.pos = new V3(); this.yaw = 0; this.vel = new V3(); this.spin = 0; this.steer = 0; this.vy = 0; this.hp = 100; this.lean = 0; this.pitch = 0; this.roll = 0; this.av = 0; this.top = S.top / 3.6; this.driver = null; this.on = false; this.hurt = 0; this.hw = S.size[1] / 2; this.hl = S.size[0] / 2;
       const n = Math.max(2, Math.ceil(S.size[0] / S.size[1])); this.circles = Array.from({ length: this.bike ? 1 : n }, (_, i) => (this.bike ? 0 : lerp(-this.hl + this.hw * 0.92, this.hl - this.hw * 0.92, i / (n - 1)))); fleet.scene.add(this.root); if (o.x !== undefined) this.place(o.x, o.z, o.yaw || 0, o.y);
     }
@@ -140,7 +140,7 @@
       const yr = ((nf / (this.bike ? 1.15 : S.size[0] * 0.62)) * (1 - Math.min(0.7, (this.up || 0) * 1.6))) * Math.tan(this.steer * max) * -1, hold = S.grip * (this.sticky || 1) * slick * (hand ? 0.22 : 1); // turning right is a smaller yaw here
       this.av = damp(this.av, hand ? yr * 1.7 : yr, hand ? 3 : 9, dt); this.yaw = wrap(this.yaw + this.av * dt);
       const s2 = Math.sin(this.yaw), c2 = Math.cos(this.yaw), vx = this.vel.x + (nf - f) * s, vz = this.vel.z + (nf - f) * c, f2 = vx * s2 + vz * c2; let l2 = vx * c2 - vz * s2; this.slip = Math.abs(l2); l2 *= Math.exp(-hold * dt); this.vel.x = f2 * s2 + l2 * c2; this.vel.z = f2 * c2 - l2 * s2; this.spin += f2 * dt;
-      this.pitch = damp(this.pitch, clamp(-a * 0.0045, -0.05, 0.06), 6, dt); this.roll = damp(this.roll, this.bike ? clamp(-this.av * f2 * 0.075, -0.6, 0.6) : clamp(this.av * f2 * 0.0062, -0.075, 0.075), 6, dt); this.move(dt);
+      this.pitch = damp(this.pitch, clamp(-a * 0.0045, -0.05, 0.06), 6, dt); this.roll = damp(this.roll, this.bike ? clamp(-this.av * f2 * 0.075, -0.6, 0.6) : S.cart ? clamp(this.av * f2 * 0.024, -0.2, 0.2) : clamp(this.av * f2 * 0.0062, -0.075, 0.075), 6, dt); this.move(dt);
     }
     /** move, fall, and bump into things that do not move */
     move(dt) {

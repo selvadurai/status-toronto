@@ -6,7 +6,7 @@
   class Missions {
     constructor(G) { this.G = G; this.defs = Object.fromEntries([...G.data.missions.missions, ...G.data.odd.jobs, ...G.data.bonus.jobs, ...G.data.air.jobs, ...G.data.bobs.jobs, ...G.data.stream.jobs, ...G.data.jester.jobs, ...G.data.extra.missions, ...ST.raceDefs(G.data.streets)].map((m) => [m.id, m])); this.now = null; this.waits = []; this.cars = {}; this.props = {}; this.heard = {}; }
     // ---------------------------------------------------------------- before a mission
-    get next() { const s = this.G.save; return Object.values(this.defs).find((m) => m.number === s.mission && !s.missions.includes(m.id)) || null; }
+    get next() { const s = this.G.save; if (this.G.away) return null; return Object.values(this.defs).find((m) => m.number === s.mission && !s.missions.includes(m.id)) || null; }
     /** the mission standing on a corner somewhere, waiting for you */
     waiting() { if (this.now) return null; const m = this.next; if (!m || m.auto) return null; const p = this.pos(m.start); return { ...m, x: p.x, z: p.z }; }
     find(P) { const m = this.waiting(); return m && Math.hypot(m.x - P.x, m.z - P.z) < 3 ? { label: `Start: ${m.title}`, run: () => this.start(m.id) } : null; }

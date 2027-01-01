@@ -249,6 +249,7 @@
     {"id": "patioP", "name": "Port Nap patio", "icon": "food", "at": [174.4, 325.4], "yaw": 0, "district": "mississauga", "build": "patio", "about": "Lake view if you stand on the chair. In summer"},
     {"id": "afterdark", "name": "Falls After Dark", "icon": "note", "at": [362.8, 550.3], "yaw": 180, "district": "niagara", "build": "fun", "hours": [22, 27], "about": "Nightclub: EDM only"},
     { "id": "arrivals", "name": "Pearson Arrivals", "icon": "plane", "at": [229, 181.8], "district": "pearson" },
+    { "id": "kiosk", "name": "Beta Airways", "at": [225.1, 183.62], "district": "pearson" },
     { "id": "airport", "name": "Pearson Airport", "icon": "plane", "at": [229, 187], "district": "pearson", "build": "terminal" },
 
     { "id": "basement", "name": "The basement", "icon": "house", "at": [85, 127], "district": "brampton", "build": "basement", "about": "Your bed, wardrobe and save point" },
