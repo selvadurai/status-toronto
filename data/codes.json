@@ -190,6 +190,7 @@
    "title": "Lucky Rapids",
    "text": "The free casino bus. Slots, roulette, blackjack, poker, craps and five other ways to say goodbye to money."
   },
+  {"codes": ["sonipat", "flyhome", "betaairways"], "at": "kiosk", "back": 1.2, "needs": 22, "from": "milestone5", "title": "Beta Airways", "text": "A ticket machine, and the first food your mother has made for you in two years. $1,299."},
   {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The border guards will still look at your trunk."},
   {
    "codes": ["niagara", "niagarafalls"],

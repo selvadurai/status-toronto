@@ -22,7 +22,7 @@
     dress(v) { if (v.plate) return; v.plate = new T.Mesh(this.plates[this.n++ % this.plates.length], this.sheet.mat); v.chassis.add(v.plate); }
     /** somebody has to drive it */
     man(v, look) { const C = new ST.Character(ST.CAST[look]), [y, z] = this.G.bikes.seat(v); v.chassis.add(C.root); C.root.position.set(0, y, z); this.G.bikes.sit(C.pose, v); C.sit = 1; v.look = look; v.rider = { C, update: (dt) => { C.pose.steer = v.steer; C.update(dt); }, dispose: () => { C.root.removeFromParent(); C.dispose && C.dispose(); } }; }
-    update(dt) { const c = this.G.cam.position; for (const v of this.G.fleet.list) { if (v.id !== 'rickshaw') continue; this.dress(v); const r = v.rider; if (!r) continue; if (!v.ai) { r.dispose(); v.rider = null; continue; } const d = Math.hypot(v.pos.x - c.x, v.pos.z - c.z); r.C.root.visible = d < 75; if (d < 45) r.update(dt); } }
+    update(dt) { const c = this.G.cam.position; for (const v of this.G.fleet.list) { if (v.id === 'rickshaw') this.dress(v); const r = v.rider; if (!r || !r.C) continue; if (!v.ai) { r.dispose(); v.rider = null; continue; } const d = Math.hypot(v.pos.x - c.x, v.pos.z - c.z); r.C.root.visible = d < 75; if (d < 45) r.update(dt); } }
     dispose() { for (const g of this.plates) g.dispose(); for (const v of this.G.fleet.list) if (v.plate) { v.plate.removeFromParent(); v.plate = null; } }
   };
   void clamp; void HALF; void merge;

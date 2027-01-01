@@ -34,7 +34,7 @@
     }
     kiosk() {
       const G = this.G, R = this.R.air, S = this.S, n = this.R.ticket, now = G.missions.now; if (now) { G.sound.play('no'); G.ui.toast(R.mission, 5); return; } const st = this.status(), [a, b] = R.say[st], ok = st === 'card' || st === 'pr'; G.sound.play(ok ? 'chime' : 'no');
-      const p = G.ui.panel(R.name, `<p class="lead">${esc(R.slogan)}</p><div class="item ${ok ? 'hot' : ''}"><div><b>${esc(R.checking)} ${esc(a)}</b><span>${esc(b)}</span></div></div><div class="stack"><div class="item"><div><b>${esc(R.route)}</b><span>${esc(ok ? R.about : R.later)}</span></div>${ok ? `<button class="small" data-b ${S.cash < n ? 'disabled' : ''}>${esc(R.buy)}<br>${money(n)}</button>` : ''}</div></div>${ok && S.cash < n ? `<p>${esc(R.poor)}</p>` : ''}<p class="purse">You have ${money(S.cash)}</p>`, { thin: true, id: 'kiosk' });
+      const p = G.ui.panel(R.name, `<p class="lead">${esc(R.slogan)}</p><div class="item ${ok ? 'hot' : ''}"><div><b>${esc(R.checking)} ${esc(a)}</b><span>${esc(b)}</span></div></div><div class="stack"><div class="item"><div><b>${esc(R.route)}</b><span>${esc(ok ? R.about : R.later)}</span></div>${ok ? `<button class="small" data-b ${S.cash < n ? 'disabled' : ''}>${esc(R.buy)}<br>${money(n)}</button>` : ''}</div></div>${ok && S.cash < n ? `<p>${esc(R.poor)}</p>` : ''}<p class="purse" style="margin-top:12px">You have ${money(S.cash)}</p>`, { thin: true, id: 'kiosk' });
       const B = p.querySelector('[data-b]'); if (B) B.onclick = () => { if (S.cash < n) return; const guns = G.border.guns, go = () => { G.ui.shut(); G.setPaused(false); G.pay(-n); G.sound.play('till'); this.fly(guns); }; if (!guns.length) { go(); return; } const Q = R.guns; G.ui.choice(Q.title, Q.text.replace('%g', guns.map((q) => G.fight.items[q].name).join(', ')), [[Q.yes, go], [Q.no, () => {}]]); };
     }
 
@@ -48,7 +48,7 @@
     pack() { const G = this.G, P = G.player; if (P.car) P.leave(true); G.jobs.clear(); G.stores.gone(); G.surprise.clear(); G.police.clear(); G.fight.clear(); for (const id in G.people.actors) G.people.dismiss(id); G.rooms.leave(); }
     /** the town takes Toronto's place. quick: loading a save */
     async arrive() {
-      const G = this.G, M = G.map, H = this.map, W = G.world; if (this.on) return; this.on = G.away = true; G.goal = null; G.traffic.clear(); G.traffic.ghosts(); G.people.clear(); G.maps.nav = null; G.maps.tv = null; G.throng.clear(); this.kept = {}; for (const k of ['edges', 'nodes', 'grid', 'districts', 'lake', 'limits', 'bounds', 'yards', 'foot']) { this.kept[k] = M[k]; M[k] = H[k]; } M.left = true;
+      const G = this.G, M = G.map, H = this.map, W = G.world; if (this.on) return; this.on = G.away = true; G.goal = null; G.traffic.clear(); G.traffic.ghosts(); G.people.clear(); G.maps.nav = G.maps.tv = G.maps.way = null; G.throng.clear(); this.kept = {}; for (const k of ['edges', 'nodes', 'grid', 'districts', 'lake', 'limits', 'bounds', 'yards', 'foot']) { this.kept[k] = M[k]; M[k] = H[k]; } M.left = true;
       this.hid = [...G.canada, ...[...G.city.chunks.values()].map((c) => c.built).filter(Boolean)].filter((o) => o.visible && o.parent); for (const o of this.hid) o.visible = false;
       const C = G.city; this.town = new ST.Town(G, this); this.city = { occ: C.occ, parking: C.parking }; C.occ = this.town.occ; C.parking = this.town.parking; C.update = (...a) => this.town.update(...a); G.traffic.spots = null; if (this.move_in) this.move_in(); this.weather(); G.maps.v = null; await G.sleep(30, true);
     }
@@ -63,6 +63,8 @@
     quit() {
       if (!this.on) return; this.drop(); this.S.way = null; const G = this.G, m = this.mem, I = G.fight.items; for (const id of m.guns || []) { const s = I[id] && I[id].slot; if (!s) continue; if (this.S.equipped[s]) { if (!this.S.armoury.includes(id)) this.S.armoury.push(id); } else this.S.equipped[s] = id; } m.guns = []; if (m.day) this.S.day = m.day;
     }
+    /** back to the kiosk in one blink, for codes */
+    fetch() { const G = this.G, k = G.map.places.kiosk.door; this.pack(); this.quit(); G.player.warp(k.x, k.z - 1.2, 0); G.settle(); }
     /** the way back: the bus, the plane, the officer */
     async home() {
       const G = this.G, R = this.R, A = R.air, S = this.S, m = this.mem; if (G.busy) return; G.busy = true; G.setGoal(null); let D = null; await G.ui.wipe(A.home[0], A.home[1], () => { this.pack(); this.quit(); D = G.map.places.kiosk.door; G.player.warp(-355, 9, PI); }, 1500, false, true); await this.scene(false); if (!G.playing) return;
@@ -87,7 +89,9 @@
     // ================================================================== while you are there
     /** instead of what the city does on its own */
     free(dt) { const G = this.G; if (!this.mem.visits && !G.indoors && !G.goal && this.mum) G.setGoal({ x: this.mum.x, z: this.mum.z, y: 0, r: 1.4, text: this.R.goal.text, title: this.R.goal.title }); void dt; }
-    update(dt) { if (this.on && this.live) this.live(dt); }
+    update(dt) {
+      if (this.on) { this.live(dt); return; } const G = this.G, S = this.S; if (S.flags.hary || !this.open || G.missions.now || G.dlg || G.busy || G.indoors) return; this.ring = (this.ring || 0) + dt; if (this.ring < 24) return; this.ring = 0; S.flags.hary = 1; G.phone.text(...this.R.texts.open); G.ui.toast(this.R.texts.map, 7);
+    }
     marks() { return this.town ? this.town.marks : []; }
     /** your own things are a long way off */
     refuse() { const G = this.G; G.sound.play('no'); if (!G.sound.limit('visa', 1500)) G.ui.toast(this.R.cheat, 4); return false; }

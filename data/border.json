@@ -52,7 +52,7 @@
     { "q": "Is this your vehicle?", "calm": ["Yes.", "My cousin's. He knows."], "joke": ["Technically it is the bank's.", "It is more of a friend."], "bad": ["It is now.", "I found it like this."] },
     { "q": "Any fruit, plants or cheese?", "calm": ["No.", "One banana. I will eat it."], "joke": ["Only emotional cheese.", "I am a plant person, not a person with plants."], "bad": ["How much cheese is too much cheese?", "Not in the FRONT seat."] },
     { "q": "What do you do for work?", "calm": ["Deliveries.", "I drive for an app."], "joke": ["I am a chair moderator. Long story.", "I bring noodles to people who are awake."], "bad": ["A bit of this. Mostly that.", "Are you asking as a cop or a friend?"] },
-    { "q": "Where were you born?", "calm": ["Punjab.", "Ludhiana. It is on the card."], "joke": ["In a hospital. My mother insists on this.", "In a year with better rent."], "bad": ["Hamilton, Ontario, eh? Eh.", "Where do you WANT me to be born?"] },
+    { "q": "Where were you born?", "calm": ["Haryana.", "Sonipat. It is on the card."], "joke": ["In a hospital. My mother insists on this.", "In a year with better rent."], "bad": ["Hamilton, Ontario, eh? Eh.", "Where do you WANT me to be born?"] },
     { "q": "Have you ever been arrested?", "calm": ["No.", "No, officer."], "joke": ["Only by a sunset.", "Not today."], "bad": ["In which country?", "Not successfully."] }
   ]
 }

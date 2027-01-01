@@ -28,12 +28,13 @@
   "town": ["SONIPAT, HARYANA", "The next morning. Nine o'clock. Already thirty-two degrees."],
   "home": ["Boarding", "The bus to Delhi left when it was full. It was full two hours ago. Then it left."],
   "overhome": ["Your bag is 23 kilos. 19 of them are pickle.", "You slept for one hour. Your elbow did not.", "The movie was about a man who leaves home. You watched the wall instead."],
-  "landing": "“Welcome to Toronto. It is nine degrees and the airport is under construction.”",
+  "landing": "“Welcome to Toronto. The airport is under construction. So is the road home.”",
   "back": ["TORONTO", "Same day, somehow. The time difference gave it back."]
  },
  "arrive": ["The bus stopped. The dust did not.", "Everybody on the bus asked what you earn. Then they asked what rent is. Then it got quiet."],
  "again": ["You are back. The dust remembers you.", "The bus driver charged you the Canada price."],
  "texts": {
+  "map": "New on your map: Beta Airways, at the airport. Tickets home.",
   "open": ["Mom", "The ministry says APPROVED?? Come home. I already started cooking. There is a ticket machine at the airport."],
   "landed": ["Mom", "I can see the bus from the roof. Why are you walking so slow. The food is getting cold."],
   "left": ["Mom", "You forgot the second box of food. I sent it with a man on your plane. He is called Raju. Find him."]
@@ -181,6 +182,10 @@
   "dent": ["That was a new dent! I had just got used to the old ones!", "You drive like a Canadian! On the wrong side!", "Your mother will hear about this!"], "crash": ["My rickshaw! It had feelings!", "He learned to drive at a phone repair shop!"], "bump": ["Look up, hero.", "Slowly, slowly. Nobody is going anywhere. Except you."], "near": ["Left side! LEFT SIDE!", "Did you get that licence from a cousin?"], "hitped": ["I am fine. I am calling your mother.", "My good sandal!"],
   "ouch": ["I knew your grandfather!", "I am telling your mother!"], "punched": ["I wrestled for the district!", "I have six brothers! They are all behind you!"], "nothing": ["I saw nothing. I told everybody.", "Not my business. I will only tell my wife."], "witness": ["Hello, aunty? It is about your son."], "laugh": ["Did you see? He fell like a visa application!", "Do that again. My cousin is filming."], "thanks": ["Live long. Eat more."], "shot": ["Wedding season already?"], "gun": ["Is he making a film?"], "snow": ["Is this the famous snow?"], "chappal": ["Good arm. That is your mother's arm."], "skunk": ["Somebody is burning a field. Or a career."]
  },
+ "crowd": {"_about": "The people in Visa Bazaar. Anything not named here is as on King Street in data/crowd.json.", "id": "bazaar", "from": 6, "to": 23.5, "near_": 46, "box": [80, 112, 270, 128], "roads": [["Visa Bazaar", 78, 118, 272, 122]],
+  "looks": [["hv1", "swing", 1], ["hv2", "cup", 0], ["hv3", "phone", 0.5], ["hv4", "swing", 1], ["hv5", "talk", 0], ["hv6", "swing", 1], ["hv7", "cross", 0], ["hv8", "swing", 0.5], ["hv9", "point", 0], ["hv10", "swing", 1, 0], ["hv11", "talk", 0, 0], ["hv12", "swing", 0.5, 0], ["hvs2", "phone", 0.5, 0], ["hv11", "swing", 1, 0]],
+  "dyes": [["#e0488a", "#1d8f86", "#f0792b", "#f5cf2a", "#7a2f8a", "#b9242c", "#8fc2dc", "#4f8a34", "#24587c"], ["#f7f2e4", "#f7f2e4", "#e9e2d0", "#8fc2dc", "#c9a06a", "#1d6f5a", "#b9242c", "#24587c", "#d9c38a", "#8d9299"]],
+  "gap": 4.4, "group": 7.5, "lanes": [5.1, 5.95], "wall": 6.6, "curb": 4.35, "dance": 0, "each": 36, "reach": [44, 62, 80], "thick": [0.5, 0.75, 1], "ink": [9, 18, 32], "real": [4, 7, 10]},
  "walkers": ["hv1", "hv2", "hv3", "hv4", "hv5", "hv6", "hv7", "hv8", "hv9", "hv10", "hv11", "hv12"],
  "drivers": ["hvd1", "hvd2", "hvd3"],
  "traffic": {"rickshaw": 9, "scooter": 4, "compact": 2, "pickup": 1, "van": 1},
