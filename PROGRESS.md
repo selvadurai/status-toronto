@@ -2,6 +2,31 @@
 
 ## Added after Milestone 9, on request
 
+### Inside Pearson Airport
+- You can walk into the terminal from the start of the game (after Mission 1), through any of its three front doors. Files: `js/terminal.js`, words, prices and people in `data/terminal.json`. Code: `airport`.
+- **Check-in hall:** a desk and three kiosks for Loonie Air, a desk and three kiosks for Beta Airways, a big departures board, two places to eat.
+- **Security:** five guards, x-ray belts and a metal detector that you walk through. Without a gun it is green. With a gun it beeps and you have 7 seconds to go back. Free lockers stand next to it. If you stay, the guards attack and the police come (two stars). You get your weapons back when you leave the building, or after the flight.
+- **Gates:** A1 for Buffalo and B2 for Haryana, with the planes outside the windows, chairs where you can wait, and four more places to eat.
+- **Six restaurants:** Last Call Coffee, Jet Lag Bagels, Terminal Velocity Burgers, Delayed Dumplings, Carry-On Curry, Pie in the Sky. Each dish has a Buy button with the price.
+- **Flights stay locked:** Buffalo until after Mission 28, Haryana until after Mission 21. Before that the kiosks, desks and gate agents tell you when they open. After that you buy a ticket at a kiosk or a desk, go through security and board at the gate. The island and Buffalo airports still work from one desk.
+- Fixed on the way: after a flight to Pearson you landed inside the doorway instead of in front of it, and the nervous man with the bag stood there too.
+- Limits: you cannot go in during a mission or with the police behind you, as in the mall. People in the hall do not go through security themselves.
+
+### Haryana
+- Opens after **Mission 21** (you approve yourself at the Ministry of Status). Mom texts you, and Beta Airways appears on the map. Before that the kiosk outside the doors refuses you. Ticket: $1,299, return. Code: `sonipat` (the older code `haryana` is still "you cannot be wasted").
+- **The trip:** kiosk, security, gate B2, a flight scene, a bus to Sonipat. Weapons wait in a locker. Coming home costs nothing and no days: the calendar goes back to the day you left, and an officer looks at your card.
+- **The town** is its own small map (about 330 by 230 metres): houses, a clock tower, fields, a bazaar, dust and heat all year. Traffic drives on the left. Toronto is not drawn while you are there, and the town is not drawn while you are in Toronto.
+- **Rickshaws:** they drive around, wait at the bus stand and can be driven.
+- **Mom's house:** she serves food on every visit, for free. It fills your health. Dad nods. You can sleep there.
+- **Visa Bazaar:** the main street is full of ads for cheap Canadian visas, with shops, Uncle Lucky's visa office, a photo studio, English lessons and a billboard with your face. What you tell people there changes the billboard.
+- No police and no phone service there. If you hit somebody, Mom hears about it and texts you. If you are wasted, you wake up at Mom's.
+- Files: `js/haryana.js` (trip, map, phone), `js/sonipat.js` (the town), `js/bazaar.js` (people, shops, Mom), `js/rickshaw.js`, `data/haryana.json`. Plan: `docs/haryana-plan.md`.
+- Measured on High: 27 to 33 people, 11 vehicles, 150 to 235 draw calls. That is lighter than King Street at night.
+- Limits: you cannot carry passengers in the rickshaw for money, there is no mission in the town, and missions in Toronto wait until you are back.
+
+### How Haryana and the airport were tested
+In Chromium on a desktop screen and on a phone screen, upright and sideways: both flights there and back, security with and without a gun, the alarm, the lockers, every restaurant, every shop in the bazaar, Mom's house, being wasted there, saving and loading in the town and in the terminal, switching saves, old saves, all codes, random key presses, and all 241 mission checkpoints. No console errors. Not tested: a real phone, Safari, Firefox.
+
 ### Bug hunt over the whole game
 **Fixed, reported by the player**
 - **Blurry when people talk.** On phones the picture was drawn at a quarter to a third of the screen's real sharpness. Now every close-up (missions, dates, mog-offs, the barber, the closet) is sharp: 2.13 instead of 1.0 on a phone with a 3x screen. If a device cannot keep up, it takes some of it back by itself. Faces in the crowd are painted larger when they are close. Numbers: `sharp` in `data/settings.json`.
@@ -392,7 +417,7 @@ They do not change the numbers of the 33 old ones. Each has its own yellow mark,
 
 ### Left out on purpose
 - Character voices, background noise and the fall season (your rules).
-- Haryana. Not built. There is a plan, waiting for a yes: `docs/haryana-plan.md`.
+- Haryana: driving rickshaw passengers for money, cricket there, a mission there, a second town.
 - The mansion has one room you can enter. The studio and the pool are outside.
 
 ### Where things are
@@ -519,6 +544,8 @@ All of this is open from the start of the game, as soon as Mission 1 is done. It
 | `ttc` or `subway` | The same pass, and takes you to St George station |
 | `union` | Takes you to Union |
 | `queencentre` or `mall` | Takes you to Queen Centre |
+| `airport` | Takes you to the doors of Pearson Airport |
+| `sonipat` | Takes you to the Beta Airways ticket kiosk, with the story far enough for the flight to Haryana |
 | `cntower` or `tower` | Takes you to The 6 Tower |
 
 These use your last game. During a mission they offer to leave it. During Mission 1, which cannot be left, they offer a second game in an empty slot.

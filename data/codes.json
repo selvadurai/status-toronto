@@ -164,7 +164,7 @@
    "title": "The subway",
    "text": "You have a transit pass now. Every train and subway is free. The stairs are right here."
   },
-  {"codes": ["airport", "pearson", "terminal", "security"], "at": "airport", "back": 2.6, "title": "Pearson Airport", "text": "Go through the doors. Check-in, security and six places to eat. The flights open later."},
+  {"codes": ["airport", "pearson", "terminal", "security"], "at": "airport", "back": 2.6, "title": "Pearson Airport", "text": "Go through the doors. Check-in, security and six places to eat. The flights open as the story goes on."},
   {"codes": ["union", "unionstation"], "at": "union", "back": 2, "title": "Union Station", "text": "Trains, a subway and a very confident board."},
   {
    "codes": ["queencentre", "queencenter", "mall"],

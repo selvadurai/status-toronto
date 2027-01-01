@@ -1,6 +1,6 @@
 # Haryana: the plan
 
-Status: **a plan only. Nothing is built yet.** Map: `docs/maps/haryana.svg`.
+Status: **built.** What is in the game now: see "Haryana" in `PROGRESS.md`. One change from this plan: you now buy the ticket at a kiosk, walk through airport security and board at gate B2. Map: `docs/maps/haryana.svg`.
 
 ## The idea in one line
 The ministry's computer says you are approved, so now you can go home. Everybody at home wants to leave for Canada, and they think you are a movie star.
