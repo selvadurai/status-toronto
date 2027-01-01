@@ -1,0 +1,165 @@
+{
+  "_about": "Inside Pearson airport: check-in, kiosks, security, gates and restaurants. Open from the start of the game. The flights themselves open later (data/air.json since, data/haryana.json since). eat: the restaurants, same shape as in stores.json.",
+  "name": "Pearson Airport",
+  "label": "Go into the airport",
+  "exit": "Go outside",
+  "stars": "The doors can see the police behind you. The doors stay closed.",
+  "hint": "Kiosks and check-in are in front of you. Security is in the middle. Gates and most of the food are behind it.",
+  "warn": 7,
+  "loonie": {
+    "sign": "LOONIE AIR\nWe land most days",
+    "desk": "Loonie Air check-in",
+    "kiosk": "Use the Loonie Air kiosk",
+    "screen": "TOUCH HERE\nNO, HERE",
+    "say": ["Are you travelling with liquids? Are you a liquid?", "Did you pack this bag yourself? It looks packed by somebody in a hurry.", "Window or aisle? It does not matter. I like to ask."],
+    "soon": "Not on sale yet",
+    "soonwhy": "Opens after Mission 28. They are still painting the plane. It is still flying.",
+    "have": "Your ticket",
+    "go": "Gate A1. Go through security, then left.",
+    "bought": "Ticket printed. Gate A1. Go through security, then left."
+  },
+  "beta": {
+    "sign": "BETA AIRWAYS\nStill testing",
+    "desk": "Beta Airways check-in",
+    "kiosk": "Use the Beta Airways kiosk",
+    "screen": "CHECKING STATUS\n. . .",
+    "say": ["The kiosk does my job now. I do the kiosk's feelings.", "One bag, twenty-three kilos. The pickle counts. The pickle always counts.", "Put your dreams in the bin with your laptop."],
+    "soon": "Opens after Mission 21, when your status changes.",
+    "go": "Gate B2. Go through security, then right.",
+    "bought": "Ticket printed. Gate B2. Go through security, then right."
+  },
+  "gateA": {
+    "sign": "GATE A1\nBUFFALO",
+    "board": "Board Loonie Air",
+    "look": "Talk to the gate agent",
+    "locked": ["Buffalo is not open yet. The plane is. You can see it. Please do not wave.", "We start flying after Mission 28. Until then this is a very nice chair area.", "You can wait here. A man has been waiting here since 2019. He likes it now."],
+    "noticket": "You need a ticket. The Loonie Air desk and its kiosks are back by the front doors."
+  },
+  "gateB": {
+    "sign": "GATE B2\nHARYANA",
+    "board": "Board Beta Airways",
+    "look": "Talk to the gate agent",
+    "locked": ["Your status says: still checking. So do I. Every morning.", "You may look at the plane. Looking is free until further notice.", "This flight opens after Mission 21. I do not know what that means. It is on my screen."],
+    "noticket": "You need a ticket. The Beta Airways kiosks are back by the front doors."
+  },
+  "wanted": "The computer says you are wanted. By everyone. No boarding pass.",
+  "board": {
+    "label": "Read the departures board",
+    "title": "Departures",
+    "head": ["TIME", "TO", "FLIGHT", "GATE", "STATUS"],
+    "rows": [
+      ["07:10", "CALGARY", "AIR EH 12", "A3", "DELAYED: GOOSE", "#ffb43a"],
+      ["07:45", "MONTREAL", "AIR EH 88", "A4", "DELAYED: SAME GOOSE", "#ffb43a"],
+      ["08:20", "VANCOUVER", "BUDGET WING 3", "A5", "BOARDING, SLOWLY", "#8ff0a8"],
+      ["08:30", "BUFFALO", "LOONIE AIR 1", "A1", "@loonie", ""],
+      ["09:00", "HARYANA", "BETA 001", "B2", "@beta", ""],
+      ["09:15", "WINNIPEG", "BUDGET WING 9", "B4", "CANCELLED: WHY?", "#ff7a6a"],
+      ["09:40", "HALIFAX", "AIR EH 40", "B5", "CREW IS AT LUNCH", "#ffb43a"],
+      ["10:05", "SUDBURY", "AIR EH 7", "B6", "JUST DRIVE", "#ff7a6a"]
+    ],
+    "soon": ["NOT YET", "#9fb4c8"],
+    "open": ["ON TIME. WEIRD.", "#8ff0a8"],
+    "note": "Loonie Air to Buffalo opens after Mission 28. Beta Airways to Haryana opens after Mission 21. Everything else is for other people."
+  },
+  "sec": {
+    "sign": "SECURITY\nShoes off. Belt off. Hopes off.",
+    "back": "YOU MAY NOW PUT YOUR\nDIGNITY BACK ON",
+    "clean": ["Beep. You are clean. Spiritually, I cannot say.", "Good. Walk like a person who has done nothing.", "You can go. Your shoes can also go.", "All clear. That is the nicest thing this machine says."],
+    "random": ["Random check. The computer picks. The computer picks you every time. Nobody has looked into it.", "You have been selected at random. Again. Congratulations.", "Random check, sir. It is also random how long it takes."],
+    "alarm": ["BEEP", "That is not a hair dryer", "Go back and use the free lockers. Now, please."],
+    "late": ["SECURITY", "They stopped asking", "Get out, or get lost in the crowd."],
+    "thanks": "Thank you. The lockers are on the right. They are free. Nobody believes it.",
+    "count": "Go back to the lockers: %n",
+    "goal": "Put your weapons in a locker",
+    "locker": "Use the free lockers",
+    "title": "Free lockers",
+    "say": "We do not ask what is inside. We can hear what is inside.",
+    "in": "Lock up your weapons",
+    "inn": "You get them back when you leave the building.",
+    "none": "You have nothing that beeps.",
+    "out": "Take your weapons back",
+    "outn": "In the locker: %s.",
+    "done": "Locked up. They come back to you when you leave, or after your flight.",
+    "took": "You took everything back. The machine will not like it.",
+    "left": "You got your weapons back from the locker."
+  },
+  "guards": {
+    "g1": ["airguard1", ["Boarding pass? No? You may look at the planes like everybody else.", "Laptops out. Coins out. Feelings in.", "I have seen four thousand feet today. I do not want to talk about it."]],
+    "g2": ["airguard2", ["I see inside bags. Everybody packs a toaster. Nobody knows why.", "Is this shampoo? It is 101 millilitres. I am so sorry for your loss.", "That was a sandwich. On the screen it looked like a crime."]],
+    "g3": ["airguard3", ["Arms up, like you are surprised.", "The wand beeps at belts, keys and regret.", "Welcome to the other side. The coffee costs more here."]],
+    "g4": ["airguard1", ["I walk. I look. At the end of the day I walk home.", "Somebody left a bag at gate A4. It was lunch. We evacuated for a lunch.", "Please do not run. You will not be late. The plane will."]],
+    "g5": ["airguard2", ["No standing. No stopping. No crying in the drop-off lane.", "Lost? So is the luggage.", "The bathroom is past security. Yes, I know."]]
+  },
+  "run": ["Sir, please do not run. It is two hours late.", "Walk, please. The plane has not even been built.", "No running. This is an airport, not a movie."],
+  "staff": {
+    "loonie": ["airloonie", ["Your flight is on time. I am as surprised as you are.", "First class is the same seat with a curtain. It is a nice curtain."]],
+    "beta": ["airbeta", ["@beta"]],
+    "gateA": ["airloonie2", ["@gateA"]],
+    "gateB": ["airbeta2", ["@gateB"]]
+  },
+  "stalls": [
+    {"id": "tcoffee", "sign": "LAST CALL COFFEE", "label": "Last Call Coffee", "bg": "#5a3a26", "fg": "#ffe2ad", "who": "clerk1"},
+    {"id": "tbagel", "sign": "JET LAG BAGELS", "label": "Jet Lag Bagels", "bg": "#c9872c", "fg": "#2a170c", "who": "eggclerk"},
+    {"id": "tburger", "sign": "TERMINAL VELOCITY BURGERS", "label": "Terminal Velocity Burgers", "bg": "#b9242c", "fg": "#fff3d8", "who": "cook"},
+    {"id": "tdumpling", "sign": "DELAYED DUMPLINGS", "label": "Delayed Dumplings", "bg": "#8f1f2c", "fg": "#ffd24a", "who": "mooncook"},
+    {"id": "tcurry", "sign": "CARRY-ON CURRY", "label": "Carry-On Curry", "bg": "#d9661a", "fg": "#fff8e6", "who": "clerk2"},
+    {"id": "tpizza", "sign": "PIE IN THE SKY", "label": "Pie in the Sky", "bg": "#2f7f4f", "fg": "#fff8e6", "who": "rakechef"}
+  ],
+  "eat": {
+    "tcoffee": {"title": "Last Call Coffee", "says": ["Small, medium or mortgage?", "Your name is spelled wrong already. We have not asked it yet.", "This is the last cheap coffee before security. It is not cheap."], "menu": [
+      {"name": "Coffee, one sugar, one regret", "price": 7, "health": 10, "fuel": 90, "about": "Hot. Brown. Seven dollars."},
+      {"name": "Muffin of unknown origin", "price": 8, "health": 22, "about": "It has travelled further than you."},
+      {"name": "Banana", "price": 4, "health": 15, "about": "One banana. It costs more than a bunch."}]},
+    "tbagel": {"title": "Jet Lag Bagels", "says": ["What time is it for you? Here it is bagel.", "Toasted? The toaster is on Vancouver time."], "menu": [
+      {"name": "Bagel with cream cheese", "price": 9, "health": 32, "about": "A bread with a hole. The hole is free."},
+      {"name": "Egg bagel, all day", "price": 13, "health": 48, "about": "Breakfast, in whatever country your body is in."},
+      {"name": "Orange juice", "price": 8, "health": 16, "fuel": 30, "about": "From one orange. A famous one, judging by the price."}]},
+    "tburger": {"title": "Terminal Velocity Burgers", "says": ["It falls into your stomach at the legal maximum.", "Would you like to upsize? The size is the same. The price goes up.", "Order 412? It has been order 412 since noon."], "menu": [
+      {"name": "The Terminal", "price": 21, "health": 60, "tough": 60, "about": "One burger. You will taste it over Winnipeg."},
+      {"name": "Double Delay", "price": 28, "health": 85, "tough": 90, "about": "Two patties and a four hour wait, in a bun."},
+      {"name": "Fries, economy class", "price": 11, "health": 26, "about": "No legroom in the box."}]},
+    "tdumpling": {"title": "Delayed Dumplings", "says": ["They are coming. New time: soon.", "Your dumplings have arrived at a different gate."], "menu": [
+      {"name": "Pork dumplings, eight", "price": 18, "health": 50, "about": "Eight were ordered. Eight arrived. A record for this building."},
+      {"name": "Vegetable dumplings, eight", "price": 16, "health": 44, "about": "Steamed, like everybody in the security line."},
+      {"name": "Hot and sour soup", "price": 12, "health": 30, "tough": 45, "about": "Like the gate agent, in a bowl."}]},
+    "tcurry": {"title": "Carry-On Curry", "says": ["It fits under the seat in front of you.", "Spicy, or airport spicy?", "No, you cannot take the gravy through security. So drink it here."], "menu": [
+      {"name": "Butter chicken bowl", "price": 22, "health": 70, "tough": 60, "about": "It is not your mother's. It knows that."},
+      {"name": "Rajma rice", "price": 17, "health": 58, "about": "Beans on rice. The safest landing in the building."},
+      {"name": "Samosa, one", "price": 6, "health": 18, "about": "One samosa, six dollars. In Brampton that is a dozen and a friendship."}]},
+    "tpizza": {"title": "Pie in the Sky", "says": ["By the slice, by the pie, by the time you land.", "It is fresh. It was fresh. It was."], "menu": [
+      {"name": "Cheese slice", "price": 12, "health": 34, "about": "A triangle the size of a boarding pass."},
+      {"name": "Pepperoni slice", "price": 14, "health": 40, "about": "Three pepperonis. They are social distancing."},
+      {"name": "A whole pie", "price": 44, "health": 95, "about": "For a family, or for a person with a long layover."}]}
+  },
+  "seat": {"label": "Sit down and wait", "say": ["You sat. The chair has been waiting for you all its life.", "You sat down. Somebody's playlist is also sitting here."]},
+  "pa": [
+    "“Flight 12 to Calgary is delayed. The goose is now a passenger.”",
+    "“Would the owner of a grey Corolla please move it. There are one hundred and forty of them.”",
+    "“This is the final call for Winnipeg. It is always the final call for Winnipeg.”",
+    "“Do not leave your bags alone. They have been through enough.”",
+    "“Free Wi-Fi is available for eleven seconds.”",
+    "“The moving walkway is not moving. Please use it as a walkway.”",
+    "“A phone was found at security. It is at two percent. Please hurry.”",
+    "“Gate A4 is now gate B6. Gate B6 is now a shoe store.”",
+    "“Boarding group nine, please sit down. We have talked about this.”"
+  ],
+  "passenger": [
+    "I came four hours early. My flight is four hours late. I live here now.", "Is this the line? I have been standing behind this plant for an hour.",
+    "They weighed my bag. Then they looked at me. Then they weighed it again.", "I paid nineteen dollars for a sandwich. It had one tomato. We talked.",
+    "My seat is 41E. The plane has 38 rows.", "I bought a neck pillow. My neck was fine. Now it has expectations.",
+    "Gate changed. Gate changed back. I have walked ten thousand steps.", "I only came to drop off my cousin. That was Tuesday.",
+    "They took my toothpaste. The big one. We were close.", "If you hear my name on the speaker, no you did not."
+  ],
+  "walkers": [
+    ["giftourist", [[-3, 18], [-16, 16.4], [-23, 9.8], [-16, 16.4]]],
+    ["guest3", [[22, 9.8], [17, 16.4], [3, 18], [17, 16.4]]],
+    ["camdad", [[14, -4], [0, -3.9], [-14, -4], [-14, -14.4], [0, -14.4], [14, -14.4]]],
+    ["worker3", [[-24, -9], [-14, -4.2], [14, -4.2], [24, -9]]],
+    ["aunty", [[22, -13], [13, -14.2], [-13, -14.2], [-22, -13], [-13, -14.2], [13, -14.2]]],
+    ["customer1", [[-22, 16.6], [0, 19.4], [22, 16.6]]]
+  ],
+  "line": [["hilltourist", 2.7, 6.1], ["student", 2.8, 7.5], ["castletourist", 2.6, 8.9], ["customer4", 2.8, 10.3]],
+  "sitters": [
+    ["castlevisitor", "a", 1], ["night2", "a", 4], ["tguest3", "a", 8], ["visitor2", "b", 2], ["moonguest1", "b", 5], ["tguest4", "b", 9], ["bro", "c", 0], ["visitor1", "c", 3]
+  ]
+}

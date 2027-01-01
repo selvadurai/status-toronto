@@ -181,7 +181,7 @@
 
     // ---------------------------------------------------------------- Pearson
     pearson() {
-      const m = this.map, P = m.places.arrivals, T1 = m.places.airport, W = 132, D = 34, r = this.rnd; this.take(-355, 34, W + 10, D + 14); P.door = { x: -355, z: 14 }; P.stop = { x: -340, z: 6.6 }; T1.door = P.door; T1.stop = P.stop; P.yaw = PI;
+      const m = this.map, P = m.places.arrivals, T1 = m.places.airport, W = 132, D = 34, r = this.rnd; this.take(-355, 34, W + 10, D + 14); P.door = { x: -355, z: 14 }; P.stop = { x: -340, z: 6.6 }; T1.door = P.door; T1.stop = P.stop; P.yaw = T1.yaw = PI;
       this.w.pad([[-600, 14], [-150, 14], [-150, 170], [-600, 170]], 0x8d8b92, 0.55); this.runway(-590, -160, 129, 24); this.rentals(T1);
       this.add(-355, 36, PI, (k) => {
         k.rbox(0, 0, 0, W, 9, D, 3, 0xd7dde0, { win: [5, 3.2, 4.5] }); k.put(ST.surface((u, v) => { const x = lerp(-W / 2 - 3, W / 2 + 3, u), z = lerp(-D / 2 - 3, D / 2 + 9, v); return [x, 9.2 + Math.sin(v * PI) * 4.4 + Math.sin(v * PI * 0.5) * 1.6, z]; }, 22, 14), 0xf0f2f0); k.put(ST.surface((u, v) => { const x = lerp(-W / 2 - 3, W / 2 + 3, u), z = lerp(-D / 2 - 3, D / 2 + 9, v); return [x, 9.0 + Math.sin(v * PI) * 4.4 + Math.sin(v * PI * 0.5) * 1.6, z]; }, 12, 10, true), 0xc4cace, { ol: 0 });

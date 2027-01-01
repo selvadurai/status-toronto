@@ -147,7 +147,7 @@
  {"codes": ["aquarium", "sharks"], "at": "aquarium", "back": 2, "hour": 13, "title": "Ripplez Aquarium", "text": "Sharks, a glass tunnel, and an octopus with a system."},
  {"codes": ["arena", "basketball", "talons"], "at": "arena", "back": 2, "hour": 18.5, "needs": 8, "from": "milestone4", "title": "Bank Arena", "text": "Talons tickets, courtside if you can pay for it, and a shot at half time."},
     {"codes": ["fly", "flying", "pilot", "wings", "plane", "helicopter", "island"], "gift": "air", "at": "islandair", "back": 3, "needs": 27, "from": "milestone6", "title": "Pilot", "text": "Wings, a parachute, two planes and a helicopter. They are parked outside. Nobody taught you to land."},
-    {"codes": ["loonieair", "flights", "airplane"], "at": "airport", "back": 3, "needs": 27, "from": "milestone6", "flag": "flights", "title": "Loonie Air", "text": "The desk is inside the doors. Buffalo is fifteen seconds away. The snack costs $9."},
+    {"codes": ["loonieair", "flights", "airplane"], "at": "airport", "back": 3, "needs": 27, "from": "milestone6", "flag": "flights", "title": "Loonie Air", "text": "Buy a ticket inside, go through security and board at gate A1. Buffalo is fifteen seconds away. The snack costs $9."},
   {
    "codes": ["gotrain", "train", "went", "wenttrain"],
    "at": "wentB",
@@ -164,6 +164,7 @@
    "title": "The subway",
    "text": "You have a transit pass now. Every train and subway is free. The stairs are right here."
   },
+  {"codes": ["airport", "pearson", "terminal", "security"], "at": "airport", "back": 2.6, "title": "Pearson Airport", "text": "Go through the doors. Check-in, security and six places to eat. The flights open later."},
   {"codes": ["union", "unionstation"], "at": "union", "back": 2, "title": "Union Station", "text": "Trains, a subway and a very confident board."},
   {
    "codes": ["queencentre", "queencenter", "mall"],
@@ -190,7 +191,7 @@
    "title": "Lucky Rapids",
    "text": "The free casino bus. Slots, roulette, blackjack, poker, craps and five other ways to say goodbye to money."
   },
-  {"codes": ["sonipat", "flyhome", "betaairways"], "at": "kiosk", "back": 1.2, "needs": 22, "from": "milestone5", "title": "Beta Airways", "text": "A ticket machine, and the first food your mother has made for you in two years. $1,299."},
+  {"codes": ["sonipat", "flyhome", "betaairways"], "at": "kiosk", "back": 1.2, "needs": 22, "from": "milestone5", "title": "Beta Airways", "text": "Buy a ticket for $1,299, go inside, through security, and board at gate B2. Your mother is already cooking."},
   {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The border guards will still look at your trunk."},
   {
    "codes": ["niagara", "niagarafalls"],

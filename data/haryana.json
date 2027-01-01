@@ -10,7 +10,7 @@
   "about": "One plane, one bus, one elbow. The flight home is already paid, so nobody gets stuck. Except in the middle seat.",
   "checking": "Checking status...",
   "label": "Use the ticket kiosk",
-  "buy": "Buy",
+  "buy": "Buy", "ticket": "You have a ticket",
   "poor": "The kiosk can see your bank balance. It is being very quiet about it.",
   "mission": "You cannot fly home in the middle of this. Your mother would ask what it was.",
   "say": {
@@ -21,7 +21,7 @@
    "pr": ["WELCOME, PERMANENT RESIDENT.", "You may now leave."]
   },
   "later": "No tickets on sale for you. The flight leaves every day. So does hope.",
-  "guns": {"title": "One more thing", "text": "The kiosk has a small camera and big concerns: %g. They can wait in the free locker until you land back in Toronto.", "yes": "Put them in the locker", "no": "Not today"},
+  "guns": {"title": "One more thing", "text": "The gate agent has a small camera and big concerns: %g. They can wait in the free locker until you land back in Toronto.", "yes": "Put them in the locker", "no": "Not today"},
   "board": ["Boarding", "Group 9. There are 9 groups. You are the whole group."],
   "over": ["Fourteen hours. Two movies. One elbow.", "The man beside you has shown you his house. Then his cousin's house. Then a photo of your street. He is your neighbour.", "The seat in front is now in your lap. So is its owner."],
   "takeoff": "“This is your captain. We are still testing. Please clap when we land.”",

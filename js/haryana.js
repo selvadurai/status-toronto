@@ -32,16 +32,19 @@
     door(p) {
       const G = this.G, P = G.player; if (P.car || G.indoors) return null; if (this.on) return this.around ? this.around(p) : null; const k = G.map.places.kiosk; return k && k.door && hop(k.door, p) < 1.9 ? { label: this.R.air.label, run: () => this.kiosk() } : null;
     }
-    kiosk() {
-      const G = this.G, R = this.R.air, S = this.S, n = this.R.ticket, now = G.missions.now; if (now) { G.sound.play('no'); G.ui.toast(R.mission, 5); return; } const st = this.status(), [a, b] = R.say[st], ok = st === 'card' || st === 'pr'; G.sound.play(ok ? 'chime' : 'no');
-      const p = G.ui.panel(R.name, `<p class="lead">${esc(R.slogan)}</p><div class="item ${ok ? 'hot' : ''}"><div><b>${esc(R.checking)} ${esc(a)}</b><span>${esc(b)}</span></div></div><div class="stack"><div class="item"><div><b>${esc(R.route)}</b><span>${esc(ok ? R.about : R.later)}</span></div>${ok ? `<button class="small" data-b ${S.cash < n ? 'disabled' : ''}>${esc(R.buy)}<br>${money(n)}</button>` : ''}</div></div>${ok && S.cash < n ? `<p>${esc(R.poor)}</p>` : ''}<p class="purse" style="margin-top:12px">You have ${money(S.cash)}</p>`, { thin: true, id: 'kiosk' });
-      const B = p.querySelector('[data-b]'); if (B) B.onclick = () => { if (S.cash < n) return; const guns = G.border.guns, go = () => { G.ui.shut(); G.setPaused(false); G.pay(-n); G.sound.play('till'); this.fly(guns); }; if (!guns.length) { go(); return; } const Q = R.guns; G.ui.choice(Q.title, Q.text.replace('%g', guns.map((q) => G.fight.items[q].name).join(', ')), [[Q.yes, go], [Q.no, () => {}]]); };
+    /** the outside machine, the ones indoors and the desk all open this. say: what the person at the desk says */
+    kiosk(say) {
+      const G = this.G, R = this.R.air, B = G.term.R.beta, S = this.S, n = this.R.ticket, now = G.missions.now; if (now) { G.sound.play('no'); G.ui.toast(R.mission, 5); return; } const st = this.status(), [a, b] = R.say[st], ok = st === 'card' || st === 'pr', have = !!(S.hary && S.hary.ticket); G.sound.play(ok ? 'chime' : 'no');
+      const p = G.ui.panel(R.name, `<p class="lead">${say ? `“${esc(say)}”` : esc(R.slogan)}</p><div class="item ${ok ? 'hot' : ''}"><div><b>${esc(R.checking)} ${esc(a)}</b><span>${esc(b)}</span></div></div><div class="stack">${have ? `<div class="item hot"><div><b>${esc(R.ticket)}</b><span>${esc(B.go)}</span></div></div>` : `<div class="item"><div><b>${esc(R.route)}</b><span>${esc(ok ? R.about : st === 'wanted' ? R.later : `${R.later} ${B.soon}`)}</span></div>${ok ? `<button class="small" data-b ${S.cash < n ? 'disabled' : ''}>${esc(R.buy)}<br>${money(n)}</button>` : ''}</div>`}</div>${ok && !have && S.cash < n ? `<p>${esc(R.poor)}</p>` : ''}<p class="purse" style="margin-top:12px">You have ${money(S.cash)}</p>`, { thin: true, id: 'kiosk' });
+      const K = p.querySelector('[data-b]'); if (K) K.onclick = () => { if (S.cash < n) return; G.pay(-n); this.mem.ticket = 1; G.sound.play('till'); G.dirty(); G.ui.shut(); G.setPaused(false); G.ui.toast(B.bought, 7); };
     }
+    /** gate B2. Nobody flies with a gun, not even by accident */
+    boardnow() { const G = this.G, Q = this.R.air.guns, guns = G.border.guns; if (!guns.length) { this.fly([]); return; } G.ui.choice(Q.title, Q.text.replace('%g', guns.map((q) => G.fight.items[q].name).join(', ')), [[Q.yes, () => { G.setPaused(false); this.fly(guns); }], [Q.no, () => {}]]); }
 
     // ================================================================== there and back
-    /** buy the ticket, lose the guns, sit for fourteen hours */
+    /** lose the guns, sit for fourteen hours */
     async fly(guns) {
-      const G = this.G, S = this.S, R = this.R, A = R.air, E = S.equipped, m = this.mem; if (G.busy || this.on) return; G.busy = true; G.maps.way = S.way = null; m.guns = [...(m.guns || []), ...guns]; for (const q of guns) { delete E[G.fight.items[q].slot]; if (G.fight.id === q) G.fight.equip('fists', true); } m.day = S.day;
+      const G = this.G, S = this.S, R = this.R, A = R.air, E = S.equipped, m = this.mem; if (G.busy || this.on) return; G.busy = true; G.maps.way = S.way = null; m.ticket = 0; m.guns = [...(m.guns || []), ...(S.airlock || []), ...guns]; S.airlock = []; for (const q of guns) { delete E[G.fight.items[q].slot]; if (G.fight.id === q) G.fight.equip('fists', true); } m.day = S.day;
       await G.ui.wipe(A.board[0], A.board[1], () => this.pack(), 1500, false, true); await this.scene(true); if (!G.playing) return; await G.ui.wipe(A.town[0], A.town[1], async () => { S.day++; await this.arrive(); G.world.setHour(9); this.step_off(); }, 900, false, true); await this.bus(); if (!G.playing) return; m.trips++; G.busy = false; G.store(true); setTimeout(() => this.on && G.playing && G.phone.text(...R.texts.landed), 5000);
     }
     /** nobody comes with you */
