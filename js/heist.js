@@ -68,15 +68,14 @@
   // a mission without police can still ask for some, until they are lost
   wrapM('do_wanted', function (old, s) { this.now.cops = true; return old.call(this, s); });
   wrapM('do_lose', async function (old, s) { const run = this.now; run.cops = true; await old.call(this, s); run.cops = false; });
-  wrapM('halt', function (old) { const G = this.G; if (G.casino && G.casino.here && G.casino.here.mission) G.casino.clear(); if (G.border) G.border.gambit = null; old.call(this); });
-  const B = ST.Border.prototype, booth = B.booth; B.booth = function (side) { const g = this.gambit; if (g && side === 'us' && !this.wait) { this.gambit = null; this.say(this.R[side].title, g, () => this.open(side, ''), 'Drive on'); return; } booth.call(this, side); };
+  wrapM('halt', function (old) { const G = this.G; if (G.casino && G.casino.here && G.casino.here.mission) G.casino.clear(); if (G.border) G.border.gambit = G.border.cargo = null; old.call(this); });
 
   Object.assign(M, {
-    /** over the bridge, by whatever the player thinks of. Remembers how it went in flags[s.flag]: hot or clean. */
+    /** over the bridge, visa first. gambit: what he says about the trailer. cargo: three questions about what is in the back. flags[s.flag] remembers how it went: hot or clean. */
     async do_cross(s) {
-      const G = this.G, P = G.player, B = G.border, gate = B.gates.us.gate; B.gambit = s.gambit || null; if (s.lines) G.chat(s.lines); let hot = false, near = false; const from = B.land; if (from === 'us') B.land = 'ca';
+      const G = this.G, P = G.player, B = G.border, gate = B.gates.us.gate; B.gambit = s.gambit || null; B.cargo = s.cargo || null; if (s.lines) G.chat(s.lines); let hot = false, near = false; const from = B.land; if (from === 'us') B.land = 'ca';
       await this.until(() => { const v = this.cars[s.car]; if (this.heard.ranborder || this.heard.borderfail) hot = true; if (B.land === 'us' && P.pos.x > gate.x + 6) return true; if (P.car !== v && !hot) { if (!v || v.gone) this.bring(s.car); else G.setGoal({ x: v.pos.x, z: v.pos.z, y: 0, r: 2, text: 'Get back in', car: v }); return false; } if (!near && Math.abs(P.pos.x - gate.x) < 60 && Math.abs(P.pos.z - gate.z) < 40) { near = true; if (s.near) G.ui.toast(s.near, 7); } G.setGoal({ x: gate.x - 6, z: gate.z + 6, y: 0, r: 4, text: s.text, flat: true }); return false; });
-      B.gambit = null; G.setGoal(null); G.save.flags[s.flag] = hot || G.police.stars > 1 ? 'hot' : 'clean'; G.sound.play('goal');
+      B.gambit = B.cargo = null; G.setGoal(null); G.save.flags[s.flag] = hot || G.police.stars > 1 ? 'hot' : 'clean'; G.sound.play('goal');
     },
     /** the casino floor, by day or by night */
     async do_casino(s) { const G = this.G; G.busy = true; await this.wipe(s.say || '', s.sub || '', () => { for (const id in G.people.actors) G.people.dismiss(id); if (s.hour) G.world.setHour(s.hour); G.casino.enter(s.at || 'door', { mission: 1, now: true, ...(s.o || {}) }); G.rig.behind(true); if (s.cast) this.putCast(s.cast, true); }, 700); G.busy = false; },

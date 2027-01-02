@@ -118,14 +118,16 @@
     }
     /** height of the road deck under a point, or null. y: only decks you could already be standing on. */
     deck(x, z, y = 1e3) {
-      let h = null;
+      let h = null, on = null, near = null, nd = 1e9, nq = 0;
       for (const [e, i] of this.segsNear(x, z)) {
         if (!e.high) continue;
         const a = e.pts[i - 1], b = e.pts[i], [d, t] = segDist(a[0], a[1], b[0], b[1], x, z);
         if (d > e.half + 0.4) continue;
-        const q = lerp(a[2], b[2], t); if (q <= y + 0.9 && (h === null || q > h)) h = q;
+        const q = lerp(a[2], b[2], t); if (q > y + 0.9) continue;
+        // beside a piece of road: its own height. Past the end of one: only when none of its neighbours is under you, or every ramp turns into stairs
+        if (t > 0 && t < 1) { if (h === null || q > h) h = q; (on = on || []).push(e); } else if (d < nd) { nd = d; nq = q; near = e; }
       }
-      return h;
+      return near && (h === null || (nq > h && !on.some((o) => o.name === near.name || o.a === near.a || o.a === near.b || o.b === near.a || o.b === near.b))) ? nq : h;
     }
     onRoad(x, z, extra = 0) { for (const [e, i] of this.segsNear(x, z)) { const a = e.pts[i - 1], b = e.pts[i]; if (segDist(a[0], a[1], b[0], b[1], x, z)[0] < e.half + e.walk + extra) return e; } return null; }
 

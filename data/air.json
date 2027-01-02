@@ -22,13 +22,7 @@
   {"type": "stunt", "price": 160000, "about": "Rolls, loops, regret.", "say": "A stunt plane. Your insurance company just felt something."},
   {"type": "heli", "price": 420000, "about": "Lands anywhere. Leaves faster.", "say": "A helicopter. Traffic is now something that happens to other people."}
  ],
- "radar": {
-  "low": 45,
-  "sec": 6,
-  "warn": "That is another country down there. Stay under 45 metres and their radar thinks you are a goose.",
-  "legal": "“Loonie one-two, welcome to the United States. Anything to declare?” You say no. It is true.",
-  "seen": ["They can see you", "Get low, get lost, or get home"]
- },
+ "radar": {"hello": "“Loonie one-two, welcome to the United States. Anything to declare?” You say no. It is true.", "turn": "That is the United States down there. No visa, no airspace. The tower is turning you around."},
  "ferry": {
   "title": "The ferry",
   "lines": ["Ninety seconds. There is a snack bar. There is a line for the snack bar.", "A man took his bicycle, his kayak and his dog. For ninety seconds.", "The captain waved at the shore. It was close enough to shake hands."],
@@ -149,10 +143,10 @@
   "slogan": "We land most days.",
   "closed": "Loonie Air starts flying to Buffalo after Mission 28. They are still painting the plane. It is still flying.",
   "wanted": "The computer says you are wanted. By everyone. No boarding pass.",
-  "nopapers": "This flight leaves the country. I need a PR card, a US visa, or a very good story. We do not accept stories.",
+  "nopapers": "This flight leaves the country. I need a US visa. Not a card, not a story. I have one button for this and it says VISA.",
   "refund": ["Forget the flight", "They give you your money back, and then they apologize."],
   "refunded": "No flight, no hard feelings. The plane will miss you.",
-  "visanote": "Buffalo is another country: you need a PR card or a US visa. Visas are sold at every Loonie Air desk and at the visa desk in Pearson Airport.",
+  "visanote": "Buffalo is another country: you need a US visa. Pay once, at any kiosk or desk in Pearson Airport.",
   "hello": ["It is a domestic flight. Please stop asking.", "Window, aisle or wing?", "Your bag is fine. Your bag is judging us.", "The pilot has slept. Mostly."],
   "tickets": [
    {"name": "Basic", "price": 180, "about": "Middle seat. No bag. The pretzel is $9.", "board": "You are in the middle. Both elbows are taken."},

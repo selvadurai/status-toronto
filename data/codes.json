@@ -193,7 +193,7 @@
   },
   {"codes": ["sonipat", "flyhome", "betaairways"], "at": "kiosk", "back": 1.2, "needs": 22, "from": "milestone5", "title": "Beta Airways", "text": "Buy a ticket for $1,299, go inside, through security, and board at gate B2. Your mother is already cooking."},
   {"codes": ["visa", "usvisa", "usavisa"], "gift": "border", "title": "US visa", "text": "There and back, for good. Show it at the Rainbow Bridge, or fly from Pearson."},
-    {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The border guards will still look at your trunk."},
+    {"codes": ["papers", "pr", "mypapers", "permanent"], "gift": "papers", "title": "Permanent resident", "text": "Real papers, no waiting. The United States still wants a US visa. The code for that is visa."},
   {
    "codes": ["niagara", "niagarafalls"],
    "at": "wentN",
@@ -220,7 +220,7 @@
    "needs": 26,
    "from": "milestone6",
    "title": "The Rainbow Bridge",
-   "text": "Bring a car. Bring papers too, or be very interesting."
+   "text": "Bring a car and a US visa. The booth sells them."
   }
  ],
  "milestones": [

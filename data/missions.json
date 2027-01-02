@@ -944,11 +944,11 @@
         {"do": "call", "who": "mom", "name": "Mom", "lines": ["m26_mom_28", "m26_pan_29", "m26_mom_30", "m26_pan_31", "m26_mom_32"]}
       ]
     },
-    {"id": "m27", "number": 27, "title": "Border Run", "sub": "Purpose of visit: chips.", "act": 3, "reward": 45000, "police": false, "tough": 0.25, "start": [463.6, 1693.5], "giver": "dot", "stand": [466, 1691.6, -1], "ask": "Wes sold every bag. He wants a truckload. Dot is by Duty Free-ish, next to the bridge", "after": {"toasts": [[4.8, "The bridge is open to you both ways. How you do it is your business. Wes will not stop calling.", 7]], "texts": [["Wes from Buffalo", "ONE bag left. people are looking at me. come to earls when you can. he has a job and also wings"], ["Mom", "Panku the neighbour's son went to America. He says it is the same but the cheese is orange"]]}, "steps": [
+    {"id": "m27", "number": 27, "title": "Border Run", "sub": "Purpose of visit: chips.", "act": 3, "reward": 45000, "police": false, "tough": 0.25, "start": [463.6, 1693.5], "giver": "dot", "stand": [466, 1691.6, -1], "ask": "Wes sold every bag. He wants a truckload. Dot is by Duty Free-ish, next to the bridge", "after": {"toasts": [[4.8, "Your US visa works both ways, and it never runs out. Wes will not stop calling.", 7]], "texts": [["Wes from Buffalo", "ONE bag left. people are looking at me. come to earls when you can. he has a job and also wings"], ["Mom", "Panku the neighbour's son went to America. He says it is the same but the cheese is orange"]]}, "steps": [
         {"do": "world", "from": 7, "to": 19, "hour": 10, "weather": "clear"},
         {"do": "check", "player": [463.6, 1693.5, 0.8], "hour": 10, "weather": "clear", "cast": [["dot", "dot", 466, 1691.6, -1]]},
         {"do": "talk", "lines": ["m27_dot_01", "m27_pan_02", "m27_dot_03", "m27_dot_04", "m27_pan_05", "m27_dot_06", "m27_pan_07", "m27_dot_08"]},
-        {"do": "choice", "flag": "m27", "title": "How do we cross?", "text": "Two thousand bags of all-dressed chips. One bridge.", "options": [{"label": "The hockey trailer. Slow. Nobody will search it", "set": "trailer"}, {"label": "The plain van. Then a card, a visa, an envelope or the gas pedal", "set": "van"}]},
+        {"do": "choice", "flag": "m27", "title": "How do we cross?", "text": "Two thousand bags of all-dressed chips. One bridge.", "options": [{"label": "The hockey trailer. Slow. Nobody will search it", "set": "trailer"}, {"label": "The plain van. Fast. He will ask three questions about it", "set": "van"}]},
         {"do": "talk", "when": ["m27", "trailer"], "lines": ["m27_dot_09", "m27_pan_10", "m27_dot_11"]},
         {"do": "talk", "when": ["m27", "van"], "lines": ["m27_dot_12", "m27_pan_13", "m27_dot_14"]},
         {"do": "check", "player": [463.6, 1693.5, 0.8], "hour": 10.2, "weather": "clear", "cast": [["dot", "dot", 466, 1691.6, -1]]},
@@ -957,7 +957,7 @@
         {"do": "enter", "car": "ride", "text": "Get in", "when": ["m27", "trailer"]},
         {"do": "enter", "car": "ride", "text": "Get in", "when": ["m27", "van"]},
         {"do": "cross", "car": "ride", "flag": "m27x", "text": "Cross the Rainbow Bridge", "when": ["m27", "trailer"], "near": "Stop at the booth and talk to him. Breathe through your mouth.", "lines": ["m27_dot_15", "m27_pan_16"], "gambit": ["“Papers. And open the back.” He opens the back.", "He looks at the hockey bags. The hockey bags look at him. Somewhere, a skate moves.", "He closes the back. His eyes are wet. “My brother played,” he says.", "“Go. Please. GO.” The arm goes up. It goes up very fast."]},
-        {"do": "cross", "car": "ride", "flag": "m27x", "text": "Cross the Rainbow Bridge", "when": ["m27", "van"], "near": "Stop at the booth and talk to him, or do not stop. There are two ways to open an arm.", "lines": ["m27_dot_17"]},
+        {"do": "cross", "car": "ride", "flag": "m27x", "text": "Cross the Rainbow Bridge", "when": ["m27", "van"], "cargo": 1, "near": "Stop at the booth. Visa first, then three questions. Short and boring wins.", "lines": ["m27_dot_17"]},
         {"do": "chat", "when": ["m27x", "hot"], "lines": ["m27_pan_18", "m27_dot_19"]},
         {"do": "lose", "when": ["m27x", "hot"], "text": "Lose the border police. Get out of sight, or find a car wash", "fade": 30, "jokes": ["One of them stopped at the Waffle Situation. It is a situation.", "The second one went back for his hat.", "The last one is out of his county. He is waving at the line like it is a pool."]},
         {"do": "chat", "when": ["m27x", "clean"], "lines": ["m27_pan_20", "m27_dot_21"]},

@@ -2,15 +2,20 @@
 
 ## Added after Milestone 9, on request
 
-### A US visa you can buy
-- **The rule now:** to enter the United States you show a real PR card or a **US visa**. The visa works there and back, by bridge and by plane, and never runs out.
-- **Where:** $2,500 at the new visa desk in Pearson's check-in hall, or at any Loonie Air desk. $3,500 at the Rainbow Bridge, from the officer at the US booth or inside Duty Free-ish next to it.
-- You can buy it from the start of the game, and the desk says when it becomes useful: the United States opens with Mission 26, the flights to Buffalo after Mission 28.
-- With a visa there are no questions at the booth, US radar leaves your own plane alone, and an arrest in America no longer sends you back to Canada. Guns or a stolen car can still get you searched, the same as with a PR card.
-- The fake card, the envelope and driving through the barrier still work for anybody without papers.
-- A flight without papers now offers the visa or your money back. Before, it just cancelled the ticket.
-- Code: `visa`. Words and prices: `visa` in `data/border.json`. Code for it: `js/border.js` (`sell`, `stamp`).
-- **Fixed on the way:** the door of Duty Free-ish opened only its perfume shop outside missions, so nobody could reach the free lockers there.
+### The US border: visa only
+- **The rule now:** the only way into the United States is a **US visa**. The PR card, the fake status card, the envelope and driving through the barrier no longer work. Going home to Canada always works.
+- **One fee, one time.** $2,500 at every airport kiosk and desk (Loonie Air, Beta Airways inside and outside, the visa desk in the check-in hall) or $3,500 when you arrive at the Rainbow Bridge (the officer, or Duty Free-ish next door). It never runs out.
+- **With a visa** the arm goes up by itself as you drive up, at any speed, both ways. Only with a gun or a stolen car do you have to stop and talk, and sometimes he searches the car (pay $750 and lose the guns, or drive off with two stars). With police stars the arm stays down.
+- **Without a visa** your car rolls to a stop at the arm and the officer offers you one. Walking or driving round the booths, coming ashore, a parachute or a jetpack: two polite officers bring you back to the Canadian side. Aircraft are turned around at the line. Loonie Air sells you a visa at check-in or gives the money back.
+- **Mission 27** needs the visa too. If you are short, Dot pays the rest. The trailer goes through on smell alone. The van gets three questions about the chips; a bad round means three stars, but you are in. **Mission 26** is as it was: it stays on the river. The bonus mission "Under the Radar" asks for a visa before it starts.
+- Old saves without a visa: if you are already over there you can stay and go home, but the next trip needs a visa.
+- Code: `visa`. Words and prices: `data/border.json`. Code for it: `js/border.js`.
+
+**Glitches fixed at the bridge**
+- "You broke the United States" and four stars when you followed another car under the raised arm, or touched the arm at normal speed, even with a visa. Arms can no longer be broken, and the other half of the road has an arm now too.
+- The camera jumped inside the car on the way up the ramp. The ground under raised roads was a staircase (steps up to 1.5 metres) while the picture was smooth. This was wrong on ten stretches: the bridge, the Gardiner, the DVP and the QEW. All are smooth now (`deck` in `js/map.js`).
+- The concrete walls sank into the road on the ramps (`js/roads.js`).
+- The door of Duty Free-ish opened only its perfume shop outside missions, so nobody could reach the free lockers.
 
 ### Inside Pearson Airport
 - You can walk into the terminal from the start of the game (after Mission 1), through any of its three front doors. Files: `js/terminal.js`, words, prices and people in `data/terminal.json`. Code: `airport`.
@@ -487,7 +492,7 @@ Status: finished. The whole story can be played, from the airport to either endi
 - **Niagara Falls** opens at Mission 26: the big Falls, a train stop on the WENT line, the casino, the Rainbow Bridge and Honeymoon Hill.
 - **Lucky Rapids casino:** slots, roulette, blackjack, poker, baccarat, craps, video poker and a money wheel. In-game money only. The odds are the real ones, so the house wins in the end.
 - **Honeymoon Hill:** haunted houses and museums you walk into, a mirror maze, a wheel and other rides you sit on, fairground games and photo spots.
-- **The border:** cross with real papers, with a US visa, with the fake card, with a bribe, or straight through the barrier. **Real papers** come from the Institute in Brampton and the Ministry: three small exams, a form, $1,365 and three days.
+- **The border:** you need a US visa to enter the United States (see "The US border: visa only"). **Real papers** come from the Institute in Brampton and the Ministry: three small exams, a form, $1,365 and three days.
 - **The other side:** Niagara Falls NY, the I-190 and Buffalo, with miles, American police and wing places.
 - **Aircraft:** a flight school on the Toronto island, planes, helicopters, a parachute, and Loonie Air flights to Buffalo.
 - **A Niagara motel** to sleep in.

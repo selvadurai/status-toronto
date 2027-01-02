@@ -2,6 +2,7 @@
   "_about": "Bonus missions and side jobs, in the phone under Side jobs. since: the mission that has to be done first. needs: a property. once: only one time, because of a turtle. They use the same steps as data/missions.json, plus the ones in js/bonus.js.",
   "lead": "Small stories. Each one can be done once a day.",
   "locked": "After Mission %n",
+  "visa": "This one crosses the border. Get a US visa first.",
   "needs": {"loft": "Buy the King Street loft first"},
   "rocky": "Rocky needs things",
   "groups": [["transit", "Transit"], ["water", "Water and hiding"], ["air", "Flying"], ["bikes", "Bikes"], ["clubs", "Clubs"], ["city", "City"], ["side", "Quick money"]],
@@ -108,7 +109,7 @@
         {"do": "dress"},
         {"do": "give", "banner": ["TEN SECONDS", "Your ears are still ringing. Somebody handed you a towel for $12"]}
       ]},
-    {"id": "b08", "odd": true, "tag": "Bonus mission", "group": "air", "since": "m29", "act": 2, "title": "Under the Radar", "sub": "Four hundred bags. Zero questions.", "text": "Fly low to Buffalo with something they cannot get.", "reward": 5200, "tough": 0.6, "police": false,
+    {"id": "b08", "visa": 1, "odd": true, "tag": "Bonus mission", "group": "air", "since": "m29", "act": 2, "title": "Under the Radar", "sub": "Four hundred bags. Zero questions.", "text": "Fly low to Buffalo with something they cannot get.", "reward": 5200, "tough": 0.6, "police": false,
       "steps": [
         {"do": "call", "who": "lorraine", "name": "Captain Lorraine", "lines": ["b08_lor_01", "b08_pan_02", "b08_lor_03", "b08_pan_04", "b08_lor_05"]},
         {"do": "plane", "id": "box", "type": "cargo", "at": [545, 775, 1.5708], "title": "Island airport", "sub": "The box smells like a birthday."},

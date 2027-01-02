@@ -108,7 +108,8 @@
     trick(v) { const G = this.G; if (!v.spec.air.tricks) { G.sound.horn(v); return; } if (v.trick || !v.aloft) return; const I = G.I; if (v.speed < v.spec.air.stall * 1.25) { G.ui.toast('Too slow for that. Physics called.', 2); return; } const loop = I.lift > 0.3; v.trick = { kind: loop ? 'loop' : 'roll', t: 0, T: loop ? 3.1 : 1.15, a: 0, way: I.steer < -0.2 ? -1 : 1 }; G.sound.play('whoosh'); }
     /** the map ends. The aircraft turns around before you do. */
     edge(v, dt) {
-      const G = this.G, h = v.height, b = G.map.bounds, p = v.pos, m = 90; let to = null, name = ''; for (const l of G.map.limits) if (this.S.mission < l.needs && p.x > l.x0 && p.x < l.x1 && p.z > l.z0 && p.z < l.z1) { to = Math.atan2(0, -1); name = `${l.opens} opens with Mission ${l.needs}. Not yet.`; }
+      const G = this.G, h = v.height, b = G.map.bounds, p = v.pos, m = 90, B = G.border; let to = null, name = ''; for (const l of G.map.limits) if (this.S.mission < l.needs && p.x > l.x0 && p.x < l.x1 && p.z > l.z0 && p.z < l.z1) { to = Math.atan2(0, -1); name = `${l.opens} opens with Mission ${l.needs}. Not yet.`; }
+      if (to === null && !B.visa && !B.off && B.land !== 'us' && B.abroad(p.x, p.z)) { /* no visa, no airspace */ const dz = p.z - B.L.top, dx = p.x - B.L.us, k = Math.min(dx, dz) > 30 ? dt * 45 : 0; if (dz < dx) { to = PI; p.z -= k; } else { to = -HALF; p.x -= k; } name = this.R.radar.turn; }
       if (to === null && this.over_(p) && h < 34 && v.hp > 0) { v.vy = Math.max(v.vy, 5); p.y += dt * 5; this.warn(); } if (p.x < b.x0 + m) to = HALF; else if (p.x > b.x1 - m) to = -HALF; else if (p.z < b.z0 + 40) to = 0; else if (p.z > b.z1 - m) to = PI; if (to === null) return; { const y0 = v.yaw, f = v.speed; v.yaw = ST.dampAngle(y0, to, 1.6, dt); v.vel.x = Math.sin(v.yaw) * f; v.vel.z = Math.cos(v.yaw) * f; } p.x = clamp(p.x, b.x0 + 30, b.x1 - 30); p.z = clamp(p.z, b.z0 + 30, b.z1 - 30); if (!G.sound.limit('edge', 7000)) G.ui.toast(name || pick(this.R.say.edge), 4);
     }
     /** places the story has not opened yet can be seen, not visited. Says which one is below you */
@@ -117,12 +118,8 @@
     /** came down in one of them anyway */
     async escort() { const G = this.G, P = G.player, d = this.over, R = this.R.say.escort, q = G.map.places.arrivals.stop; this.over = null; G.busy = true; await G.ui.wipe(R[0], R[1].replace('%d', d.name).replace('%o', d.opens || 'later'), () => { if (P.car) P.leave(true); P.warp(q.x, q.z, 0); G.rig.release(true); G.rig.behind(true); }); G.busy = false; }
 
-    /** over there, somebody is watching a green screen */
-    radar(v, dt) {
-      const G = this.G, B = G.border, S = this.S, R = this.R.radar, over = v.aloft && B.abroad(v.pos.x, v.pos.z); if (!over || B.legal || B.off || G.missions.now) { if (this.ping) { this.ping = 0; G.missions.meter(); } if (over && B.legal && !this.hello) { this.hello = 1; G.ui.toast(R.legal, 5); } if (!over) this.hello = 0; return; }
-      if (!this.hello) { this.hello = 1; G.ui.toast(R.warn, 6); } const hi = v.height > R.low; this.ping = clamp(this.ping + (hi ? dt : -dt * 1.5), 0, R.sec); if (this.ping > 0) G.missions.meter('Radar', hi ? `Get under ${R.low} m` : 'Losing you', this.ping / R.sec, hi); else G.missions.meter(); if (hi && !G.sound.limit('ping1', 900)) G.sound.play('beep', { v: 0.5 });
-      if (this.ping >= R.sec) { this.ping = R.sec * 0.5; if (G.police.stars < 3) { G.ui.banner('RADAR', R.seen[0], R.seen[1], '', 4); G.sound.play('alarm'); } G.police.atLeast(3); }
-    }
+    /** over there, somebody is watching a green screen. With a visa they only say hello; without one, edge() turns you round */
+    radar(v) { const B = this.G.border, over = v.aloft && B.abroad(v.pos.x, v.pos.z) && B.visa && !B.off && !this.G.missions.now; if (over && !this.hello) this.G.ui.toast(this.R.radar.hello, 5); this.hello = over; }
     /** you can see further from up here */
     wide(on) { const w = this.G.world; if (on) { const Q = this.G.q; this.wq = { ...Q, fogNear: Q.fogNear * 2, fogFar: Q.fogFar * 1.35 + 150 }; w.q = this.wq; } else if (this.far) w.q = this.G.q; this.far = on; if (!on) this.wq = null; w.setFog(); }
 
