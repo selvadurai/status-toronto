@@ -2,6 +2,13 @@
 
 ## Added after Milestone 9, on request
 
+### A code for every mission
+- `mission1` to `mission33` in the **Codes** box (title screen or pause menu). The name of a mission works too, like `borderrun`. Spaces and capitals do not matter.
+- It starts a **new game in an empty save slot**, standing where that mission starts, with everything the missions before it give you: money, weapons, clothes, friends and season. Your car is parked nearby. Your other games stay as they are. If all three slots are full, it asks which one to replace.
+- `mission29` and not `luckyrapids`: that word already takes you to the casino.
+- What each mission leaves behind is in `data/codes.json` under `missions`; the code is `mission` in `js/game.js`.
+- **Fixed on the way:** loading another game while you were playing could write your old position, time and ammo into the game being loaded. And the "slots are full" window showed a wrong sentence with `%n` in it.
+
 ### The US border: visa only
 - **The rule now:** the only way into the United States is a **US visa**. The PR card, the fake status card, the envelope and driving through the barrier no longer work. Going home to Canada always works.
 - **One fee, one time.** $2,500 at every airport kiosk and desk (Loonie Air, Beta Airways inside and outside, the visa desk in the check-in hall) or $3,500 when you arrive at the Rainbow Bridge (the officer, or Duty Free-ish next door). It never runs out.
